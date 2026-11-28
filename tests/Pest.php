@@ -1,6 +1,7 @@
 <?php
 
 use App\Livewire\Admin\RoleForm;
+use App\Livewire\Admin\TeamForm;
 use App\Livewire\Admin\UserForm;
 use App\Livewire\ObjectModal;
 use App\Models\ADGroup;
@@ -18,6 +19,7 @@ use App\Models\Role;
 use App\Models\Scopes\OwnCustomerScope;
 use App\Models\Server;
 use App\Models\Site;
+use App\Models\Team;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -339,6 +341,28 @@ function rolleSpeichern(?Role $role, array $daten): Testable
     }
     if (array_key_exists('permissions', $daten)) {
         $formular->set('permissions', array_map('strval', $daten['permissions']));
+    }
+
+    return $formular->call('save');
+}
+
+/** Admin -> Teams as a Livewire form (App\Livewire\Admin\TeamForm): name, description, member ids. */
+function teamFormular(?Team $team = null): Testable
+{
+    return Livewire\Livewire::test(TeamForm::class, $team ? ['team' => $team] : []);
+}
+
+/** @param  array{name?: string, description?: string, members?: array}  $daten */
+function teamSpeichern(?Team $team, array $daten): Testable
+{
+    $formular = teamFormular($team);
+    foreach (['name', 'description'] as $feld) {
+        if (array_key_exists($feld, $daten)) {
+            $formular->set($feld, (string) $daten[$feld]);
+        }
+    }
+    if (array_key_exists('members', $daten)) {
+        $formular->set('members', array_map('strval', $daten['members']));
     }
 
     return $formular->call('save');

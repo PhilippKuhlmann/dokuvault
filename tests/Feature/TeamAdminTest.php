@@ -23,8 +23,7 @@ test('whoever creates a team is in it, and the members are logged', function () 
     $tech = userWithPermissions([]);
     $this->actingAs($boss);
 
-    $this->post(route('admin.team.store'), ['name' => 'Chef', 'members' => [$tech->id]])
-        ->assertRedirect(route('admin.team.index'));
+    teamSpeichern(null, ['name' => 'Chef', 'members' => [$tech->id]])->assertRedirect(route('admin.team.index'));
 
     $team = Team::firstWhere('name', 'Chef');
     expect($team->members()->pluck('users.id')->sort()->values()->all())->toBe(collect([$boss->id, $tech->id])->sort()->values()->all())
@@ -39,8 +38,8 @@ test('only a member may change or delete a team', function () {
 
     $this->get(route('admin.team.index'))->assertOk()->assertSee('Chef')->assertDontSee(route('admin.team.edit', $team));
     $this->get(route('admin.team.edit', $team))->assertForbidden();
-    $this->patch(route('admin.team.update', $team), ['name' => 'Chef', 'members' => [$outsider->id]])->assertForbidden();
-    $this->delete(route('admin.team.destroy', $team))->assertForbidden();
+    // Saving and deleting live in the form - which does not open for an outsider.
+    teamFormular($team)->assertForbidden();
 
     expect($team->hasMember($outsider))->toBeFalse();
 });
@@ -53,12 +52,12 @@ test('a team keeps at least one member, and is not deleted while customers hang 
     $team->customers()->attach($customer->id);
     $this->actingAs($boss);
 
-    $this->patch(route('admin.team.update', $team), ['name' => 'Chef', 'members' => []])->assertSessionHasErrors('members');
-    $this->delete(route('admin.team.destroy', $team))->assertSessionHasErrors('team');
+    teamSpeichern($team, ['name' => 'Chef', 'members' => []])->assertHasErrors('members');
+    teamFormular($team)->call('delete')->assertHasErrors('team');
     expect(Team::whereKey($team->id)->exists())->toBeTrue();
 
     $team->customers()->detach();
-    $this->delete(route('admin.team.destroy', $team))->assertRedirect(route('admin.team.index'));
+    teamFormular($team)->call('delete')->assertRedirect(route('admin.team.index'));
     expect(Team::whereKey($team->id)->exists())->toBeFalse();
 });
 

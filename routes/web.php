@@ -34,11 +34,12 @@ use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\SiteController;
 use App\Http\Controllers\SshKeyController;
-use App\Http\Controllers\TeamController;
 use App\Http\Controllers\TrashController;
 use App\Http\Controllers\WizardController;
 use App\Livewire\Admin\RoleForm as AdminRoleForm;
 use App\Livewire\Admin\RoleList as AdminRoleList;
+use App\Livewire\Admin\TeamForm as AdminTeamForm;
+use App\Livewire\Admin\TeamList as AdminTeamList;
 use App\Livewire\Admin\UserForm as AdminUserForm;
 use App\Livewire\Admin\UserList as AdminUserList;
 use App\Livewire\AdminActivityLog;
@@ -217,14 +218,11 @@ Route::middleware(['auth', 'isAdmin'])->group(function () {
         });
 
         // Teams: which staff users see which customers (CustomerAccess).
-        // Changing a team is for its members only - TeamController checks.
         Route::middleware('can:admin_team')->group(function () {
-            Route::get('/team', [TeamController::class, 'index'])->name('admin.team.index');
-            Route::post('/team', [TeamController::class, 'store'])->name('admin.team.store');
-            Route::get('/team/create', [TeamController::class, 'create'])->name('admin.team.create');
-            Route::get('/team/{team}/edit', [TeamController::class, 'edit'])->name('admin.team.edit');
-            Route::patch('/team/{team}', [TeamController::class, 'update'])->name('admin.team.update');
-            Route::delete('/team/{team}', [TeamController::class, 'destroy'])->name('admin.team.destroy');
+            // Teams: Livewire pages; only members change a team (App\Support\Admin\TeamAdministration).
+            Route::get('/team', AdminTeamList::class)->name('admin.team.index');
+            Route::get('/team/create', AdminTeamForm::class)->name('admin.team.create');
+            Route::get('/team/{team}/edit', AdminTeamForm::class)->name('admin.team.edit');
         });
 
         // Users: list and form are Livewire pages; saving, inviting, the
