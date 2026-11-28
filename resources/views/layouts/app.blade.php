@@ -42,6 +42,7 @@
         {{ $slot }}
     </main>
 
+    @include('layouts._skeletons')
     @include('layouts.success')
     @include('layouts.warnung')
     @include('layouts.errors')

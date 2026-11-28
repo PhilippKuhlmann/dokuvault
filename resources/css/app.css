@@ -455,3 +455,78 @@ textarea::placeholder {
 .dark .network-map-stem {
     background-color: var(--color-gray-600);
 }
+
+/*
+  Placeholders while the next page loads (resources/js/seitenwechsel.js,
+  layouts/_skeletons.blade.php): grey blocks with a light sweeping across,
+  faded in so they do not jump at the eye.
+*/
+.skeleton-overlay {
+  animation: skeleton-in 0.2s ease-out both;
+}
+
+.skeleton-bone {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background-color: var(--color-gray-200);
+}
+
+.dark .skeleton-bone {
+  background-color: color-mix(in oklab, var(--color-gray-700) 70%, transparent);
+}
+
+.skeleton-bone::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.55), transparent);
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+.dark .skeleton-bone::after {
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.07), transparent);
+}
+
+@keyframes skeleton-shimmer {
+  100% { transform: translateX(100%); }
+}
+
+@keyframes skeleton-in {
+  from { opacity: 0; }
+}
+
+/*
+  The new page fades in over the old one instead of replacing it at a blow,
+  where the browser can (cross-document view transitions). Top bar and side
+  menu have names of their own: they are the same on both pages and stand
+  still while the content fades.
+*/
+@view-transition {
+  navigation: auto;
+}
+
+body > nav {
+  view-transition-name: topbar;
+}
+
+#logo-sidebar {
+  view-transition-name: sidebar;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.18s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
+  .skeleton-overlay,
+  .skeleton-bone::after {
+    animation: none;
+  }
+}

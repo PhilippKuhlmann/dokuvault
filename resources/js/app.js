@@ -50,6 +50,7 @@ import { Livewire, Alpine } from '../../vendor/livewire/livewire/dist/livewire.c
 import { hilfenRegistrieren } from './alpine/hilfen';
 import { komponentenRegistrieren, rackRegistrieren, auswahlRegistrieren } from './alpine/komponenten';
 import { planExportRegistrieren } from './alpine/planexport';
+import './seitenwechsel';
 
 window.Alpine = Alpine;
 

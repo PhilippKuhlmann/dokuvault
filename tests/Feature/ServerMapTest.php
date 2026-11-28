@@ -227,3 +227,17 @@ test('the server map can be exported as PNG or PDF, one page per site with somet
         // The empty site is marked: the PDF gives it no page.
         ->assertSeeInOrder(['data-plan-site="Leer"', 'data-plan-empty'], false);
 });
+
+test('every page carries the loading placeholders, one per kind of page', function () {
+    [$customer] = serverMapFixture();
+    $this->actingAs(userWithPermissions(['server_viewAny', 'vm_viewAny', 'cluster_viewAny']));
+
+    $html = $this->get(route('servermap.index', $customer))->assertOk()->getContent();
+    foreach (['dashboard', 'cards', 'plan', 'rack', 'table', 'form', 'chart', 'search', 'page'] as $kind) {
+        expect($html)->toContain('<template data-skeleton="'.$kind.'">');
+    }
+
+    // The admin area has its own layout - the same placeholders there.
+    nutzerWechseln(adminUser());
+    expect($this->get(route('admin.user.index'))->assertOk()->getContent())->toContain('<template data-skeleton="form">');
+});
