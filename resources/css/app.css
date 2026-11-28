@@ -460,6 +460,12 @@ textarea::placeholder {
   Placeholders while the next page loads (resources/js/seitenwechsel.js,
   layouts/_skeletons.blade.php): grey blocks with a light sweeping across,
   faded in so they do not jump at the eye.
+
+  No cross-fade between the pages themselves (cross-document view
+  transitions): on a fast line the old page faded into the new one although
+  the new one was ready, and top bar and menu, carried as pictures of their
+  own, twitched where they differed by a pixel. Without it the browser keeps
+  the old page until the new one is painted and swaps them - no white flash.
 */
 .skeleton-overlay {
   animation: skeleton-in 0.2s ease-out both;
@@ -497,34 +503,7 @@ textarea::placeholder {
   from { opacity: 0; }
 }
 
-/*
-  The new page fades in over the old one instead of replacing it at a blow,
-  where the browser can (cross-document view transitions). Top bar and side
-  menu have names of their own: they are the same on both pages and stand
-  still while the content fades.
-*/
-@view-transition {
-  navigation: auto;
-}
-
-body > nav {
-  view-transition-name: topbar;
-}
-
-#logo-sidebar {
-  view-transition-name: sidebar;
-}
-
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 0.18s;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  @view-transition {
-    navigation: none;
-  }
-
   .skeleton-overlay,
   .skeleton-bone::after {
     animation: none;

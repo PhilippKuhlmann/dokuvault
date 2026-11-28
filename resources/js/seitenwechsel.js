@@ -6,14 +6,17 @@
  * in. Now, if the next page takes longer than a moment, the content area
  * shows a shimmering outline of it - a tree for the plans, rows for a table,
  * cards for a list (resources/views/layouts/_skeletons.blade.php). Menu and
- * top bar stay as they are.
+ * top bar stay as they are. A fast page just appears - no placeholder, no fade.
  *
  * The kind of page comes from the address (kindFor), or from
  * data-skeleton="…" on the link. data-no-skeleton leaves a link alone.
  */
 
-/** Below this the page is there before a placeholder would be worth it - nothing flashes. */
-const DELAY_MS = 150;
+/**
+ * Below this the page is there before a placeholder would be worth it. At
+ * 150 ms it flashed up on a fast line for the blink before the page came.
+ */
+const DELAY_MS = 400;
 
 /** A download or a link to another program never unloads the page: the placeholder goes again. */
 const GIVE_UP_MS = 20000;

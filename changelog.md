@@ -14,6 +14,7 @@
 
 ### Fixed
 
+- **Seitenwechsel auf schneller Leitung wieder ruhig.** Das weiche Überblenden zwischen den Seiten ist weg – auf schneller Verbindung blendete die alte Seite noch kurz in die fertige neue, und Kopfzeile und Menü zuckten mit. Die Ladeanimation erscheint erst, wenn eine Seite länger als 400 ms braucht, statt schon nach 150 ms aufzublitzen.
 - **Englisch vollständig.** 178 Texte erschienen in der englischen Oberfläche noch auf Deutsch, vor allem bei den Checklisten, im Kunden-PDF und in neuen Feldern der Objektformulare. Ein Test meldet künftig jeden Text ohne englische Fassung.
 - **Linkes Menü springt beim Seitenwechsel nicht mehr.** Die Standort-Auswahl oben im Menü war beim Laden einen Moment 8 Pixel niedriger und wuchs dann – das ganze Menü rutschte bei jedem Klick ein Stück. Auswahlfelder zeigen ihre Beschriftung jetzt sofort. Außerdem bleibt die Scroll-Position des Menüs beim Seitenwechsel erhalten (vorher sprang es nach oben, wenn man weiter unten etwas angeklickt hatte), und der Platz für die Scrollleiste ist immer reserviert, damit die Einträge nicht seitlich wackeln.
 
