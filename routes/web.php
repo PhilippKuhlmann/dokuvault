@@ -36,6 +36,8 @@ use App\Http\Controllers\SiteController;
 use App\Http\Controllers\SshKeyController;
 use App\Http\Controllers\TrashController;
 use App\Http\Controllers\WizardController;
+use App\Livewire\Admin\CustomerForm as AdminCustomerForm;
+use App\Livewire\Admin\CustomerList as AdminCustomerList;
 use App\Livewire\Admin\RoleForm as AdminRoleForm;
 use App\Livewire\Admin\RoleList as AdminRoleList;
 use App\Livewire\Admin\TeamForm as AdminTeamForm;
@@ -210,11 +212,10 @@ Route::middleware(['auth', 'isAdmin'])->group(function () {
 
         // Customers
         Route::middleware('can:admin_customer')->group(function () {
-            Route::get('/customer', [CustomerController::class, 'index'])->name('admin.customer.index');
-            Route::post('/customer', [CustomerController::class, 'store'])->name('admin.customer.store');
-            Route::get('/customer/create', [CustomerController::class, 'create'])->name('admin.customer.create');
-            Route::get('/customer/{customer}/edit', [CustomerController::class, 'edit'])->name('admin.customer.edit');
-            Route::patch('/customer/{customer}', [CustomerController::class, 'update'])->name('admin.customer.update');
+            // Customers: Livewire pages (App\Livewire\Admin\CustomerList, CustomerForm).
+            Route::get('/customer', AdminCustomerList::class)->name('admin.customer.index');
+            Route::get('/customer/create', AdminCustomerForm::class)->name('admin.customer.create');
+            Route::get('/customer/{customer}/edit', AdminCustomerForm::class)->name('admin.customer.edit');
         });
 
         // Teams: which staff users see which customers (CustomerAccess).

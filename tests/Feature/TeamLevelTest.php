@@ -1,5 +1,6 @@
 <?php
 
+use App\Livewire\Admin\CustomerForm;
 use App\Livewire\ObjectModal;
 use App\Models\Customer;
 use App\Models\Server;
@@ -104,9 +105,8 @@ test('who only reads cannot lift their own team on the customer page', function 
     $user = technician($tech, ['admin_customer', 'admin_team']);
     $this->actingAs($user);
 
-    $this->patch(route('admin.customer.update', $own), [
-        'name' => 'Eigene Firma', 'teams' => [$tech->id], 'levels' => [$tech->id => CustomerAccess::FULL],
-    ])->assertForbidden();
+    // Only read: the form does not even open, so nothing can be saved.
+    Livewire::test(CustomerForm::class, ['customer' => $own->id])->assertForbidden();
 
     expect(DB::table('customer_team')->where('team_id', $tech->id)->value('level'))->toBe(CustomerAccess::READ);
 });
@@ -116,14 +116,14 @@ test('with full access one sets the levels - never so that one keeps less than f
     $user = technician($boss, ['admin_customer', 'admin_team']);
     $this->actingAs($user);
 
-    $this->patch(route('admin.customer.update', $own), [
+    kundeSpeichern($own, [
         'name' => 'Eigene Firma', 'teams' => [$boss->id], 'levels' => [$boss->id => CustomerAccess::READ],
-    ])->assertSessionHasErrors('teams');
+    ])->assertHasErrors('teams');
 
-    $this->patch(route('admin.customer.update', $own), [
+    kundeSpeichern($own, [
         'name' => 'Eigene Firma', 'teams' => [$boss->id, $tech->id],
         'levels' => [$boss->id => CustomerAccess::FULL, $tech->id => CustomerAccess::READ_NO_SECRETS],
-    ])->assertSessionHasNoErrors();
+    ])->assertHasNoErrors();
 
     expect(DB::table('customer_team')->where('team_id', $tech->id)->value('level'))->toBe(CustomerAccess::READ_NO_SECRETS);
     $this->get(route('admin.customer.edit', $own->id))->assertOk()->assertSee('Lesen ohne Kennwörter');

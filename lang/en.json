@@ -453,7 +453,6 @@
     "Je Port die Dosennummer, den Raum und den Switch-Port eintragen. Die Portanzahl ändert man oben im Formular.": "Enter the outlet number, the room and the switch port for each port. The port count is changed in the form above.",
     "Jeder Code ersetzt einmal den Einmalcode. Ohne sie ist ein verlorenes Telefon ein verlorener Zugang. Sie werden hier zum letzten Mal angezeigt.": "Each code replaces the one-time code once. Without them, a lost phone means a lost account. This is the last time they are shown.",
     "Jährlich": "Yearly",
-    "KD-Nr.": "Customer no.",
     "Kabeldurchführung (Bürste)": "Brush cable entry",
     "Kamera": "Camera",
     "Kameras": "Cameras",
@@ -499,7 +498,6 @@
     "Kunden": "Customers",
     "Kunden Gesamt": "Customers total",
     "Kundensuche": "Customer search",
-    "Kundenummer": "Customer number",
     "Kurz nicht erreichbar": "Briefly unavailable",
     "Laufzeit": "Term",
     "Leer lassen für den Namen aus der Konfiguration:": "Leave empty to use the name from the configuration:",
@@ -2074,5 +2072,10 @@
     "Rolle gespeichert.": "Role saved.",
     "Rolle angelegt.": "Role created.",
     "Teams durchsuchen": "Search teams",
-    "Kein Team passt dazu.": "No team matches."
+    "Kein Team passt dazu.": "No team matches.",
+    "Kunden durchsuchen": "Search customers",
+    "Name oder Kundennummer": "Name or customer number",
+    "Kein Kunde passt dazu.": "No customer matches.",
+    "Kunde gespeichert.": "Customer saved.",
+    "Kunde angelegt.": "Customer created."
 }

@@ -1,5 +1,6 @@
 <?php
 
+use App\Livewire\Admin\CustomerForm;
 use App\Livewire\AdminActivityLog;
 use App\Models\Certificate;
 use App\Models\Customer;
@@ -69,12 +70,12 @@ test('a customer is given teams on its page - never so that the editor is locked
     $customer = Customer::factory()->create(['name' => 'Kunde A']);
     $this->actingAs($tech);
 
-    $this->patch(route('admin.customer.update', $customer), ['name' => 'Kunde A', 'teams' => [$other->id]])
-        ->assertSessionHasErrors('teams');
+    kundeSpeichern($customer, ['name' => 'Kunde A', 'teams' => [$other->id]])
+        ->assertHasErrors('teams');
     expect($customer->teams()->count())->toBe(0);
 
-    $this->patch(route('admin.customer.update', $customer), ['name' => 'Kunde A', 'teams' => [$mine->id, $other->id]])
-        ->assertSessionHasNoErrors();
+    kundeSpeichern($customer, ['name' => 'Kunde A', 'teams' => [$mine->id, $other->id]])
+        ->assertHasNoErrors();
     expect($customer->teams()->pluck('name')->all())->toBe(['Nord', 'Süd'])
         ->and(DB::table('customer_team')->where('customer_id', $customer->id)->pluck('level')->unique()->all())->toBe([CustomerAccess::FULL])
         ->and(Activity::where('event', 'access_changed')->where('subject_id', $customer->id)->value('properties')['attributes']['Teams'])->toBe('Nord (Vollzugriff), Süd (Vollzugriff)');
@@ -88,10 +89,10 @@ test('a new customer starts with the creator\'s teams ticked', function () {
     $team->members()->attach($tech->id);
     $this->actingAs($tech);
 
-    $this->get(route('admin.customer.create'))->assertOk()
-        ->assertSee('name="access['.$team->id.']" value="full" class="peer sr-only"'."\n".'                                    checked', false);
+    $this->get(route('admin.customer.create'))->assertOk();
+    Livewire::test(CustomerForm::class)->assertSet('access', [$team->id => 'full']);
 
-    $this->post(route('admin.customer.store'), ['name' => 'Neukunde', 'teams' => [$team->id]]);
+    kundeSpeichern(null, ['name' => 'Neukunde', 'teams' => [$team->id]]);
     expect(Customer::firstWhere('name', 'Neukunde')->teams()->pluck('name')->all())->toBe(['Nord']);
 });
 
@@ -172,8 +173,8 @@ test('with "Kunden verwalten" alone the access is shown, not changed', function 
         ->assertDontSee('name="access[', false);
 
     // The name changes, the access stays - and sent anyway, it is refused.
-    $this->patch(route('admin.customer.update', $customer), ['name' => 'Kunde B'])->assertRedirect();
-    $this->patch(route('admin.customer.update', $customer), ['name' => 'Kunde B', 'teams' => [$team->id]])->assertForbidden();
+    kundeSpeichern($customer, ['name' => 'Kunde B'])->assertRedirect();
+    kundeSpeichern($customer, ['name' => 'Kunde B', 'teams' => [$team->id]])->assertForbidden();
 
     expect($customer->fresh()->name)->toBe('Kunde B')->and($customer->teams()->count())->toBe(0);
 });
@@ -187,16 +188,16 @@ test('the form sends one switch per team: not assigned, or a level', function ()
     $customer = Customer::factory()->create(['name' => 'Eigene Firma']);
     $this->actingAs($boss);
 
-    $this->patch(route('admin.customer.update', $customer), ['name' => 'Eigene Firma', 'access' => [
+    kundeSpeichern($customer, ['name' => 'Eigene Firma', 'access' => [
         $chef->id => 'full', $tech->id => 'read_no_secrets', $south->id => 'none',
-    ]])->assertSessionHasNoErrors();
+    ]])->assertHasNoErrors();
 
     expect(DB::table('customer_team')->where('customer_id', $customer->id)->pluck('level', 'team_id')->all())
         ->toBe([$chef->id => 'full', $tech->id => 'read_no_secrets']);
 
     // All "not assigned": open to everyone again.
-    $this->patch(route('admin.customer.update', $customer), ['name' => 'Eigene Firma', 'access' => [
+    kundeSpeichern($customer, ['name' => 'Eigene Firma', 'access' => [
         $chef->id => 'none', $tech->id => 'none', $south->id => 'none',
-    ]])->assertSessionHasNoErrors();
+    ]])->assertHasNoErrors();
     expect($customer->teams()->count())->toBe(0);
 });

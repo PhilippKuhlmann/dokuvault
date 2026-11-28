@@ -2,17 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\CustomerRequest;
 use App\Jobs\GenerateCustomerPdf;
 use App\Models\Customer;
 use App\Models\DocumentationRun;
 use App\Models\PdfExport;
-use App\Models\Setting;
-use App\Models\Team;
-use App\Support\CustomerAccess;
 use App\Support\CustomerDashboard;
-use App\Support\CustomerTeams;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
@@ -175,61 +169,5 @@ class CustomerController extends Controller
             $pdfExport->path,
             Str::slug($customer->name).'-dokumentation.pdf'
         );
-    }
-
-    // ADMIN Bereich
-    public function index()
-    {
-        $customers = Customer::with('teams:id,name')->orderBy('name')->paginate(Setting::seiteAdmin());
-        $customersCount = Customer::all()->count();
-
-        return view('admin.customer.index', compact('customers', 'customersCount'));
-    }
-
-    public function create()
-    {
-        // Preset: the creator's own teams - a technician of team North
-        // creates customers for team North, not by accident for everyone.
-        return view('admin.customer.create', [
-            'teams' => Team::orderBy('name')->with('members:id,name')->get(['id', 'name']),
-            // Only preset where it will be saved ("Teams verwalten").
-            'selectedTeams' => auth()->user()->can('admin_team') ? auth()->user()->teams()->pluck('teams.id')->all() : [],
-            'levels' => [],
-        ]);
-    }
-
-    public function store(CustomerRequest $request)
-    {
-        DB::transaction(function () use ($request) {
-            $customer = Customer::create($request->safe()->except(['teams', 'levels']));
-            CustomerTeams::fromRequest($customer, $request);
-        });
-
-        return redirect(route('admin.customer.index'));
-    }
-
-    public function edit($customer)
-    {
-        $customer = Customer::where('id', $customer)->firstOrFail();
-        // Saving needs full access (Customer::updating) - no form that
-        // cannot be saved.
-        abort_unless(CustomerAccess::canWrite(auth()->user(), $customer->id), 403, __('Bei diesem Kunden hast du nur Lesezugriff.'));
-
-        return view('admin.customer.edit', [
-            'customer' => $customer,
-            'teams' => Team::orderBy('name')->with('members:id,name')->get(['id', 'name']),
-            'selectedTeams' => $customer->teams()->pluck('teams.id')->all(),
-            'levels' => $customer->teams()->get()->mapWithKeys(fn ($team) => [$team->id => $team->pivot->level])->all(),
-        ]);
-    }
-
-    public function update(Customer $customer, CustomerRequest $request)
-    {
-        DB::transaction(function () use ($customer, $request) {
-            $customer->update($request->safe()->except(['teams', 'levels']));
-            CustomerTeams::fromRequest($customer, $request);
-        });
-
-        return redirect(route('admin.customer.index', $customer));
     }
 }

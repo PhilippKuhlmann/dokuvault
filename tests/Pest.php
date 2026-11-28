@@ -1,5 +1,6 @@
 <?php
 
+use App\Livewire\Admin\CustomerForm;
 use App\Livewire\Admin\RoleForm;
 use App\Livewire\Admin\TeamForm;
 use App\Livewire\Admin\UserForm;
@@ -363,6 +364,34 @@ function teamSpeichern(?Team $team, array $daten): Testable
     }
     if (array_key_exists('members', $daten)) {
         $formular->set('members', array_map('strval', $daten['members']));
+    }
+
+    return $formular->call('save');
+}
+
+/**
+ * Admin -> Kunden as a Livewire form (App\Livewire\Admin\CustomerForm). Takes
+ * the API's "teams" + "levels" as well as the form's "access" per team.
+ *
+ * @param  array<string, mixed>  $daten
+ */
+function kundeSpeichern(?Customer $customer, array $daten): Testable
+{
+    $formular = Livewire\Livewire::test(CustomerForm::class, $customer ? ['customer' => $customer->id] : []);
+
+    foreach (['name', 'customer_number'] as $feld) {
+        if (array_key_exists($feld, $daten)) {
+            $formular->set($feld, (string) $daten[$feld]);
+        }
+    }
+
+    if (array_key_exists('teams', $daten)) {
+        $daten['access'] = Team::pluck('id')
+            ->mapWithKeys(fn ($id) => [$id => in_array($id, $daten['teams']) ? ($daten['levels'][$id] ?? 'full') : 'none'])
+            ->all();
+    }
+    if (array_key_exists('access', $daten)) {
+        $formular->set('access', $daten['access']);
     }
 
     return $formular->call('save');

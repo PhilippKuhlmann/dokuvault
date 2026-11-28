@@ -53,7 +53,7 @@ test('the customer slug cannot be set from the form', function () {
     $slug = $customer->fresh()->slug;
     $this->actingAs(adminUser());
 
-    $this->patch(route('admin.customer.update', $customer), [
+    kundeSpeichern($customer, [
         'name' => 'Muster GmbH', 'slug' => 'fremder-kunde',
     ]);
 
