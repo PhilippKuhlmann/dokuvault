@@ -1,8 +1,11 @@
 <x-app-layout :$customer>
-    <div class="p-3 sm:p-5">
+    <div class="p-3 sm:p-5" data-plan>
         <div class="text-3xl font-CoconPro text-gray-900 dark:text-gray-100 mb-1">{{ __('Netzplan') }}</div>
-        <div class="text-sm text-gray-500 dark:text-gray-400 mb-5">
-            {{ __('Internet, Gateway, VLANs und Geräte – zusammengesetzt aus IP-Adressen und Gateways der VLANs.') }}
+        <div class="mb-5 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between" data-export-ignore>
+            <div class="text-sm text-gray-500 dark:text-gray-400">
+                {{ __('Internet, Gateway, VLANs und Geräte – zusammengesetzt aus IP-Adressen und Gateways der VLANs.') }}
+            </div>
+            <x-plan-export :title="__('Netzplan')" :$customer />
         </div>
 
         {{-- Names per group before the rest is folded into "+ n more": keeps
@@ -10,7 +13,7 @@
         @php($shown = 5)
 
         @forelse ($sites as $entry)
-            <x-panel class="mb-6">
+            <x-panel class="mb-6" :data-plan-site="$entry['site']->name" :data-plan-empty="! $entry['columns'] && ! $entry['standalone'] && ! $entry['unlinkedUplinks'] && ! $entry['unassigned']">
                 <div class="mb-4 text-lg font-CoconPro text-chathams-blue-800 dark:text-gray-100">{{ $entry['site']->name }}</div>
 
                 @if (! $entry['columns'] && ! $entry['standalone'] && ! $entry['unlinkedUplinks'] && ! $entry['unassigned'])

@@ -49,6 +49,7 @@ document.addEventListener('keydown', (event) => {
 import { Livewire, Alpine } from '../../vendor/livewire/livewire/dist/livewire.csp.esm';
 import { hilfenRegistrieren } from './alpine/hilfen';
 import { komponentenRegistrieren, rackRegistrieren, auswahlRegistrieren } from './alpine/komponenten';
+import { planExportRegistrieren } from './alpine/planexport';
 
 window.Alpine = Alpine;
 
@@ -56,6 +57,7 @@ hilfenRegistrieren(Alpine);
 komponentenRegistrieren(Alpine);
 rackRegistrieren(Alpine);
 auswahlRegistrieren(Alpine);
+planExportRegistrieren(Alpine);
 
 // Catch an expired page (HTTP 419). Livewire otherwise shows a blocking
 // confirm() dialog "This page has expired." - a dead end that came up

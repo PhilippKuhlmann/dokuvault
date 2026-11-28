@@ -214,3 +214,16 @@ test('the sidebar links to the server map', function () {
     $this->get(route('server.index', $customer))->assertOk()
         ->assertSee(route('servermap.index', $customer), false);
 });
+
+test('the server map can be exported as PNG or PDF, one page per site with something on it', function () {
+    [$customer] = serverMapFixture();
+    Site::factory()->create(['customer_id' => $customer->id, 'name' => 'Leer']);
+    $this->actingAs(userWithPermissions(['server_viewAny', 'vm_viewAny', 'cluster_viewAny']));
+
+    $this->get(route('servermap.index', $customer))->assertOk()
+        ->assertSee('data-plan', false)
+        ->assertSee('planExport(', false)
+        ->assertSee('data-plan-site="Zentrale"', false)
+        // The empty site is marked: the PDF gives it no page.
+        ->assertSeeInOrder(['data-plan-site="Leer"', 'data-plan-empty'], false);
+});

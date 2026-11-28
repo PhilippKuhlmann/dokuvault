@@ -168,3 +168,14 @@ test('Netzplan braucht das Recht VLAN ansehen', function () {
 
     $this->get("/{$customer->slug}/network-map")->assertForbidden();
 });
+
+test('the network map can be exported as PNG or PDF', function () {
+    $this->actingAs(userWithPermissions(['network_viewAny']));
+    [$customer] = networkMapFixture();
+
+    $this->withSession(['site' => 'all'])
+        ->get("/{$customer->slug}/network-map")
+        ->assertOk()
+        ->assertSee('planExport(', false)
+        ->assertSee('data-plan-site="Zentrale"', false);
+});

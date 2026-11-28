@@ -1,7 +1,7 @@
 <x-app-layout :$customer>
-    <div class="p-3 sm:p-5">
+    <div class="p-3 sm:p-5" data-plan>
         <div class="text-3xl font-CoconPro text-gray-900 dark:text-gray-100 mb-1">{{ __('Serverplan') }}</div>
-        <div class="mb-5 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+        <div class="mb-5 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between" data-export-ignore>
             <div class="text-sm text-gray-500 dark:text-gray-400">
                 {{ __('Cluster, Hosts und ihre Gäste – mit CPU, Kernen, Arbeitsspeicher, Betriebssystem und Adresse. Was die Agenten melden, steht von selbst da.') }}
             </div>
@@ -15,10 +15,11 @@
                 </span>
                 {{ __('Ausgeschaltete ausblenden') }}
             </a>
+            <x-plan-export :title="__('Serverplan')" :$customer />
         </div>
 
         @forelse ($sites as $entry)
-            <x-panel class="mb-6">
+            <x-panel class="mb-6" :data-plan-site="$entry['site']->name" :data-plan-empty="! $entry['columns'] && ! $entry['standalone'] && ! $entry['unhosted']">
                 <div class="mb-4 text-lg font-CoconPro text-chathams-blue-800 dark:text-gray-100">{{ $entry['site']->name }}</div>
 
                 @if (! $entry['columns'] && ! $entry['standalone'] && ! $entry['unhosted'])

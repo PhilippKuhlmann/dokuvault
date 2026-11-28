@@ -1,4 +1,49 @@
 {
+  "node_modules/canvg/lib/index.es.js": {
+    "file": "assets/index.es-Lqm5jf9d.js",
+    "name": "index.es",
+    "src": "node_modules/canvg/lib/index.es.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js",
+      "node_modules/jspdf/dist/jspdf.es.min.js"
+    ]
+  },
+  "node_modules/dompurify/dist/purify.es.mjs": {
+    "file": "assets/purify.es-BQJV6A36.js",
+    "name": "purify.es",
+    "src": "node_modules/dompurify/dist/purify.es.mjs",
+    "isDynamicEntry": true
+  },
+  "node_modules/html-to-image/es/index.js": {
+    "file": "assets/es-1mVSuzou.js",
+    "name": "es",
+    "src": "node_modules/html-to-image/es/index.js",
+    "isDynamicEntry": true
+  },
+  "node_modules/html2canvas/dist/html2canvas.js": {
+    "file": "assets/html2canvas-DpKUtZIP.js",
+    "name": "html2canvas",
+    "src": "node_modules/html2canvas/dist/html2canvas.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js"
+    ]
+  },
+  "node_modules/jspdf/dist/jspdf.es.min.js": {
+    "file": "assets/jspdf.es.min-BX3r5uyr.js",
+    "name": "jspdf.es.min",
+    "src": "node_modules/jspdf/dist/jspdf.es.min.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js"
+    ],
+    "dynamicImports": [
+      "node_modules/html2canvas/dist/html2canvas.js",
+      "node_modules/dompurify/dist/purify.es.mjs",
+      "node_modules/canvg/lib/index.es.js"
+    ]
+  },
   "public/fonts/SpaceGrotesk-Bold-ext.woff2": {
     "file": "assets/SpaceGrotesk-Bold-ext-BQnZhY3m.woff2",
     "src": "public/fonts/SpaceGrotesk-Bold-ext.woff2"
@@ -40,7 +85,7 @@
     "src": "public/fonts/SpaceGrotesk-Semibold.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-BSV7TLmr.css",
+    "file": "assets/app-CNJ3u_pF.css",
     "name": "app",
     "names": [
       "app.css"
@@ -61,9 +106,13 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-CJU469TQ.js",
+    "file": "assets/app-CeDzUqI7.js",
     "name": "app",
     "src": "resources/js/app.js",
-    "isEntry": true
+    "isEntry": true,
+    "dynamicImports": [
+      "node_modules/html-to-image/es/index.js",
+      "node_modules/jspdf/dist/jspdf.es.min.js"
+    ]
   }
 }

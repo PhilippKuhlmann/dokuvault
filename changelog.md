@@ -1,5 +1,11 @@
 # Changelog
 
+## 26.11.28
+
+### Added
+
+- **Serverplan und Netzplan als PNG oder PDF.** Zwei Knöpfe oben rechts auf beiden Plänen. Das PNG zeigt den ganzen Plan so, wie er auf dem Bildschirm steht – in voller Breite und immer im hellen Erscheinungsbild, auch wenn die Seite dunkel ist. Das PDF legt jeden Standort auf eine eigene A4-Seite, quer oder hoch je nach Form, mit Kunde, Standort und Datum im Kopf; Standorte ohne Einträge bleiben weg. Der Filter der Seite gilt mit („Ausgeschaltete ausblenden“, gewählter Standort in der Seitenleiste).
+
 ## 26.11.26
 
 ### Changed
