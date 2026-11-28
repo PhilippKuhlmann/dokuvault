@@ -20,6 +20,7 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
+use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 use Spatie\Activitylog\Models\Activity;
@@ -47,6 +48,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+        // Pages change through Livewire.navigate, which keeps scripts and
+        // styles. After a deploy their hashed names change: then the next
+        // page change loads the page in full instead of running old code.
+        Vite::useScriptTagAttributes(['data-navigate-track' => 'reload']);
+        Vite::useStyleTagAttributes(['data-navigate-track' => 'reload']);
+
         // @alpineJson($wert): an Alpine argument the CSP build can read, see
         // AlpineJson. For strings and numbers @js stays fine.
         Blade::directive('alpineJson', fn (string $ausdruck) => '<?php echo '.AlpineJson::class."::attribut({$ausdruck}); ?>");

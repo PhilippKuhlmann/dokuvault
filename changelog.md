@@ -4,6 +4,7 @@
 
 ### Added
 
+- **Seitenwechsel ohne Neuladen.** Links innerhalb der App laufen über Livewire: Statt die ganze Seite neu zu laden, tauscht DokuVault nur den Inhalt – kein Aufblitzen, Skripte und Schriften bleiben geladen, der Zurück-Knopf funktioniert wie gewohnt. Downloads, Dateien und Fernwartungs-Links öffnen weiterhin klassisch. Nach einem Update lädt die erste Seite einmal ganz neu, damit kein alter Code weiterläuft.
 - **Benutzerverwaltung ohne Neuladen.** Admin › Benutzer ist jetzt Livewire: Die Liste sucht beim Tippen (Name, Anmeldename, E-Mail), filtert nach Mitarbeitern, Kundenzugängen, AD-Konten und gesperrten Konten und löscht nach Rückfrage direkt in der Zeile. Speichern, Einladung senden und Zweite Stufe zurücksetzen laufen ohne Seitenwechsel. Die Regeln (Rollen-Grenze, Teams, Demo-Schutz) stehen an einer Stelle und werden bei jedem Klick neu geprüft.
 - **Rollenverwaltung ohne Neuladen.** Admin › Rollen ist ebenfalls Livewire: Die Liste sucht beim Tippen und zeigt die Zahl der Rechte je Rolle; das Formular speichert Name, Beschreibung und Rechte-Matrix ohne Seitenwechsel. Weiterhin gilt: Wer Rollen verwalten darf, vergibt nur Rechte, die er selbst hat.
 - **Teamverwaltung ohne Neuladen.** Admin › Teams ebenso: Suche beim Tippen in der Liste, Mitglieder, Name und Löschen im Formular ohne Seitenwechsel. Ändern darf ein Team weiterhin nur, wer Mitglied ist.

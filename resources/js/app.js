@@ -1,6 +1,6 @@
 import './bootstrap';
 
-import 'flowbite';
+import { initFlowbite } from 'flowbite';
 
 // Copy text to the clipboard - with a fallback for insecure contexts
 // (z. B. lokale .test-Domain über http, wo navigator.clipboard fehlt).
@@ -104,7 +104,7 @@ Livewire.start();
 // the sign-in page, for one - button and icons are missing. Accessed unchecked,
 // that broke the execution of this file at this point, and everything after it
 // stopped running there. Hence wrapped with an early exit.
-(function () {
+function themeSchalter() {
 
 const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
 const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
@@ -120,6 +120,13 @@ if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localS
 } else {
     themeToggleDarkIcon.classList.remove('hidden');
 }
+
+// Once per button: Livewire.navigate keeps unchanged elements, so the same
+// button can come back - a second listener would switch twice per click.
+if (themeToggleBtn.dataset.gebunden) {
+    return;
+}
+themeToggleBtn.dataset.gebunden = '1';
 
 themeToggleBtn.addEventListener('click', function() {
 
@@ -150,4 +157,33 @@ themeToggleBtn.addEventListener('click', function() {
 
 });
 
-})();
+}
+
+themeSchalter();
+
+// Light or dark as chosen - the head of every page does the same on a full
+// load. Livewire.navigate takes over the attributes of the new <html> tag,
+// which come without "dark": the page went light on every page change. So
+// the class is set again when the new page is swapped in, before it is painted.
+function themeAnwenden() {
+    const dunkel = localStorage.getItem('color-theme') === 'dark'
+        || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.classList.toggle('dark', dunkel);
+}
+document.addEventListener('livewire:navigating', (event) => event.detail?.onSwap?.(themeAnwenden));
+
+// Pages change through Livewire.navigate (seitenwechsel.js): the new body
+// brings new buttons, menus and drawers, which Flowbite and the theme switch
+// only knew from the first load. "livewire:navigated" also fires once on that
+// first load - everything is set up already then, so it is skipped.
+let ersteSeite = true;
+document.addEventListener('livewire:navigated', () => {
+    if (ersteSeite) {
+        ersteSeite = false;
+
+        return;
+    }
+    themeAnwenden();
+    initFlowbite();
+    themeSchalter();
+});

@@ -1,15 +1,17 @@
 /*
- * A placeholder for the page that is on its way.
+ * Changing pages: without a reload, and with a placeholder for a slow one.
  *
- * Every link loads a whole new page. On a slow line the old one stood still
- * after the click, as if nothing had happened, and then the new one popped
- * in. Now, if the next page takes longer than a moment, the content area
- * shows a shimmering outline of it - a tree for the plans, rows for a table,
- * cards for a list (resources/views/layouts/_skeletons.blade.php). Menu and
- * top bar stay as they are. A fast page just appears - no placeholder, no fade.
+ * A link to a page of the app goes through Livewire.navigate: Livewire fetches
+ * the page and swaps the body - no white flash, no new start of scripts and
+ * styles. If the next page takes longer than a moment, the content area shows
+ * a shimmering outline of it - a tree for the plans, rows for a table, cards
+ * for a list (resources/views/layouts/_skeletons.blade.php). A fast page just
+ * appears.
  *
  * The kind of page comes from the address (kindFor), or from
- * data-skeleton="…" on the link. data-no-skeleton leaves a link alone.
+ * data-skeleton="…" on the link. data-no-skeleton leaves a link alone -
+ * it loads the classic way. So does everything kindFor knows as no page:
+ * downloads, files, the remote-access hand-over.
  */
 
 /**
@@ -129,7 +131,15 @@ document.addEventListener('click', (event) => {
 
     clear();
     timer = setTimeout(() => show(kind), DELAY_MS);
+
+    if (window.Livewire?.navigate) {
+        event.preventDefault();
+        window.Livewire.navigate(url.href);
+    }
 });
+
+// The new page is there: its body replaced the placeholder; the timer goes too.
+document.addEventListener('livewire:navigated', () => clear());
 
 // Back to a page from the browser's cache: it comes as it was left, placeholder and all.
 addEventListener('pageshow', (event) => {
