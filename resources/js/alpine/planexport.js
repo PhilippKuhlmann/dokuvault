@@ -34,44 +34,44 @@ const fileName = (...parts) => parts.filter(Boolean).join(' ').replace(/[\\/:*?"
  * A PNG of the element, as wide as its content (the plans scroll sideways on
  * screen) and always light - a plan is printed or sent on, not looked at in
  * the dark.
+ *
+ * Taken from a copy in a hidden frame without the dark class: switching the
+ * page itself to light for the picture made it flash white in dark mode.
  */
 async function photograph(element) {
     const { toPng } = await import('html-to-image');
-    const root = document.documentElement;
-    const dark = root.classList.contains('dark');
-    const restore = [];
-    const set = (el, property, value) => {
-        restore.push([el, property, el.style.getPropertyValue(property)]);
-        el.style.setProperty(property, value);
-    };
 
-    // Colours fade over (transition-colors): photographed mid-fade, the
-    // cards came out half dark. Off while the picture is taken.
-    const still = document.createElement('style');
-    still.textContent = '*, *::before, *::after { transition: none !important; animation: none !important; }';
-    document.head.appendChild(still);
-
-    if (dark) {
-        root.classList.remove('dark');
-    }
-    set(element, 'width', 'max-content');
-    element.querySelectorAll('.overflow-x-auto').forEach((el) => set(el, 'overflow', 'visible'));
+    const frame = document.createElement('iframe');
+    frame.setAttribute('aria-hidden', 'true');
+    frame.tabIndex = -1;
+    // Off screen and wide, so the plan lays out at its natural width.
+    frame.style.cssText = 'position:fixed;left:-20000px;top:0;width:12000px;height:200px;border:0;';
+    document.body.appendChild(frame);
 
     try {
-        // Two frames: the browser lays out the light theme and the new width first.
+        const doc = frame.contentDocument;
+        doc.documentElement.lang = document.documentElement.lang;
+        // The same stylesheets as the page; the frame has no "dark" anywhere.
+        const loaded = [...document.querySelectorAll('link[rel="stylesheet"], style')].map((node) => {
+            const copy = doc.importNode(node, true);
+            doc.head.appendChild(copy);
+            return copy.tagName === 'LINK' ? new Promise((resolve) => { copy.onload = resolve; copy.onerror = resolve; }) : null;
+        });
+        doc.body.className = document.body.className;
+
+        const copy = doc.importNode(element, true);
+        copy.style.width = 'max-content';
+        copy.querySelectorAll('.overflow-x-auto').forEach((el) => { el.style.overflow = 'visible'; });
+        copy.querySelectorAll('[data-export-ignore]').forEach((el) => el.remove());
+        doc.body.appendChild(copy);
+
+        await Promise.all(loaded.filter(Boolean));
+        await doc.fonts.ready;
         await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
 
-        return await toPng(element, {
-            pixelRatio: PIXEL_RATIO,
-            backgroundColor: '#ffffff',
-            filter: (node) => !(node.dataset && 'exportIgnore' in node.dataset),
-        });
+        return await toPng(copy, { pixelRatio: PIXEL_RATIO, backgroundColor: '#ffffff' });
     } finally {
-        restore.reverse().forEach(([el, property, value]) => (value ? el.style.setProperty(property, value) : el.style.removeProperty(property)));
-        if (dark) {
-            root.classList.add('dark');
-        }
-        still.remove();
+        frame.remove();
     }
 }
 
