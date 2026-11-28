@@ -8,11 +8,9 @@ use App\Models\ADDomainHost;
 use App\Models\ADGroup;
 use App\Models\ADUser;
 use App\Models\Checklist;
-use App\Models\ChecklistOption;
 use App\Models\ChecklistSetting;
 use App\Models\ChecklistTemplate;
 use App\Models\Customer;
-use App\Models\Domain;
 use App\Models\Mailbox;
 use App\Models\NAS;
 use App\Models\NetworkShare;
@@ -21,32 +19,6 @@ use App\Models\Server;
 use App\Models\Site;
 use App\Support\ChecklistBuilder;
 use Livewire\Livewire;
-
-function checklistCustomer(): Customer
-{
-    $customer = Customer::factory()->create();
-    Domain::factory()->create(['customer_id' => $customer->id, 'name' => 'kunde.de']);
-
-    return $customer;
-}
-
-function checklistOption(Customer $customer, array $values): ChecklistOption
-{
-    return ChecklistOption::create(array_merge(['customer_id' => $customer->id, 'kind' => 'app', 'name' => 'Nextcloud'], $values));
-}
-
-/** A documented network drive, offered in the onboarding form, with groups for read and write. */
-function onboardingShare(Customer $customer, array $values = []): NetworkShare
-{
-    $name = $values['name'] ?? 'Gemeinsam';
-    $read = ADGroup::factory()->create(['customer_id' => $customer->id, 'name' => "DL_{$name}_R"]);
-    $write = ADGroup::factory()->create(['customer_id' => $customer->id, 'name' => "DL_{$name}_RW"]);
-
-    return NetworkShare::factory()->create(array_merge([
-        'customer_id' => $customer->id, 'name' => $name, 'drive_letter' => 'S',
-        'ad_group_read_id' => $read->id, 'ad_group_write_id' => $write->id, 'in_onboarding_form' => true,
-    ], $values));
-}
 
 function onboardingRequest(array $values = []): array
 {

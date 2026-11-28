@@ -27,15 +27,6 @@ function eineFirewall(array $werte = []): Firewall
  * Das Ereignis muss angebbar sein: Ein Speichern kann mehrere Eintraege
  * erzeugen, etwa wenn das Model nebenbei Standardwerte setzt.
  */
-function letzterEintrag($objekt, ?string $ereignis = null): ?Activity
-{
-    return Activity::where('subject_type', $objekt::class)
-        ->where('subject_id', $objekt->id)
-        ->when($ereignis, fn ($abfrage) => $abfrage->where('event', $ereignis))
-        ->latest('id')
-        ->first();
-}
-
 test('eine Kennwortaenderung steht im Protokoll', function () {
     $nutzer = userWithPermissions(['firewall_update']);
     $this->actingAs($nutzer);

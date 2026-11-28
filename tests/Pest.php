@@ -1,7 +1,15 @@
 <?php
 
 use App\Livewire\ObjectModal;
+use App\Models\ADGroup;
+use App\Models\ChecklistOption;
+use App\Models\Computer;
 use App\Models\Customer;
+use App\Models\Domain;
+use App\Models\Firewall;
+use App\Models\InternetConnection;
+use App\Models\Network;
+use App\Models\NetworkShare;
 use App\Models\OperatingSystem;
 use App\Models\Permission;
 use App\Models\Role;
@@ -13,6 +21,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Features\SupportTesting\Testable;
 use PragmaRX\Google2FA\Google2FA;
+use Spatie\Activitylog\Models\Activity;
 use Tests\TestCase;
 
 /*
@@ -201,4 +210,74 @@ function nutzerWechseln(User $nutzer): void
 function acrossCustomers(string $model): Builder
 {
     return $model::withoutGlobalScope(OwnCustomerScope::class);
+}
+
+/*
+ * Shared by several test files. A helper defined in one file only exists if
+ * that file happens to load first - in parallel runs it often did not.
+ */
+
+function checklistCustomer(): Customer
+{
+    $customer = Customer::factory()->create();
+    Domain::factory()->create(['customer_id' => $customer->id, 'name' => 'kunde.de']);
+
+    return $customer;
+}
+
+function checklistOption(Customer $customer, array $values): ChecklistOption
+{
+    return ChecklistOption::create(array_merge(['customer_id' => $customer->id, 'kind' => 'app', 'name' => 'Nextcloud'], $values));
+}
+
+/** A documented network drive, offered in the onboarding form, with groups for read and write. */
+function onboardingShare(Customer $customer, array $values = []): NetworkShare
+{
+    $name = $values['name'] ?? 'Gemeinsam';
+    $read = ADGroup::factory()->create(['customer_id' => $customer->id, 'name' => "DL_{$name}_R"]);
+    $write = ADGroup::factory()->create(['customer_id' => $customer->id, 'name' => "DL_{$name}_RW"]);
+
+    return NetworkShare::factory()->create(array_merge([
+        'customer_id' => $customer->id, 'name' => $name, 'drive_letter' => 'S',
+        'ad_group_read_id' => $read->id, 'ad_group_write_id' => $write->id, 'in_onboarding_form' => true,
+    ], $values));
+}
+
+function letzterEintrag($objekt, ?string $ereignis = null): ?Activity
+{
+    return Activity::where('subject_type', $objekt::class)
+        ->where('subject_id', $objekt->id)
+        ->when($ereignis, fn ($abfrage) => $abfrage->where('event', $ereignis))
+        ->latest('id')
+        ->first();
+}
+
+function networkMapFixture(): array
+{
+    $customer = Customer::factory()->create();
+    $site = Site::factory()->create(['customer_id' => $customer->id, 'name' => 'Zentrale']);
+
+    $firewall = Firewall::factory()->create([
+        'customer_id' => $customer->id, 'site_id' => $site->id, 'name' => 'FW-Zentrale',
+    ]);
+    $firewall->ipAddresses()->create(['customer_id' => $customer->id, 'address' => '10.0.10.1']);
+
+    $network = Network::factory()->create([
+        'customer_id' => $customer->id, 'site_id' => $site->id,
+        'description' => 'Clients', 'vlanId' => 10,
+        'network' => '10.0.10.0', 'cidr' => '24', 'subnetmask' => '255.255.255.0',
+        'gateway' => '10.0.10.1',
+    ]);
+
+    $computer = Computer::create([
+        'customer_id' => $customer->id, 'site_id' => $site->id, 'name' => 'PC-Empfang',
+        'operating_system_id' => OperatingSystem::factory()->create(['name' => 'Windows 11'])->id,
+    ]);
+    $computer->ipAddresses()->create(['customer_id' => $customer->id, 'address' => '10.0.10.50']);
+
+    InternetConnection::factory()->create([
+        'customer_id' => $customer->id, 'site_id' => $site->id, 'provider' => 'Telekom',
+    ]);
+
+    return [$customer, $site, $firewall, $network, $computer];
 }

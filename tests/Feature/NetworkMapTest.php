@@ -1,11 +1,8 @@
 <?php
 
-use App\Models\Computer;
-use App\Models\Customer;
 use App\Models\Firewall;
 use App\Models\InternetConnection;
 use App\Models\Network;
-use App\Models\OperatingSystem;
 use App\Models\Router;
 use App\Models\Site;
 use App\Support\NetworkMap;
@@ -15,36 +12,6 @@ use App\Support\NetworkMap;
  * the device holding its gateway address, a device below the VLAN its address
  * lies in, an internet connection above the site's only firewall.
  */
-function networkMapFixture(): array
-{
-    $customer = Customer::factory()->create();
-    $site = Site::factory()->create(['customer_id' => $customer->id, 'name' => 'Zentrale']);
-
-    $firewall = Firewall::factory()->create([
-        'customer_id' => $customer->id, 'site_id' => $site->id, 'name' => 'FW-Zentrale',
-    ]);
-    $firewall->ipAddresses()->create(['customer_id' => $customer->id, 'address' => '10.0.10.1']);
-
-    $network = Network::factory()->create([
-        'customer_id' => $customer->id, 'site_id' => $site->id,
-        'description' => 'Clients', 'vlanId' => 10,
-        'network' => '10.0.10.0', 'cidr' => '24', 'subnetmask' => '255.255.255.0',
-        'gateway' => '10.0.10.1',
-    ]);
-
-    $computer = Computer::create([
-        'customer_id' => $customer->id, 'site_id' => $site->id, 'name' => 'PC-Empfang',
-        'operating_system_id' => OperatingSystem::factory()->create(['name' => 'Windows 11'])->id,
-    ]);
-    $computer->ipAddresses()->create(['customer_id' => $customer->id, 'address' => '10.0.10.50']);
-
-    InternetConnection::factory()->create([
-        'customer_id' => $customer->id, 'site_id' => $site->id, 'provider' => 'Telekom',
-    ]);
-
-    return [$customer, $site, $firewall, $network, $computer];
-}
-
 test('VLAN haengt unter dem Geraet mit der Gateway-Adresse, Geraete im VLAN', function () {
     $this->actingAs(userWithPermissions(['network_viewAny']));
     [$customer, $site] = networkMapFixture();
