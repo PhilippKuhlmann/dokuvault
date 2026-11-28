@@ -425,9 +425,10 @@ test('a delegate with admin_setting cannot map a group to a role above their own
     $this->post(route('admin.directory.groups.move', [$ownRow, 'up']))->assertForbidden();
     expect(DirectoryGroupRole::orderBy('position')->pluck('group')->all())->toBe(['DokuVault-Admins', 'DV-Setting']);
 
-    // The page offers only the own role.
+    // The page offers only the own role, and only the own mapping can be moved or removed.
     $this->get(route('admin.directory.index'))->assertOk()
-        ->assertViewHas('rollen', fn ($roles) => $roles->pluck('id')->all() === [$own->id]);
+        ->assertViewHas('rollen', fn ($roles) => $roles->pluck('id')->all() === [$own->id])
+        ->assertViewHas('aenderbar', [$ownRow->id]);
 });
 
 test('in the user admin a directory account can be locked, but not given another role or password', function () {

@@ -3,12 +3,10 @@
 namespace Database\Seeders;
 
 use App\Models\Customer;
-use App\Models\Role;
 use App\Models\Team;
 use App\Models\User;
 use App\Support\CustomerAccess;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Str;
 
 /**
  * Teams in the demo, so that every access level can be seen by signing in
@@ -34,14 +32,8 @@ class DemoTeamSeeder extends Seeder
         $admin = User::where('username', 'admin')->firstOrFail();
         $techniker = User::where('username', 'techniker')->firstOrFail();
 
-        // The three technicians of the IT service provider who also work in
-        // the activity log (DemoProtokollSeeder, which finds them by name).
-        // They cannot sign in: random password.
-        [$jonas, $malte, $rita] = collect(['Jonas Wieck' => 'jwieck', 'Malte Ruhnau' => 'mruhnau', 'Rita Sander' => 'rsander'])
-            ->map(fn ($username, $name) => User::firstOrCreate(['username' => $username], [
-                'name' => $name, 'email' => $username.'@systemhaus.example', 'password' => bcrypt(Str::random(40)),
-                'role_id' => Role::IS_TECHNIKER,
-            ]))->values()->all();
+        // The technicians who also work in the activity log.
+        [$jonas, $malte, $rita] = DemoProtokollSeeder::technicians();
 
         $this->team('Geschäftsführung', 'Sieht und ändert alle Kunden.', [$admin], [
             [$mustermann, CustomerAccess::FULL],

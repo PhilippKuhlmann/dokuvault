@@ -34,6 +34,8 @@ class DirectorySettingController extends Controller
             }
         }
 
+        $zuordnungen = DirectoryGroupRole::where('source', DirectoryLogin::SOURCE)->with('role.permissions')->orderBy('position')->orderBy('id')->get();
+
         return view('admin.directory.index', [
             'gruppen' => $gruppen,
             'gruppenFehler' => $gruppenFehler,
@@ -52,9 +54,9 @@ class DirectorySettingController extends Controller
             'hatKennwort' => LdapConfig::bindPassword() !== null,
             'domain' => Setting::wert(LdapConfig::DOMAIN),
             'extension' => LdapConfig::extensionLoaded(),
+            'zuordnungen' => $zuordnungen,
             // Rows whose role the viewer may not hand out are shown but locked.
-            'zuordnungen' => DirectoryGroupRole::where('source', DirectoryLogin::SOURCE)->with('role.permissions')->orderBy('position')->orderBy('id')->get()
-                ->each(fn (DirectoryGroupRole $mapping) => $mapping->setAttribute('changeable', $this->mayChange($mapping))),
+            'aenderbar' => $zuordnungen->filter(fn (DirectoryGroupRole $mapping) => $this->mayChange($mapping))->values()->modelKeys(),
             // A mapping is a role grant: only roles the viewer may assign.
             'rollen' => Role::with('permissions')->orderBy('name')->get()->filter(fn (Role $role) => auth()->user()->mayAssign($role))->values(),
         ]);

@@ -14,7 +14,11 @@
  *   data-export-ignore         buttons and switches that stay out
  */
 
-const today = () => new Date().toISOString().slice(0, 10);
+/** Today as 2026-11-28 - local, not UTC: just after midnight it was still yesterday. */
+const today = () => {
+    const now = new Date();
+    return [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
+};
 
 /** Pixels per screen pixel in the photo: sharp when zoomed in. */
 const PIXEL_RATIO = 2;
@@ -53,9 +57,9 @@ async function photograph(element) {
         doc.documentElement.lang = document.documentElement.lang;
         // The same stylesheets as the page; the frame has no "dark" anywhere.
         const loaded = [...document.querySelectorAll('link[rel="stylesheet"], style')].map((node) => {
-            const copy = doc.importNode(node, true);
-            doc.head.appendChild(copy);
-            return copy.tagName === 'LINK' ? new Promise((resolve) => { copy.onload = resolve; copy.onerror = resolve; }) : null;
+            const sheet = doc.importNode(node, true);
+            doc.head.appendChild(sheet);
+            return sheet.tagName === 'LINK' ? new Promise((resolve) => { sheet.onload = resolve; sheet.onerror = resolve; }) : null;
         });
         doc.body.className = document.body.className;
 
@@ -155,7 +159,7 @@ export function planExportRegistrieren(Alpine) {
                     doc.text(`${title} – ${customer}`, margin, 12);
                     doc.setFont('helvetica', 'normal');
                     doc.setFontSize(9);
-                    doc.text(`${site.dataset.planSite} · ${new Date().toLocaleDateString('de-DE')}`, pageWidth - margin, 12, { align: 'right' });
+                    doc.text(`${site.dataset.planSite} · ${new Date().toLocaleDateString(document.documentElement.lang || undefined)}`, pageWidth - margin, 12, { align: 'right' });
 
                     // Shrunk to fit the page, never above PAPER_MM.
                     const scale = Math.min((pageWidth - 2 * margin) / width, (pageHeight - top - margin) / height, PAPER_MM);

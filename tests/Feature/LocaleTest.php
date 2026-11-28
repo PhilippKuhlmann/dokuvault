@@ -11,6 +11,48 @@ use App\Models\ScanTarget;
 use App\Models\User;
 use App\Support\BackupSettings;
 
+/**
+ * Keys of __('…') and trans_choice('…') in views, app and config, with the
+ * file each stands in. \s* after the bracket: Pint wraps long calls, the
+ * string then stands on the next line.
+ *
+ * @return list<array{0: string, 1: string}>
+ */
+function localeLiteralKeys(): array
+{
+    $keys = [];
+    foreach (['resources/views', 'app', 'config'] as $folder) {
+        foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator(base_path($folder))) as $file) {
+            if (! $file->isFile() || ! str_ends_with($file->getFilename(), '.php')) {
+                continue;
+            }
+            preg_match_all("/(?:__|trans_choice)\(\s*'((?:[^'\\\\]|\\\\.)+)'/", file_get_contents($file), $calls);
+            foreach ($calls[1] as $key) {
+                // Single-quoted PHP: only \' and \\ are escapes, "\n" stays a backslash and an n.
+                $keys[] = [str_replace(["\\'", '\\\\'], ["'", '\\'], $key), $file->getPathname()];
+            }
+        }
+    }
+
+    return $keys;
+}
+
+/**
+ * Field labels, placeholders and groups of the object forms
+ * (config/forms.php): they stand nowhere as __('…'), the generic form
+ * sends them through at runtime. A number as placeholder ("16") is no text.
+ *
+ * @return list<string>
+ */
+function localeFormLabels(): array
+{
+    return collect(config('forms'))
+        ->flatMap(fn ($type) => collect($type['felder'] ?? [])->flatMap(fn ($f) => [$f['label'] ?? null, $f['platzhalter'] ?? null, $f['gruppe'] ?? null]))
+        ->filter(fn ($text) => is_string($text) && $text !== '' && ! is_numeric($text))
+        ->values()
+        ->all();
+}
+
 test('ohne Einstellung entscheidet die Browsersprache', function () {
     $this->withHeaders(['Accept-Language' => 'en-US,en'])->get('/login')->assertOk();
     expect(app()->getLocale())->toBe('en');
@@ -141,25 +183,14 @@ test('auf Deutsch bleibt die Oberfläche deutsch', function () {
 test('jede Zeichenkette in lang/en.json wird auch verwendet', function () {
     $uebersetzt = array_keys(json_decode(file_get_contents(base_path('lang/en.json')), true));
 
-    // Alle __('...')-Aufrufe im Projekt einsammeln.
-    $verwendet = [];
+    // Every __('...') and trans_choice('...') of the project, plus what the
+    // views hand to components that translate it themselves.
+    $verwendet = array_column(localeLiteralKeys(), 0);
     foreach (['resources/views', 'app', 'config'] as $ordner) {
         $dateien = new RecursiveIteratorIterator(new RecursiveDirectoryIterator(base_path($ordner)));
         foreach ($dateien as $datei) {
             if ($datei->isFile() && preg_match('/\.(php|blade\.php)$/', $datei->getFilename())) {
                 $inhalt = file_get_contents($datei);
-                // \s* nach der Klammer: Pint bricht lange Aufrufe um, die
-                // Zeichenkette steht dann in der naechsten Zeile. Ohne das
-                // meldete der Test sie als verwaist - eine Formatierungsfrage,
-                // an der eine Uebersetzungspruefung nicht haengen darf.
-                preg_match_all("/__\(\s*'((?:[^'\\\\]|\\\\.)+)'/", $inhalt, $treffer);
-
-                // trans_choice() ist ebenso ein Uebersetzungsaufruf - er steht
-                // dort, wo die Mehrzahl von der Anzahl abhaengt ("1 Datei" /
-                // "3 Dateien").
-                preg_match_all("/trans_choice\(\s*'((?:[^'\\\\]|\\\\.)+)'/", $inhalt, $mehrzahl);
-                $treffer[1] = array_merge($treffer[1], $mehrzahl[1]);
-                $verwendet = array_merge($verwendet, $treffer[1]);
 
                 // x-table.head :labels="['Bezeichnung', 'Höheneinheiten', ...]"
                 // sind Spaltenueberschriften; die Komponente selbst schickt
@@ -216,11 +247,8 @@ test('jede Zeichenkette in lang/en.json wird auch verwendet', function () {
         // Feldbeschriftungen und Platzhalter der Modale (config/forms.php):
         // Sie stehen nirgends als __('...') im Code, sondern laufen im
         // generischen Formular zur Laufzeit hindurch.
-        ->merge(collect(config('forms'))->flatMap(fn ($typ) => collect($typ['felder'] ?? [])
-            ->flatMap(fn ($f) => array_merge(
-                [$f['label'] ?? null, $f['platzhalter'] ?? null, $f['gruppe'] ?? null],
-                array_values($f['werte'] ?? [])
-            ))))
+        ->merge(localeFormLabels())
+        ->merge(collect(config('forms'))->flatMap(fn ($typ) => collect($typ['felder'] ?? [])->flatMap(fn ($f) => array_values($f['werte'] ?? []))))
         // Sprueche der Fehlerseiten - je Statuscode eine Liste.
         ->merge(collect(config('custom.fehler_sprueche', []))->flatten())
         ->merge(array_values(config('custom.rack_appearances', [])))
@@ -311,33 +339,16 @@ test('Admin-Seitentitel erscheinen auf Englisch', function () {
 
 test('every text the code translates has an English version', function () {
     $english = json_decode(file_get_contents(base_path('lang/en.json')), true);
-    $used = [];
 
-    foreach (['resources/views', 'app', 'config'] as $folder) {
-        foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator(base_path($folder))) as $file) {
-            // Laravel's own mail template is English already.
-            if (! $file->isFile() || ! str_ends_with($file->getFilename(), '.php') || str_contains($file->getPathname(), 'views/vendor')) {
-                continue;
-            }
-            $content = file_get_contents($file);
-            preg_match_all("/(?:__|trans_choice)\(\s*'((?:[^'\\\\]|\\\\.)+)'/", $content, $calls);
-            foreach ($calls[1] as $key) {
-                // Single-quoted PHP: only \' and \\ are escapes, "\n" stays a backslash and an n.
-                $used[str_replace(["\\'", '\\\\'], ["'", '\\'], $key)] = $file->getFilename();
-            }
+    $used = [];
+    foreach (localeLiteralKeys() as [$key, $path]) {
+        // Laravel's own mail template is English already.
+        if (! str_contains($path, 'views/vendor')) {
+            $used[$key] = basename($path);
         }
     }
-
-    // Field labels, groups and placeholders of the object forms go through __() at runtime.
-    foreach (config('forms') as $type) {
-        foreach ($type['felder'] ?? $type['fields'] ?? [] as $field) {
-            foreach (['label', 'gruppe', 'platzhalter'] as $part) {
-                // A number as placeholder ("16") needs no translation.
-                if (is_string($field[$part] ?? null) && $field[$part] !== '' && ! is_numeric($field[$part])) {
-                    $used[$field[$part]] = 'config/forms.php';
-                }
-            }
-        }
+    foreach (localeFormLabels() as $label) {
+        $used[$label] = 'config/forms.php';
     }
 
     $missing = collect($used)->reject(fn ($file, $key) => array_key_exists($key, $english))

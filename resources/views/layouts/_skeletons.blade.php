@@ -7,13 +7,9 @@
     Plain <template>s: nothing of this is rendered or read until a click asks
     for it. .skeleton-bone (app.css) draws the shimmering blocks.
 --}}
-@php
-    $kopf = '<div class="mb-6 space-y-2"><div class="skeleton-bone h-8 w-56"></div><div class="skeleton-bone h-3 w-96 max-w-full"></div></div>';
-@endphp
-
 {{-- Dashboard: a row of tiles, below two panels with lines. --}}
 <template data-skeleton="dashboard">
-    {!! $kopf !!}
+    <x-skeleton-head />
     <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
         @for ($i = 0; $i < 4; $i++)
             <div class="rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800">
@@ -39,7 +35,7 @@
 
 {{-- Object lists: a search bar, then the folded device cards. --}}
 <template data-skeleton="cards">
-    {!! $kopf !!}
+    <x-skeleton-head />
     <div class="mb-4 flex gap-3">
         <div class="skeleton-bone h-10 flex-1"></div>
         <div class="skeleton-bone h-10 w-28"></div>
@@ -57,7 +53,7 @@
 
 {{-- Server plan and network map: a box on top, branches to the boxes below. --}}
 <template data-skeleton="plan">
-    {!! $kopf !!}
+    <x-skeleton-head />
     <div class="rounded-xl border border-gray-200 bg-white p-5 dark:border-gray-700 dark:bg-gray-800">
         <div class="skeleton-bone mb-6 h-5 w-40"></div>
         <div class="flex flex-col items-center">
@@ -84,7 +80,7 @@
 
 {{-- Racks: cabinets with their height units. --}}
 <template data-skeleton="rack">
-    {!! $kopf !!}
+    <x-skeleton-head />
     <div class="flex flex-wrap gap-6">
         @for ($i = 0; $i < 3; $i++)
             <div @class(['w-64 rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800', 'hidden md:block' => $i > 0])>
@@ -101,7 +97,7 @@
 
 {{-- Tables: IP plan, admin lists, activity log. --}}
 <template data-skeleton="table">
-    {!! $kopf !!}
+    <x-skeleton-head />
     <div class="overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800">
         <div class="flex gap-6 border-b border-gray-200 bg-gray-50 px-5 py-3 dark:border-gray-700 dark:bg-gray-700/40">
             @foreach (['w-24', 'w-32', 'w-20', 'w-28'] as $breite)
@@ -120,7 +116,7 @@
 
 {{-- Settings and forms: labels with their fields. --}}
 <template data-skeleton="form">
-    {!! $kopf !!}
+    <x-skeleton-head />
     <div class="max-w-3xl space-y-5 rounded-xl border border-gray-200 bg-white p-5 dark:border-gray-700 dark:bg-gray-800">
         <div class="skeleton-bone h-5 w-44"></div>
         @for ($i = 0; $i < 5; $i++)
@@ -132,7 +128,7 @@
 
 {{-- Statistics: tiles and a chart. --}}
 <template data-skeleton="chart">
-    {!! $kopf !!}
+    <x-skeleton-head />
     <div class="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
         @for ($i = 0; $i < 4; $i++)
             <div class="rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800"><div class="skeleton-bone h-3 w-20"></div><div class="skeleton-bone mt-3 h-6 w-14"></div></div>
@@ -149,7 +145,7 @@
 
 {{-- Searches: the field, then hits. --}}
 <template data-skeleton="search">
-    {!! $kopf !!}
+    <x-skeleton-head />
     <div class="skeleton-bone mb-6 h-12 w-full max-w-2xl"></div>
     <div class="max-w-2xl space-y-3">
         @for ($i = 0; $i < 6; $i++)
@@ -163,7 +159,7 @@
 
 {{-- Everything else: a title and two panels. --}}
 <template data-skeleton="page">
-    {!! $kopf !!}
+    <x-skeleton-head />
     @for ($i = 0; $i < 2; $i++)
         <div class="mb-6 space-y-3 rounded-xl border border-gray-200 bg-white p-5 dark:border-gray-700 dark:bg-gray-800">
             <div class="skeleton-bone h-5 w-48"></div>

@@ -47,14 +47,7 @@ class DemoProtokollSeeder extends Seeder
             return;
         }
 
-        // The three technicians of the IT service provider. Created here if
-        // missing - before, the seeder looked for them, found nobody and the
-        // log stayed empty on the demo. They cannot sign in: random password.
-        [$jonas, $malte, $rita] = collect(['Jonas Wieck' => 'jwieck', 'Malte Ruhnau' => 'mruhnau', 'Rita Sander' => 'rsander'])
-            ->map(fn ($username, $name) => User::firstOrCreate(['username' => $username], [
-                'name' => $name, 'email' => $username.'@systemhaus.example', 'password' => bcrypt(Str::random(40)),
-                'role_id' => Role::IS_TECHNIKER,
-            ]))->values()->all();
+        [$jonas, $malte, $rita] = self::technicians();
 
         // Jonas documents a new label printer for the warehouse and adds the
         // supplier at the Hyper-V host.
@@ -130,5 +123,22 @@ class DemoProtokollSeeder extends Seeder
         } finally {
             Auth::logout();
         }
+    }
+
+    /**
+     * The three technicians of the IT service provider, created if missing -
+     * before, the seeder looked for them, found nobody and the log stayed
+     * empty on the demo. DemoTeamSeeder puts them in a team. They cannot sign
+     * in: random password.
+     *
+     * @return list<User> Jonas, Malte, Rita
+     */
+    public static function technicians(): array
+    {
+        return collect(['Jonas Wieck' => 'jwieck', 'Malte Ruhnau' => 'mruhnau', 'Rita Sander' => 'rsander'])
+            ->map(fn ($username, $name) => User::firstOrCreate(['username' => $username], [
+                'name' => $name, 'email' => $username.'@systemhaus.example', 'password' => bcrypt(Str::random(40)),
+                'role_id' => Role::IS_TECHNIKER,
+            ]))->values()->all();
     }
 }
