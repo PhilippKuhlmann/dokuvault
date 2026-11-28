@@ -94,8 +94,15 @@
                          every run. Each list is left out when it is empty. --}}
                         @php
                             $details = $eintrag->agent_details ?? [];
+                            // The agent puts every interface address into the IPAM as
+                            // well; those stand under "IP-Adressen" in Zugang, with
+                            // network and VLAN. Here only what is missing there: an
+                            // interface without an address, or one not documented.
+                            $dokumentiert = $adressen->pluck('address')->map(fn ($a) => strtolower((string) $a))->all();
                             $listen = [
-                                __('Schnittstellen') => collect($details['interfaces'] ?? [])->map(fn ($i) => [
+                                __('Schnittstellen') => collect($details['interfaces'] ?? [])
+                                    ->reject(fn ($i) => in_array(strtolower((string) strtok((string) ($i['ip'] ?? ''), '/')), $dokumentiert, true))
+                                    ->map(fn ($i) => [
                                     $i['name'], trim(($i['ip'] ?? '').(! empty($i['vlan']) ? ' · VLAN '.$i['vlan'] : '')),
                                 ]),
                                 __('VPNs') => collect($details['vpns'] ?? [])->map(fn ($v) => [

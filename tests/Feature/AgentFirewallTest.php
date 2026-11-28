@@ -139,6 +139,23 @@ test('die Firewall-Karte zeigt, was der Agent gemeldet hat', function () {
         ->assertSee('Vom Agent gemeldet am');
 });
 
+test('an interface address stands once on the card - under IP addresses, not again under System', function () {
+    [$customer, , $plain] = firewallToken();
+    $payload = opnsensePayload();
+    // One interface without an address: only it is left under System.
+    $payload['interfaces'][] = ['name' => 'OPT1', 'device' => 'igb2', 'ip' => null, 'vlan' => null];
+    $this->withToken($plain)->postJson('/api/agent/firewall', $payload)->assertOk();
+
+    $this->actingAs(userWithPermissions(['firewall_viewAny']));
+    $html = $this->get("/{$customer->slug}/firewall")->assertOk()->getContent();
+
+    // The System list wrote them with their prefix ("/24") - gone; the IPAM rows stay.
+    expect($html)->toContain('192.168.10.1')
+        ->and($html)->not->toContain('192.168.10.1/24')
+        ->and($html)->not->toContain('192.168.20.1/24')
+        ->and($html)->toContain('OPT1');
+});
+
 test('eine auslaufende Subscription steht in der Ablauf-Mail', function () {
     [, , $plain] = firewallToken();
     $this->withToken($plain)->postJson('/api/agent/firewall', opnsensePayload([
