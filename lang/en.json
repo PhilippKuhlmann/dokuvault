@@ -2067,5 +2067,10 @@
     "Benutzer gelöscht.": "User deleted.",
     "Kundenzugänge": "Customer logins",
     "Aus dem AD": "From AD",
-    "Gesperrt": "Locked"
+    "Gesperrt": "Locked",
+    "Rollen durchsuchen": "Search roles",
+    "Name oder Beschreibung": "Name or description",
+    "Keine Rolle passt dazu.": "No role matches.",
+    "Rolle gespeichert.": "Role saved.",
+    "Rolle angelegt.": "Role created."
 }

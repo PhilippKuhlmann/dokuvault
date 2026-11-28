@@ -28,7 +28,6 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RackCatalogItemController;
 use App\Http\Controllers\RackController;
 use App\Http\Controllers\RemoteConnectController;
-use App\Http\Controllers\RoleController;
 use App\Http\Controllers\ServerConversionController;
 use App\Http\Controllers\ServerMapController;
 use App\Http\Controllers\ServiceController;
@@ -38,6 +37,8 @@ use App\Http\Controllers\SshKeyController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\TrashController;
 use App\Http\Controllers\WizardController;
+use App\Livewire\Admin\RoleForm as AdminRoleForm;
+use App\Livewire\Admin\RoleList as AdminRoleList;
 use App\Livewire\Admin\UserForm as AdminUserForm;
 use App\Livewire\Admin\UserList as AdminUserList;
 use App\Livewire\AdminActivityLog;
@@ -234,13 +235,11 @@ Route::middleware(['auth', 'isAdmin'])->group(function () {
             Route::get('/user/{user}/edit', AdminUserForm::class)->name('admin.user.edit');
         });
 
-        // Roles
+        // Roles: Livewire pages; the rules in App\Support\Admin\RoleAdministration.
         Route::middleware('can:admin_role')->group(function () {
-            Route::get('/role', [RoleController::class, 'index'])->name('admin.role.index');
-            Route::post('/role', [RoleController::class, 'store'])->name('admin.role.store');
-            Route::get('/role/create', [RoleController::class, 'create'])->name('admin.role.create');
-            Route::get('/role/{role}/edit', [RoleController::class, 'edit'])->name('admin.role.edit');
-            Route::patch('/role/{role}', [RoleController::class, 'update'])->name('admin.role.update');
+            Route::get('/role', AdminRoleList::class)->name('admin.role.index');
+            Route::get('/role/create', AdminRoleForm::class)->name('admin.role.create');
+            Route::get('/role/{role}/edit', AdminRoleForm::class)->name('admin.role.edit');
         });
 
         // Operating systems. The list stands in the menu under

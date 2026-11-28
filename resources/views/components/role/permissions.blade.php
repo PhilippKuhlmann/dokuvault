@@ -3,8 +3,9 @@
     'others' => [],
     'actions' => [],
     'adminRechte' => [],
-    'selected' => [],
 ])
+
+{{-- The boxes are bound to the "permissions" array of App\Livewire\Admin\RoleForm. --}}
 
 @php
     $cb = 'perm-cb w-4 h-4 text-cerulean-600 bg-gray-100 border-gray-300 rounded focus:ring-cerulean-500 focus:ring-2 dark:bg-gray-700 dark:border-gray-600 dark:ring-offset-gray-800';
@@ -56,8 +57,7 @@
                             @php $perm = $row['perms'][$action] ?? null; @endphp
                             <td class="px-3 py-1.5 text-center">
                                 @if ($perm)
-                                    <input type="checkbox" name="permissions[]" value="{{ $perm->id }}"
-                                        {{ in_array($perm->id, $selected) ? 'checked' : '' }}
+                                    <input type="checkbox" wire:model="permissions" value="{{ $perm->id }}"
                                         aria-label="{{ $perm->description }}" class="{{ $cb }}">
                                 @else
                                     <span class="text-gray-300 dark:text-gray-600">–</span>
@@ -103,8 +103,7 @@
             <div class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ($adminRechte as $perm)
                     <label class="flex cursor-pointer items-center gap-2 text-sm text-gray-800 dark:text-gray-200">
-                        <input type="checkbox" name="permissions[]" value="{{ $perm->id }}"
-                            {{ in_array($perm->id, $selected) ? 'checked' : '' }} class="{{ $cb }}">
+                        <input type="checkbox" wire:model="permissions" value="{{ $perm->id }}" class="{{ $cb }}">
                         {{ __($perm->description) }}
                     </label>
                 @endforeach
@@ -118,8 +117,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
                 @foreach ($others as $perm)
                     <label class="flex items-center gap-2 text-sm text-gray-800 dark:text-gray-200 cursor-pointer">
-                        <input type="checkbox" name="permissions[]" value="{{ $perm->id }}"
-                            {{ in_array($perm->id, $selected) ? 'checked' : '' }} class="{{ $cb }}">
+                        <input type="checkbox" wire:model="permissions" value="{{ $perm->id }}" class="{{ $cb }}">
                         {{ $perm->description }}
                     </label>
                 @endforeach

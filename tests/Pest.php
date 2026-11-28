@@ -1,5 +1,6 @@
 <?php
 
+use App\Livewire\Admin\RoleForm;
 use App\Livewire\Admin\UserForm;
 use App\Livewire\ObjectModal;
 use App\Models\ADGroup;
@@ -319,4 +320,26 @@ function benutzerAnlegen(array $daten): Testable
 function benutzerSpeichern(User $user, array $daten): Testable
 {
     return benutzerFormularFuellen(benutzerFormular($user), $daten)->call('save');
+}
+
+/** Admin -> Rollen as a Livewire form (App\Livewire\Admin\RoleForm): name, description, permission ids. */
+function rolleFormular(?Role $role = null): Testable
+{
+    return Livewire\Livewire::test(RoleForm::class, $role ? ['role' => $role] : []);
+}
+
+/** @param  array{name?: string, description?: string, permissions?: array}  $daten */
+function rolleSpeichern(?Role $role, array $daten): Testable
+{
+    $formular = rolleFormular($role);
+    foreach (['name', 'description'] as $feld) {
+        if (array_key_exists($feld, $daten)) {
+            $formular->set($feld, (string) $daten[$feld]);
+        }
+    }
+    if (array_key_exists('permissions', $daten)) {
+        $formular->set('permissions', array_map('strval', $daten['permissions']));
+    }
+
+    return $formular->call('save');
 }

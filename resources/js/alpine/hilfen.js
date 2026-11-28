@@ -48,14 +48,22 @@ export function hilfenRegistrieren(Alpine) {
 
     // Role matrix: a group checkbox sets all checkboxes of its block, a row
     // switch flips the row (all on, unless all are on already).
+    // Ticking a whole block or row: each box announces its change, so a
+    // Livewire form (wire:model) learns of it too, not only the browser.
+    const setzen = (c, an) => {
+        if (c.checked !== an) {
+            c.checked = an;
+            c.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+    };
     Alpine.magic('hakenUebernehmen', (el) => (block) => {
         const an = el.checked;
-        el.closest(block).querySelectorAll('.perm-cb').forEach((c) => { c.checked = an; });
+        el.closest(block).querySelectorAll('.perm-cb').forEach((c) => setzen(c, an));
     });
     Alpine.magic('zeileUmschalten', (el) => () => {
         const haken = [...el.closest('tr').querySelectorAll('.perm-cb')];
         const alle = haken.every((c) => c.checked);
-        haken.forEach((c) => { c.checked = ! alle; });
+        haken.forEach((c) => setzen(c, ! alle));
     });
 
     // Preview of a service tile: background colour and the font colour that

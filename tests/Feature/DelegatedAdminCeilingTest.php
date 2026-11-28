@@ -97,12 +97,11 @@ test('an admin_role delegate cannot tick rights they lack on their own role', fu
     $role = $delegate->role;
     $setting = ceilingPermission('admin_setting');
 
-    $this->actingAs($delegate)
-        ->patch(route('admin.role.update', $role), [
-            'name' => $role->name,
-            'permissions' => $role->permissions->pluck('id')->push($setting->id)->all(),
-        ])
-        ->assertForbidden();
+    $this->actingAs($delegate);
+    rolleSpeichern($role, [
+        'name' => $role->name,
+        'permissions' => $role->permissions->pluck('id')->push($setting->id)->all(),
+    ])->assertForbidden();
 
     expect(Gate::forUser($delegate->fresh())->allows('admin_setting'))->toBeFalse();
 });
@@ -114,12 +113,9 @@ test('an admin_role delegate cannot edit role 1 or a higher role, nor create one
 
     $this->actingAs($delegate)->get(route('admin.role.edit', ceilingAdminRole()))->assertForbidden();
     $this->actingAs($delegate)->get(route('admin.role.edit', $higher))->assertForbidden();
-    $this->actingAs($delegate)
-        ->patch(route('admin.role.update', $higher), ['name' => $higher->name, 'permissions' => []])
-        ->assertForbidden();
-    $this->actingAs($delegate)
-        ->post(route('admin.role.store'), ['name' => 'Hintertuer', 'permissions' => [$setting->id]])
-        ->assertForbidden();
+    // Saving lives in the form - which does not open for a higher role.
+    rolleFormular($higher)->assertForbidden();
+    rolleSpeichern(null, ['name' => 'Hintertuer', 'permissions' => [$setting->id]])->assertForbidden();
 
     expect(Role::where('name', 'Hintertuer')->exists())->toBeFalse();
 });
@@ -128,9 +124,8 @@ test('an admin_role delegate can still build roles from their own rights', funct
     $delegate = userWithPermissions(['admin_role', 'server_viewAny']);
     $server = ceilingPermission('server_viewAny');
 
-    $this->actingAs($delegate)
-        ->post(route('admin.role.store'), ['name' => 'Nur Server', 'permissions' => [$server->id]])
-        ->assertRedirect();
+    $this->actingAs($delegate);
+    rolleSpeichern(null, ['name' => 'Nur Server', 'permissions' => [$server->id]])->assertRedirect();
 
     expect(Role::where('name', 'Nur Server')->first()->permissions->pluck('name')->all())->toBe(['server_viewAny']);
 });
@@ -142,9 +137,7 @@ test('role 1 is not limited by the ceiling', function () {
 
     $this->actingAs($admin);
     benutzerSpeichern($target, ceilingUserForm($target, ['role_id' => Role::IS_ADMIN]))->assertRedirect();
-    $this->actingAs($admin)
-        ->post(route('admin.role.store'), ['name' => 'Alles', 'permissions' => [$setting->id]])
-        ->assertRedirect();
+    rolleSpeichern(null, ['name' => 'Alles', 'permissions' => [$setting->id]])->assertRedirect();
 
     expect((int) $target->fresh()->role_id)->toBe(Role::IS_ADMIN);
 });
