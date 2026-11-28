@@ -62,6 +62,14 @@
     // steht: Sonst laesst sich nicht pruefen, welches Feld eine Suche bekommt,
     // und kurze Listen schleppten ein Suchfeld mit, das nie zu sehen ist.
     $mitSuche = substr_count((string) $slot, '<option') > 12;
+
+    // The label as the native select would show it - the selected option,
+    // else the first. In the HTML already: the trigger was empty until Alpine
+    // filled it in, a line lower, and grew on every page load; the site
+    // picker at the top of the side menu pushed the whole menu down with it.
+    preg_match_all('/<option\b([^>]*)>(.*?)<\/option>/si', (string) $slot, $optionen, PREG_SET_ORDER);
+    $startoption = collect($optionen)->first(fn ($o) => preg_match('/\sselected\b/i', $o[1])) ?? ($optionen[0] ?? null);
+    $starttext = $startoption ? trim(html_entity_decode(strip_tags($startoption[2]), ENT_QUOTES | ENT_HTML5)) : '';
 @endphp
 
 <div @class(['relative', $rahmenklassen->implode(' ') => $rahmenklassen->isNotEmpty()])
@@ -104,7 +112,7 @@
             'border-gray-300 dark:border-gray-700 focus:border-cerulean-500 dark:focus:border-cerulean-500 focus:ring-cerulean-500' => ! $fehler,
         ])>
         <span class="truncate" x-text="beschriftung"
-            x-bind:class="beschriftung ? 'text-gray-900 dark:text-gray-300' : 'text-gray-500 dark:text-gray-400'"></span>
+            x-bind:class="beschriftung ? 'text-gray-900 dark:text-gray-300' : 'text-gray-500 dark:text-gray-400'">{{ $starttext !== '' ? $starttext : "\u{00A0}" }}</span>
         <svg class="size-4 shrink-0 text-gray-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
         </svg>

@@ -1108,3 +1108,17 @@ test('jede verbaute Geraeteart hat den Montageort', function () {
 
     expect($luecken)->toBe([], 'Montageort fehlt: '.implode(', ', $luecken));
 });
+
+test('a select shows its label before Alpine starts, so it does not grow on load', function () {
+    // $errors comes from the web middleware otherwise.
+    view()->share('errors', new ViewErrorBag);
+    $html = Blade::render(
+        '<x-input.select name="site"><option value="all">Alle</option><option value="2" selected>Zentrale &amp; Lager</option></x-input.select>'
+    );
+
+    // The selected option, already in the trigger: empty, it was a line lower until Alpine filled it in.
+    expect($html)->toMatch('/x-text="beschriftung"[^>]*>Zentrale &amp; Lager<\/span>/');
+
+    $ohneAuswahl = Blade::render('<x-input.select name="x"><option value="">— bitte wählen —</option></x-input.select>');
+    expect($ohneAuswahl)->toMatch('/x-text="beschriftung"[^>]*>— bitte wählen —<\/span>/');
+});

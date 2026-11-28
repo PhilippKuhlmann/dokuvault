@@ -5,7 +5,7 @@
 @php $active = \App\Support\NavigationState::isActive($href); @endphp
 
 <li>
-    <a href="{{ $href }}"
+    <a href="{{ $href }}" @if ($active) aria-current="page" @endif
         @class([
             'flex items-center w-full py-2 pl-5 pr-2 -ml-px border-l-2 text-sm transition-colors',
             'border-cerulean-600 bg-cerulean-50 text-cerulean-700 font-medium dark:bg-gray-800 dark:text-cerulean-400 dark:border-cerulean-400' => $active,

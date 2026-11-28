@@ -6,6 +6,10 @@
 
 - **Serverplan und Netzplan als PNG oder PDF.** Zwei Knöpfe oben rechts auf beiden Plänen. Das PNG zeigt den ganzen Plan so, wie er auf dem Bildschirm steht – in voller Breite und immer im hellen Erscheinungsbild, auch wenn die Seite dunkel ist (die Seite selbst bleibt dabei dunkel). Das PDF legt jeden Standort auf eine eigene A4-Seite, quer oder hoch je nach Form, mit Kunde, Standort und Datum im Kopf – höchstens in Druckgröße (Schrift etwa 6 pt), breite Standorte kleiner, damit sie auf die Seite passen; Standorte ohne Einträge bleiben weg. Der Filter der Seite gilt mit („Ausgeschaltete ausblenden“, gewählter Standort in der Seitenleiste).
 
+### Fixed
+
+- **Linkes Menü springt beim Seitenwechsel nicht mehr.** Die Standort-Auswahl oben im Menü war beim Laden einen Moment 8 Pixel niedriger und wuchs dann – das ganze Menü rutschte bei jedem Klick ein Stück. Auswahlfelder zeigen ihre Beschriftung jetzt sofort. Außerdem bleibt die Scroll-Position des Menüs beim Seitenwechsel erhalten (vorher sprang es nach oben, wenn man weiter unten etwas angeklickt hatte), und der Platz für die Scrollleiste ist immer reserviert, damit die Einträge nicht seitlich wackeln.
+
 ## 26.11.26
 
 ### Changed
