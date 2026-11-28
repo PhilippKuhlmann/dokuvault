@@ -114,14 +114,14 @@ test('ein Administrator sperrt und entsperrt ueber das Formular', function () {
         'role_id' => $nutzer->role_id,
     ], $dazu);
 
-    $this->actingAs($verwalter)
-        ->patch(route('admin.user.update', $nutzer), $felder(['deactivated' => '1']))
+    $this->actingAs($verwalter);
+    benutzerSpeichern($nutzer, $felder(['deactivated' => '1']))
         ->assertRedirect();
 
     expect($nutzer->fresh()->isDisabled())->toBeTrue();
 
-    $this->actingAs($verwalter)
-        ->patch(route('admin.user.update', $nutzer), $felder())
+    $this->actingAs($verwalter);
+    benutzerSpeichern($nutzer, $felder())
         ->assertRedirect();
 
     expect($nutzer->fresh()->isDisabled())->toBeFalse()
@@ -135,7 +135,8 @@ test('der Zeitpunkt faengt beim zweiten Speichern nicht von vorne an', function 
 
     $vorher = $nutzer->fresh()->deactivated_at;
 
-    $this->actingAs($verwalter)->patch(route('admin.user.update', $nutzer), [
+    $this->actingAs($verwalter);
+    benutzerSpeichern($nutzer, [
         'name' => $nutzer->name,
         'username' => $nutzer->username,
         'role_id' => $nutzer->role_id,
@@ -149,12 +150,13 @@ test('der Zeitpunkt faengt beim zweiten Speichern nicht von vorne an', function 
 test('den eigenen Zugang kann niemand sperren', function () {
     $verwalter = userWithPermissions(['admin_user']);
 
-    $this->actingAs($verwalter)->patch(route('admin.user.update', $verwalter), [
+    $this->actingAs($verwalter);
+    benutzerSpeichern($verwalter, [
         'name' => $verwalter->name,
         'username' => $verwalter->username,
         'role_id' => $verwalter->role_id,
         'deactivated' => '1',
-    ])->assertSessionHasErrors('deactivated');
+    ])->assertHasErrors('deactivated');
 
     // Sonst faehrt man sich selbst aus: Die Sitzung endet beim naechsten
     // Aufruf, und anmelden geht dann auch nicht mehr.

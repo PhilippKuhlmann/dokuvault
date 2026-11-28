@@ -141,14 +141,14 @@ test('die Regel gilt, wenn ein Administrator einen Benutzer anlegt', function ()
 
     $this->actingAs(userWithPermissions(['admin_user']));
 
-    $this->post(route('admin.user.store'), [
+    benutzerAnlegen([
         'name' => 'Neue Kollegin',
         'username' => 'neue.kollegin',
         'password' => 'ZuKurz-2026',
         'email' => null,
         'role_id' => Role::first()->id,
         'customer_id' => null,
-    ])->assertSessionHasErrors('password');
+    ])->assertHasErrors('password');
 
     expect(User::where('username', 'neue.kollegin')->exists())->toBeFalse();
 });

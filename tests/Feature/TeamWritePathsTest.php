@@ -99,12 +99,12 @@ test('user admin: no login handed out for a customer the team only reads', funct
 
     // A customer login has full rights on its customer - handing one out
     // would lift "read" to full.
-    $this->post(route('admin.user.store'), [
+    benutzerAnlegen([
         'name' => 'Neu', 'username' => 'neu-gf', 'email' => 'neu@example.test', 'password' => 'Ein-langes-Kennwort-2026!',
         'role_id' => $user->role_id, 'customer_id' => $customer->id,
     ])->assertForbidden();
     $this->get(route('admin.user.edit', $login))->assertForbidden();
-    $this->delete(route('admin.user.destroy', $login))->assertForbidden();
+    benutzerFormular($login)->assertForbidden();
     $this->get(route('admin.user.index'))->assertSee('Login GF')->assertDontSee(route('admin.user.edit', $login));
 
     expect(User::where('username', 'neu-gf')->exists())->toBeFalse()

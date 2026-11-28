@@ -32,7 +32,9 @@ test('ohne Demo-Modus ist niemand geschützt', function () {
 
     expect($admin->isDemoProtected())->toBeFalse();
 
-    $this->actingAs($admin)->delete("/admin/user/{$admin->id}");
+    // Through a second administrator: nobody deletes their own account.
+    $this->actingAs(User::factory()->create(['role_id' => Role::IS_ADMIN]));
+    benutzerFormular($admin)->call('delete')->assertHasNoErrors();
     $this->assertDatabaseMissing('users', ['id' => $admin->id]);
 });
 
@@ -40,8 +42,8 @@ test('in der Demo lässt sich ein vordefinierter Zugang nicht löschen', functio
     config(['app.demo' => true]);
     $admin = demoAdmin();
 
-    $this->actingAs($admin)->delete("/admin/user/{$admin->id}")
-        ->assertRedirect("/admin/user/{$admin->id}/edit");
+    $this->actingAs(User::factory()->create(['role_id' => Role::IS_ADMIN]));
+    benutzerFormular($admin)->call('delete')->assertHasErrors('demo');
 
     $this->assertDatabaseHas('users', ['id' => $admin->id, 'username' => 'admin']);
 });
@@ -51,13 +53,14 @@ test('in der Demo bleibt ein vordefinierter Zugang vollständig unverändert', f
     $admin = demoAdmin();
     $vorher = $admin->only(['name', 'username', 'email', 'role_id', 'customer_id']);
 
-    $this->actingAs($admin)->patch("/admin/user/{$admin->id}", [
+    $this->actingAs($admin);
+    benutzerSpeichern($admin, [
         'name' => 'Neuer Name',
         'username' => 'admin',
         'email' => 'gekapert@example.test',
         'password' => 'gekapertes-passwort',
         'role_id' => $admin->role_id,
-    ])->assertRedirect("/admin/user/{$admin->id}/edit");
+    ])->assertHasErrors('demo');
 
     expect(Hash::check('password', $admin->fresh()->password))->toBeTrue();
     expect($admin->fresh()->only(array_keys($vorher)))->toBe($vorher);
@@ -70,7 +73,8 @@ test('in der Demo lässt sich der Benutzername eines vordefinierten Zugangs nich
     // Der Schutz erkennt den Zugang am Benutzernamen. Waere der aenderbar,
     // hebte eine Umbenennung den Schutz auf - und die dokumentierte Anmeldung
     // funktionierte nicht mehr.
-    $this->actingAs($admin)->patch("/admin/user/{$admin->id}", [
+    $this->actingAs($admin);
+    benutzerSpeichern($admin, [
         'name' => $admin->name,
         'username' => 'nicht-mehr-geschuetzt',
         'email' => 'admin@example.test',
@@ -86,7 +90,8 @@ test('in der Demo lässt sich die Rolle eines vordefinierten Zugangs nicht herab
     $admin = demoAdmin();
     $andere = Role::factory()->create(['id' => 500, 'name' => 'Kunde']);
 
-    $this->actingAs($admin)->patch("/admin/user/{$admin->id}", [
+    $this->actingAs($admin);
+    benutzerSpeichern($admin, [
         'name' => $admin->name,
         'username' => 'admin',
         'email' => 'admin@example.test',
@@ -114,7 +119,8 @@ test('in der Demo lässt sich der eigene Zugang nicht über das Profil löschen'
     config(['app.demo' => true]);
     $admin = demoAdmin();
 
-    $this->actingAs($admin)->delete('/profile', ['password' => 'password']);
+    $this->actingAs($admin);
+    $this->delete('/profile', ['password' => 'password']);
 
     $this->assertDatabaseHas('users', ['id' => $admin->id]);
 });
@@ -126,7 +132,8 @@ test('selbst angelegte Benutzer bleiben auch in der Demo voll bearbeitbar', func
 
     expect($eigener->isDemoProtected())->toBeFalse();
 
-    $this->actingAs($admin)->patch("/admin/user/{$eigener->id}", [
+    $this->actingAs($admin);
+    benutzerSpeichern($eigener, [
         'name' => $eigener->name,
         'username' => $eigener->username,
         'email' => 'neu@example.test',
@@ -135,7 +142,8 @@ test('selbst angelegte Benutzer bleiben auch in der Demo voll bearbeitbar', func
     ]);
     expect(Hash::check('ein-neues-passwort', $eigener->fresh()->password))->toBeTrue();
 
-    $this->actingAs($admin)->delete("/admin/user/{$eigener->id}");
+    $this->actingAs($admin);
+    benutzerFormular($eigener)->call('delete');
     $this->assertDatabaseMissing('users', ['id' => $eigener->id]);
 });
 
@@ -146,10 +154,10 @@ test('das Bearbeiten-Formular zeigt den Hinweis und blendet Löschen aus', funct
 
     $this->actingAs($admin)->get("/admin/user/{$admin->id}/edit")
         ->assertSee('Demo-Zugang')
-        ->assertDontSee('admin.user.destroy')
+        ->assertDontSee('wire:submit="delete"', false)
         ->assertDontSee('name="username"', false);
 
     $this->actingAs($admin)->get("/admin/user/{$eigener->id}/edit")
         ->assertDontSee('Demo-Zugang')
-        ->assertSee('Löschen!');
+        ->assertSee('wire:submit="delete"', false);
 });

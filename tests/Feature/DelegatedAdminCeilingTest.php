@@ -34,9 +34,8 @@ test('an admin_user delegate cannot give themselves role 1', function () {
     $delegate = userWithPermissions(['admin_user']);
     ceilingAdminRole();
 
-    $this->actingAs($delegate)
-        ->patch(route('admin.user.update', $delegate), ceilingUserForm($delegate, ['role_id' => Role::IS_ADMIN]))
-        ->assertForbidden();
+    $this->actingAs($delegate);
+    benutzerSpeichern($delegate, ceilingUserForm($delegate, ['role_id' => Role::IS_ADMIN]))->assertForbidden();
 
     expect($delegate->fresh()->role_id)->not->toBe(Role::IS_ADMIN)
         ->and(Gate::forUser($delegate->fresh())->allows('admin_setting'))->toBeFalse();
@@ -47,16 +46,13 @@ test('an admin_user delegate cannot assign a role with rights they lack', functi
     $higher = userWithPermissions(['admin_user', 'admin_setting'])->role;
     $target = userWithPermissions([]);
 
-    $this->actingAs($delegate)
-        ->patch(route('admin.user.update', $target), ceilingUserForm($target, ['role_id' => $higher->id]))
-        ->assertForbidden();
+    $this->actingAs($delegate);
+    benutzerSpeichern($target, ceilingUserForm($target, ['role_id' => $higher->id]))->assertForbidden();
 
-    $this->actingAs($delegate)
-        ->post(route('admin.user.store'), [
-            'name' => 'Neu', 'username' => 'neu', 'password' => 'Ein-langes-Kennwort-123!',
-            'role_id' => $higher->id,
-        ])
-        ->assertForbidden();
+    benutzerAnlegen([
+        'name' => 'Neu', 'username' => 'neu', 'password' => 'Ein-langes-Kennwort-123!',
+        'role_id' => $higher->id,
+    ])->assertForbidden();
 
     expect(User::where('username', 'neu')->exists())->toBeFalse();
 });
@@ -66,12 +62,10 @@ test('an admin_user delegate cannot take over a role-1 admin', function () {
     $admin = User::factory()->create(['role_id' => ceilingAdminRole()->id]);
     $hash = $admin->password;
 
-    $this->actingAs($delegate)
-        ->patch(route('admin.user.update', $admin), ceilingUserForm($admin, ['password' => 'Uebernommen-123456!']))
-        ->assertForbidden();
-    $this->actingAs($delegate)->delete(route('admin.user.two-factor', $admin))->assertForbidden();
-    $this->actingAs($delegate)->delete(route('admin.user.destroy', $admin))->assertForbidden();
-    $this->actingAs($delegate)->get(route('admin.user.edit', $admin))->assertForbidden();
+    // Saving, the second factor and deleting all live in the form - which does not open.
+    $this->actingAs($delegate);
+    benutzerFormular($admin)->assertForbidden();
+    $this->get(route('admin.user.edit', $admin))->assertForbidden();
 
     expect($admin->fresh()->password)->toBe($hash)
         ->and(Hash::check('Uebernommen-123456!', $admin->fresh()->password))->toBeFalse();
@@ -81,9 +75,8 @@ test('an admin_user delegate still manages users at or below their level', funct
     $delegate = userWithPermissions(['admin_user', 'server_viewAny']);
     $lower = userWithPermissions(['server_viewAny']);
 
-    $this->actingAs($delegate)
-        ->patch(route('admin.user.update', $lower), ceilingUserForm($lower, ['name' => 'Umbenannt']))
-        ->assertRedirect();
+    $this->actingAs($delegate);
+    benutzerSpeichern($lower, ceilingUserForm($lower, ['name' => 'Umbenannt']))->assertRedirect();
 
     expect($lower->fresh()->name)->toBe('Umbenannt');
 });
@@ -147,9 +140,8 @@ test('role 1 is not limited by the ceiling', function () {
     $target = userWithPermissions([]);
     $setting = ceilingPermission('admin_setting');
 
-    $this->actingAs($admin)
-        ->patch(route('admin.user.update', $target), ceilingUserForm($target, ['role_id' => Role::IS_ADMIN]))
-        ->assertRedirect();
+    $this->actingAs($admin);
+    benutzerSpeichern($target, ceilingUserForm($target, ['role_id' => Role::IS_ADMIN]))->assertRedirect();
     $this->actingAs($admin)
         ->post(route('admin.role.store'), ['name' => 'Alles', 'permissions' => [$setting->id]])
         ->assertRedirect();

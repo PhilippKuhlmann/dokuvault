@@ -122,8 +122,7 @@ test('whoever is outside a team cannot take over the account of a member', funct
         nutzerWechseln($outsider);
         expect($outsider->mayManage($member))->toBeFalse();
         $this->get(route('admin.user.edit', $member))->assertForbidden();
-        $this->patch(route('admin.user.update', $member), ['name' => 'X', 'username' => $member->username, 'email' => $member->email, 'role_id' => $member->role_id])->assertForbidden();
-        $this->delete(route('admin.user.destroy', $member))->assertForbidden();
+        benutzerFormular($member)->assertForbidden();
     }
     expect(User::find($member->id))->not->toBeNull();
 

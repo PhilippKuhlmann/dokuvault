@@ -442,7 +442,7 @@ test('in the user admin a directory account can be locked, but not given another
 
     $this->get(route('admin.user.edit', $ad))->assertOk()->assertSee('Dieses Konto kommt aus dem Active Directory.');
 
-    $this->patch(route('admin.user.update', $ad), [
+    benutzerSpeichern($ad, [
         'name' => 'Umbenannt', 'username' => 'neu', 'email' => 'neu@firma.de',
         'role_id' => $andere->id, 'password' => 'Neues!Kennwort2026', 'deactivated' => '1',
     ]);
@@ -472,10 +472,11 @@ test('the second factor is set per user and a sign-in leaves it alone', function
     $nutzer = adNutzer($techniker, ['two_factor_required' => true]);
     $this->actingAs(adminUser());
 
-    $this->patch(route('admin.user.update', $nutzer), [
+    benutzerSpeichern($nutzer, [
         'name' => $nutzer->name, 'username' => $nutzer->username, 'email' => $nutzer->email, 'role_id' => $nutzer->role_id,
-        // Checkbox unticked: not sent.
-    ])->assertSessionHasNoErrors();
+        // Box unticked.
+        'two_factor_required' => '0',
+    ])->assertHasNoErrors();
     expect($nutzer->fresh()->two_factor_required)->toBeFalse();
 
     // The next AD sign-in does not put it back.
@@ -492,10 +493,10 @@ test('the user admin can demand the second factor of a directory account', funct
 
     $this->get(route('admin.user.edit', $nutzer))->assertOk()->assertSee('name="two_factor_required"', false);
 
-    $this->patch(route('admin.user.update', $nutzer), [
+    benutzerSpeichern($nutzer, [
         'name' => $nutzer->name, 'username' => $nutzer->username, 'email' => $nutzer->email, 'role_id' => $nutzer->role_id,
         'two_factor_required' => '1',
-    ])->assertSessionHasNoErrors();
+    ])->assertHasNoErrors();
 
     expect($nutzer->fresh()->two_factor_required)->toBeTrue();
 });
@@ -518,7 +519,7 @@ test('a directory account gets no invitation', function () {
     $ad = User::factory()->create(['username' => 'FIRMA\pkuhlmann', 'email' => 'pk@firma.de', 'auth_source' => 'ldap', 'external_id' => AD_GUID]);
     $this->actingAs(adminUser());
 
-    $this->post(route('admin.user.invite', $ad))->assertSessionHasErrors('invitation');
+    benutzerFormular($ad)->call('sendInvitation')->assertHasErrors('invitation');
 
     Notification::assertNothingSentTo($ad);
     expect($ad->fresh()->invited_at)->toBeNull();

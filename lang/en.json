@@ -2055,5 +2055,17 @@
     "kein VLAN": "no VLAN",
     "eines anlegen.": ".",
     "Ungültiges Netz/Subnetz": "Invalid network/subnet",
-    "bitte Netzadresse und CIDR/Subnetzmaske prüfen.": "please check the network address and CIDR/subnet mask."
+    "bitte Netzadresse und CIDR/Subnetzmaske prüfen.": "please check the network address and CIDR/subnet mask.",
+    "Benutzer durchsuchen": "Search users",
+    "Name, Anmeldename oder E-Mail": "Name, username or email",
+    "Filter": "Filter",
+    "Kein Benutzer passt dazu.": "No user matches.",
+    "Zurück zur Liste": "Back to the list",
+    "Benutzer gespeichert.": "User saved.",
+    "Benutzer angelegt.": "User created.",
+    "Zweite Stufe zurückgesetzt.": "Second factor reset.",
+    "Benutzer gelöscht.": "User deleted.",
+    "Kundenzugänge": "Customer logins",
+    "Aus dem AD": "From AD",
+    "Gesperrt": "Locked"
 }

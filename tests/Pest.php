@@ -1,5 +1,6 @@
 <?php
 
+use App\Livewire\Admin\UserForm;
 use App\Livewire\ObjectModal;
 use App\Models\ADGroup;
 use App\Models\ChecklistOption;
@@ -280,4 +281,42 @@ function networkMapFixture(): array
     ]);
 
     return [$customer, $site, $firewall, $network, $computer];
+}
+
+/*
+ * Admin -> Benutzer is a Livewire form (App\Livewire\Admin\UserForm). These
+ * drive it the way the old POST/PATCH requests did: the same field names,
+ * "einladen" for the invitation box, '1'/'0' for the boxes.
+ */
+function benutzerFormular(?User $user = null): Testable
+{
+    return Livewire\Livewire::test(UserForm::class, $user ? ['user' => $user] : []);
+}
+
+/** @param  array<string, mixed>  $daten */
+function benutzerFormularFuellen(Testable $formular, array $daten): Testable
+{
+    $felder = ['name', 'username', 'email', 'password', 'role_id', 'customer_id', 'two_factor_required', 'deactivated', 'invite'];
+    foreach (['einladen' => 'invite'] as $alt => $neu) {
+        if (array_key_exists($alt, $daten)) {
+            $daten[$neu] = $daten[$alt];
+        }
+    }
+    foreach (array_intersect_key($daten, array_flip($felder)) as $feld => $wert) {
+        $formular->set($feld, in_array($feld, ['two_factor_required', 'deactivated', 'invite'], true) ? (bool) $wert : (string) $wert);
+    }
+
+    return $formular;
+}
+
+/** @param  array<string, mixed>  $daten */
+function benutzerAnlegen(array $daten): Testable
+{
+    return benutzerFormularFuellen(benutzerFormular(), $daten)->call('save');
+}
+
+/** @param  array<string, mixed>  $daten */
+function benutzerSpeichern(User $user, array $daten): Testable
+{
+    return benutzerFormularFuellen(benutzerFormular($user), $daten)->call('save');
 }

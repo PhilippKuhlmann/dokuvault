@@ -145,13 +145,12 @@ test('die Benutzerliste bietet Anlegen und Loeschen an', function () {
     $antwort = $this->actingAs($admin)->get(route('admin.user.index'));
 
     $antwort->assertOk();
-    // Auf das Formularziel geprueft, nicht auf die blosse Adresse: Die
-    // Bearbeiten-URL enthaelt dieselbe Zeichenfolge und endet nur auf /edit.
-    $antwort->assertSee('action="'.route('admin.user.destroy', $anderer).'"', false);
+    // The delete action of each row is a Livewire call with the user's id.
+    $antwort->assertSee('wire:submit="delete('.$anderer->id.')"', false);
 
     // Sich selbst kann niemand entfernen - sonst stuende man vor einer
     // Anmeldemaske ohne Konto.
-    $antwort->assertDontSee('action="'.route('admin.user.destroy', $admin).'"', false);
+    $antwort->assertDontSee('wire:submit="delete('.$admin->id.')"', false);
 });
 
 test('wer Admin-Rechte hat, findet den Weg dorthin', function () {

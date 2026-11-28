@@ -77,7 +77,8 @@ test('an admin 2FA reset (lost phone) ends the app sign-ins', function () {
     $user->forceFill(['two_factor_secret' => 'GEHEIM', 'two_factor_confirmed_at' => now()])->save();
     $token = appToken($user);
 
-    $this->actingAs(adminUser())->delete(route('admin.user.two-factor', $user))->assertRedirect();
+    $this->actingAs(adminUser());
+    benutzerFormular($user)->call('resetTwoFactor')->assertHasNoErrors();
 
     expect(appStatus($token))->toBe(401);
 });
@@ -139,11 +140,13 @@ test('the email cannot be changed without the current password', function () {
     Notification::fake();
     $user = protectedUser();
 
-    $this->actingAs($user)->patch(route('profile.update'), [
+    $this->actingAs($user);
+    $this->patch(route('profile.update'), [
         'name' => $user->name, 'email' => 'angreifer@example.test',
     ])->assertSessionHasErrors('current_password');
 
-    $this->actingAs($user)->patch(route('profile.update'), [
+    $this->actingAs($user);
+    $this->patch(route('profile.update'), [
         'name' => $user->name, 'email' => 'angreifer@example.test', 'current_password' => 'falsch',
     ])->assertSessionHasErrors('current_password');
 
@@ -155,7 +158,8 @@ test('with the current password the email changes and the old address is told', 
     Notification::fake();
     $user = protectedUser();
 
-    $this->actingAs($user)->patch(route('profile.update'), [
+    $this->actingAs($user);
+    $this->patch(route('profile.update'), [
         'name' => $user->name, 'email' => 'neu@example.test', 'current_password' => PROTECTION_PASSWORD,
     ])->assertSessionHasNoErrors();
 
@@ -168,7 +172,8 @@ test('name and language change without a password', function () {
     Notification::fake();
     $user = protectedUser();
 
-    $this->actingAs($user)->patch(route('profile.update'), [
+    $this->actingAs($user);
+    $this->patch(route('profile.update'), [
         // Same address, other spelling: not a change of the reset target.
         'name' => 'Anders', 'email' => 'ALT@example.test', 'locale' => 'en',
     ])->assertSessionHasNoErrors();

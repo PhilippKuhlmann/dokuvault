@@ -37,8 +37,9 @@ use App\Http\Controllers\SiteController;
 use App\Http\Controllers\SshKeyController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\TrashController;
-use App\Http\Controllers\UserController;
 use App\Http\Controllers\WizardController;
+use App\Livewire\Admin\UserForm as AdminUserForm;
+use App\Livewire\Admin\UserList as AdminUserList;
 use App\Livewire\AdminActivityLog;
 use App\Livewire\AdminAgentSettings;
 use App\Livewire\AdminAgentStats;
@@ -225,25 +226,12 @@ Route::middleware(['auth', 'isAdmin'])->group(function () {
             Route::delete('/team/{team}', [TeamController::class, 'destroy'])->name('admin.team.destroy');
         });
 
-        // Users
+        // Users: list and form are Livewire pages; saving, inviting, the
+        // second factor and deleting run in them (App\Support\Admin\UserAdministration).
         Route::middleware('can:admin_user')->group(function () {
-            Route::get('/user', [UserController::class, 'index'])->name('admin.user.index');
-            Route::post('/user', [UserController::class, 'store'])->name('admin.user.store');
-            Route::get('/user/create', [UserController::class, 'create'])->name('admin.user.create');
-            Route::get('/user/{user}/edit', [UserController::class, 'edit'])->name('admin.user.edit');
-            Route::patch('/user/{user}', [UserController::class, 'update'])->name('admin.user.update');
-            Route::delete('/user/{user}', [UserController::class, 'destroy'])->name('admin.user.destroy');
-
-            // A lost phone: without this way a user with the second factor
-            // switched on and no recovery code would be locked out for good.
-            //
-            Route::delete('/user/{user}/two-factor', [UserController::class, 'resetTwoFactor'])
-                ->name('admin.user.two-factor');
-
-            // Send the invitation again: landed in spam, link expired, deleted
-            // by accident - that is everyday life, not a fault.
-            Route::post('/user/{user}/invite', [UserController::class, 'invite'])
-                ->name('admin.user.invite');
+            Route::get('/user', AdminUserList::class)->name('admin.user.index');
+            Route::get('/user/create', AdminUserForm::class)->name('admin.user.create');
+            Route::get('/user/{user}/edit', AdminUserForm::class)->name('admin.user.edit');
         });
 
         // Roles

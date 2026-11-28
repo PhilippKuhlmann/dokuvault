@@ -6,15 +6,13 @@
 // back into the page).
 
 test('a failed validation does not put passwords into the session', function () {
-    $this->actingAs(adminUser());
-
-    $this->from(route('admin.user.create'))->post(route('admin.user.store'), [
-        // name missing: the request fails validation and flashes its input
+    // A classic form that fails: the sign-in with a wrong password flashes its input.
+    $this->post('/login', [
         'username' => 'neu',
         'password' => 'Geheim-Flash-2026',
         'password_confirmation' => 'Geheim-Flash-2026',
         'bmcPassword' => 'BMC-Flash-2026',
-    ])->assertSessionHasErrors('name');
+    ])->assertSessionHasErrors();
 
     $old = session()->getOldInput();
 
@@ -26,10 +24,8 @@ test('a failed validation does not put passwords into the session', function () 
 });
 
 test('a password field is never filled back in from old input', function () {
-    $this->actingAs(adminUser());
-
     $this->withSession(['_old_input' => ['password' => 'Geheim-Flash-2026', 'username' => 'neu']])
-        ->get(route('admin.user.create'))
+        ->get('/login')
         ->assertOk()
         ->assertDontSee('Geheim-Flash-2026')
         ->assertSee('neu');

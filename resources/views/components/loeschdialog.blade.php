@@ -1,5 +1,7 @@
 @props([
-    'url',
+    'url' => null,
+    // A Livewire action instead of a form post, e.g. "delete(42)".
+    'aktion' => null,
     'frage' => null,
     'hinweis' => null,
     'bestaetigen' => null,
@@ -63,9 +65,13 @@
                      stehen, die mitgeschickt werden muessen - etwa das
                      Kennwort vor dem Loeschen des eigenen Kontos. Abbrechen
                      traegt type="button" und schickt deshalb nichts ab. --}}
+                @if ($aktion)
+                <form wire:submit="{{ $aktion }}" x-on:submit="offen = false">
+                @else
                 <form method="POST" action="{{ $url }}">
                     @csrf
                     @method($methode)
+                @endif
 
                     <div class="flex gap-4 p-6">
                         <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full

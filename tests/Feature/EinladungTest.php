@@ -35,7 +35,7 @@ test('ein eingeladener Benutzer entsteht ohne Kennwort vom Administrator', funct
     alsBenutzerverwaltung();
 
     // Kein password-Feld: Der Administrator soll gar keins vergeben koennen.
-    $this->post(route('admin.user.store'), einladungsdaten())
+    benutzerAnlegen(einladungsdaten())
         ->assertRedirect(route('admin.user.index'));
 
     $neu = User::where('username', 'neue.kollegin')->first();
@@ -49,7 +49,7 @@ test('das gesetzte Zufallskennwort ist keins, mit dem man hereinkommt', function
     Notification::fake();
     alsBenutzerverwaltung();
 
-    $this->post(route('admin.user.store'), einladungsdaten());
+    benutzerAnlegen(einladungsdaten());
 
     $neu = User::where('username', 'neue.kollegin')->first();
 
@@ -64,8 +64,8 @@ test('ohne E-Mail-Adresse gibt es keine Einladung', function () {
     Notification::fake();
     alsBenutzerverwaltung();
 
-    $this->post(route('admin.user.store'), einladungsdaten(['email' => null]))
-        ->assertSessionHasErrors('email');
+    benutzerAnlegen(einladungsdaten(['email' => null]))
+        ->assertHasErrors('email');
 
     expect(User::where('username', 'neue.kollegin')->exists())->toBeFalse();
     Notification::assertNothingSent();
@@ -76,14 +76,14 @@ test('ohne Einladung bleibt das Kennwort Pflicht', function () {
 
     $daten = einladungsdaten(['einladen' => '0']);
 
-    $this->post(route('admin.user.store'), $daten)->assertSessionHasErrors('password');
+    benutzerAnlegen($daten)->assertHasErrors('password');
 });
 
 test('der Link führt auf ein Formular, in dem der Benutzer sein Kennwort vergibt', function () {
     Notification::fake();
     alsBenutzerverwaltung();
 
-    $this->post(route('admin.user.store'), einladungsdaten());
+    benutzerAnlegen(einladungsdaten());
     $neu = User::where('username', 'neue.kollegin')->first();
 
     $token = null;
@@ -146,8 +146,7 @@ test('ein Administrator kann die Einladung erneut schicken', function () {
     $nutzer = userWithPermissions([]);
     $nutzer->forceFill(['email' => 'wieder@example.test'])->save();
 
-    $this->post(route('admin.user.invite', $nutzer))
-        ->assertRedirect(route('admin.user.edit', $nutzer));
+    benutzerFormular($nutzer)->call('sendInvitation')->assertHasNoErrors();
 
     Notification::assertSentTo($nutzer->fresh(), Invitation::class);
 });
@@ -159,7 +158,7 @@ test('ohne Adresse sagt das erneute Einladen, woran es liegt', function () {
     $nutzer = userWithPermissions([]);
     $nutzer->forceFill(['email' => null])->save();
 
-    $this->post(route('admin.user.invite', $nutzer))->assertSessionHasErrors('invitation');
+    benutzerFormular($nutzer)->call('sendInvitation')->assertHasErrors('invitation');
 
     Notification::assertNothingSent();
 });
@@ -171,7 +170,7 @@ test('ohne das Recht admin_user lädt niemand ein', function () {
     $nutzer = userWithPermissions([]);
     $nutzer->forceFill(['email' => 'fremd@example.test'])->save();
 
-    $this->post(route('admin.user.invite', $nutzer))->assertForbidden();
+    benutzerFormular($nutzer)->assertForbidden();
 
     Notification::assertNothingSent();
 });
@@ -253,7 +252,7 @@ test('eine verschickte Einladung steht als offen an dem Zugang', function () {
     Notification::fake();
     alsBenutzerverwaltung();
 
-    $this->post(route('admin.user.store'), einladungsdaten());
+    benutzerAnlegen(einladungsdaten());
     $neu = User::where('username', 'neue.kollegin')->first();
 
     expect($neu->invitationPending())->toBeTrue()
@@ -264,7 +263,7 @@ test('nach dem Einlösen ist sie nicht mehr offen', function () {
     Notification::fake();
     alsBenutzerverwaltung();
 
-    $this->post(route('admin.user.store'), einladungsdaten());
+    benutzerAnlegen(einladungsdaten());
     $neu = User::where('username', 'neue.kollegin')->first();
 
     $token = Password::broker('invitation')->createToken($neu);
@@ -284,7 +283,7 @@ test('das Einlösen hält fest, wann es war', function () {
     Notification::fake();
     alsBenutzerverwaltung();
 
-    $this->post(route('admin.user.store'), einladungsdaten());
+    benutzerAnlegen(einladungsdaten());
     $neu = User::where('username', 'neue.kollegin')->first();
     $token = Password::broker('invitation')->createToken($neu);
 
@@ -309,7 +308,7 @@ test('der Einladungslink trägt nur einmal', function () {
     Notification::fake();
     alsBenutzerverwaltung();
 
-    $this->post(route('admin.user.store'), einladungsdaten());
+    benutzerAnlegen(einladungsdaten());
     $neu = User::where('username', 'neue.kollegin')->first();
     $token = Password::broker('invitation')->createToken($neu);
 
@@ -397,7 +396,7 @@ test('das Verschicken erzeugt keinen Änderungseintrag im Protokoll', function (
     $vorher = Activity::where('subject_id', $nutzer->id)
         ->where('event', 'updated')->count();
 
-    $this->post(route('admin.user.invite', $nutzer));
+    benutzerFormular($nutzer)->call('sendInvitation');
 
     expect(Activity::where('subject_id', $nutzer->id)
         ->where('event', 'updated')->count())->toBe($vorher);

@@ -1,5 +1,6 @@
 <?php
 
+use App\Livewire\Admin\UserList;
 use App\Livewire\AdminGeneral;
 use App\Livewire\ObjectList;
 use App\Models\Customer;
@@ -284,7 +285,7 @@ test('die eingestellte Seitengröße wirkt in den Adminlisten', function () {
 
     // Am Paginator selbst: Der Blaetter-Link haengt am Aussehen der
     // Paginierungsvorlage, die Seitengroesse nicht.
-    $liste = $this->get('/admin/user')->assertOk()->viewData('users');
+    $liste = Livewire::test(UserList::class)->viewData('users');
 
     expect($liste->perPage())->toBe(5)
         ->and($liste->count())->toBe(5)
