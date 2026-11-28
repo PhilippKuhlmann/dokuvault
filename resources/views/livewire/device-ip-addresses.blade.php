@@ -102,7 +102,7 @@
                     <livewire:network-quick-create :customer="$kunde" :site-id="$geraeteStandort" />
                 </div>
                 <x-input.select name="network_id" wire:model.live="network_id" class="mt-1 w-full">
-                    <option value="">— kein VLAN —</option>
+                    <option value="">— {{ __('kein VLAN') }} —</option>
                     @foreach ($networks as $network)
                         <option value="{{ $network->id }}">{{ $network->label() }} ({{ $network->network }}/{{ $network->cidr }})</option>
                     @endforeach

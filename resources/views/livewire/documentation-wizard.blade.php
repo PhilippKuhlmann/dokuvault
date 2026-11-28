@@ -238,7 +238,7 @@
                 <div class="mb-5 p-3 rounded-lg bg-amber-50 text-amber-700 text-sm dark:bg-amber-900/20 dark:text-amber-400">
                     {{ __('Es ist noch kein Betriebssystem hinterlegt. Bitte zuerst unter') }}
                     <a href="{{ route('admin.operatingsystem.create') }}" class="underline" target="_blank">{{ __('Admin → Betriebssysteme') }}</a>
-                    eines anlegen.
+                    {{ __('eines anlegen.') }}
                 </div>
             @endif
 
@@ -266,7 +266,7 @@
 
                         @if (($field['type'] ?? 'text') === 'select')
                             <x-input.select :name="$field['name']" wire:model.live="form.{{ $field['name'] }}" class="mt-1">
-                                <option value="">— bitte wählen —</option>
+                                <option value="">— {{ __('bitte wählen') }} —</option>
                                 @if (is_array($field['options'] ?? null))
                                     @foreach ($field['options'] as $value => $optionLabel)
                                         <option value="{{ $value }}">{{ __($optionLabel) }}</option>

@@ -230,8 +230,7 @@
                                     @endif
                                     @if (\Illuminate\Support\Str::contains(url('/'), ['.test', 'localhost', '127.0.0.1']))
                                         <p class="text-amber-600 dark:text-amber-400">
-                                            ⚠ Die App-Adresse (APP_URL) sieht nach einer lokalen Entwicklungsumgebung aus
-                                            ({{ url('/') }}). Erzeuge den Token auf der produktiven Instanz oder überschreibe die URL beim Aufruf.
+                                            ⚠ {{ __('Die App-Adresse (APP_URL) sieht nach einer lokalen Entwicklungsumgebung aus (:url). Erzeuge den Token auf der produktiven Instanz oder überschreibe die URL beim Aufruf.', ['url' => url('/')]) }}
                                         </p>
                                     @endif
                                 </div>

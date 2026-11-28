@@ -308,3 +308,40 @@ test('Admin-Seitentitel erscheinen auf Englisch', function () {
         ->assertSee('Rack catalogue')
         ->assertDontSee('Rack-Katalog');
 });
+
+test('every text the code translates has an English version', function () {
+    $english = json_decode(file_get_contents(base_path('lang/en.json')), true);
+    $used = [];
+
+    foreach (['resources/views', 'app', 'config'] as $folder) {
+        foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator(base_path($folder))) as $file) {
+            // Laravel's own mail template is English already.
+            if (! $file->isFile() || ! str_ends_with($file->getFilename(), '.php') || str_contains($file->getPathname(), 'views/vendor')) {
+                continue;
+            }
+            $content = file_get_contents($file);
+            preg_match_all("/(?:__|trans_choice)\(\s*'((?:[^'\\\\]|\\\\.)+)'/", $content, $calls);
+            foreach ($calls[1] as $key) {
+                // Single-quoted PHP: only \' and \\ are escapes, "\n" stays a backslash and an n.
+                $used[str_replace(["\\'", '\\\\'], ["'", '\\'], $key)] = $file->getFilename();
+            }
+        }
+    }
+
+    // Field labels, groups and placeholders of the object forms go through __() at runtime.
+    foreach (config('forms') as $type) {
+        foreach ($type['felder'] ?? $type['fields'] ?? [] as $field) {
+            foreach (['label', 'gruppe', 'platzhalter'] as $part) {
+                // A number as placeholder ("16") needs no translation.
+                if (is_string($field[$part] ?? null) && $field[$part] !== '' && ! is_numeric($field[$part])) {
+                    $used[$field[$part]] = 'config/forms.php';
+                }
+            }
+        }
+    }
+
+    $missing = collect($used)->reject(fn ($file, $key) => array_key_exists($key, $english))
+        ->map(fn ($file, $key) => "$key ($file)")->values()->all();
+
+    expect($missing)->toBe([], 'Without English: '.implode(' | ', $missing));
+});

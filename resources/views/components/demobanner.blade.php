@@ -24,9 +24,9 @@
                     {{ __('Anmeldung') }}
                     <span class="font-mono text-amber-900 dark:text-gray-200">admin</span>,
                     <span class="font-mono text-amber-900 dark:text-gray-200">techniker</span>,
-                    <span class="font-mono text-amber-900 dark:text-gray-200">kunde-rw</span> oder
+                    <span class="font-mono text-amber-900 dark:text-gray-200">kunde-rw</span> {{ __('oder') }}
                     <span class="font-mono text-amber-900 dark:text-gray-200">kunde-r</span> –
-                    Passwort <span class="font-mono text-amber-900 dark:text-gray-200">password</span>
+                    {{ __('Passwort') }} <span class="font-mono text-amber-900 dark:text-gray-200">password</span>
                 </span>
             @else
                 <a href="{{ route('changelog') }}"

@@ -49,7 +49,7 @@
                 </div>
 
                 @if ($plan['error'] ?? null)
-                    <div class="px-5 py-4 text-sm text-amber-600 dark:text-amber-400">{{ $plan['error'] }} — bitte Netzadresse und CIDR/Subnetzmaske prüfen.</div>
+                    <div class="px-5 py-4 text-sm text-amber-600 dark:text-amber-400">{{ $plan['error'] }} — {{ __('bitte Netzadresse und CIDR/Subnetzmaske prüfen.') }}</div>
                 @else
                     <div class="overflow-x-auto">
                     <table class="w-full min-w-max text-sm text-left sm:min-w-0">

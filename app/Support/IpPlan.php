@@ -159,7 +159,7 @@ class IpPlan
     {
         $range = $this->networkRange($network);
         if (! $range) {
-            return ['error' => 'Ungültiges Netz/Subnetz', 'rows' => []];
+            return ['error' => __('Ungültiges Netz/Subnetz'), 'rows' => []];
         }
 
         [, $first, $last] = $range;
