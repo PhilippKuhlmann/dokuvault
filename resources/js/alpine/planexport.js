@@ -16,6 +16,17 @@
 
 const today = () => new Date().toISOString().slice(0, 10);
 
+/** Pixels per screen pixel in the photo: sharp when zoomed in. */
+const PIXEL_RATIO = 2;
+
+/**
+ * Largest size on paper, in millimetres per photo pixel: 60 % of the screen
+ * (96 px per inch), so text comes out at about 6 pt. A wide site shrinks
+ * further to fit A4; a narrow one no longer fills the page - at full screen
+ * size its text stood two and a half times as big as on the page after it.
+ */
+const PAPER_MM = (0.6 * 25.4) / 96 / PIXEL_RATIO;
+
 /** Windows and macOS refuse some characters in file names. */
 const fileName = (...parts) => parts.filter(Boolean).join(' ').replace(/[\\/:*?"<>|]+/g, '-');
 
@@ -51,7 +62,7 @@ async function photograph(element) {
         await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
 
         return await toPng(element, {
-            pixelRatio: 2,
+            pixelRatio: PIXEL_RATIO,
             backgroundColor: '#ffffff',
             filter: (node) => !(node.dataset && 'exportIgnore' in node.dataset),
         });
@@ -146,8 +157,8 @@ export function planExportRegistrieren(Alpine) {
                     doc.setFontSize(9);
                     doc.text(`${site.dataset.planSite} · ${new Date().toLocaleDateString('de-DE')}`, pageWidth - margin, 12, { align: 'right' });
 
-                    // As large as the page allows, never blown up beyond the photo.
-                    const scale = Math.min((pageWidth - 2 * margin) / width, (pageHeight - top - margin) / height, 0.35);
+                    // Shrunk to fit the page, never above PAPER_MM.
+                    const scale = Math.min((pageWidth - 2 * margin) / width, (pageHeight - top - margin) / height, PAPER_MM);
                     doc.addImage(image, 'PNG', margin, top, width * scale, height * scale, undefined, 'FAST');
                 }
 
