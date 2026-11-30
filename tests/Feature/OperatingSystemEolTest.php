@@ -112,7 +112,7 @@ test('das Admin-Dashboard nennt betroffene Systeme, aber nur mit Geräten', func
 
     $antwort = $this->actingAs($admin)->get('/admin');
 
-    $antwort->assertSee('Windows Server 2012 R2 (1 Systeme)');
+    $antwort->assertSee('Windows Server 2012 R2 (1 System)');
     // Ein EOL-System ohne Geraete darauf ist kein Problem und nur Laerm.
     $antwort->assertDontSee('CentOS 7');
 });

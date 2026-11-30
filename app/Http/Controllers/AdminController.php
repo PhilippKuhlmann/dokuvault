@@ -8,7 +8,6 @@ use App\Models\Camera;
 use App\Models\Certificate;
 use App\Models\Computer;
 use App\Models\Customer;
-use App\Models\Domain;
 use App\Models\Firewall;
 use App\Models\LicenseAccess;
 use App\Models\LicenseSoftware;
@@ -26,12 +25,16 @@ use App\Models\User;
 use App\Models\VM;
 use App\Models\Wifi;
 use App\Support\CustomerAccess;
+use App\Support\ExpiringItems;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Gate;
 use Spatie\Activitylog\Models\Activity;
 
 class AdminController extends Controller
 {
+    /** Contracts that run out - warranties and silent agents belong to the customer dashboard. */
+    private const EXPIRY_KINDS = ['licensesoftware', 'certificate', 'domain', 'firewall'];
+
     public function __construct()
     {
         $this->middleware(['isAdmin']);
@@ -93,39 +96,15 @@ class AdminController extends Controller
             ['label' => 'Aktivitäten', 'icon' => 'svg.document', 'count' => $zahlen['activities'], 'route' => route('admin.activity.index'), 'can' => 'admin_activity'],
         ])->filter(fn ($tile) => Gate::allows($tile['can']))->values()->all();
 
-        // Globale Ablauf-Übersicht über alle Kunden, inkl. bereits abgelaufen.
-        // Die Frist steht unter Einstellungen > Fristen.
-        $limit = now()->addDays(Setting::contractDeadline());
-        $expiring = collect();
-        foreach (LicenseSoftware::whereNotNull('end_date')->whereDate('end_date', '<=', $limit)->with('customer')->get() as $l) {
-            $expiring->push(['type' => 'Lizenz', 'name' => $l->name, 'date' => $l->end_date, 'customer' => $l->customer, 'route' => $l->customer ? route('licensesoftware.index', $l->customer) : null]);
-        }
-        foreach (Certificate::whereNotNull('expiry_date')->whereDate('expiry_date', '<=', $limit)->with('customer')->get() as $c) {
-            $expiring->push(['type' => 'Zertifikat', 'name' => $c->name, 'date' => $c->expiry_date, 'customer' => $c->customer, 'route' => $c->customer ? route('certificate.index', $c->customer) : null]);
-        }
-        foreach (Domain::whereNotNull('expiry_date')->whereDate('expiry_date', '<=', $limit)->with('customer')->get() as $d) {
-            $expiring->push(['type' => 'Domain', 'name' => $d->name, 'date' => $d->expiry_date, 'customer' => $d->customer, 'route' => $d->customer ? route('domain.index', $d->customer) : null]);
-        }
-        // Betriebssysteme haben keinen Kunden - hier zaehlt, wie viele Geraete
-        // betroffen sind. Ohne Geraete darauf ist ein EOL-System kein Problem.
-        foreach (OperatingSystem::whereNotNull('eol_date')->whereDate('eol_date', '<=', $limit)
-            ->withCount(['servers', 'vms'])->get() as $os) {
-            $betroffen = $os->servers_count + $os->vms_count;
-            if ($betroffen === 0) {
-                continue;
-            }
-            $expiring->push([
-                'type' => 'Betriebssystem',
-                'name' => $os->name.' ('.$betroffen.' Systeme)',
-                'date' => $os->eol_date,
-                'customer' => null,
-                // Nur verlinken, wenn die Seite offen steht - sonst fuehrt
-                // die Zeile in ein 403.
-                'route' => Gate::allows('admin_operatingsystem') ? route('admin.eol.index') : null,
-            ]);
-        }
-
-        $expiring = $expiring->sortBy('date')->take(12)->values();
+        // What expires or has expired, across all customers - built by
+        // ExpiringItems like the expiry mail: the same deadlines (Admin ->
+        // Fristen), only kinds the role may see, no customer hidden by teams.
+        $expiring = ExpiringItems::forUser(auth()->user(), self::EXPIRY_KINDS)
+            ->merge($this->operatingSystemsAtEol())
+            ->sortBy('date')
+            ->take(12)
+            ->values();
+        $horizon = Setting::contractDeadline();
 
         // Globale Inventar-Statistik (über alle Kunden)
         $inventory = [
@@ -170,6 +149,40 @@ class AdminController extends Controller
             $chart[] = ['label' => $day->format('d.m.'), 'count' => $byDay[$day->format('Y-m-d')] ?? 0];
         }
 
-        return view('admin.index', compact('tiles', 'expiring', 'inventory', 'activities', 'topCustomers', 'chart'));
+        return view('admin.index', compact('tiles', 'expiring', 'horizon', 'inventory', 'activities', 'topCustomers', 'chart'));
+    }
+
+    /**
+     * Operating systems whose support ends within the EOL deadline - the
+     * one the customer dashboard uses, not the shorter one for contracts:
+     * a server wants replacing further ahead than a licence wants renewing.
+     * They have no customer; what counts is how many systems run them.
+     * Without any, an EOL system is no problem.
+     */
+    private function operatingSystemsAtEol()
+    {
+        return OperatingSystem::whereNotNull('eol_date')
+            ->whereDate('eol_date', '<=', now()->addDays(Setting::eolDeadline()))
+            ->withCount(['servers', 'vms', 'computers'])
+            ->get()
+            ->map(function (OperatingSystem $os) {
+                $systems = $os->servers_count + $os->vms_count + $os->computers_count;
+                $date = $os->eol_date->copy()->startOfDay();
+
+                return [
+                    'kind' => 'eol',
+                    'slug' => 'operatingsystem',
+                    'label' => __('Betriebssystem'),
+                    'name' => trans_choice(':name (:count System)|:name (:count Systeme)', $systems, ['name' => $os->name]),
+                    'customer' => null,
+                    'date' => $date,
+                    'days' => (int) now()->startOfDay()->diffInDays($date, false),
+                    // Only where the page is open - otherwise the row leads to a 403.
+                    'url' => Gate::allows('admin_operatingsystem') ? route('admin.eol.index') : null,
+                    'systems' => $systems,
+                ];
+            })
+            ->filter(fn ($row) => $row['systems'] > 0)
+            ->values();
     }
 }

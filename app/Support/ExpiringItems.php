@@ -103,6 +103,7 @@ class ExpiringItems
 
                 return [
                     'kind' => 'agent',
+                    'slug' => 'agent',
                     'label' => __('Agent'),
                     'name' => $a->hostname,
                     'customer' => $a->customer->name,
@@ -139,6 +140,7 @@ class ExpiringItems
 
             return [
                 'kind' => $kind,
+                'slug' => $slug,
                 'label' => $label,
                 // Phones and a few others have no name column.
                 'name' => $m->name ?? $m->serialNumber ?? '—',

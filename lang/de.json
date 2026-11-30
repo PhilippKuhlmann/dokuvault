@@ -19,5 +19,6 @@
     ":count erfolgreich|:count erfolgreich": ":count erfolgreich|:count erfolgreich",
     ":count Tag|:count Tage": ":count Tag|:count Tage",
     ":count Lauf|:count Läufe": ":count Lauf|:count Läufe",
-    ":count Kennwort|:count Kennwörter": ":count Kennwort|:count Kennwörter"
+    ":count Kennwort|:count Kennwörter": ":count Kennwort|:count Kennwörter",
+    ":name (:count System)|:name (:count Systeme)": ":name (:count System)|:name (:count Systeme)"
 }

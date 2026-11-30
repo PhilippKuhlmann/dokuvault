@@ -608,7 +608,7 @@
     "Nicht gefunden. Wie das Passwort für den alten Switch.": "Not found. Like the password for the old switch.",
     "Nicht im Katalog?": "Not in the catalogue?",
     "Nicht mehr aufbewahrt": "No longer kept",
-    "Nichts läuft in den nächsten 60 Tagen ab 🎉": "Nothing expires in the next 60 days 🎉",
+    "Nichts läuft in den nächsten :tage Tagen ab 🎉": "Nothing expires in the next :tage days 🎉",
     "Noch kein Server zugeordnet. Der Cluster lässt sich am Server auswählen.": "No server assigned yet. The cluster can be picked on the server itself.",
     "Noch kein Token angelegt": "No token created yet",
     "Noch keine Aktivitäten": "No activity yet",
@@ -2081,5 +2081,6 @@
     "In der Demo darf der Zugriff den Demo-Zugängen nichts wegnehmen – sonst sähen andere Besucher den Kunden nicht mehr.": "In the demo, access changes must not take anything away from the demo accounts – otherwise other visitors would no longer see the customer.",
     "Diese Rolle gehört zu einem Demo-Zugang und lässt sich nicht ändern. Selbst angelegte Rollen schon.": "This role belongs to a demo account and cannot be changed. Roles you created yourself can.",
     "Die Demo-Zugänge bleiben in ihren Teams. Weitere Mitglieder lassen sich trotzdem ändern.": "The demo accounts stay in their teams. Other members can still be changed.",
-    "{password} in einem eigenen Muster darf nur der Hauptadministrator setzen.": "Only the main administrator may use {password} in a custom pattern."
+    "{password} in einem eigenen Muster darf nur der Hauptadministrator setzen.": "Only the main administrator may use {password} in a custom pattern.",
+    ":name (:count System)|:name (:count Systeme)": ":name (:count system)|:name (:count systems)"
 }

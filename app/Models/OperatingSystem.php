@@ -28,6 +28,11 @@ class OperatingSystem extends Model
         return $this->hasMany(VM::class);
     }
 
+    public function computers()
+    {
+        return $this->hasMany(Computer::class);
+    }
+
     /** Support has ended - there are no security updates any more. */
     public function istEol(): bool
     {

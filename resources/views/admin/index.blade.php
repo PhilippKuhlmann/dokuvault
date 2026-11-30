@@ -2,7 +2,7 @@
     @php
         $eventLabels = ['created' => 'Angelegt', 'updated' => 'Geändert', 'deleted' => 'Gelöscht', 'restored' => 'Wiederhergestellt'];
         $eventColors = ['created' => 'text-green-600 dark:text-green-400', 'updated' => 'text-cerulean-600 dark:text-cerulean-400', 'deleted' => 'text-red-600 dark:text-red-400', 'restored' => 'text-amber-600 dark:text-amber-400'];
-        $typeColors = ['Lizenz' => 'bg-cerulean-50 text-cerulean-700 dark:bg-cerulean-900/30 dark:text-cerulean-300', 'Zertifikat' => 'bg-purple-50 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300', 'Domain' => 'bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300'];
+        $typeColors = ['licensesoftware' => 'bg-cerulean-50 text-cerulean-700 dark:bg-cerulean-900/30 dark:text-cerulean-300', 'certificate' => 'bg-purple-50 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300', 'domain' => 'bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300', 'firewall' => 'bg-red-50 text-red-700 dark:bg-red-900/30 dark:text-red-300'];
         $chartMax = collect($chart)->max('count') ?: 1;
     @endphp
 
@@ -59,32 +59,28 @@
                 <div class="text-lg font-CoconPro text-gray-900 dark:text-gray-100 mb-3">{{ __('Läuft demnächst ab') }}</div>
                 <div class="divide-y divide-gray-100 dark:divide-gray-700">
                     @forelse ($expiring as $e)
-                        @php
-                            $end = \Carbon\Carbon::parse($e['date'])->startOfDay();
-                            $days = now()->startOfDay()->diffInDays($end, false);
-                        @endphp
-                        <a href="{{ $e['route'] ?? '#' }}" class="flex items-center justify-between gap-3 py-2.5 -mx-2 px-2 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+                        <a href="{{ $e['url'] ?? '#' }}" class="flex items-center justify-between gap-3 py-2.5 -mx-2 px-2 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
                             <div class="min-w-0">
                                 <div class="flex items-center gap-2">
-                                    <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wide {{ $typeColors[$e['type']] ?? 'bg-gray-100 text-gray-600' }}">{{ __($e['type']) }}</span>
+                                    <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wide {{ $typeColors[$e['slug']] ?? 'bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-300' }}">{{ $e['label'] }}</span>
                                     <span class="text-sm text-gray-900 dark:text-gray-100 truncate">{{ $e['name'] }}</span>
                                 </div>
-                                <div class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{{ $e['customer']?->name ?? '—' }}</div>
+                                <div class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{{ $e['customer'] ?? '—' }}</div>
                             </div>
                             <div class="shrink-0 text-sm text-right">
-                                @if ($days < 0)
+                                @if ($e['days'] < 0)
                                     <span class="font-medium text-red-600 dark:text-red-400">{{ __('abgelaufen') }}</span>
-                                @elseif ($days == 0)
-                                    <span class="font-medium text-red-600 dark:text-red-400">heute</span>
-                                @elseif ($days <= 14)
-                                    <span class="font-medium text-amber-600 dark:text-amber-400">{{ __('in :tage T.', ['tage' => $days]) }}</span>
+                                @elseif ($e['days'] == 0)
+                                    <span class="font-medium text-red-600 dark:text-red-400">{{ __('heute') }}</span>
+                                @elseif ($e['days'] <= 14)
+                                    <span class="font-medium text-amber-600 dark:text-amber-400">{{ __('in :tage T.', ['tage' => $e['days']]) }}</span>
                                 @else
-                                    <span class="text-gray-500 dark:text-gray-400">{{ __('in :tage T.', ['tage' => $days]) }}</span>
+                                    <span class="text-gray-500 dark:text-gray-400">{{ __('in :tage T.', ['tage' => $e['days']]) }}</span>
                                 @endif
                             </div>
                         </a>
                     @empty
-                        <div class="py-3 text-sm text-gray-400 dark:text-gray-500">{{ __('Nichts läuft in den nächsten 60 Tagen ab 🎉') }}</div>
+                        <div class="py-3 text-sm text-gray-400 dark:text-gray-500">{{ __('Nichts läuft in den nächsten :tage Tagen ab 🎉', ['tage' => $horizon]) }}</div>
                     @endforelse
                 </div>
             </x-panel>
