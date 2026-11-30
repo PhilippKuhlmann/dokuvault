@@ -5,6 +5,7 @@ namespace App\Support\Admin;
 use App\Models\Permission;
 use App\Models\Role;
 use App\Models\User;
+use Illuminate\Validation\ValidationException;
 
 /**
  * Admin -> Rollen: who may create or change which role, and the rights
@@ -54,10 +55,28 @@ class RoleAdministration
     public function update(Role $role, string $name, ?string $description, array $permissionIds): void
     {
         $this->authorizeEdit($role);
+        $this->notDemo($role);
         $this->authorizePermissions($permissionIds);
 
         $role->update(['name' => $name, 'description' => $description]);
         $role->permissions()->sync($permissionIds);
+    }
+
+    /**
+     * The demo: a role one of the documented accounts carries stays as it is.
+     * Emptied by one visitor, techniker or kunde-rw would see nothing for
+     * every other visitor until the hourly reset. Roles a visitor creates
+     * are theirs to change.
+     */
+    private function notDemo(Role $role): void
+    {
+        $carriesDemoAccount = config('app.demo') && User::where('role_id', $role->id)
+            ->whereIn('username', config('custom.demo_protected_users', []))
+            ->exists();
+
+        if ($carriesDemoAccount) {
+            throw ValidationException::withMessages(['demo' => __('Diese Rolle gehört zu einem Demo-Zugang und lässt sich nicht ändern. Selbst angelegte Rollen schon.')]);
+        }
     }
 
     /** @param  list<int>  $permissionIds */

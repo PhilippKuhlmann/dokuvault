@@ -76,6 +76,11 @@ class CustomerTeams
             return [$id => in_array($level, CustomerAccess::LEVELS, true) ? $level : CustomerAccess::FULL];
         })->all();
 
+        // A customer created just now took nothing from anybody.
+        if (! $customer->wasRecentlyCreated) {
+            self::keepDemoAccounts($existing, $chosen);
+        }
+
         // The editor keeps full access through a team of their own - with
         // less, they could not even undo this choice.
         $mine = $editor->teams()->pluck('teams.id')->map(fn ($id) => (int) $id)->all();
@@ -112,5 +117,44 @@ class CustomerTeams
                 'attributes' => [__('Teams') => $describe($chosen)],
             ])
             ->log('Zugriff geändert');
+    }
+
+    /**
+     * The demo: one shared admin for every visitor. Whoever gives a customer
+     * to a team of their own, or drops a team, would hide it from the
+     * documented accounts (techniker, admin) until the hourly reset - every
+     * other visitor would see an empty customer. So nothing may leave those
+     * accounts with less than they had; a customer created by the visitor
+     * stays theirs to share.
+     *
+     * @param  array<int, string>  $before  team id => level
+     * @param  array<int, string>  $after  team id => level
+     */
+    private static function keepDemoAccounts(array $before, array $after): void
+    {
+        if (! config('app.demo')) {
+            return;
+        }
+
+        // full = 3, read = 2, read_no_secrets = 1, hidden = 0.
+        $rank = fn (string $level) => count(CustomerAccess::LEVELS) - array_search($level, CustomerAccess::LEVELS, true);
+        $levelIn = fn (array $assigned, array $teams) => $assigned === []
+            ? $rank(CustomerAccess::FULL)
+            : (collect($assigned)->only($teams)->map($rank)->max() ?? 0);
+
+        $accounts = User::whereIn('username', config('custom.demo_protected_users', []))
+            ->whereNull('customer_id')
+            ->with('teams:id')
+            ->get();
+
+        foreach ($accounts as $account) {
+            $teams = $account->teams->pluck('id')->map(fn ($id) => (int) $id)->all();
+
+            if ($levelIn($after, $teams) < $levelIn($before, $teams)) {
+                throw ValidationException::withMessages([
+                    'teams' => __('In der Demo darf der Zugriff den Demo-Zugängen nichts wegnehmen – sonst sähen andere Besucher den Kunden nicht mehr.'),
+                ]);
+            }
+        }
     }
 }

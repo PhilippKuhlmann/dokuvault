@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Setting;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 
 /**
@@ -63,6 +64,15 @@ class SettingController extends Controller
         if (Setting::sendsPasswordOverNetwork($muster)) {
             abort(redirect(route('admin.setting.index'))->withErrors([
                 'remote_pattern' => __('Mit {password} ist keine Web-Adresse erlaubt – das Kennwort ginge an den Server im Muster. Nur ein Programm-Schema, etwa "meintool://".'),
+            ])->withInput());
+        }
+
+        // Even a program scheme can carry the password onward ("vnc://host/?pw=",
+        // a browser by its own scheme). Who may send every device password
+        // somewhere is the main administrator's call, not a delegate's.
+        if (str_contains($muster, '{password}') && ! Gate::allows('isAdmin')) {
+            abort(redirect(route('admin.setting.index'))->withErrors([
+                'remote_pattern' => __('{password} in einem eigenen Muster darf nur der Hauptadministrator setzen.'),
             ])->withInput());
         }
 

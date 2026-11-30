@@ -2077,5 +2077,9 @@
     "Name oder Kundennummer": "Name or customer number",
     "Kein Kunde passt dazu.": "No customer matches.",
     "Kunde gespeichert.": "Customer saved.",
-    "Kunde angelegt.": "Customer created."
+    "Kunde angelegt.": "Customer created.",
+    "In der Demo darf der Zugriff den Demo-Zugängen nichts wegnehmen – sonst sähen andere Besucher den Kunden nicht mehr.": "In the demo, access changes must not take anything away from the demo accounts – otherwise other visitors would no longer see the customer.",
+    "Diese Rolle gehört zu einem Demo-Zugang und lässt sich nicht ändern. Selbst angelegte Rollen schon.": "This role belongs to a demo account and cannot be changed. Roles you created yourself can.",
+    "Die Demo-Zugänge bleiben in ihren Teams. Weitere Mitglieder lassen sich trotzdem ändern.": "The demo accounts stay in their teams. Other members can still be changed.",
+    "{password} in einem eigenen Muster darf nur der Hauptadministrator setzen.": "Only the main administrator may use {password} in a custom pattern."
 }

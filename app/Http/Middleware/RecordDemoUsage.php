@@ -101,11 +101,12 @@ class RecordDemoUsage
     /** One file per month - keeps the files small and the cleanup simple. */
     public static function pfad(string $monat): string
     {
-        return storage_path("app/demo-usage/{$monat}.jsonl");
+        return self::verzeichnis()."/{$monat}.jsonl";
     }
 
+    /** The tests point it elsewhere (Tests\TestCase) - not into the real usage file. */
     public static function verzeichnis(): string
     {
-        return storage_path('app/demo-usage');
+        return config('app.demo_usage_path') ?? storage_path('app/demo-usage');
     }
 }

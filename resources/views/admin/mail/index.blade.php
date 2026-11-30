@@ -13,16 +13,17 @@
              Meldung - etwa die Auswahl - blieb sonst unsichtbar, und die Seite
              sah aus, als waere nichts passiert. --}}
         @if ($errors->any())
-            <x-panel class="max-w-3xl rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-800 dark:border-red-800 dark:bg-red-900/25 dark:text-red-300">
+            <div class="max-w-3xl rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-800 dark:border-red-800 dark:bg-red-900/25 dark:text-red-300" role="alert">
                 <ul class="list-disc space-y-1 pl-5">
                     @foreach ($errors->all() as $fehler)
                         <li>{{ $fehler }}</li>
                     @endforeach
                 </ul>
-            </x-panel>
+            </div>
         @endif
 
-        <form method="POST" action="{{ route('admin.mail.update') }}" class="max-w-3xl"700">
+        <x-panel class="max-w-3xl">
+        <form method="POST" action="{{ route('admin.mail.update') }}">
             @csrf
             @method('PATCH')
 
@@ -98,10 +99,11 @@
                 </div>
             </div>
 
-            <x-panel class="mt-6 flex items-center gap-3">
+            <div class="mt-6 flex items-center gap-3">
                 <x-input.button :label="__('Speichern')" />
-            </x-panel>
+            </div>
         </form>
+        </x-panel>
 
         @if ($hatKennwort)
             <form method="POST" action="{{ route('admin.mail.password') }}" class="max-w-3xl">
@@ -116,7 +118,8 @@
         {{-- Ohne diese Probe erfährt ein Administrator erst dann, dass die
              Zugangsdaten nicht stimmen, wenn ein Benutzer auf seine Einladung
              wartet. --}}
-        <form method="POST" action="{{ route('admin.mail.test') }}" class="max-w-3xl"700">
+        <x-panel class="max-w-3xl">
+        <form method="POST" action="{{ route('admin.mail.test') }}">
             @csrf
 
             <div class="text-xl font-CoconPro text-gray-900 dark:text-gray-100 mb-1">{{ __('Probe') }}</div>
@@ -135,6 +138,7 @@
 
             <x-input.fehler :messages="$errors->get('test_an')" class="mt-2" />
         </form>
+        </x-panel>
 </x-demo-locked>
     </div>
 </x-admin-layout>

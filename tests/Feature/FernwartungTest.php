@@ -236,3 +236,19 @@ test('a web pattern with {password} saved before gives no link', function () {
 
     expect(Setting::remoteAccessLink('42', 'geheim'))->toBeNull();
 });
+
+test('only the main administrator puts {password} into a custom pattern', function () {
+    $this->actingAs(userWithPermissions(['admin_setting']));
+
+    $this->patch(route('admin.setting.update'), ['remote_tool' => 'custom', 'remote_pattern' => 'vnc://collector.example/?id={id}&pw={password}'])
+        ->assertSessionHasErrors('remote_pattern');
+    expect(Setting::wert(Setting::REMOTE_PATTERN))->toBeNull();
+
+    // Without the password the delegate's pattern goes through.
+    $this->patch(route('admin.setting.update'), ['remote_tool' => 'custom', 'remote_pattern' => 'meintool://connect?id={id}'])
+        ->assertSessionHasNoErrors();
+
+    $this->actingAs(adminUser());
+    $this->patch(route('admin.setting.update'), ['remote_tool' => 'custom', 'remote_pattern' => 'meintool://connect?id={id}&pw={password}'])
+        ->assertSessionHasNoErrors();
+});

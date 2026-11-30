@@ -1,5 +1,25 @@
 # Changelog
 
+## 26.11.30
+
+### Fixed
+
+- **Einstellungen und Mail wieder mit sauberem Rahmen.** Auf Admin › Einstellungen › Fernwartung, Mail und Anmeldung (AD) war seit einem Umbau das HTML an einer Stelle kaputt: Der Titel stand in einem Kasten, die Formulare ohne, und der Speichern-Knopf hatte einen eigenen Rahmen. Jetzt steht jedes Formular wieder in seinem Kasten; Fehlermeldungen oben werden Vorleseprogrammen sofort angesagt.
+- **Zoomen ist wieder möglich.** Auf Tablet und Handy ließ sich die Seite nicht vergrößern – schlecht für alle, die kleine Schrift nicht lesen können.
+- **„Zuletzt geändert“ in fester Reihenfolge.** Zwei Änderungen in derselben Sekunde standen mal so, mal so herum.
+
+### Security
+
+- **Abhängigkeiten aktualisiert.** Symfony auf 7.4.24/25: behebt fünf gemeldete Lücken, darunter zwei beim Mailversand (TLS-Pflicht ließ sich umgehen, eingeschleuste Antworten nach STARTTLS).
+- **Demo: Besucher können den Demo-Zugängen nichts mehr wegnehmen.** Die Rolle eines Demo-Zugangs (techniker, kunde-rw …) lässt sich in der Demo nicht mehr ändern, ein Demo-Zugang bleibt in seinem Team, und der Zugriff auf einen Kunden lässt sich nicht so ändern, dass ein Demo-Zugang ihn danach nicht mehr sieht. Bisher konnte ein Besucher bis zum stündlichen Zurücksetzen allen anderen die Demo leerräumen. Selbst angelegte Rollen, Teams und Kunden bleiben frei.
+- **Fernwartung: {password} nur vom Hauptadministrator.** Ein eigenes Muster, das das Geräte-Kennwort mitgibt, darf nur noch der Hauptadministrator speichern. Auch ein Programm-Schema kann das Kennwort weitertragen (etwa vnc://fremder-server/?pw=…) – wer alle Geräte-Kennwörter irgendwohin schicken darf, entscheidet nicht ein Delegierter mit „Einstellungen“.
+- **Zertifikatsprüfung: ältere Einträge von Kunden-Logins nachgezogen.** Zertifikate, die ein Kunden-Login vor dem 26.11. angelegt oder geändert hat, prüft der nächtliche Lauf jetzt ebenfalls nur noch an öffentlichen Adressen.
+- **Seitenwechsel erkennt kodierte Download-Adressen.** Ein Link wie /kunde/fil%65/1 wurde nicht als Datei erkannt und wäre als Seite eingebaut worden. Die Adresse wird jetzt so gelesen, wie der Server sie liest.
+
+### Internal
+
+- Tests mit Demo-Modus schrieben in die echte Nutzungsstatistik (storage/app/demo-usage) – parallel alle in dieselbe Datei. Jetzt hat jeder Testprozess einen eigenen Ordner außerhalb des Projekts.
+
 ## 26.11.28
 
 ### Added

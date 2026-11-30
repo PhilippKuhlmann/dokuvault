@@ -5,6 +5,10 @@
         <a href="{{ route('admin.role.index') }}" class="text-sm text-cerulean-600 hover:underline dark:text-cerulean-400">{{ __('Zurück zur Liste') }}</a>
     </div>
 
+    @error('demo')
+        <p class="mb-3 rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-800 dark:border-red-800 dark:bg-red-900/25 dark:text-red-300" role="alert">{{ $message }}</p>
+    @enderror
+
     <form wire:submit="save" class="grid gap-4 lg:grid-cols-3">
         <x-panel class="space-y-4 self-start">
             <div>

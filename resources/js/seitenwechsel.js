@@ -124,7 +124,15 @@ document.addEventListener('click', (event) => {
         return;
     }
 
-    const kind = link.dataset.skeleton || kindFor(url.pathname);
+    // Decoded as the server reads it: "/kunde/fil%65/1" is the file "/kunde/file/1",
+    // and a file swapped in as a page would run its scripts.
+    let path;
+    try {
+        path = decodeURIComponent(url.pathname);
+    } catch {
+        return;
+    }
+    const kind = link.dataset.skeleton || kindFor(path);
     if (!kind) {
         return;
     }

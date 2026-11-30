@@ -66,6 +66,18 @@ class TeamAdministration
             throw ValidationException::withMessages(['members' => __('Ein Team braucht mindestens ein Mitglied – sonst kann es niemand mehr ändern.')]);
         }
 
+        // The demo: a documented account stays in its team - taken out, it
+        // would lose that team's customers for every visitor until the reset.
+        if (config('app.demo')) {
+            $staying = array_map('intval', $members);
+            $leaving = $team->members()->whereIn('username', config('custom.demo_protected_users', []))
+                ->pluck('users.id')->reject(fn ($id) => in_array((int) $id, $staying, true));
+
+            if ($leaving->isNotEmpty()) {
+                throw ValidationException::withMessages(['members' => __('Die Demo-Zugänge bleiben in ihren Teams. Weitere Mitglieder lassen sich trotzdem ändern.')]);
+            }
+        }
+
         DB::transaction(function () use ($team, $name, $description, $members) {
             $before = $team->members()->pluck('users.id')->all();
             $team->update(['name' => $name, 'description' => $description]);

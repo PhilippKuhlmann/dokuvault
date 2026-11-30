@@ -225,7 +225,7 @@ class CustomerDashboard
         return Activity::with('causer')
             ->where('customer_id', $this->kunde->id)
             ->whereIn('subject_type', $typen->pluck(0)->all())
-            ->latest()
+            ->latest()->latest('id')
             ->limit($anzahl)
             ->get()
             ->map(fn ($eintrag) => [
