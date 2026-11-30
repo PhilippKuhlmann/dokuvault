@@ -7,6 +7,7 @@
 - **Einstellungen und Mail wieder mit sauberem Rahmen.** Auf Admin › Einstellungen › Fernwartung, Mail und Anmeldung (AD) war seit einem Umbau das HTML an einer Stelle kaputt: Der Titel stand in einem Kasten, die Formulare ohne, und der Speichern-Knopf hatte einen eigenen Rahmen. Jetzt steht jedes Formular wieder in seinem Kasten; Fehlermeldungen oben werden Vorleseprogrammen sofort angesagt.
 - **Zoomen ist wieder möglich.** Auf Tablet und Handy ließ sich die Seite nicht vergrößern – schlecht für alle, die kleine Schrift nicht lesen können.
 - **Admin-Startseite: „Läuft demnächst ab“ wie Kunden-Dashboard und Ablauf-Mail.** Die Liste rechnete bisher selbst – mit eigenen Regeln: Betriebssysteme liefen mit der kurzen Vertragsfrist statt der EOL-Frist, Computer zählten nicht als betroffene Systeme, Firewall-Subscriptions fehlten, Kunden, die per Team ausgeblendet sind, standen trotzdem drin, und auf Englisch blieben „Lizenz“ und „Systeme“ deutsch. Jetzt kommt sie aus derselben Quelle wie Dashboard und Mail. Der Hinweis „Nichts läuft ab“ nennt die eingestellte Frist statt fest 60 Tage.
+- **EOL-Übersicht: Klick auf ein Gerät markiert es.** Unter Admin › Betriebssysteme › EOL führte ein Klick auf Server, VM oder Computer nur in die Liste des Kunden – welches Gerät gemeint war, musste man selbst suchen. Jetzt öffnet die Liste die Seite mit dem Gerät, scrollt hin und hebt die Karte kurz hervor, wie bei der globalen Suche.
 - **„Zuletzt geändert“ in fester Reihenfolge.** Zwei Änderungen in derselben Sekunde standen mal so, mal so herum.
 
 ### Security

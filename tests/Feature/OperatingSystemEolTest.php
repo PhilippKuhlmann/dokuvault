@@ -213,3 +213,11 @@ test('der Seeder befüllt den vollständigen Betriebssystem-Katalog', function (
     expect($nachName->has('Proxmox Virtual Environment'))->toBeFalse();
     expect($nachName->has('Proxmox Backup Server'))->toBeFalse();
 });
+
+test('a device on the EOL overview links to its list with the device marked', function () {
+    [$customer, $site, $os, $server] = eolUmgebung('2023-10-10');
+
+    $this->actingAs(adminUser())->get(route('admin.eol.index'))
+        ->assertOk()
+        ->assertSee(route('server.index', [$customer, 'highlight' => $server->id]), false);
+});

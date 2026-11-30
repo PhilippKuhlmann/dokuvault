@@ -42,8 +42,10 @@ class EolController extends Controller
                     'name' => $geraet->name,
                     'kunde' => $geraet->customer,
                     'os' => $systeme[$geraet->operating_system_id],
+                    // ?highlight= as from the global search: the list opens on
+                    // the page with this device and marks it.
                     'route' => $geraet->customer
-                        ? route(strtolower(class_basename($klasse)).'.index', $geraet->customer)
+                        ? route(strtolower(class_basename($klasse)).'.index', [$geraet->customer, 'highlight' => $geraet->id])
                         : null,
                 ]);
             }
