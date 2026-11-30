@@ -127,28 +127,97 @@ class CustomerAccess
         // Asked for every @can on a page - once per request and customer.
         // A new request (and so every test call) starts empty; a change of
         // teams within one request calls flush().
-        $cache = request()->attributes->get('customer_access.levels', []);
         $key = $user->getKey().':'.$customerId;
 
-        if (! array_key_exists($key, $cache)) {
-            $rows = DB::table('customer_team')
-                ->leftJoin('team_user', fn ($join) => $join->on('team_user.team_id', '=', 'customer_team.team_id')
-                    ->where('team_user.user_id', $user->getKey()))
-                ->where('customer_team.customer_id', $customerId)
-                ->get(['customer_team.level', 'team_user.user_id']);
-
-            $mine = $rows->whereNotNull('user_id')->pluck('level')->all();
-
-            $cache[$key] = match (true) {
-                $rows->isEmpty() => self::FULL,
-                $mine === [] => null,
-                default => collect(self::LEVELS)->first(fn ($level) => in_array($level, $mine, true)) ?? self::READ_NO_SECRETS,
-            };
-
-            request()->attributes->set('customer_access.levels', $cache);
+        if (! array_key_exists($key, request()->attributes->get('customer_access.levels', []))) {
+            self::primeLevels($user, [$customerId]);
         }
 
-        return $cache[$key];
+        return request()->attributes->get('customer_access.levels')[$key];
+    }
+
+    /**
+     * levelFor for many customers at once - one query instead of one per
+     * customer, for a list that asks for each of its rows (Admin -> Benutzer).
+     *
+     * @param  iterable<int>  $customerIds
+     */
+    public static function primeLevels(User $user, iterable $customerIds): void
+    {
+        $cache = request()->attributes->get('customer_access.levels', []);
+        $missing = collect($customerIds)->map(fn ($id) => (int) $id)->unique()
+            ->reject(fn ($id) => array_key_exists($user->getKey().':'.$id, $cache))
+            ->values()->all();
+
+        if ($missing === []) {
+            return;
+        }
+
+        $rows = DB::table('customer_team')
+            ->leftJoin('team_user', fn ($join) => $join->on('team_user.team_id', '=', 'customer_team.team_id')
+                ->where('team_user.user_id', $user->getKey()))
+            ->whereIn('customer_team.customer_id', $missing)
+            ->get(['customer_team.customer_id', 'customer_team.level', 'team_user.user_id'])
+            ->groupBy('customer_id');
+
+        foreach ($missing as $customerId) {
+            $forCustomer = $rows->get($customerId, collect());
+            $mine = $forCustomer->whereNotNull('user_id')->pluck('level')->all();
+
+            $cache[$user->getKey().':'.$customerId] = match (true) {
+                $forCustomer->isEmpty() => self::FULL,
+                $mine === [] => null,
+                default => self::highest($mine),
+            };
+        }
+
+        request()->attributes->set('customer_access.levels', $cache);
+    }
+
+    /**
+     * The customers a user reaches through a team, with their best level
+     * there - customer id => level. Once per request; primeTeamLevels
+     * fetches a whole page of users in one query.
+     *
+     * @return array<int, string>
+     */
+    public static function teamLevels(User $user): array
+    {
+        self::primeTeamLevels([$user->getKey()]);
+
+        return request()->attributes->get('customer_access.team_levels')[$user->getKey()];
+    }
+
+    /** @param  iterable<int>  $userIds */
+    public static function primeTeamLevels(iterable $userIds): void
+    {
+        $cache = request()->attributes->get('customer_access.team_levels', []);
+        $missing = collect($userIds)->map(fn ($id) => (int) $id)->unique()
+            ->reject(fn ($id) => array_key_exists($id, $cache))
+            ->values()->all();
+
+        if ($missing === []) {
+            return;
+        }
+
+        $rows = DB::table('customer_team')
+            ->join('team_user', 'team_user.team_id', '=', 'customer_team.team_id')
+            ->whereIn('team_user.user_id', $missing)
+            ->get(['team_user.user_id', 'customer_team.customer_id', 'customer_team.level']);
+
+        foreach ($missing as $userId) {
+            $cache[$userId] = $rows->where('user_id', $userId)->groupBy('customer_id')
+                ->map(fn ($forCustomer) => self::highest($forCustomer->pluck('level')->all()))
+                ->all();
+        }
+
+        request()->attributes->set('customer_access.team_levels', $cache);
+    }
+
+    /** With two teams on one customer the higher level counts. */
+    private static function highest(array $levels): string
+    {
+        return collect(self::LEVELS)->first(fn ($level) => in_array($level, $levels, true)) ?? self::READ_NO_SECRETS;
     }
 
     /**
@@ -216,6 +285,7 @@ class CustomerAccess
     public static function flush(): void
     {
         request()->attributes->remove('customer_access.levels');
+        request()->attributes->remove('customer_access.team_levels');
         request()->attributes->remove('customer_access.any');
     }
 

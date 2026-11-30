@@ -10,6 +10,10 @@
 - **EOL-Übersicht: Klick auf ein Gerät markiert es.** Unter Admin › Betriebssysteme › EOL führte ein Klick auf Server, VM oder Computer nur in die Liste des Kunden – welches Gerät gemeint war, musste man selbst suchen. Jetzt öffnet die Liste die Seite mit dem Gerät, scrollt hin und hebt die Karte kurz hervor, wie bei der globalen Suche.
 - **„Zuletzt geändert“ in fester Reihenfolge.** Zwei Änderungen in derselben Sekunde standen mal so, mal so herum.
 
+### Changed
+
+- **Benutzerliste schneller.** Mit Teams prüfte Admin › Benutzer für jede Zeile einzeln, ob man diesen Benutzer bearbeiten darf – bei 20 Benutzern rund 56 Datenbankabfragen, mit jeder Zeile mehr. Jetzt werden die Team-Stufen einer Seite auf einmal geladen: gleich viele Abfragen, egal wie viele Zeilen.
+
 ### Security
 
 - **Abhängigkeiten aktualisiert.** Symfony auf 7.4.24/25: behebt fünf gemeldete Lücken, darunter zwei beim Mailversand (TLS-Pflicht ließ sich umgehen, eingeschleuste Antworten nach STARTTLS).

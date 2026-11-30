@@ -70,7 +70,9 @@ class UserList extends Component
 
     public function render()
     {
-        $query = $this->users()->with(['role', 'customer'])->orderBy('name');
+        // role.permissions: the ceiling of a delegate compares the rights of
+        // every row's role (User::mayAssign).
+        $query = $this->users()->with(['role.permissions', 'customer'])->orderBy('name');
 
         if ($this->search !== '') {
             $query->whereEnthaelt(['name', 'username', 'email'], $this->search);
@@ -84,11 +86,15 @@ class UserList extends Component
             default => null,
         };
 
+        $users = $query->paginate(Setting::seiteAdmin());
+        $admin = new UserAdministration(auth()->user());
+        $admin->prime($users->getCollection());
+
         return view('livewire.admin.user-list', [
-            'users' => $query->paginate(Setting::seiteAdmin()),
+            'users' => $users,
             'total' => $this->users()->count(),
             'lastAdded' => $this->users()->latest('created_at')->first(),
-            'admin' => new UserAdministration(auth()->user()),
+            'admin' => $admin,
         ])->layout('layouts.admin.app');
     }
 }

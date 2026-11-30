@@ -11,7 +11,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Crypt;
-use Illuminate\Support\Facades\DB;
 use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
@@ -187,21 +186,22 @@ class User extends Authenticatable
      */
     private function seesAtLeastAs(User $other): bool
     {
-        // Customer logins: UserController::onlyWritable decides.
+        // Customer logins: UserAdministration::onlyWritable decides.
         if ($other->customer_id !== null || $other->is($this) || ! CustomerAccess::anyAssigned()) {
             return true;
         }
 
         $rank = fn (?string $level) => $level === null ? -1 : count(CustomerAccess::LEVELS) - array_search($level, CustomerAccess::LEVELS, true);
 
-        $customerIds = DB::table('customer_team')
-            ->join('team_user', 'team_user.team_id', '=', 'customer_team.team_id')
-            ->where('team_user.user_id', $other->getKey())
-            ->distinct()
-            ->pluck('customer_team.customer_id');
+        // Every customer the other reaches has a team - there this user's
+        // level is that of their own teams, or none. From the request cache:
+        // the user list asks for each of its rows (primed per page).
+        $mine = CustomerAccess::teamLevels($this);
 
-        foreach ($customerIds as $customerId) {
-            if ($rank(CustomerAccess::levelFor($other, (int) $customerId)) > $rank(CustomerAccess::levelFor($this, (int) $customerId))) {
+        foreach (CustomerAccess::teamLevels($other) as $customerId => $level) {
+            $own = $this->customer_id ? CustomerAccess::FULL : ($mine[$customerId] ?? null);
+
+            if ($rank($level) > $rank($own)) {
                 return false;
             }
         }

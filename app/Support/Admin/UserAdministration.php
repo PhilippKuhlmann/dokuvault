@@ -184,10 +184,30 @@ class UserAdministration
         $user->delete();
     }
 
+    /** @var array<int, bool> user id => may open, for the rows of one list */
+    private array $mayOpen = [];
+
+    /**
+     * Before a page of the list: the team levels of every row and the
+     * actor's level on every customer, in two queries - not two per row.
+     *
+     * @param  Collection<int, User>  $users
+     */
+    public function prime(Collection $users): void
+    {
+        if (! CustomerAccess::anyAssigned()) {
+            return;
+        }
+
+        CustomerAccess::primeTeamLevels([...$users->whereNull('customer_id')->pluck('id'), $this->actor->getKey()]);
+        CustomerAccess::primeLevels($this->actor, $users->pluck('customer_id')->filter());
+    }
+
     /** May the actor open this one (the same checks, without throwing)? */
     public function mayOpen(User $user): bool
     {
-        return (! $user->customer_id || CustomerAccess::canWrite($this->actor, $user->customer_id)) && $this->actor->mayManage($user);
+        return $this->mayOpen[$user->getKey()] ??= (! $user->customer_id || CustomerAccess::canWrite($this->actor, $user->customer_id))
+            && $this->actor->mayManage($user);
     }
 
     /** May the actor delete this one from the list? */

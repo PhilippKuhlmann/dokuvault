@@ -2,8 +2,11 @@
 
 use App\Livewire\Admin\UserForm;
 use App\Livewire\Admin\UserList;
+use App\Models\Customer;
 use App\Models\Permission;
+use App\Models\Team;
 use App\Models\User;
+use Illuminate\Support\Facades\DB;
 use Livewire\Livewire;
 
 /*
@@ -53,4 +56,42 @@ test('deleting from the list goes through the same rules', function () {
     // Oneself: refused, not deleted.
     Livewire::test(UserList::class)->call('delete', auth()->id())->assertForbidden();
     expect(User::find(auth()->id()))->not->toBeNull();
+});
+
+test('the user list costs the same few queries for 6 or 20 rows, teams included', function () {
+    // A delegate: the ceilings (role rights, team levels) are checked per row.
+    $delegate = userWithPermissions(['admin_bereich', 'admin_user']);
+    $role = $delegate->role;
+    $customers = Customer::factory()->count(3)->create();
+    $team = Team::create(['name' => 'Nord']);
+    $team->members()->attach($delegate->id);
+    foreach ($customers as $customer) {
+        $customer->teams()->attach($team->id, ['level' => 'full']);
+    }
+
+    $count = function (int $rows) use ($delegate, $role, $team, $customers) {
+        User::where('id', '!=', $delegate->id)->delete();
+        foreach (range(1, $rows) as $nr) {
+            $user = User::factory()->create(['role_id' => $role->id, 'name' => 'Zeile '.$nr]);
+            $team->members()->attach($user->id);
+            // Customer logins, too: the actor's level on their customer.
+            User::factory()->create(['role_id' => $role->id, 'customer_id' => $customers[$nr % 3]->id, 'name' => 'Kunde '.$nr]);
+        }
+
+        // Warm: settings and the like are cached after the first call.
+        $this->actingAs($delegate)->get(route('admin.user.index'))->assertOk();
+
+        $queries = 0;
+        DB::listen(function () use (&$queries) {
+            $queries++;
+        });
+        $this->actingAs($delegate)->get(route('admin.user.index'))->assertOk();
+
+        return $queries;
+    };
+
+    $few = $count(3);
+    $many = $count(10);
+
+    expect($many)->toBe($few);
 });
