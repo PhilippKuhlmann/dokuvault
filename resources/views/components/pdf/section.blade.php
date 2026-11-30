@@ -15,6 +15,39 @@
 
     $value = fn ($field, $item) => $field instanceof \Closure ? $field($item) : data_get($item, $field);
 
+    // The addresses of a device live in ipAddresses, not in a column - so
+    // no section listed them, and the emergency sheet had no IP on any
+    // firewall, switch or printer. Every kind with addresses gets them as
+    // its first group, for all twenty sections in one place. Loaded with
+    // the networks in one go, not per card.
+    $mitAdressen = $first !== null
+        && in_array(\App\Models\Concerns\HasIpAddresses::class, class_uses_recursive($first), true);
+
+    if ($mitAdressen && $items instanceof \Illuminate\Database\Eloquent\Collection) {
+        $items->loadMissing('ipAddresses.network');
+    }
+
+    // Role => address, as on the device card (x-ipcard): "LAN", "WAN" or
+    // "Weitere", the network after it ("DMZ · VLAN 20"). Two with the same
+    // role keep both rows.
+    $adressen = function ($item) {
+        $zeilen = [];
+
+        foreach ($item->ipAddresses as $ip) {
+            $rolle = $ip->label ?: __('Weitere');
+            $netz = $ip->network?->label($ip->network->description === $rolle);
+            $schluessel = $netz ? $rolle.' · '.$netz : $rolle;
+
+            for ($nr = 2; array_key_exists($schluessel, $zeilen); $nr++) {
+                $schluessel = ($netz ? $rolle.' · '.$netz : $rolle).' ('.$nr.')';
+            }
+
+            $zeilen[$schluessel] = $ip->label();
+        }
+
+        return $zeilen;
+    };
+
     // Werte, die jemand abtippt oder vergleicht, stehen in einer
     // Festbreitenschrift: IP, Netzmaske, MAC, Seriennummer, Lizenzschluessel,
     // Kennwort, URL. Dort verwechselt niemand 0 mit O oder 1 mit l. Erkannt
@@ -82,6 +115,10 @@
             // same lines: DomPDF collapses a float without content to zero
             // width, and everything after it slid into the wrong column.
             $gruppen = collect($groups)->map(fn ($fields) => $filled($fields, $item))->filter(fn ($g) => count($g) > 0);
+
+            if ($mitAdressen && ($ips = $adressen($item)) !== []) {
+                $gruppen = collect(['IP-Adressen' => $ips])->merge($gruppen);
+            }
 
             // Zwei Spalten, der Rest bricht in die naechste Zeile um. Vier
             // Gruppen nebeneinander liessen jeder 23 Prozent des Blattes, und

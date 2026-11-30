@@ -1,7 +1,10 @@
 <?php
 
 use App\Models\Customer;
+use App\Models\Firewall;
 use App\Models\InternetConnection;
+use App\Models\Network;
+use App\Models\Printer;
 use App\Models\Site;
 use Illuminate\Support\Facades\View;
 
@@ -114,4 +117,34 @@ test('what someone types off stands in a fixed-width font', function () {
     expect($html)->toContain('<td class="val mono">203.0.113.2</td>')
         ->and($html)->toContain('<td class="val mono">VTR-2368442</td>')
         ->and($html)->toContain('<td class="val">Deutsche Telekom</td>');
+});
+
+test('every device in the PDF shows its IP addresses, with role and network', function () {
+    $customer = Customer::factory()->create();
+    $site = Site::factory()->create(['customer_id' => $customer->id]);
+    $firewall = Firewall::factory()->create(['customer_id' => $customer->id, 'site_id' => $site->id, 'name' => 'FW-01']);
+    $dmz = Network::create(['customer_id' => $customer->id, 'site_id' => $site->id, 'description' => 'DMZ', 'vlanId' => 20, 'network' => '10.20.0.0']);
+    $firewall->ipAddresses()->create(['customer_id' => $customer->id, 'address' => '192.168.10.1', 'label' => 'LAN']);
+    $firewall->ipAddresses()->create(['customer_id' => $customer->id, 'address' => '10.20.0.1', 'network_id' => $dmz->id]);
+    $firewall->ipAddresses()->create(['customer_id' => $customer->id, 'address' => '10.20.0.2', 'network_id' => $dmz->id]);
+    $printer = Printer::factory()->create(['customer_id' => $customer->id, 'site_id' => $site->id, 'name' => 'Drucker-EG']);
+    $printer->ipAddresses()->create(['customer_id' => $customer->id, 'address' => '0.0.0.0', 'dhcp' => true]);
+
+    View::share('pdfOwner', userWithPermissions(['firewall_viewAny', 'printer_viewAny']));
+    try {
+        $html = view('pdf.customer', ['customer' => $customer, 'svgDir' => sys_get_temp_dir(), 'toc' => []])->render();
+    } finally {
+        View::share('pdfOwner', null);
+    }
+
+    expect($html)->toContain('IP-Adressen')
+        ->and($html)->toContain('192.168.10.1')
+        ->and($html)->toContain('LAN')
+        // Two in the same network: both rows stay.
+        ->and($html)->toContain('10.20.0.1')
+        ->and($html)->toContain('10.20.0.2')
+        ->and($html)->toContain('Weitere · DMZ · VLAN 20')
+        // DHCP: the address only holds until the next restart.
+        ->and($html)->toContain('DHCP')
+        ->and($html)->not->toContain('0.0.0.0');
 });

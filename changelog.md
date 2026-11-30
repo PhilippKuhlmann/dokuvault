@@ -2,6 +2,10 @@
 
 ## 26.11.30
 
+### Added
+
+- **IP-Adressen im Kunden-PDF.** Firewalls, Router, Switches, Accesspoints, Server, VMs, NAS, Computer, Drucker, Kameras, Telefone und alle anderen Geräte mit Adressen zeigen sie jetzt als erste Gruppe – mit Rolle (LAN, WAN …) und Netz („DMZ · VLAN 20“), wie auf der Gerätekarte. Bisher stand im PDF bei keinem Gerät eine IP; als Notfall- oder Übergabedokument fehlte damit das Wichtigste. DHCP-Adressen stehen als „DHCP“.
+
 ### Fixed
 
 - **Einstellungen und Mail wieder mit sauberem Rahmen.** Auf Admin › Einstellungen › Fernwartung, Mail und Anmeldung (AD) war seit einem Umbau das HTML an einer Stelle kaputt: Der Titel stand in einem Kasten, die Formulare ohne, und der Speichern-Knopf hatte einen eigenen Rahmen. Jetzt steht jedes Formular wieder in seinem Kasten; Fehlermeldungen oben werden Vorleseprogrammen sofort angesagt.
