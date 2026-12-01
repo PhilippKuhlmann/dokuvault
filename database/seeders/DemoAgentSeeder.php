@@ -64,10 +64,13 @@ class DemoAgentSeeder extends Seeder
 
         // [kind, hostname, version, roles, minutes since last contact, interval, results]
         $agenten = [
-            ['windows', 'SRV-DC01', $exe, ['windows-server', 'windows-ad', 'microsoft365'], 12, null, [
+            // Only roles the kind really has (config custom.dienste.*.rollen):
+            // Microsoft 365, UniFi and firewalls come from scripts run by
+            // hand, not from an installed agent - listed here, they showed
+            // as badges no tick on the page could switch off.
+            ['windows', 'SRV-DC01', $exe, ['windows-server', 'windows-ad'], 12, null, [
                 'windows-server' => $ok('Server gemeldet: SRV-DC01 (Windows Server 2019 Standard)', 12),
                 'windows-ad' => $ok('18 Benutzer, 24 Gruppen, 96 Mitgliedschaften', 12),
-                'microsoft365' => $ok('6 Postfächer, 1 Lizenz (Business Premium, 14 von 16 vergeben)', 12),
             ]],
             ['windows', 'SRV-HV01', $exe, ['windows-server', 'hyperv'], 7, null, [
                 'windows-server' => $ok('Server gemeldet: SRV-HV01', 7),
@@ -87,10 +90,8 @@ class DemoAgentSeeder extends Seeder
             ['proxmox', 'pve-01', $linux, ['proxmox'], 18, 30, [
                 'proxmox' => $ok('Cluster PVE-Cluster HH: 3 Knoten, 6 VMs, 4 Container, 1 Backup-Job', 18),
             ]],
-            ['linux', 'ct-unifi', $linux, ['linux-server', 'unifi', 'firewall'], 9, 60, [
+            ['linux', 'ct-unifi', $linux, ['linux-server'], 9, 60, [
                 'linux-server' => $ok('Debian 12, unifi 9.0.114', 9),
-                'unifi' => $ok('5 Switches, 5 Access Points, 4 WLANs', 9),
-                'firewall' => $ok('Securepoint FW-HH: 11 Schnittstellen, 3 VPNs, 3 Portweiterleitungen', 9),
             ]],
             ['windows', 'PC-EMPFANG', $exe, ['windows-client'], 95, 1440, [
                 'windows-client' => $ok('Arbeitsplatz gemeldet: PC-EMPFANG (Windows 11 Pro)', 95),

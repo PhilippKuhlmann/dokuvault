@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\AgentInstallation;
 use App\Models\Cluster;
 use App\Models\Customer;
 use App\Models\Permission;
@@ -71,4 +72,21 @@ test('the demo shows every team level to the techniker login, the admin sees all
     expect(array_slice($levels($techniker), 0, 5))->toBe(['full', 'read', 'read_no_secrets', null, 'full'])
         ->and(array_unique($levels($admin)))->toBe(['full'])
         ->and(Team::count())->toBe(3);
+});
+
+test('demo agents only carry roles their kind can run', function () {
+    $this->seed(LocalDatabaseSeeder::class);
+
+    $agents = AgentInstallation::all();
+    expect($agents)->not->toBeEmpty();
+
+    // A role the kind does not know shows as a badge on the agent page
+    // without a tick to switch it off - ct-unifi once claimed UniFi and
+    // firewall, which only scripts run by hand report.
+    foreach ($agents as $agent) {
+        $available = array_keys(AgentInstallation::availableRoles($agent->kind));
+
+        expect(array_diff($agent->roles ?? [], $available))->toBe([], $agent->hostname)
+            ->and(array_diff(array_keys($agent->last_results ?? []), $available))->toBe([], $agent->hostname);
+    }
 });

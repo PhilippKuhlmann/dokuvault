@@ -5,6 +5,7 @@
 ### Fixed
 
 - **Dunkelmodus: Tabellen blitzen beim Seitenwechsel nicht mehr weiß auf.** Wer im Dunkelmodus zwischen Listen wechselte – etwa AD-User und AD-Gruppen –, sah die Tabellenzeilen kurz hell, bevor sie dunkel wurden. Der Browser hatte die neue Seite für einen Augenblick im hellen Modus berechnet, und die Farbübergänge der Zeilen blendeten dann von Weiß nach Dunkel. Jetzt steht die neue Seite sofort in den richtigen Farben.
+- **Demo: Agenten zeigen nur Aufgaben, die sie wirklich haben.** Der Linux-Agent „ct-unifi“ trug in der Demo die Abzeichen „unifi“ und „firewall“, „SRV-DC01“ zusätzlich „microsoft365“ – ohne Häkchen, mit dem man sie hätte abschalten können. UniFi, Firewall und Microsoft 365 kommen aus Scripten, die man von Hand ausführt, nicht von einem installierten Agenten. Die Demo-Daten sind korrigiert; ein Test passt künftig darauf auf.
 
 ## 26.11.30
 
