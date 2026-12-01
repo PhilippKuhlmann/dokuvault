@@ -1,5 +1,11 @@
 # Changelog
 
+## 26.12.01
+
+### Fixed
+
+- **Dunkelmodus: Tabellen blitzen beim Seitenwechsel nicht mehr weiß auf.** Wer im Dunkelmodus zwischen Listen wechselte – etwa AD-User und AD-Gruppen –, sah die Tabellenzeilen kurz hell, bevor sie dunkel wurden. Der Browser hatte die neue Seite für einen Augenblick im hellen Modus berechnet, und die Farbübergänge der Zeilen blendeten dann von Weiß nach Dunkel. Jetzt steht die neue Seite sofort in den richtigen Farben.
+
 ## 26.11.30
 
 ### Added

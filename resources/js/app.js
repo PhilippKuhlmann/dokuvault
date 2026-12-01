@@ -165,12 +165,28 @@ themeSchalter();
 // load. Livewire.navigate takes over the attributes of the new <html> tag,
 // which come without "dark": the page went light on every page change. So
 // the class is set again when the new page is swapped in, before it is painted.
-function themeAnwenden() {
-    const dunkel = localStorage.getItem('color-theme') === 'dark'
+//
+// Not painted, but already styled: Livewire scrolls to the top in between,
+// and the browser works out the new page in light colours for that. Putting
+// "dark" back then started every transition-colors from light to dark - the
+// table rows flashed white for a moment. With transitions off while the
+// class changes, the new colours apply at once.
+function applyTheme() {
+    const dark = localStorage.getItem('color-theme') === 'dark'
         || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    document.documentElement.classList.toggle('dark', dunkel);
+    const root = document.documentElement;
+
+    if (root.classList.contains('dark') === dark) {
+        return;
+    }
+
+    root.classList.add('theme-no-transition');
+    root.classList.toggle('dark', dark);
+    // Styles worked out now, while transitions are still off.
+    void document.body.offsetHeight;
+    root.classList.remove('theme-no-transition');
 }
-document.addEventListener('livewire:navigating', (event) => event.detail?.onSwap?.(themeAnwenden));
+document.addEventListener('livewire:navigating', (event) => event.detail?.onSwap?.(applyTheme));
 
 // Pages change through Livewire.navigate (seitenwechsel.js): the new body
 // brings new buttons, menus and drawers, which Flowbite and the theme switch
@@ -183,7 +199,7 @@ document.addEventListener('livewire:navigated', () => {
 
         return;
     }
-    themeAnwenden();
+    applyTheme();
     initFlowbite();
     themeSchalter();
 });

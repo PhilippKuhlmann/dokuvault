@@ -509,3 +509,15 @@ textarea::placeholder {
     animation: none;
   }
 }
+
+/*
+  Set for one moment while the theme class is put back after a page change
+  (resources/js/app.js, applyTheme): without it every element with
+  transition-colors faded from light to dark - the table rows lit up white.
+*/
+.theme-no-transition,
+.theme-no-transition *,
+.theme-no-transition *::before,
+.theme-no-transition *::after {
+  transition: none !important;
+}
