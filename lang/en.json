@@ -841,7 +841,7 @@
     "WLAN": "Wi-Fi",
     "WLAN Netze": "Wi-Fi networks",
     "WLAN-Netze": "Wi-Fi networks",
-    "Was eine „APC Smart-UPS 1500\" ist – unabhängig davon, bei welchem Kunden eine steht. Ein hier hinterlegtes Bild erscheint bei jedem Gerät, dessen Hersteller und Modell übereinstimmen, auch bei anderen Kunden und auch in Racks, die längst dokumentiert sind. Verknüpft wird über die Schreibweise, nicht über eine Auswahl: Groß- und Kleinschreibung sowie zusätzliche Leerzeichen spielen dabei keine Rolle.": "What an APC Smart-UPS 1500 is – regardless of which customer has one. An image stored here appears on every device whose manufacturer and model match, at other customers too, and in racks documented long ago. The link runs through the spelling, not through a selection: capitalisation and extra spaces make no difference.",
+    "Ein Gerätemodell gilt für alle Kunden. Jedes Gerät, dessen Hersteller und Modell mit einem Eintrag übereinstimmen, zeigt dessen Bild und Darstellung – in Listen und im Serverschrank, auch bei längst dokumentierten Geräten. Groß- und Kleinschreibung sowie zusätzliche Leerzeichen spielen keine Rolle.": "A device model applies to all customers. Every device whose manufacturer and model match an entry shows its image and front view – in lists and in the rack, including devices documented long ago. Upper and lower case and extra spaces do not matter.",
     "Was macht das Script?": "What does the script do?",
     "Webseiten": "Websites",
     "Weiter": "Next",

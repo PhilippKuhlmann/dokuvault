@@ -10,7 +10,7 @@
 
     <div class="m-3">
         <p class="mb-4 text-sm text-gray-500 dark:text-gray-400">
-            {{ __('Was eine „APC Smart-UPS 1500" ist – unabhängig davon, bei welchem Kunden eine steht. Ein hier hinterlegtes Bild erscheint bei jedem Gerät, dessen Hersteller und Modell übereinstimmen, auch bei anderen Kunden und auch in Racks, die längst dokumentiert sind. Verknüpft wird über die Schreibweise, nicht über eine Auswahl: Groß- und Kleinschreibung sowie zusätzliche Leerzeichen spielen dabei keine Rolle.') }}
+            {{ __('Ein Gerätemodell gilt für alle Kunden. Jedes Gerät, dessen Hersteller und Modell mit einem Eintrag übereinstimmen, zeigt dessen Bild und Darstellung – in Listen und im Serverschrank, auch bei längst dokumentierten Geräten. Groß- und Kleinschreibung sowie zusätzliche Leerzeichen spielen keine Rolle.') }}
         </p>
 
         <x-table.main>
