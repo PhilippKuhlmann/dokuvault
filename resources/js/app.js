@@ -1,5 +1,3 @@
-import './bootstrap';
-
 import { initFlowbite } from 'flowbite';
 
 // Copy text to the clipboard - with a fallback for insecure contexts

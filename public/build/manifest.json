@@ -1,11 +1,10 @@
 {
   "node_modules/canvg/lib/index.es.js": {
-    "file": "assets/index.es-BS75axIZ.js",
+    "file": "assets/index.es-BAxRFPIN.js",
     "name": "index.es",
     "src": "node_modules/canvg/lib/index.es.js",
     "isDynamicEntry": true,
     "imports": [
-      "resources/js/app.js",
       "node_modules/jspdf/dist/jspdf.es.min.js"
     ]
   },
@@ -22,16 +21,16 @@
     "isDynamicEntry": true
   },
   "node_modules/html2canvas/dist/html2canvas.js": {
-    "file": "assets/html2canvas-JlMtKAG2.js",
+    "file": "assets/html2canvas-BBRHEh2S.js",
     "name": "html2canvas",
     "src": "node_modules/html2canvas/dist/html2canvas.js",
     "isDynamicEntry": true,
     "imports": [
-      "resources/js/app.js"
+      "node_modules/jspdf/dist/jspdf.es.min.js"
     ]
   },
   "node_modules/jspdf/dist/jspdf.es.min.js": {
-    "file": "assets/jspdf.es.min-CQ0txtMR.js",
+    "file": "assets/jspdf.es.min-D40sbJHj.js",
     "name": "jspdf.es.min",
     "src": "node_modules/jspdf/dist/jspdf.es.min.js",
     "isDynamicEntry": true,
@@ -85,7 +84,7 @@
     "src": "public/fonts/SpaceGrotesk-Semibold.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-SHB-2ZAO.css",
+    "file": "assets/app-DOGESn2y.css",
     "name": "app",
     "names": [
       "app.css"
@@ -106,7 +105,7 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-BbdIsvqj.js",
+    "file": "assets/app-Cs1Vcf5w.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,

@@ -5,6 +5,7 @@
 ### Internal
 
 - **Standortfilter an einer Stelle.** Die Regel „gewählter Standort filtert nur, wenn er zum Kunden gehört, und nur bei Arten mit Standort“ stand fünfmal im Code – in den Listen, der VLAN-Liste, Server- und Netzplan. Jetzt steht sie einmal in `SiteFilter`; am Verhalten ändert sich nichts.
+- **Toter Code entfernt.** Neun Blade-Komponenten, die nirgends mehr aufgerufen wurden (alte Kunden- und Rollen-Auswahl, Kundensuche, Mini-Kachel, zwei Symbole und andere), 23 übrig gebliebene SVG-Dateien aus einer alten PDF-Messung, eine Formular-Prüfung für Räume, die es nicht gibt, der abgeschaltete Broadcast-Provider samt Kanaldatei und das Start-Skript, das lodash und axios lud, ohne dass etwas sie nutzte. Aus den Abhängigkeiten fallen der InfluxDB-Client (mit sechs Unterpaketen), Laravel Breeze und Sail sowie lodash und axios. Weniger zu laden, weniger zu aktualisieren, weniger Sicherheitshinweise für Code, der nie läuft.
 - **Architekturentscheidungen als ADRs.** Unter `docs/adr/` steht jetzt je Entscheidung eine kurze Datei: was entschieden wurde, warum, und was daraus folgt. Die wichtigsten bisherigen Entscheidungen sind rückwirkend aufgeschrieben – kein Monitoring, Agent-Status, Alpine ohne `unsafe-eval`, Seitenwechsel über Livewire, Demo-Reset, „eine Regel, eine Stelle“, Tests auf SQLite.
 
 ## 26.12.01
