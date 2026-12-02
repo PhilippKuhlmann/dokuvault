@@ -35,7 +35,7 @@ test('ohne jedes Admin-Recht bleibt der ganze Bereich zu', function () {
 });
 
 test('der Admin darf alles, auch ohne angehakte Rechte', function () {
-    $rolle = Role::find(Role::IS_ADMIN) ?? Role::factory()->create(['id' => Role::IS_ADMIN]);
+    $rolle = systemRole(Role::IS_ADMIN);
     $rolle->permissions()->detach();
 
     $this->actingAs(User::factory()->create(['role_id' => $rolle->id]));
@@ -101,7 +101,7 @@ test('die Rollenverwaltung zeigt die Admin-Rechte als eigenen Block', function (
     // bestehende Installationen nachtrug, ist mit dem Zusammenfassen entfallen.
     $this->seed(PermissionRoleSeeder::class);
 
-    $rolle = Role::find(Role::IS_ADMIN) ?? Role::factory()->create(['id' => Role::IS_ADMIN]);
+    $rolle = systemRole(Role::IS_ADMIN);
     $this->actingAs(User::factory()->create(['role_id' => $rolle->id]));
 
     $antwort = $this->get(route('admin.role.create'));
@@ -125,7 +125,7 @@ test('jedes Admin-Recht hat einen Eintrag in der Rechtetabelle', function () {
 });
 
 test('der Admin gilt nicht als Kunde', function () {
-    $rolle = Role::find(Role::IS_ADMIN) ?? Role::factory()->create(['id' => Role::IS_ADMIN]);
+    $rolle = systemRole(Role::IS_ADMIN);
     $admin = User::factory()->create(['role_id' => $rolle->id]);
 
     // isCustomer fragt nach der Zugehoerigkeit, nicht nach einem Recht. Als
@@ -138,7 +138,7 @@ test('der Admin gilt nicht als Kunde', function () {
 });
 
 test('die Benutzerliste bietet Anlegen und Loeschen an', function () {
-    $rolle = Role::find(Role::IS_ADMIN) ?? Role::factory()->create(['id' => Role::IS_ADMIN]);
+    $rolle = systemRole(Role::IS_ADMIN);
     $admin = User::factory()->create(['role_id' => $rolle->id]);
     $anderer = User::factory()->create(['role_id' => $rolle->id, 'name' => 'Zweiter Zugang']);
 
@@ -168,7 +168,7 @@ test('ohne Admin-Rechte gibt es den Weg nicht', function () {
 });
 
 test('ein Admin kann die Kundensuche direkt öffnen', function () {
-    $rolle = Role::find(Role::IS_ADMIN) ?? Role::factory()->create(['id' => Role::IS_ADMIN]);
+    $rolle = systemRole(Role::IS_ADMIN);
     $this->actingAs(User::factory()->create(['role_id' => $rolle->id]));
 
     // Früher wurde ein Admin hier hart auf /admin geworfen; jetzt darf er die

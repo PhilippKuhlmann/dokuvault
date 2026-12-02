@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Route;
 
 function ceilingAdminRole(): Role
 {
-    return Role::find(Role::IS_ADMIN) ?? Role::factory()->create(['id' => Role::IS_ADMIN]);
+    return systemRole(Role::IS_ADMIN);
 }
 
 function ceilingPermission(string $name): Permission

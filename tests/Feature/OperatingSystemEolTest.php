@@ -77,7 +77,7 @@ test('ohne gepflegtes Datum steht kein Abzeichen in der Liste', function () {
 });
 
 test('das Datum lässt sich in der Administration pflegen', function () {
-    $adminRolle = Role::factory()->create(['id' => Role::IS_ADMIN]);
+    $adminRolle = systemRole(Role::IS_ADMIN);
     $admin = User::factory()->create(['role_id' => $adminRolle->id]);
     $os = OperatingSystem::factory()->create(['name' => 'Debian 11']);
 
@@ -89,7 +89,7 @@ test('das Datum lässt sich in der Administration pflegen', function () {
 });
 
 test('ein leeres Datum ist erlaubt und ein ungültiges nicht', function () {
-    $adminRolle = Role::factory()->create(['id' => Role::IS_ADMIN]);
+    $adminRolle = systemRole(Role::IS_ADMIN);
     $admin = User::factory()->create(['role_id' => $adminRolle->id]);
     $os = OperatingSystem::factory()->create(['name' => 'Debian 11', 'eol_date' => '2026-08-31']);
 
@@ -104,7 +104,7 @@ test('ein leeres Datum ist erlaubt und ein ungültiges nicht', function () {
 });
 
 test('das Admin-Dashboard nennt betroffene Systeme, aber nur mit Geräten', function () {
-    $adminRolle = Role::factory()->create(['id' => Role::IS_ADMIN]);
+    $adminRolle = systemRole(Role::IS_ADMIN);
     $admin = User::factory()->create(['role_id' => $adminRolle->id]);
 
     [$customer, $site, $os, $server] = eolUmgebung('2023-10-10');
@@ -118,7 +118,7 @@ test('das Admin-Dashboard nennt betroffene Systeme, aber nur mit Geräten', func
 });
 
 test('die EOL-Übersicht gruppiert die betroffenen Geräte nach Kunde', function () {
-    $adminRolle = Role::factory()->create(['id' => Role::IS_ADMIN]);
+    $adminRolle = systemRole(Role::IS_ADMIN);
     $admin = User::factory()->create(['role_id' => $adminRolle->id]);
 
     [$kundeA, $siteA, $altesOs, $server] = eolUmgebung('2023-10-10');
@@ -148,7 +148,7 @@ test('die EOL-Übersicht gruppiert die betroffenen Geräte nach Kunde', function
 });
 
 test('ohne betroffene Geräte bleibt die EOL-Übersicht leer', function () {
-    $adminRolle = Role::factory()->create(['id' => Role::IS_ADMIN]);
+    $adminRolle = systemRole(Role::IS_ADMIN);
     $admin = User::factory()->create(['role_id' => $adminRolle->id]);
 
     eolUmgebung(null);
@@ -163,7 +163,7 @@ test('ohne Admin-Rolle ist die EOL-Übersicht gesperrt', function () {
 });
 
 test('die Betriebssystem-Liste steht alphabetisch, nicht in Anlage-Reihenfolge', function () {
-    $adminRolle = Role::factory()->create(['id' => Role::IS_ADMIN]);
+    $adminRolle = systemRole(Role::IS_ADMIN);
     $admin = User::factory()->create(['role_id' => $adminRolle->id]);
 
     // Absichtlich in "falscher" Reihenfolge angelegt.
@@ -178,7 +178,7 @@ test('die Betriebssystem-Liste steht alphabetisch, nicht in Anlage-Reihenfolge',
 });
 
 test('die Betriebssystem-Liste lässt sich nach Namen durchsuchen', function () {
-    $adminRolle = Role::factory()->create(['id' => Role::IS_ADMIN]);
+    $adminRolle = systemRole(Role::IS_ADMIN);
     $admin = User::factory()->create(['role_id' => $adminRolle->id]);
     OperatingSystem::factory()->create(['name' => 'AlmaLinux 9']);
     OperatingSystem::factory()->create(['name' => 'Zorin OS']);

@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Hash;
 
 function demoAdmin(): User
 {
-    $rolle = Role::factory()->create(['id' => Role::IS_ADMIN, 'name' => 'Admin']);
+    $rolle = systemRole(Role::IS_ADMIN, ['name' => 'Admin']);
 
     return User::factory()->create([
         'username' => 'admin',
@@ -17,7 +17,7 @@ function demoAdmin(): User
 
 function eigenerBenutzer(): User
 {
-    $rolle = Role::factory()->create(['id' => (Role::max('id') ?? 0) + 100]);
+    $rolle = Role::factory()->create();
 
     return User::factory()->create([
         'username' => 'selbst-angelegt',
@@ -88,7 +88,7 @@ test('in der Demo lässt sich der Benutzername eines vordefinierten Zugangs nich
 test('in der Demo lässt sich die Rolle eines vordefinierten Zugangs nicht herabstufen', function () {
     config(['app.demo' => true]);
     $admin = demoAdmin();
-    $andere = Role::factory()->create(['id' => 500, 'name' => 'Kunde']);
+    $andere = Role::factory()->create(['name' => 'Kunde']);
 
     $this->actingAs($admin);
     benutzerSpeichern($admin, [

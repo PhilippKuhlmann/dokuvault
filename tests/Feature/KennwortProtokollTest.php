@@ -121,7 +121,7 @@ test('ein Kennwort landet nicht im Aenderungs-Eintrag', function () {
 test('die Protokollseite zeigt die Kennwortaenderung', function () {
     // Das Protokoll haengt an der isAdmin-Middleware, nicht an einer
     // Berechtigung.
-    $rolle = Role::find(Role::IS_ADMIN) ?? Role::factory()->create(['id' => Role::IS_ADMIN]);
+    $rolle = systemRole(Role::IS_ADMIN);
     $this->actingAs(User::factory()->create(['role_id' => $rolle->id]));
 
     $firewall = eineFirewall(['name' => 'FW-Protokolltest', 'cloud_backup_password' => 'Alt!2026']);

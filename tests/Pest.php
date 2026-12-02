@@ -40,11 +40,27 @@ uses(
  * function defined in another file only exists if that file loads first.
  */
 
+/**
+ * A system role - the administrator (Role::IS_ADMIN) or the technician
+ * (Role::IS_TECHNIKER) - created once per test, found afterwards.
+ *
+ * One scheme for role ids in tests: system roles only through here, every
+ * other role through Role::factory() without an id - the factory counts
+ * from 100 upward. Hand-picked ids (500, max + 100) could meet the counter
+ * of the factory depending on how many roles the run had created before;
+ * an id left to the database could become 1, the administrator, who may do
+ * everything. RoleIdSchemeTest watches over it.
+ */
+function systemRole(int $id, array $attributes = []): Role
+{
+    return Role::find($id) ?? Role::factory()->create(['id' => $id, ...$attributes]);
+}
+
 /** A role-1 administrator. */
 function adminUser(): User
 {
     // The role must exist: the isAdmin middleware reads $user->role->id.
-    $role = Role::find(Role::IS_ADMIN) ?? Role::factory()->create(['id' => Role::IS_ADMIN]);
+    $role = systemRole(Role::IS_ADMIN);
 
     return User::factory()->create(['role_id' => $role->id]);
 }
@@ -72,11 +88,8 @@ function gueltigerCode(string $geheimnis): string
  */
 function userWithPermissions(array $names): User
 {
-    // Explizite hohe ID, damit die Rolle nie versehentlich die Admin- (1)
-    // oder Techniker-Rolle (10) per Auto-Increment erwischt.
-    $role = Role::factory()->create([
-        'id' => (Role::max('id') ?? 0) + 100,
-    ]);
+    // An id from the factory, never 1 or 10 (see systemRole).
+    $role = Role::factory()->create();
 
     foreach ($names as $name) {
         // Vorhandene wiederverwenden: Seit die Rechte des Admin-Bereichs per

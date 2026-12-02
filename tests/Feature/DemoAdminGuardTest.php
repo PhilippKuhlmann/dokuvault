@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\DB;
 
 function demoTechniker(?Role $role = null): User
 {
-    $role ??= Role::factory()->create(['id' => (Role::max('id') ?? 0) + 100, 'name' => 'Techniker']);
+    $role ??= Role::factory()->create(['name' => 'Techniker']);
 
     return User::factory()->create(['username' => 'techniker', 'role_id' => $role->id]);
 }
@@ -21,13 +21,13 @@ beforeEach(fn () => config(['app.demo' => true]));
 
 test('the role of a demo account stays as it is, a role of ones own does not', function () {
     $this->actingAs(adminUser());
-    $role = Role::factory()->create(['id' => (Role::max('id') ?? 0) + 100, 'name' => 'Techniker']);
+    $role = Role::factory()->create(['name' => 'Techniker']);
     demoTechniker($role);
 
     rolleSpeichern($role, ['name' => 'leer', 'permissions' => []])->assertHasErrors('demo');
     expect($role->fresh()->name)->toBe('Techniker');
 
-    $own = Role::factory()->create(['id' => (Role::max('id') ?? 0) + 100, 'name' => 'Eigene']);
+    $own = Role::factory()->create(['name' => 'Eigene']);
     rolleSpeichern($own, ['name' => 'Geändert', 'permissions' => []])->assertHasNoErrors();
     expect($own->fresh()->name)->toBe('Geändert');
 });
@@ -35,7 +35,7 @@ test('the role of a demo account stays as it is, a role of ones own does not', f
 test('outside the demo the role of techniker can be changed', function () {
     config(['app.demo' => false]);
     $this->actingAs(adminUser());
-    $role = Role::factory()->create(['id' => (Role::max('id') ?? 0) + 100, 'name' => 'Techniker']);
+    $role = Role::factory()->create(['name' => 'Techniker']);
     demoTechniker($role);
 
     rolleSpeichern($role, ['name' => 'Neu', 'permissions' => []])->assertHasNoErrors();

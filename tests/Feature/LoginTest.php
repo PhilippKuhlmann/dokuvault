@@ -37,7 +37,7 @@ test('login user with role customer and assert redirect to customer dashboard pa
 });
 
 test('Techniker wird beim Login direkt (ohne Umweg) zur Kundensuche geleitet', function () {
-    $role = Role::factory()->create(['id' => Role::IS_TECHNIKER]);
+    $role = systemRole(Role::IS_TECHNIKER);
     $user = User::factory()->create([
         'username' => 'techniker-login-test',
         'password' => bcrypt('password'),
@@ -78,7 +78,7 @@ test('Kunde wird beim Login direkt zum eigenen Kunden-Dashboard geleitet', funct
 });
 
 test('Admin wird beim Login direkt ins Admin-Dashboard geleitet', function () {
-    $role = Role::find(Role::IS_ADMIN) ?? Role::factory()->create(['id' => Role::IS_ADMIN]);
+    $role = systemRole(Role::IS_ADMIN);
     $user = User::factory()->create([
         'username' => 'admin-login-test',
         'password' => bcrypt('password'),
@@ -96,7 +96,7 @@ test('Admin wird beim Login direkt ins Admin-Dashboard geleitet', function () {
 });
 
 test('Admin mit gemerkter Zielseite landet dort statt im Admin-Dashboard', function () {
-    $role = Role::find(Role::IS_ADMIN) ?? Role::factory()->create(['id' => Role::IS_ADMIN]);
+    $role = systemRole(Role::IS_ADMIN);
     User::factory()->create([
         'username' => 'admin-deeplink-test',
         'password' => bcrypt('password'),

@@ -40,8 +40,8 @@ class RoleFactory extends Factory
             // wertlos. Genau so ist es beim Umbau aufgefallen: 33 Tests
             // meldeten 200 statt 403.
             //
-            // Tests, die bewusst eine Systemrolle brauchen, geben die Id
-            // weiterhin selbst an.
+            // System roles (admin, technician) come from systemRole() in
+            // tests/Pest.php - no test picks an id by hand.
             'id' => 100 + self::$laufend,
             'name' => 'Rolle '.self::$laufend.' '.fake()->jobTitle(),
         ];

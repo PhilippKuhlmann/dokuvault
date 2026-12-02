@@ -106,7 +106,7 @@ function adAttrappe(?DirectoryUser $konto = null, bool $weg = false): object
 
 function adRollen(): array
 {
-    $admin = Role::firstOrCreate(['id' => Role::IS_ADMIN], ['name' => 'Admin']);
+    $admin = systemRole(Role::IS_ADMIN, ['name' => 'Admin']);
     $techniker = Role::factory()->create(['name' => 'Techniker AD']);
 
     // Higher role first: someone in both groups becomes an admin.
@@ -405,7 +405,7 @@ test('groups are mapped, reordered and removed', function () {
 test('a delegate with admin_setting cannot map a group to a role above their own', function () {
     $delegate = userWithPermissions(['admin_setting']);
     $this->actingAs($delegate);
-    $admin = Role::find(Role::IS_ADMIN) ?? Role::factory()->create(['id' => Role::IS_ADMIN, 'name' => 'Admin']);
+    $admin = systemRole(Role::IS_ADMIN, ['name' => 'Admin']);
     $wider = Role::factory()->create(['name' => 'Wider']);
     $wider->permissions()->attach(Permission::where('name', 'admin_user')->first()?->id ?? Permission::factory()->create(['name' => 'admin_user'])->id);
     $own = $delegate->role;

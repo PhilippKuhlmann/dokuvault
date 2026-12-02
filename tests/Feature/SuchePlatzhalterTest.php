@@ -122,8 +122,7 @@ test('die globale Suche behaelt ihre Praefix-Form fuer Massentabellen', function
 });
 
 test('die Fernwartungs-Suche findet ueber den Kundennamen', function () {
-    $rolle = Role::find(Role::IS_TECHNIKER)
-        ?? Role::factory()->create(['id' => Role::IS_TECHNIKER]);
+    $rolle = systemRole(Role::IS_TECHNIKER);
     // The search lists device names, so it needs the right to see them.
     foreach (['server_viewAny', 'vm_viewAny'] as $recht) {
         $rolle->permissions()->attach((Permission::where('name', $recht)->first() ?? Permission::factory()->create(['name' => $recht]))->id);

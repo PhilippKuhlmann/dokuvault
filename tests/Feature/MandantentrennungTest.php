@@ -68,7 +68,7 @@ function kundenNutzerMitAllenRechten(Customer $kunde): User
 {
     (new PermissionRoleSeeder)->run();
 
-    $rolle = Role::factory()->create(['id' => (Role::max('id') ?? 0) + 100]);
+    $rolle = Role::factory()->create();
     $rolle->permissions()->attach(Permission::pluck('id'));
 
     return User::factory()->create(['role_id' => $rolle->id, 'customer_id' => $kunde->id]);

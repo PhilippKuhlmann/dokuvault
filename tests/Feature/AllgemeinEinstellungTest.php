@@ -277,7 +277,7 @@ test('der Hinweis kommt escaped heraus', function () {
 test('die eingestellte Seitengröße wirkt in den Adminlisten', function () {
     Setting::setzen(Setting::SEITE_ADMIN, 5);
 
-    $rolle = Role::factory()->create(['id' => Role::IS_ADMIN]);
+    $rolle = systemRole(Role::IS_ADMIN);
     User::factory()->count(8)->create(['role_id' => $rolle->id]);
     $admin = User::factory()->create(['role_id' => $rolle->id]);
 

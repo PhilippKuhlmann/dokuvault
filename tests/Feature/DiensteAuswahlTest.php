@@ -111,7 +111,7 @@ test('die Kachel in der Liste zeigt die Beschreibung beim Ueberfahren', function
 test('die Beschreibung laesst sich im Admin pflegen', function () {
     // Der Dienste-Katalog haengt an der isAdmin-Middleware, nicht an einer
     // Berechtigung - ein Nutzer mit Rechten allein kommt hier nicht durch.
-    $adminRolle = Role::factory()->create(['id' => Role::IS_ADMIN]);
+    $adminRolle = systemRole(Role::IS_ADMIN);
     $this->actingAs(User::factory()->create(['role_id' => $adminRolle->id]));
 
     // Auf den Status pruefen, nicht nur auf fehlende Fehler: Ein Post an eine

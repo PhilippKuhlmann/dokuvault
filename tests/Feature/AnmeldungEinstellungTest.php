@@ -13,7 +13,7 @@ use Livewire\Livewire;
 
 function sicherheitsAdmin(): User
 {
-    $rolle = Role::factory()->create(['id' => Role::IS_ADMIN]);
+    $rolle = systemRole(Role::IS_ADMIN);
 
     return User::factory()->create(['role_id' => $rolle->id]);
 }

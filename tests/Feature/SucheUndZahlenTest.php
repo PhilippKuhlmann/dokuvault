@@ -76,7 +76,7 @@ test('die Suche findet weiterhin ueber alle Felder am Wortanfang', function () {
 test('das Admin-Dashboard zaehlt nicht bei jedem Aufruf', function () {
     Cache::forget('admin.zahlen');
 
-    $rolle = Role::factory()->create(['id' => Role::IS_ADMIN]);
+    $rolle = systemRole(Role::IS_ADMIN);
     $this->actingAs(User::factory()->create(['role_id' => $rolle->id]));
 
     Customer::factory()->count(3)->create();

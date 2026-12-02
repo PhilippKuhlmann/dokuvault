@@ -81,7 +81,7 @@ test('Passwörter erscheinen niemals im Aktivitätsprotokoll', function () {
 
 test('Aktivitäten-Seite nur für Admins erreichbar', function () {
     // Admin (Role id 1)
-    $adminRole = Role::factory()->create(['id' => Role::IS_ADMIN]);
+    $adminRole = systemRole(Role::IS_ADMIN);
     $admin = User::factory()->create(['role_id' => $adminRole->id]);
     $this->actingAs($admin);
     $this->get('/admin/activity')->assertStatus(200);

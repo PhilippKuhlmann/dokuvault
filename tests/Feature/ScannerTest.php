@@ -48,7 +48,7 @@ test('die Migration gibt jeder Rolle mit Drucker-Recht das Scanner-Recht', funct
     $drucker = Permission::where('name', 'printer_viewAny')->first()
         ?? Permission::forceCreate(['name' => 'printer_viewAny', 'description' => 'Printer sehen']);
 
-    $rolle = Role::forceCreate(['name' => 'Druckerpflege', 'description' => 'Test']);
+    $rolle = Role::factory()->create(['name' => 'Druckerpflege', 'description' => 'Test']);
     $rolle->permissions()->attach($drucker);
 
     $migration = require database_path('migrations/2026_09_30_130100_add_scanner_permissions.php');

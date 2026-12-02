@@ -17,7 +17,7 @@ use Livewire\Livewire;
 
 function expiryAdmin(array $attributes = []): User
 {
-    $role = Role::find(Role::IS_ADMIN) ?? Role::factory()->create(['id' => Role::IS_ADMIN]);
+    $role = systemRole(Role::IS_ADMIN);
 
     return User::factory()->create(['role_id' => $role->id, 'email' => fake()->unique()->safeEmail()] + $attributes);
 }

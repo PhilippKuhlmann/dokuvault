@@ -382,7 +382,7 @@ function abbrechenZiel($antwort): ?string
 }
 
 test('Abbrechen führt auch in der Administration in die Liste', function () {
-    $adminRolle = Role::factory()->create(['id' => Role::IS_ADMIN]);
+    $adminRolle = systemRole(Role::IS_ADMIN);
     $admin = User::factory()->create(['role_id' => $adminRolle->id]);
 
     // Die Admin-Listen kennen keinen Kunden - der darf nicht als Parameter anhängen.

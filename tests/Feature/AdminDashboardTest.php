@@ -10,7 +10,7 @@ use App\Models\Team;
 use App\Models\User;
 
 test('Admin-Dashboard zeigt Statistik-Kacheln', function () {
-    $adminRole = Role::factory()->create(['id' => Role::IS_ADMIN]);
+    $adminRole = systemRole(Role::IS_ADMIN);
     $admin = User::factory()->create(['role_id' => $adminRole->id]);
     $this->actingAs($admin);
 
@@ -28,7 +28,7 @@ test('Admin-Dashboard zeigt Statistik-Kacheln', function () {
 });
 
 test('Admin-Dashboard zeigt global ablaufende Zertifikate/Lizenzen', function () {
-    $adminRole = Role::factory()->create(['id' => Role::IS_ADMIN]);
+    $adminRole = systemRole(Role::IS_ADMIN);
     $admin = User::factory()->create(['role_id' => $adminRole->id]);
     $this->actingAs($admin);
 

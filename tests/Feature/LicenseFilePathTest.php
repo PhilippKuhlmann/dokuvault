@@ -96,7 +96,7 @@ test('emptying the trash does not delete a foreign stored path', function () {
     ]);
     $licence->delete();
 
-    $admin = Role::find(Role::IS_ADMIN) ?? Role::factory()->create(['id' => Role::IS_ADMIN]);
+    $admin = systemRole(Role::IS_ADMIN);
     $this->actingAs(User::factory()->create(['role_id' => $admin->id]));
 
     Livewire::test(AdminTrash::class)->call('delete', 'licensesoftware', $licence->id);

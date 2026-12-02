@@ -314,7 +314,7 @@ test('das Erstaufnahme-Banner erscheint auf Englisch', function () {
 });
 
 test('Tabellenkopfzeilen erscheinen auf Englisch', function () {
-    $rolle = Role::find(Role::IS_ADMIN) ?? Role::factory()->create(['id' => Role::IS_ADMIN]);
+    $rolle = systemRole(Role::IS_ADMIN);
     $nutzer = User::factory()->create(['role_id' => $rolle->id]);
     $nutzer->update(['locale' => 'en']);
 
@@ -326,7 +326,7 @@ test('Tabellenkopfzeilen erscheinen auf Englisch', function () {
 });
 
 test('Admin-Seitentitel erscheinen auf Englisch', function () {
-    $rolle = Role::find(Role::IS_ADMIN) ?? Role::factory()->create(['id' => Role::IS_ADMIN]);
+    $rolle = systemRole(Role::IS_ADMIN);
     $nutzer = User::factory()->create(['role_id' => $rolle->id]);
     $nutzer->update(['locale' => 'en']);
 
