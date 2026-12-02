@@ -6,6 +6,7 @@ use App\Models\OperatingSystem;
 use App\Models\Server;
 use App\Models\Site;
 use App\Models\VM;
+use App\Support\SiteFilter;
 
 /*
  * Der in der Seitenleiste gewählte Standort (session('site')) muss die
@@ -133,4 +134,36 @@ test('the global search highlights the matching row in a table list', function (
 
     // Kein Marker mehr innerhalb der Tabelle.
     expect($xpath->query('//tbody//*[@data-highlight]'))->toHaveCount(0);
+});
+
+test('SiteFilter only counts a site of the customer looked at', function () {
+    $customer = Customer::factory()->create();
+    $other = Customer::factory()->create();
+    $own = Site::factory()->create(['customer_id' => $customer->id]);
+    $foreign = Site::factory()->create(['customer_id' => $other->id]);
+
+    $siteFor = function ($value) use ($customer) {
+        session(['site' => $value]);
+
+        return SiteFilter::siteId($customer);
+    };
+
+    expect($siteFor(null))->toBeNull()
+        ->and($siteFor('all'))->toBeNull()
+        ->and($siteFor($foreign->id))->toBeNull()
+        ->and($siteFor((string) $own->id))->toBe($own->id)
+        ->and(SiteFilter::siteId($customer->id))->toBe($own->id);
+});
+
+test('SiteFilter leaves kinds without a site alone', function () {
+    $customer = Customer::factory()->create();
+    $site = Site::factory()->create(['customer_id' => $customer->id]);
+    session(['site' => $site->id]);
+
+    // AD users belong to the customer, not to a place.
+    $sql = SiteFilter::apply(ADUser::forCustomer($customer), $customer)->toSql();
+    expect($sql)->not->toContain('site_id');
+
+    $sql = SiteFilter::apply(Server::forCustomer($customer), $customer)->toSql();
+    expect($sql)->toContain('"servers"."site_id"');
 });

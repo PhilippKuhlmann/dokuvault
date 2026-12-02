@@ -7,10 +7,9 @@ use App\Models\Concerns\HasCredentials;
 use App\Models\Concerns\HasIpAddresses;
 use App\Models\Customer;
 use App\Models\Setting;
-use App\Models\Site;
 use App\Support\AutoCheck;
+use App\Support\SiteFilter;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Support\Facades\Schema;
 use Livewire\Attributes\Locked;
 use Livewire\Attributes\On;
 use Livewire\Attributes\Url;
@@ -158,16 +157,6 @@ class ObjectList extends Component
         return config('forms.'.$this->typ.'.sortierungen', []);
     }
 
-    /** Whether the model carries a site_id column - checked once per table. */
-    private function tableHasSite(string $klasse): bool
-    {
-        static $cache = [];
-
-        $tabelle = (new $klasse)->getTable();
-
-        return $cache[$tabelle] ??= Schema::hasColumn($tabelle, 'site_id');
-    }
-
     /** True as soon as something is limited - for the reset button. */
     public function gefiltert(): bool
     {
@@ -234,20 +223,11 @@ class ObjectList extends Component
 
         $abfrage = $klasse::forCustomer($this->customerId);
 
-        // Site filter - the same rule as Controller::getFilteredQuery, except
-        // that it was missing here: since the lists run through this Livewire
-        // component the site chosen in the sidebar was no longer applied and
-        // the list showed every device of the customer. Only takes hold when a
-        // valid site of this customer is chosen and the model carries one at all.
-        // When jumping in from the global search, suspend the site filter:
-        // otherwise a different site chosen in the sidebar would hide the very
-        // entry we wanted to jump to.
-        $site = session()->get('site');
-
-        if (! $this->highlight && $site && $site !== 'all'
-            && $this->tableHasSite($klasse)
-            && Site::forCustomer($this->customerId)->whereKey($site)->exists()) {
-            $abfrage->where('site_id', $site);
+        // The site chosen in the sidebar (SiteFilter). Suspended when jumping
+        // in from the global search: a different site chosen in the sidebar
+        // would hide the very entry we wanted to jump to.
+        if (! $this->highlight) {
+            SiteFilter::apply($abfrage, $this->customerId);
         }
 
         // The same preloading as in the controllers (see

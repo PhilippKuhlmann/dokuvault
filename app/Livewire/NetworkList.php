@@ -6,6 +6,7 @@ use App\Livewire\Concerns\ScopedToCustomer;
 use App\Models\Customer;
 use App\Models\Network;
 use App\Models\Setting;
+use App\Support\SiteFilter;
 use Illuminate\Support\Facades\Gate;
 use Livewire\Attributes\Locked;
 use Livewire\Attributes\On;
@@ -65,26 +66,13 @@ class NetworkList extends Component
         $this->resetPage();
     }
 
-    /**
-     * Site filter and sorting as in Controller::getFilteredQuery().
-     *
-     * Deliberately rebuilt here instead of touching the base class of every
-     * controller: as long as only this one list runs on Livewire, a rebuild
-     * there would be an intervention in forty controllers for one user. Once
-     * the other lists follow, this belongs in a shared trait.
-     */
+    /** The customer's VLANs at the site chosen in the sidebar (SiteFilter), by VLAN number. */
     public function render()
     {
         Gate::authorize('viewAny', Network::class);
 
         $customer = Customer::findOrFail($this->customerId);
-        $site = session()->get('site');
-
-        $query = Network::where('customer_id', $customer->id);
-
-        if ($site && $site !== 'all' && $customer->sites()->whereKey($site)->exists()) {
-            $query->where('site_id', $site);
-        }
+        $query = SiteFilter::apply(Network::where('customer_id', $customer->id), $customer);
 
         // The search covers what one has in mind when looking for a VLAN:
         // label, number, network and gateway. The DNS and DHCP fields stay

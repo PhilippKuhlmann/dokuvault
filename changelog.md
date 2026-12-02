@@ -1,5 +1,11 @@
 # Changelog
 
+## 26.12.02
+
+### Internal
+
+- **Standortfilter an einer Stelle.** Die Regel „gewählter Standort filtert nur, wenn er zum Kunden gehört, und nur bei Arten mit Standort“ stand fünfmal im Code – in den Listen, der VLAN-Liste, Server- und Netzplan. Jetzt steht sie einmal in `SiteFilter`; am Verhalten ändert sich nichts.
+
 ## 26.12.01
 
 ### Fixed
