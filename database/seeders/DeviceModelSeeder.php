@@ -28,6 +28,8 @@ class DeviceModelSeeder extends Seeder
         ['Ubiquiti', 'USW-Pro-Max-48-PoE', 'networkswitch', 1, null, true],
         ['APC', 'Smart-UPS 1500 RM', 'ups', 2, 'apc-smart-ups-rack', false],
         ['Dell', 'PowerEdge R650', 'server', 1, 'dell-poweredge-1he', false],
+        // Tower, converted for the rack: 4U, 68 cm deep.
+        ['Wortmann', 'TERRA SERVER 7430 G5', 'server', 4, null, true],
     ];
 
     public function run(): void

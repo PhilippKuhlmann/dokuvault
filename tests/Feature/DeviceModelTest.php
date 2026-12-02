@@ -475,7 +475,7 @@ test('der Seeder legt die Beispiele an und beim zweiten Lauf keines doppelt', fu
     $this->seed(DeviceModelSeeder::class);
     $anzahl = DeviceModel::count();
 
-    expect($anzahl)->toBe(5);
+    expect($anzahl)->toBe(6);
     expect(DeviceModel::whereNotNull('drawing')->count())->toBe(4);
     // Every example shows something of its own: a drawing, a photo or both.
     expect(DeviceModel::whereNull('drawing')->whereNull('image_path')->count())->toBe(0);
@@ -507,6 +507,10 @@ test('der Seeder bringt Produktfotos mit, ein eigenes Bild bleibt', function () 
         ->and($max->full_depth)->toBeTrue()
         ->and($max->image_path)->toBe('device-models/ubiquiti-usw-pro-max-48-poe.png');
     Storage::disk('local')->assertExists($max->image_path);
+
+    $terra = DeviceModel::where('model', 'TERRA SERVER 7430 G5')->sole();
+    expect($terra->height_units)->toBe(4)
+        ->and($terra->image_path)->toBe('device-models/wortmann-terra-server-7430-g5.png');
 });
 
 test('zu jeder Zeichnung gibt es eine Ansicht, und sie rendert in jeder Höhe', function () {
