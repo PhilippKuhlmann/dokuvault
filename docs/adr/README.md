@@ -15,21 +15,22 @@ Kein ADR für Bugfixes, Texte, Design-Kleinigkeiten oder was der Changelog schon
 ## Ablauf
 
 1. `vorlage.md` kopieren nach `NNNN-kurzer-titel.md` – fortlaufende Nummer, nie neu vergeben.
-2. Status zuerst **Vorgeschlagen**; nach der Entscheidung **Angenommen**.
-3. Im selben Commit wie die Umsetzung, oder davor.
-4. Unten in die Liste eintragen.
+2. Status zuerst **Vorgeschlagen**; nach der Entscheidung **Akzeptiert** oder **Abgelehnt**. Datum als `JJJJ-MM-TT`.
+3. Unter „Betrachtete Optionen“ auch die Alternativen, die nicht genommen wurden – samt „Bestehende Lösung beibehalten“, wenn das eine echte Option war. Unter „Konsequenzen“ ehrlich beide Seiten.
+4. Im selben Commit wie die Umsetzung, oder davor.
+5. Unten in die Liste eintragen.
 
-Angenommene ADRs werden **nicht umgeschrieben**. Ändert sich die Entscheidung, kommt ein neues ADR; das alte bekommt den Status **Abgelöst durch NNNN**. So bleibt nachvollziehbar, was wann galt.
+Akzeptierte ADRs werden **nicht umgeschrieben**. Ändert sich die Entscheidung, kommt ein neues ADR; das alte bekommt den Status **Ersetzt durch ADR-NNNN**. So bleibt nachvollziehbar, was wann galt.
 
 ## Liste
 
 | Nr. | Entscheidung | Status |
 |---|---|---|
-| [0001](0001-adrs-einfuehren.md) | Architekturentscheidungen als ADRs festhalten | Angenommen |
-| [0002](0002-dokumentation-kein-monitoring.md) | DokuVault dokumentiert, es überwacht nicht | Angenommen |
-| [0003](0003-agent-gruen-heisst-daten.md) | Ein Agent ist grün, wenn er Daten liefert | Angenommen |
-| [0004](0004-alpine-csp-build.md) | Alpine im CSP-Build, Richtlinie ohne `unsafe-eval` | Angenommen |
-| [0005](0005-seitenwechsel-livewire-navigate.md) | Seitenwechsel zentral über `Livewire.navigate` | Angenommen |
-| [0006](0006-demo-reset-wartungsmodus.md) | Demo-Reset im Wartungsmodus statt Blue-Green | Angenommen |
-| [0007](0007-eine-regel-eine-stelle.md) | Eine Regel, eine Stelle | Angenommen |
-| [0008](0008-tests-sqlite-produktion-mysql.md) | Tests auf SQLite, Produktion auf MySQL | Angenommen |
+| [0001](0001-adrs-einfuehren.md) | Architekturentscheidungen als ADRs festhalten | Akzeptiert |
+| [0002](0002-dokumentation-kein-monitoring.md) | DokuVault dokumentiert, es überwacht nicht | Akzeptiert |
+| [0003](0003-agent-gruen-heisst-daten.md) | Ein Agent ist grün, wenn er Daten liefert | Akzeptiert |
+| [0004](0004-alpine-csp-build.md) | Alpine im CSP-Build, Richtlinie ohne `unsafe-eval` | Akzeptiert |
+| [0005](0005-seitenwechsel-livewire-navigate.md) | Seitenwechsel zentral über `Livewire.navigate` | Akzeptiert |
+| [0006](0006-demo-reset-wartungsmodus.md) | Demo-Reset im Wartungsmodus statt Blue-Green | Akzeptiert |
+| [0007](0007-eine-regel-eine-stelle.md) | Eine Regel, eine Stelle | Akzeptiert |
+| [0008](0008-tests-sqlite-produktion-mysql.md) | Tests auf SQLite, Produktion auf MySQL | Akzeptiert |
