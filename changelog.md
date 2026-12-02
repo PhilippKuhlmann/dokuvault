@@ -4,6 +4,7 @@
 
 ### Changed
 
+- **Gerätemodelle: Spalte „Darstellung“ sagt, was wirklich zu sehen ist.** Hatte ein Modell Foto und Zeichnung, nannte die Liste die Zeichnung – im Serverschrank erscheint aber das Foto. Jetzt steht dort „Foto“; „Eigenes Bild“ heißt auch im Rack-Katalog „Foto“.
 - **Gerätemodelle mit Produktfoto.** Der Beispielkatalog bringt Fotos für den UniFi USW-Pro-24-PoE und – neu im Katalog – den USW-Pro-Max-48-PoE (1 HE, volle Einbautiefe) mit; im Serverschrank erscheinen die Switches damit als Foto statt als Zeichnung. Ein selbst hochgeladenes Bild wird nicht ersetzt.
 - **Dateien und Checklisten kommen in den Papierkorb.** Bisher waren beide nach dem Löschen sofort weg – eine hochgeladene Datei samt Inhalt, eine Checkliste samt allen abgehakten Punkten und Freigaben. Jetzt landen sie wie alles andere im Papierkorb des Kunden und lassen sich von dort wiederherstellen, mit allen Punkten. Endgültig gelöscht – auch von der Platte – wird erst unter Admin › Papierkorb. Ein Download oder das AD-Skript einer gelöschten Checkliste funktioniert nicht mehr.
 - **Änderungen an IP-Bereichen stehen im Protokoll.** Wer einen reservierten Bereich eines Netzes angelegt, geändert oder gelöscht hat, steht jetzt mit Bereich und Adressen im Aktivitätsprotokoll.

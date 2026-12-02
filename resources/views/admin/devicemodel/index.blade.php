@@ -25,9 +25,11 @@
                             $deviceModel->manufacturer,
                             $deviceModel->model ?: '—',
                             $deviceModel->height_units . ' HE',
-                            $deviceModel->drawing
-                                ? config('custom.rack_model_drawings')[$deviceModel->drawing] ?? $deviceModel->drawing
-                                : ($deviceModel->image_path ? __('Eigenes Bild') : __('Gezeichnet')),
+                            $deviceModel->image_path
+                                ? __('Foto')
+                                : ($deviceModel->drawing
+                                    ? config('custom.rack_model_drawings')[$deviceModel->drawing] ?? $deviceModel->drawing
+                                    : __('Gezeichnet')),
                         ]"
                         editUrl="{{ route('admin.devicemodel.edit', $deviceModel) }}"
                         can="admin_catalog"

@@ -24,7 +24,7 @@
                             $rackCatalogItem->name,
                             $rackCatalogItem->height_units . ' HE',
                             $rackCatalogItem->image_path
-                                ? __('Eigenes Bild')
+                                ? __('Foto')
                                 : __(config('custom.rack_appearances')[$rackCatalogItem->appearance] ?? $rackCatalogItem->appearance),
                             $rackCatalogItem->sort_order,
                         ]"

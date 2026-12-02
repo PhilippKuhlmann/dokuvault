@@ -275,7 +275,6 @@
     "EOL bald": "EOL soon",
     "ESXi-Hosts und virtuelle Maschinen": "ESXi hosts and virtual machines",
     "Eigene Zeichnung": "Custom drawing",
-    "Eigenes Bild": "Custom image",
     "Eigenes Bild der Frontblende": "Custom image of the front panel",
     "Ein Durchlauf ist noch offen — weiter geht es dort, wo du aufgehört hast.": "A run is still open — pick up right where you left off.",
     "Ein Eintrag endgültig gelöscht.": "One entry permanently deleted.",
@@ -2082,5 +2081,6 @@
     "Datei in den Papierkorb verschoben.": "File moved to the recycle bin.",
     "Checkliste in den Papierkorb verschieben?": "Move checklist to the recycle bin?",
     "Checkliste in den Papierkorb verschoben.": "Checklist moved to the recycle bin.",
-    "Checkliste": "Checklist"
+    "Checkliste": "Checklist",
+    "Foto": "Photo"
 }
