@@ -5,7 +5,7 @@ use App\Models\Role;
 use App\Models\User;
 
 test('login user with role admin and assert redirect to admin page', function () {
-    $this->createAndAuthenticateUserAdmin();
+    $this->actingAs(adminUser());
 
     $response = $this->get('/');
 
@@ -15,7 +15,7 @@ test('login user with role admin and assert redirect to admin page', function ()
 });
 
 test('login user without customer and assert redirect to customer search page', function () {
-    $this->createAndAuthenticateUserWithoutCustomer();
+    $this->actingAs(userWithPermissions([]));
 
     $response = $this->get('/');
 
@@ -25,7 +25,9 @@ test('login user without customer and assert redirect to customer search page', 
 });
 
 test('login user with role customer and assert redirect to customer dashboard page', function () {
-    $this->createAndAuthenticateUserWithCustomer();
+    $user = userWithPermissions([]);
+    $user->update(['customer_id' => Customer::factory()->create()->id]);
+    $this->actingAs($user);
 
     $response = $this->get('/');
 
