@@ -87,7 +87,8 @@ class FileController extends Controller
         $this->authorize('delete', File::class);
         CustomerAccess::assertWritable((int) $file->customer_id);
 
-        Storage::delete($file->file_path);
+        // Into the trash: the file on disk stays until the trash is emptied
+        // under Admin -> Papierkorb.
         $file->delete();
 
         return redirect('/'.$customer->slug.'/file');

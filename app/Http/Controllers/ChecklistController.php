@@ -116,6 +116,6 @@ class ChecklistController extends Controller
 
         $checklist->delete();
 
-        return redirect()->route('checklist.index', $customer)->with('success', __('Checkliste gelöscht.'));
+        return redirect()->route('checklist.index', $customer)->with('success', __('Checkliste in den Papierkorb verschoben.'));
     }
 }

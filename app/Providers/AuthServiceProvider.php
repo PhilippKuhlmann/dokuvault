@@ -96,6 +96,10 @@ class AuthServiceProvider extends ServiceProvider
         Gate::define('checklist_viewAny', fn (User $user) => collect(['checklist_manage', 'checklist_request', 'checklist_approve'])
             ->contains(fn ($recht) => Gate::forUser($user)->allows($recht)));
 
+        // Restoring from the trash asks for "{kind}_delete" - for checklists
+        // that is whoever may delete one in the first place.
+        Gate::define('checklist_delete', fn (User $user) => Gate::forUser($user)->allows('checklist_manage'));
+
         // One ResourcePolicy per kind, told its name. Bound under a key of
         // its own, because the class alone does not say which kind it speaks
         // for. Registered twice over: as the policy of the model, for

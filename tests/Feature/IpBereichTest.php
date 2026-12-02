@@ -8,6 +8,7 @@ use App\Models\OperatingSystem;
 use App\Models\Server;
 use App\Models\Site;
 use Livewire\Livewire;
+use Spatie\Activitylog\Models\Activity;
 
 function netzMitBereich(Customer $kunde, array $werte = []): Network
 {
@@ -263,6 +264,46 @@ test('mit dem Netz verschwindet auch der Bereich', function () {
     $netz->forceDelete();
 
     expect(IpRange::count())->toBe(0);
+});
+
+test('creating and deleting a range lands in the activity log', function () {
+    $user = userWithPermissions(['network_viewAny', 'network_update']);
+    $this->actingAs($user);
+    $kunde = Customer::factory()->create();
+    $netz = netzMitBereich($kunde);
+
+    Livewire::test(IpRanges::class, ['customer' => $kunde, 'network' => $netz])
+        ->call('oeffnen')
+        ->set('from_ip', '10.10.250.10')
+        ->set('to_ip', '10.10.250.20')
+        ->set('label', 'Proxmox-Server')
+        ->call('save')
+        ->assertHasNoErrors();
+    $bereich = IpRange::firstOrFail();
+
+    Livewire::test(IpRanges::class, ['customer' => $kunde, 'network' => $netz])
+        ->call('delete', $bereich->id);
+
+    $eintraege = Activity::where('subject_type', $bereich->getMorphClass())->where('subject_id', $bereich->id)->orderBy('id')->get();
+
+    expect($eintraege->pluck('event')->all())->toBe(['created', 'deleted'])
+        ->and($eintraege->pluck('causer_id')->unique()->all())->toBe([$user->id])
+        // The customer filter of the log and the team visibility hang on it.
+        ->and($eintraege->pluck('customer_id')->unique()->all())->toBe([$kunde->id])
+        // The name is written along: after the delete there is nothing left to load it from.
+        ->and($eintraege->last()->properties['objekt'])->toBe('Proxmox-Server (10.10.250.10 – 10.10.250.20)')
+        ->and($eintraege->first()->properties['attributes'])->toMatchArray(['from_ip' => '10.10.250.10', 'to_ip' => '10.10.250.20']);
+});
+
+test('a changed range logs old and new value', function () {
+    $kunde = Customer::factory()->create();
+    $bereich = bereichAnlegen(netzMitBereich($kunde), '10.10.250.10', '10.10.250.20', 'Proxmox-Server');
+
+    $bereich->update(['label' => 'Drucker']);
+
+    $eintrag = Activity::where('subject_id', $bereich->id)->where('event', 'updated')->sole();
+    expect($eintrag->properties['old'])->toBe(['label' => 'Proxmox-Server'])
+        ->and($eintrag->properties['attributes'])->toBe(['label' => 'Drucker']);
 });
 
 /*

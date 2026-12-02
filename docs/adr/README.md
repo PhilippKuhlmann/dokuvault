@@ -34,3 +34,4 @@ Akzeptierte ADRs werden **nicht umgeschrieben**. Ändert sich die Entscheidung, 
 | [0006](0006-demo-reset-wartungsmodus.md) | Demo-Reset im Wartungsmodus statt Blue-Green | Akzeptiert |
 | [0007](0007-eine-regel-eine-stelle.md) | Eine Regel, eine Stelle | Akzeptiert |
 | [0008](0008-tests-sqlite-produktion-mysql.md) | Tests auf SQLite, Produktion auf MySQL | Akzeptiert |
+| [0009](0009-loeschen-heisst-papierkorb.md) | Löschen heißt Papierkorb | Akzeptiert |

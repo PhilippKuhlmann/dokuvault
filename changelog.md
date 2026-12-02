@@ -2,6 +2,12 @@
 
 ## 26.12.02
 
+### Changed
+
+- **Dateien und Checklisten kommen in den Papierkorb.** Bisher waren beide nach dem Löschen sofort weg – eine hochgeladene Datei samt Inhalt, eine Checkliste samt allen abgehakten Punkten und Freigaben. Jetzt landen sie wie alles andere im Papierkorb des Kunden und lassen sich von dort wiederherstellen, mit allen Punkten. Endgültig gelöscht – auch von der Platte – wird erst unter Admin › Papierkorb. Ein Download oder das AD-Skript einer gelöschten Checkliste funktioniert nicht mehr.
+- **Änderungen an IP-Bereichen stehen im Protokoll.** Wer einen reservierten Bereich eines Netzes angelegt, geändert oder gelöscht hat, steht jetzt mit Bereich und Adressen im Aktivitätsprotokoll.
+- **Der Papierkorb des Kunden nennt Einträge wie das Protokoll.** Telefone heißen dort nach ihrer Durchwahl, Checklisten nach der Person – dieselben Namen wie im Aktivitätsprotokoll und im Admin-Papierkorb.
+
 ### Fixed
 
 - **„Zuletzt hinzugefügt“ in Rollen, Teams und Benutzern zeigt verlässlich den neuesten Eintrag.** Wurden zwei in derselben Sekunde angelegt, stand mal der eine, mal der andere in der Kachel.

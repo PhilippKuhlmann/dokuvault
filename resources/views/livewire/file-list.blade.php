@@ -165,7 +165,7 @@
 
                                     @can('file_delete')
                                         <x-input.symbolknopf wire:click="delete({{ $file->id }})"
-                                            wire:confirm="{{ __('Diese Datei wirklich löschen?') }}"
+                                            wire:confirm="{{ __('Datei in den Papierkorb verschieben?') }}"
                                             :titel="__('Löschen')" ton="rot">
                                             <x-svg.trash class="h-5 w-5" />
                                         </x-input.symbolknopf>

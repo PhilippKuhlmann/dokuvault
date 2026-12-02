@@ -25,12 +25,14 @@ use App\Models\ADUser;
 use App\Models\Backup;
 use App\Models\Camera;
 use App\Models\Certificate;
+use App\Models\Checklist;
 use App\Models\Cluster;
 use App\Models\Computer;
 use App\Models\ContactPerson;
 use App\Models\DECT;
 use App\Models\Domain;
 use App\Models\DynDNS;
+use App\Models\File;
 use App\Models\Firewall;
 use App\Models\FTPServer;
 use App\Models\InternetConnection;
@@ -217,6 +219,8 @@ return [
         'domain' => [Domain::class, 'Domain'],
         'certificate' => [Certificate::class, 'Zertifikat'],
         'backup' => [Backup::class, 'Backup'],
+        'file' => [File::class, 'Datei'],
+        'checklist' => [Checklist::class, 'Checkliste'],
     ],
 
     /**
@@ -228,6 +232,8 @@ return [
      */
     'list_titles' => [
         'site' => 'Standorte',
+        'file' => 'Dateien',
+        'checklist' => 'Checklisten',
         'vm' => 'VMs',
         'network' => 'VLANs',
         'wifi' => 'WLAN-Netze',

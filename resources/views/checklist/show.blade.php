@@ -10,8 +10,8 @@
             </div>
             @can('checklist_manage')
                 <x-loeschdialog :url="route('checklist.destroy', [$customer, $checklist])"
-                    :frage="__('Checkliste wirklich löschen?')"
-                    :hinweis="__('Alle Punkte und der Antrag gehen verloren.')">
+                    :frage="__('Checkliste in den Papierkorb verschieben?')"
+                    :hinweis="__('Es landet im Papierkorb und lässt sich von dort wiederherstellen.')">
                     <x-slot:ausloeser>
                         <x-input.button type="button" color="gray" x-on:click="offen = true" :label="__('Löschen')" />
                     </x-slot:ausloeser>

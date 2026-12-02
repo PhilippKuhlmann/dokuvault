@@ -20,10 +20,11 @@ function plainOnboarding(Customer $customer): Checklist
     ], null);
 }
 
-test('IT deletes a checklist together with its steps', function () {
+test('IT moves a checklist to the trash, its steps stay with it', function () {
     $customer = checklistCustomer();
     $checklist = plainOnboarding($customer);
-    expect(ChecklistItem::where('checklist_id', $checklist->id)->count())->toBeGreaterThan(0);
+    $steps = ChecklistItem::where('checklist_id', $checklist->id)->count();
+    expect($steps)->toBeGreaterThan(0);
 
     $this->actingAs(userWithPermissions(['checklist_manage']))
         ->delete(route('checklist.destroy', [$customer, $checklist]))
@@ -31,7 +32,48 @@ test('IT deletes a checklist together with its steps', function () {
         ->assertSessionHas('success');
 
     expect(Checklist::find($checklist->id))->toBeNull()
-        ->and(ChecklistItem::where('checklist_id', $checklist->id)->count())->toBe(0);
+        ->and(Checklist::onlyTrashed()->find($checklist->id))->not->toBeNull()
+        // Kept for the way back: a restored checklist has all its ticks.
+        ->and(ChecklistItem::where('checklist_id', $checklist->id)->count())->toBe($steps);
+});
+
+test('a checklist in the trash is listed there and comes back with its steps', function () {
+    $customer = checklistCustomer();
+    $checklist = plainOnboarding($customer);
+    $checklist->delete();
+
+    $this->actingAs(userWithPermissions(['see_hidden', 'checklist_manage']));
+
+    $this->get(route('trash.index', $customer))->assertOk()->assertSee('Sophie Krämer');
+    $this->get(route('checklist.show', [$customer, $checklist->id]))->assertNotFound();
+
+    $this->post(route('trash.restore', [$customer, 'checklist', $checklist->id]))->assertRedirect();
+
+    expect(Checklist::find($checklist->id))->not->toBeNull();
+    $this->get(route('checklist.show', [$customer, $checklist->id]))->assertOk();
+});
+
+test('only whoever may delete a checklist brings it back', function () {
+    $customer = checklistCustomer();
+    $checklist = plainOnboarding($customer);
+    $checklist->delete();
+
+    $this->actingAs(userWithPermissions(['see_hidden', 'checklist_request']))
+        ->post(route('trash.restore', [$customer, 'checklist', $checklist->id]))
+        ->assertForbidden();
+
+    expect(Checklist::find($checklist->id))->toBeNull();
+});
+
+test('the AD script of a checklist in the trash can no longer report back', function () {
+    $customer = checklistCustomer();
+    $checklist = plainOnboarding($customer);
+    $checklist->update(['username' => 's.kraemer']);
+    $checklist->delete();
+
+    $this->actingAs(userWithPermissions(['checklist_manage']))
+        ->get(route('checklist.ad-script', [$customer, $checklist->id]))
+        ->assertNotFound();
 });
 
 test('whoever only reports or approves cannot delete a checklist', function () {

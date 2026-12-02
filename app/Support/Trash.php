@@ -27,9 +27,6 @@ class Trash
      */
     public const JE_ART = 100;
 
-    /** What makes a deleted object recognisable, column by column. */
-    private const NAMENSSPALTEN = ['name', 'ssid', 'username', 'mailAdress', 'domain', 'provider', 'description', 'host'];
-
     public function __construct(
         private Customer $kunde,
         private User $nutzer,
@@ -140,16 +137,9 @@ class Trash
         );
     }
 
+    /** The same name as in the activity log and the admin trash. */
     private function name(Model $objekt): string
     {
-        foreach (self::NAMENSSPALTEN as $spalte) {
-            $wert = $objekt->getAttribute($spalte);
-
-            if (is_string($wert) && $wert !== '') {
-                return $wert;
-            }
-        }
-
-        return '#'.$objekt->getKey();
+        return $objekt->activityName() ?? '#'.$objekt->getKey();
     }
 }

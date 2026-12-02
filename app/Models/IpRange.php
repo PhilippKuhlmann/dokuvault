@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Concerns\OwnedByCustomer;
+use App\Models\Concerns\TracksChanges;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -13,13 +14,23 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * It takes nothing - it only says what the piece is meant for. In the IPAM
  * that reads "reserved: Proxmox servers" instead of "free", even for
  * addresses nobody has handed out yet.
+ *
+ * Logged like every documented object: a reservation that vanished is
+ * exactly what one wants to trace back later.
  */
 class IpRange extends Model
 {
     use HasFactory;
     use OwnedByCustomer;
+    use TracksChanges;
 
     protected $guarded = ['id', 'created_at', 'updated_at'];
+
+    /** "Proxmox (192.168.10.50 – 192.168.10.59)" - the label alone could stand twice. */
+    public function activityName(): string
+    {
+        return $this->label.' ('.$this->from_ip.' – '.$this->to_ip.')';
+    }
 
     public function customer(): BelongsTo
     {

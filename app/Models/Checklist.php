@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Models\Concerns\OwnedByCustomer;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Str;
 
 /**
@@ -14,8 +15,9 @@ use Illuminate\Support\Str;
 class Checklist extends Model
 {
     use OwnedByCustomer;
+    use SoftDeletes;
 
-    protected $guarded = ['id', 'created_at', 'updated_at'];
+    protected $guarded = ['id', 'created_at', 'updated_at', 'deleted_at'];
 
     protected $casts = [
         'reference_date' => 'date',
@@ -69,7 +71,7 @@ class Checklist extends Model
         return trim("{$this->first_name} {$this->last_name}");
     }
 
-    /** For the global search: the person, and whether they come or go. */
+    /** For the global search and the trash: the person, and whether they come or go. */
     public function activityName(): ?string
     {
         return $this->fullName().' ('.($this->isOnboarding() ? __('Onboarding') : __('Offboarding')).')';

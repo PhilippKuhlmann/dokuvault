@@ -10,7 +10,6 @@ use App\Support\CustomerAccess;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Support\Facades\Storage;
 use Livewire\Attributes\Locked;
 use Livewire\Attributes\Url;
 use Livewire\Component;
@@ -69,7 +68,8 @@ class FileList extends Component
     }
 
     /**
-     * Delete a file - together with the file on disk.
+     * Move a file to the trash. The file on disk stays - it goes when the
+     * entry is deleted for good under Admin -> Papierkorb.
      *
      * The id is checked against the customer: otherwise another customer's
      * file could be deleted with a foreign id.
@@ -84,12 +84,10 @@ class FileList extends Component
         // exception passed through.
         abort_unless($datei !== null, 404);
 
-        // Before the file goes: the model guard would stop only the row.
         CustomerAccess::assertWritable((int) $datei->customer_id);
-        Storage::disk('local')->delete($datei->file_path);
         $datei->delete();
 
-        $this->dispatch('notice', text: __('Datei gelöscht.'));
+        $this->dispatch('notice', text: __('Datei in den Papierkorb verschoben.'));
     }
 
     public function render()

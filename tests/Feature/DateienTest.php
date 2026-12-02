@@ -1,5 +1,6 @@
 <?php
 
+use App\Livewire\AdminTrash;
 use App\Livewire\FileList;
 use App\Models\Customer;
 use App\Models\Domain;
@@ -246,20 +247,59 @@ test('die Datei eines fremden Kunden laesst sich nicht loeschen (IDOR)', functio
     expect(File::find($fremdeDatei->id))->not->toBeNull();
 });
 
-test('loeschen entfernt Eintrag und Datei', function () {
+test('loeschen legt die Datei in den Papierkorb, die Datei auf der Platte bleibt', function () {
     Storage::fake('local');
     $customer = Customer::factory()->create();
     $this->actingAs(userWithPermissions(['file_viewAny', 'file_delete']));
 
-    Storage::disk('local')->put('x/weg.pdf', 'inhalt');
+    Storage::disk('local')->put($customer->slug.'/files/weg.pdf', 'inhalt');
     $datei = File::create([
         'customer_id' => $customer->id, 'name' => 'Weg',
-        'extension' => 'pdf', 'file_path' => 'x/weg.pdf', 'size' => 6,
+        'extension' => 'pdf', 'file_path' => $customer->slug.'/files/weg.pdf', 'size' => 6,
     ]);
 
     Livewire::test(FileList::class, ['customer' => $customer])
-        ->call('delete', $datei->id);
+        ->call('delete', $datei->id)
+        ->assertDontSee('Weg');
 
-    expect(File::find($datei->id))->toBeNull();
-    Storage::disk('local')->assertMissing('x/weg.pdf');
+    expect(File::find($datei->id))->toBeNull()
+        ->and(File::onlyTrashed()->find($datei->id))->not->toBeNull();
+    Storage::disk('local')->assertExists($customer->slug.'/files/weg.pdf');
+
+    // Im Papierkorb: nicht mehr herunterladbar.
+    $this->get('/'.$customer->slug.'/file/'.$datei->id)->assertNotFound();
+});
+
+test('eine Datei aus dem Papierkorb laesst sich wieder herunterladen', function () {
+    Storage::fake('local');
+    $customer = Customer::factory()->create();
+    Storage::disk('local')->put($customer->slug.'/files/zurueck.pdf', 'inhalt');
+    $datei = File::create([
+        'customer_id' => $customer->id, 'name' => 'Zurueck',
+        'extension' => 'pdf', 'file_path' => $customer->slug.'/files/zurueck.pdf', 'size' => 6,
+    ]);
+    $datei->delete();
+
+    $this->actingAs(userWithPermissions(['see_hidden', 'file_viewAny', 'file_delete']));
+    $this->get(route('trash.index', $customer))->assertSee('Zurueck');
+    $this->post(route('trash.restore', [$customer, 'file', $datei->id]))->assertRedirect();
+
+    $this->get('/'.$customer->slug.'/file/'.$datei->id)->assertOk();
+});
+
+test('endgueltig loeschen im Admin-Papierkorb nimmt die Datei von der Platte', function () {
+    Storage::fake('local');
+    $customer = Customer::factory()->create();
+    Storage::disk('local')->put($customer->slug.'/files/endgueltig.pdf', 'inhalt');
+    $datei = File::create([
+        'customer_id' => $customer->id, 'name' => 'Endgueltig',
+        'extension' => 'pdf', 'file_path' => $customer->slug.'/files/endgueltig.pdf', 'size' => 6,
+    ]);
+    $datei->delete();
+
+    $this->actingAs(userWithPermissions(['admin_trash']));
+    Livewire::test(AdminTrash::class)->assertSee('Endgueltig')->call('delete', 'file', $datei->id);
+
+    expect(File::withTrashed()->find($datei->id))->toBeNull();
+    Storage::disk('local')->assertMissing($customer->slug.'/files/endgueltig.pdf');
 });
