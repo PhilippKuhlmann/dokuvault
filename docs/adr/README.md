@@ -1,0 +1,35 @@
+# Architekturentscheidungen (ADRs)
+
+Ein ADR (Architecture Decision Record) hält **eine** Entscheidung fest: was entschieden wurde, warum, und was daraus folgt. Der Code zeigt, *wie* etwas gebaut ist – ein ADR zeigt, *warum* es so gebaut ist und welche Alternative bewusst nicht genommen wurde.
+
+## Wann ein ADR?
+
+Immer dann, wenn eine Entscheidung
+
+- sich später nur mit Aufwand zurückdrehen lässt (Framework, Datenmodell, Sicherheitsgrenze, Deployment),
+- eine naheliegende Alternative bewusst ausschließt („kein Monitoring“, „kein Blue-Green“),
+- oder eine Regel festlegt, an die sich künftiger Code halten muss („eine Regel, eine Stelle“).
+
+Kein ADR für Bugfixes, Texte, Design-Kleinigkeiten oder was der Changelog schon ausreichend erklärt.
+
+## Ablauf
+
+1. `vorlage.md` kopieren nach `NNNN-kurzer-titel.md` – fortlaufende Nummer, nie neu vergeben.
+2. Status zuerst **Vorgeschlagen**; nach der Entscheidung **Angenommen**.
+3. Im selben Commit wie die Umsetzung, oder davor.
+4. Unten in die Liste eintragen.
+
+Angenommene ADRs werden **nicht umgeschrieben**. Ändert sich die Entscheidung, kommt ein neues ADR; das alte bekommt den Status **Abgelöst durch NNNN**. So bleibt nachvollziehbar, was wann galt.
+
+## Liste
+
+| Nr. | Entscheidung | Status |
+|---|---|---|
+| [0001](0001-adrs-einfuehren.md) | Architekturentscheidungen als ADRs festhalten | Angenommen |
+| [0002](0002-dokumentation-kein-monitoring.md) | DokuVault dokumentiert, es überwacht nicht | Angenommen |
+| [0003](0003-agent-gruen-heisst-daten.md) | Ein Agent ist grün, wenn er Daten liefert | Angenommen |
+| [0004](0004-alpine-csp-build.md) | Alpine im CSP-Build, Richtlinie ohne `unsafe-eval` | Angenommen |
+| [0005](0005-seitenwechsel-livewire-navigate.md) | Seitenwechsel zentral über `Livewire.navigate` | Angenommen |
+| [0006](0006-demo-reset-wartungsmodus.md) | Demo-Reset im Wartungsmodus statt Blue-Green | Angenommen |
+| [0007](0007-eine-regel-eine-stelle.md) | Eine Regel, eine Stelle | Angenommen |
+| [0008](0008-tests-sqlite-produktion-mysql.md) | Tests auf SQLite, Produktion auf MySQL | Angenommen |

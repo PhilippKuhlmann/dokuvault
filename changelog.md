@@ -5,6 +5,7 @@
 ### Internal
 
 - **Standortfilter an einer Stelle.** Die Regel „gewählter Standort filtert nur, wenn er zum Kunden gehört, und nur bei Arten mit Standort“ stand fünfmal im Code – in den Listen, der VLAN-Liste, Server- und Netzplan. Jetzt steht sie einmal in `SiteFilter`; am Verhalten ändert sich nichts.
+- **Architekturentscheidungen als ADRs.** Unter `docs/adr/` steht jetzt je Entscheidung eine kurze Datei: was entschieden wurde, warum, und was daraus folgt. Die wichtigsten bisherigen Entscheidungen sind rückwirkend aufgeschrieben – kein Monitoring, Agent-Status, Alpine ohne `unsafe-eval`, Seitenwechsel über Livewire, Demo-Reset, „eine Regel, eine Stelle“, Tests auf SQLite.
 
 ## 26.12.01
 
