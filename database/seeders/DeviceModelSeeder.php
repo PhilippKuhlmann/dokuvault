@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\DeviceModel;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Storage;
 
 /**
  * Vier Geraetemodelle als Beispiel - jedes mit einer eigenen Zeichnung.
@@ -29,7 +30,7 @@ class DeviceModelSeeder extends Seeder
     public function run(): void
     {
         foreach (self::MODELLE as [$hersteller, $modell, $typ, $he, $zeichnung]) {
-            DeviceModel::firstOrCreate(
+            $eintrag = DeviceModel::firstOrCreate(
                 [
                     'device_type' => $typ,
                     'manufacturer_key' => DeviceModel::schluessel($hersteller),
@@ -44,6 +45,28 @@ class DeviceModelSeeder extends Seeder
                     'drawing' => $zeichnung,
                 ]
             );
+
+            $this->photo($eintrag, $zeichnung);
         }
+    }
+
+    /**
+     * A product photo from database/seeders/images/, named like the drawing -
+     * copied into storage as if uploaded under Admin -> Gerätemodelle.
+     *
+     * Only when the entry has none yet: an image someone uploaded by hand
+     * stays.
+     */
+    private function photo(DeviceModel $eintrag, string $zeichnung): void
+    {
+        $quelle = database_path("seeders/images/{$zeichnung}.png");
+
+        if ($eintrag->image_path || ! is_file($quelle)) {
+            return;
+        }
+
+        $ziel = DeviceModel::BILDORDNER.'/'.$zeichnung.'.png';
+        Storage::disk('local')->put($ziel, file_get_contents($quelle));
+        $eintrag->update(['image_path' => $ziel]);
     }
 }

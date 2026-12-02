@@ -482,6 +482,23 @@ test('der Seeder legt die vier Beispiele an und beim zweiten Lauf keines doppelt
     expect(DeviceModel::count())->toBe($anzahl);
 });
 
+test('der Seeder bringt das Produktfoto des USW-Pro-24-PoE mit, ein eigenes Bild bleibt', function () {
+    Storage::fake('local');
+
+    $this->seed(DeviceModelSeeder::class);
+    $modell = DeviceModel::where('model', 'USW-Pro-24-PoE')->sole();
+
+    expect($modell->image_path)->toBe('device-models/unifi-usw-pro-24-poe.png');
+    Storage::disk('local')->assertExists($modell->image_path);
+    $this->actingAs(adminUser())->get($modell->imageUrl())->assertOk();
+
+    // Hand uploaded: a second run must not swap it for the bundled one.
+    $modell->update(['image_path' => 'device-models/eigenes.png']);
+    $this->seed(DeviceModelSeeder::class);
+
+    expect($modell->fresh()->image_path)->toBe('device-models/eigenes.png');
+});
+
 test('zu jeder Zeichnung gibt es eine Ansicht, und sie rendert in jeder Höhe', function () {
     foreach (array_keys(config('custom.rack_model_drawings')) as $schluessel) {
         foreach ([1, 2, 4] as $he) {
