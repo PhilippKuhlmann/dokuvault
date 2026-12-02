@@ -715,3 +715,36 @@ test('the directory password parameters are marked sensitive, so no trace carrie
         ->and($sensitive(PhpLdapClient::class, 'authenticate'))->toBeTrue()
         ->and($sensitive(DirectoryLogin::class, 'login'))->toBeTrue();
 });
+
+test('the stored service account password is removed on its own, the connection stays', function () {
+    LdapConfig::setBindPassword('Dienst!2026');
+    Setting::setzen(LdapConfig::HOST, 'dc01.firma.local');
+    $this->actingAs(userWithPermissions(['admin_setting']));
+
+    $this->delete(route('admin.directory.password'))
+        ->assertRedirect(route('admin.directory.index'))
+        ->assertSessionHas('success');
+
+    expect(LdapConfig::bindPassword())->toBeNull()
+        ->and(LdapConfig::host())->toBe('dc01.firma.local');
+});
+
+test('removing the service account password needs the settings right', function () {
+    LdapConfig::setBindPassword('Dienst!2026');
+
+    $this->actingAs(userWithPermissions(['admin_stats']))
+        ->delete(route('admin.directory.password'))->assertForbidden();
+
+    expect(LdapConfig::bindPassword())->toBe('Dienst!2026');
+});
+
+test('removing the service account password is shut in the demo', function () {
+    LdapConfig::setBindPassword('Dienst!2026');
+
+    // The demo signs everyone in as the admin (see DemoLockTest).
+    config(['app.demo' => true]);
+    $this->actingAs(adminUser())
+        ->delete(route('admin.directory.password'))->assertForbidden();
+
+    expect(LdapConfig::bindPassword())->toBe('Dienst!2026');
+});

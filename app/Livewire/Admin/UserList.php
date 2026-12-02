@@ -93,7 +93,7 @@ class UserList extends Component
         return view('livewire.admin.user-list', [
             'users' => $users,
             'total' => $this->users()->count(),
-            'lastAdded' => $this->users()->latest('created_at')->first(),
+            'lastAdded' => $this->users()->latest('created_at')->latest('id')->first(),
             'admin' => $admin,
         ])->layout('layouts.admin.app');
     }

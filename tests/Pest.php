@@ -375,3 +375,13 @@ function kundeSpeichern(?Customer $customer, array $daten): Testable
 
     return $formular->call('save');
 }
+
+/**
+ * The tile "Zuletzt hinzugefügt" above the list names the newest entry
+ * whatever the search - one that matches none keeps it out of the way.
+ */
+function newestRecordMatchingNothing(Closure $create): void
+{
+    test()->travel(1)->minutes();
+    $create();
+}

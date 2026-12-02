@@ -43,7 +43,7 @@ class TeamList extends Component
         return view('livewire.admin.team-list', [
             'teams' => $query->paginate(Setting::seiteAdmin()),
             'total' => Team::count(),
-            'lastAdded' => Team::latest('created_at')->first(),
+            'lastAdded' => Team::latest('created_at')->latest('id')->first(),
             'mine' => auth()->user()->teams()->pluck('teams.id')->all(),
         ])->layout('layouts.admin.app');
     }

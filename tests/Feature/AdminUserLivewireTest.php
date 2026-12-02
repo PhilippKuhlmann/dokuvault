@@ -40,6 +40,7 @@ test('the list searches and filters while typing', function () {
     $this->actingAs(adminUser());
     User::factory()->create(['name' => 'Rita Sander', 'username' => 'rsander']);
     User::factory()->create(['name' => 'Gesperrt Gustav', 'username' => 'ggustav', 'deactivated_at' => now()]);
+    newestRecordMatchingNothing(fn () => User::factory()->create(['name' => 'Zuletzt angelegt', 'username' => 'zuletzt']));
 
     Livewire::test(UserList::class)
         ->set('search', 'rsan')->assertSee('Rita Sander')->assertDontSee('Gesperrt Gustav')

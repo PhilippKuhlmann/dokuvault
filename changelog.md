@@ -2,8 +2,13 @@
 
 ## 26.12.02
 
+### Fixed
+
+- **„Zuletzt hinzugefügt“ in Rollen, Teams und Benutzern zeigt verlässlich den neuesten Eintrag.** Wurden zwei in derselben Sekunde angelegt, stand mal der eine, mal der andere in der Kachel.
+
 ### Internal
 
+- **Fehlende Tests ergänzt.** Checkliste löschen, Download des AD-Skripts (mit Protokolleintrag), Entfernen des AD-Kennworts, Grenzen und Rechte der Agent-Einstellungen, die Suche unter Rollen, Teams und Kunden, der IP-Plan eines Netzes (Pool, Konflikte, BMC, Sonderfälle wie /31 und /32) und die Liste ablaufender Einträge für die Ablauf-Mail (Fristen, Rechte, Kundenbindung, Garantien, stille Agenten, Reihenfolge).
 - **Standortfilter an einer Stelle.** Die Regel „gewählter Standort filtert nur, wenn er zum Kunden gehört, und nur bei Arten mit Standort“ stand fünfmal im Code – in den Listen, der VLAN-Liste, Server- und Netzplan. Jetzt steht sie einmal in `SiteFilter`; am Verhalten ändert sich nichts.
 - **Toter Code entfernt.** Neun Blade-Komponenten, die nirgends mehr aufgerufen wurden (alte Kunden- und Rollen-Auswahl, Kundensuche, Mini-Kachel, zwei Symbole und andere), 23 übrig gebliebene SVG-Dateien aus einer alten PDF-Messung, eine Formular-Prüfung für Räume, die es nicht gibt, der abgeschaltete Broadcast-Provider samt Kanaldatei und das Start-Skript, das lodash und axios lud, ohne dass etwas sie nutzte. Aus den Abhängigkeiten fallen der InfluxDB-Client (mit sechs Unterpaketen), Laravel Breeze und Sail sowie lodash und axios. Weniger zu laden, weniger zu aktualisieren, weniger Sicherheitshinweise für Code, der nie läuft.
 - **Ein Schema für Rollen-IDs in den Tests.** Tests legten Rollen auf vier Arten an: über die Factory (IDs ab 100), mit `max(id) + 100` von Hand, mit fester ID 500 oder ohne ID, sodass die Datenbank sie wählte – im ungünstigen Fall die 1, also den Administrator, der alles darf. Die festen IDs konnten je nach Reihenfolge der Tests mit den IDs der Factory zusammenstoßen. Jetzt gibt es nur noch zwei Wege: `systemRole()` für Admin und Techniker, die Factory ohne ID für alles andere. Ein Wächter-Test schlägt an, wenn ein Test wieder eine ID von Hand setzt.

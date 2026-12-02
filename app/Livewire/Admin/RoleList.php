@@ -40,7 +40,7 @@ class RoleList extends Component
         return view('livewire.admin.role-list', [
             'roles' => $query->paginate(Setting::seiteAdmin()),
             'total' => Role::count(),
-            'lastAdded' => Role::latest('created_at')->first(),
+            'lastAdded' => Role::latest('created_at')->latest('id')->first(),
             'admin' => new RoleAdministration(auth()->user()),
         ])->layout('layouts.admin.app');
     }

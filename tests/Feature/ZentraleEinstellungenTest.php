@@ -99,3 +99,37 @@ test('the backup runs at its time in the set time zone', function () {
     expect($ereignis->expression)->toBe('30 1 * * *')
         ->and((string) $ereignis->timezone)->toBe('Europe/Berlin');
 });
+
+test('the agent page refuses values outside the offer and keeps the stored ones', function () {
+    $this->actingAs(userWithPermissions(['admin_setting']));
+
+    Livewire::test(AdminAgentSettings::class)
+        // 45 minutes is no offered interval.
+        ->set('intervall', 45)->assertHasErrors('intervall')
+        // 1 to 168 hours.
+        ->set('stillStunden', 0)->assertHasErrors('stillStunden')
+        ->set('stillStunden', 169)->assertHasErrors('stillStunden')
+        ->set('tokenMaxTage', 0)->assertHasErrors('tokenMaxTage');
+
+    expect(Setting::wert(Setting::AGENT_INTERVALL))->toBeNull()
+        ->and(Setting::wert(Setting::AGENT_STILL_STUNDEN))->toBeNull()
+        ->and(Setting::agentIntervall())->toBe(60)
+        ->and(Setting::agentSilentHours())->toBe(3)
+        ->and(Setting::agentTokenMaxDays())->toBe(1095);
+});
+
+test('the agent page checks the right again on every change', function () {
+    $user = userWithPermissions(['admin_setting']);
+    $this->actingAs($user);
+
+    $page = Livewire::test(AdminAgentSettings::class);
+
+    // The right goes while the page is open; the next request loads the
+    // user afresh, as a real one would.
+    $user->role->permissions()->detach();
+    $this->actingAs($user->fresh());
+
+    $page->set('stillStunden', 24)->assertForbidden();
+
+    expect(Setting::wert(Setting::AGENT_STILL_STUNDEN))->toBeNull();
+});
