@@ -468,27 +468,30 @@ test('das hinterlegte Bild erscheint beim Tippen, noch vor dem Speichern', funct
         ->assertSee(route('devicemodel.image', $modell), false);
 });
 
-// --- Vier Beispielmodelle mit eigener Zeichnung ---
+// --- Beispielmodelle mit Zeichnung oder Foto ---
 
-test('der Seeder legt die vier Beispiele an und beim zweiten Lauf keines doppelt', function () {
+test('der Seeder legt die Beispiele an und beim zweiten Lauf keines doppelt', function () {
+    Storage::fake('local');
     $this->seed(DeviceModelSeeder::class);
     $anzahl = DeviceModel::count();
 
-    expect($anzahl)->toBe(4);
+    expect($anzahl)->toBe(5);
     expect(DeviceModel::whereNotNull('drawing')->count())->toBe(4);
+    // Every example shows something of its own: a drawing, a photo or both.
+    expect(DeviceModel::whereNull('drawing')->whereNull('image_path')->count())->toBe(0);
 
     $this->seed(DeviceModelSeeder::class);
 
     expect(DeviceModel::count())->toBe($anzahl);
 });
 
-test('der Seeder bringt das Produktfoto des USW-Pro-24-PoE mit, ein eigenes Bild bleibt', function () {
+test('der Seeder bringt Produktfotos mit, ein eigenes Bild bleibt', function () {
     Storage::fake('local');
 
     $this->seed(DeviceModelSeeder::class);
     $modell = DeviceModel::where('model', 'USW-Pro-24-PoE')->sole();
 
-    expect($modell->image_path)->toBe('device-models/unifi-usw-pro-24-poe.png');
+    expect($modell->image_path)->toBe('device-models/ubiquiti-usw-pro-24-poe.png');
     Storage::disk('local')->assertExists($modell->image_path);
     $this->actingAs(adminUser())->get($modell->imageUrl())->assertOk();
 
@@ -497,6 +500,13 @@ test('der Seeder bringt das Produktfoto des USW-Pro-24-PoE mit, ein eigenes Bild
     $this->seed(DeviceModelSeeder::class);
 
     expect($modell->fresh()->image_path)->toBe('device-models/eigenes.png');
+
+    // Photo only, no drawing - and as deep as the rack.
+    $max = DeviceModel::where('model', 'USW-Pro-Max-48-PoE')->sole();
+    expect($max->drawing)->toBeNull()
+        ->and($max->full_depth)->toBeTrue()
+        ->and($max->image_path)->toBe('device-models/ubiquiti-usw-pro-max-48-poe.png');
+    Storage::disk('local')->assertExists($max->image_path);
 });
 
 test('zu jeder Zeichnung gibt es eine Ansicht, und sie rendert in jeder Höhe', function () {

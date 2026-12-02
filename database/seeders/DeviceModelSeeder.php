@@ -5,68 +5,72 @@ namespace Database\Seeders;
 use App\Models\DeviceModel;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 /**
- * Vier Geraetemodelle als Beispiel - jedes mit einer eigenen Zeichnung.
+ * A few device models as examples - drawn, photographed or both.
  *
- * Der Zweck ist zu zeigen, was der Modellkatalog kann: Ein Geraet, dessen
- * Hersteller und Modell zu einem Eintrag passen, bekommt dessen Blende - bei
- * jedem Kunden, ohne dass jemand etwas verknuepft.
+ * The point is to show what the model catalog can do: a device whose
+ * manufacturer and model match an entry gets its front - at every customer,
+ * without anyone linking anything.
  *
- * Vier reichen dafuer. Ein vollstaendiger Herstellerkatalog waere Pflegearbeit
- * ohne Ende, und die gezeichnete Blende des Geraetetyps deckt
- * alles Uebrige ab.
+ * A handful is enough for that. A complete manufacturer catalog would be
+ * maintenance without end, and the drawn front of the device type covers
+ * everything else.
  */
 class DeviceModelSeeder extends Seeder
 {
-    /** [Hersteller, Modell, Geraetetyp, Hoeheneinheiten, Zeichnung] */
-    private const MODELLE = [
-        ['Ubiquiti', 'USW-Pro-24-PoE', 'networkswitch', 1, 'unifi-usw-pro-24-poe'],
-        ['Ubiquiti', 'USW-Pro-48-PoE', 'networkswitch', 1, 'unifi-usw-pro-48-poe'],
-        ['APC', 'Smart-UPS 1500 RM', 'ups', 2, 'apc-smart-ups-rack'],
-        ['Dell', 'PowerEdge R650', 'server', 1, 'dell-poweredge-1he'],
+    /** [manufacturer, model, device type, height units, drawing or null, full depth] */
+    private const MODELS = [
+        ['Ubiquiti', 'USW-Pro-24-PoE', 'networkswitch', 1, 'unifi-usw-pro-24-poe', false],
+        ['Ubiquiti', 'USW-Pro-48-PoE', 'networkswitch', 1, 'unifi-usw-pro-48-poe', false],
+        // 400 mm deep - in a 600 mm rack nothing fits behind it.
+        ['Ubiquiti', 'USW-Pro-Max-48-PoE', 'networkswitch', 1, null, true],
+        ['APC', 'Smart-UPS 1500 RM', 'ups', 2, 'apc-smart-ups-rack', false],
+        ['Dell', 'PowerEdge R650', 'server', 1, 'dell-poweredge-1he', false],
     ];
 
     public function run(): void
     {
-        foreach (self::MODELLE as [$hersteller, $modell, $typ, $he, $zeichnung]) {
-            $eintrag = DeviceModel::firstOrCreate(
+        foreach (self::MODELS as [$manufacturer, $model, $type, $units, $drawing, $fullDepth]) {
+            $entry = DeviceModel::firstOrCreate(
                 [
-                    'device_type' => $typ,
-                    'manufacturer_key' => DeviceModel::schluessel($hersteller),
-                    'model_key' => DeviceModel::schluessel($modell),
+                    'device_type' => $type,
+                    'manufacturer_key' => DeviceModel::schluessel($manufacturer),
+                    'model_key' => DeviceModel::schluessel($model),
                 ],
                 [
-                    'manufacturer' => $hersteller,
-                    'model' => $modell,
-                    'height_units' => $he,
-                    // Alle vier sind halbtief - hinter ihnen bleibt Platz.
-                    'full_depth' => false,
-                    'drawing' => $zeichnung,
+                    'manufacturer' => $manufacturer,
+                    'model' => $model,
+                    'height_units' => $units,
+                    'full_depth' => $fullDepth,
+                    'drawing' => $drawing,
                 ]
             );
 
-            $this->photo($eintrag, $zeichnung);
+            $this->photo($entry);
         }
     }
 
     /**
-     * A product photo from database/seeders/images/, named like the drawing -
-     * copied into storage as if uploaded under Admin -> Gerätemodelle.
+     * A product photo from database/seeders/images/, named after manufacturer
+     * and model ("ubiquiti-usw-pro-24-poe.png") - copied into storage as if
+     * uploaded under Admin -> Gerätemodelle.
      *
      * Only when the entry has none yet: an image someone uploaded by hand
      * stays.
      */
-    private function photo(DeviceModel $eintrag, string $zeichnung): void
+    private function photo(DeviceModel $entry): void
     {
-        $quelle = database_path("seeders/images/{$zeichnung}.png");
+        $name = Str::slug($entry->manufacturer.' '.$entry->model).'.png';
+        $source = database_path('seeders/images/'.$name);
 
-        if ($eintrag->image_path || ! is_file($quelle)) {
+        if ($entry->image_path || ! is_file($source)) {
             return;
         }
 
-        $ziel = DeviceModel::BILDORDNER.'/'.$zeichnung.'.png';
-        Storage::disk('local')->put($ziel, file_get_contents($quelle));
-        $eintrag->update(['image_path' => $ziel]);
+        $target = DeviceModel::BILDORDNER.'/'.$name;
+        Storage::disk('local')->put($target, file_get_contents($source));
+        $entry->update(['image_path' => $target]);
     }
 }
