@@ -1,5 +1,17 @@
 # Changelog
 
+## 26.12.04
+
+### Fixed
+
+- **„Was ist neu“ öffnet sich auch ohne Anmeldung.** Der Link im Demo-Banner führte Besucher, die nicht angemeldet waren, auf eine Fehlerseite.
+- **Eine Bearbeiten-Adresse mit Kundenkürzel statt Nummer** (etwa von Hand eingetippt) zeigt „Nicht gefunden“ statt einer Fehlerseite – bei Kunden, Teams, Benutzern und Rollen.
+
+### Changed
+
+- **Letzte englische Reste und ein Tippfehler.** „User Gesamt“ heißt „Benutzer Gesamt“, „User URL“/„Admin URL“ heißen „Benutzer-URL“/„Admin-URL“, Vorleseprogramme hören „Schließen“ und „Seitenleiste öffnen“ statt englischer Wörter, und in den Einstellungen steht „in den Gerätelisten“.
+- **Kennzahl-Kacheln brechen um.** Über den Admin-Listen rutschen die Kacheln auf schmalen Bildschirmen in die nächste Zeile, statt über den Rand zu laufen.
+
 ## 26.12.02
 
 ### Changed

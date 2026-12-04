@@ -499,8 +499,8 @@ return [
             ['name' => 'name', 'label' => 'Name', 'type' => 'text'],
             ['name' => 'manufacturer', 'label' => 'Hersteller / Produkt', 'type' => 'text'],
             ['name' => 'type', 'label' => 'Typ', 'type' => 'text'],
-            ['name' => 'urlAdmin', 'label' => 'Admin URL', 'type' => 'text'],
-            ['name' => 'urlUser', 'label' => 'User URL', 'type' => 'text'],
+            ['name' => 'urlAdmin', 'label' => 'Admin-URL', 'type' => 'text'],
+            ['name' => 'urlUser', 'label' => 'Benutzer-URL', 'type' => 'text'],
             // An encryption key is long and gets copied in one piece - it
             // needs the full width.
             ['name' => 'encryptionkey', 'label' => 'Verschlüsselungscode', 'type' => 'text', 'breit' => true],

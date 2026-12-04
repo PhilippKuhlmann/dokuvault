@@ -17,8 +17,8 @@
 
     <button type="button"
         class="ml-auto -mx-1.5 -my-1.5 bg-white text-gray-400 hover:text-gray-900 rounded-lg focus:ring-2 focus:ring-gray-300 p-1.5 hover:bg-gray-100 inline-flex h-8 w-8 dark:text-gray-500 dark:hover:text-white dark:bg-gray-800 dark:hover:bg-gray-700"
-        data-dismiss-target="#toast-errors" aria-label="Close">
-        <span class="sr-only">{{ __('Close') }}</span>
+        data-dismiss-target="#toast-errors" aria-label="{{ __('Schließen') }}">
+        <span class="sr-only">{{ __('Schließen') }}</span>
         <svg aria-hidden="true" class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"
             xmlns="http://www.w3.org/2000/svg">
             <path fill-rule="evenodd"

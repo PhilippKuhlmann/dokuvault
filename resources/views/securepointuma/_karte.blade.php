@@ -40,8 +40,8 @@
                 ]" />
 
                 <x-minitablecard :title="__('URL')" :array="[
-                    'Admin URL' => $eintrag->urlAdmin,
-                    'User URL' => $eintrag->urlUser,
+                    'Admin-URL' => $eintrag->urlAdmin,
+                    'Benutzer-URL' => $eintrag->urlUser,
                 ]" />
 
             </x-slot>

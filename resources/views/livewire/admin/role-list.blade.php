@@ -1,5 +1,5 @@
 <div>
-    <div class="flex w-full gap-3 pl-3 pt-3">
+    <div class="flex w-full flex-wrap gap-3 pl-3 pt-3">
         <x-adminkachel :label="__('Rollen Gesamt')">{{ $total }}</x-adminkachel>
         <x-adminkachel :label="__('Zuletzt hinzugefügt')" art="name">{{ $lastAdded?->name }}</x-adminkachel>
     </div>

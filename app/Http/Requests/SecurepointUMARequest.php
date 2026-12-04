@@ -40,8 +40,8 @@ class SecurepointUMARequest extends FormRequest
             'manufacturer' => 'Hersteller / Produkt',
             'type' => 'Typ',
             'encryptionkey' => 'Verschlüsselungscode',
-            'urlAdmin' => 'Admin URL',
-            'urlUser' => 'User URL',
+            'urlAdmin' => 'Admin-URL',
+            'urlUser' => 'Benutzer-URL',
         ];
     }
 }

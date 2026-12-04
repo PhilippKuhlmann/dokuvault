@@ -107,3 +107,11 @@ test('the tile "Zuletzt hinzugefügt" names the newer of two entries from the sa
     Livewire::test(TeamList::class)->set('search', 'nichts davon')
         ->assertSee('Zweites Team')->assertDontSee('Erstes Team');
 });
+
+test('an edit address with a slug instead of the id is a 404, not an error page', function () {
+    $this->actingAs(adminUser());
+    $customer = Customer::factory()->create(['name' => 'Blitz GmbH']);
+
+    $this->get('/admin/customer/'.$customer->slug.'/edit')->assertNotFound();
+    $this->get(route('admin.customer.edit', $customer->id))->assertOk();
+});

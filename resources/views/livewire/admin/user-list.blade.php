@@ -1,7 +1,7 @@
 @use('App\Support\LocalTime')
 <div>
-    <div class="flex w-full gap-3 pl-3 pt-3">
-        <x-adminkachel :label="__('User Gesamt')">{{ $total }}</x-adminkachel>
+    <div class="flex w-full flex-wrap gap-3 pl-3 pt-3">
+        <x-adminkachel :label="__('Benutzer Gesamt')">{{ $total }}</x-adminkachel>
         <x-adminkachel :label="__('Zuletzt hinzugefügt')" art="name">{{ $lastAdded?->name }}</x-adminkachel>
     </div>
 

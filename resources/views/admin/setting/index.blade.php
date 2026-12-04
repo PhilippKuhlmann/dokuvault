@@ -16,7 +16,7 @@
 
             <div class="text-xl font-CoconPro text-gray-900 dark:text-gray-100 mb-1">{{ __('Fernwartung') }}</div>
             <p class="mb-4 text-sm text-gray-500 dark:text-gray-400">
-                {{ __('Bestimmt, was der Verbinden-Knopf in den Geräteliste öffnet und wie die Felder am Gerät heißen.') }}
+                {{ __('Bestimmt, was der Verbinden-Knopf in den Gerätelisten öffnet und wie die Felder am Gerät heißen.') }}
             </p>
 
             <div class="space-y-2">

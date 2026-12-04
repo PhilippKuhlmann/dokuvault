@@ -469,7 +469,7 @@
     <x-pdf.section :title="__('E-Mail-Archivierung')" :items="$customer->securepointumas" :titleField="fn($u) => $u->name ?: ($u->manufacturer ?: 'E-Mail-Archivierung #'.$u->id)" :groups="[
         'Allgemein' => ['Hersteller / Produkt' => 'manufacturer', 'Art' => 'type'],
         'Verschlüsselung' => ['Verschlüsselungscode' => 'encryptionkey'],
-        'URL' => ['Admin URL' => 'urlAdmin', 'User URL' => 'urlUser'],
+        'URL' => ['Admin-URL' => 'urlAdmin', 'Benutzer-URL' => 'urlUser'],
     ]" />
 
     <x-pdf.section :title="__('E-Mail Postfächer')" :items="$customer->mailboxes" titleField="mailAdress" :groups="[

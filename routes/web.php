@@ -215,7 +215,7 @@ Route::middleware(['auth', 'isAdmin'])->group(function () {
             // Customers: Livewire pages (App\Livewire\Admin\CustomerList, CustomerForm).
             Route::get('/customer', AdminCustomerList::class)->name('admin.customer.index');
             Route::get('/customer/create', AdminCustomerForm::class)->name('admin.customer.create');
-            Route::get('/customer/{customer}/edit', AdminCustomerForm::class)->name('admin.customer.edit');
+            Route::get('/customer/{customer}/edit', AdminCustomerForm::class)->whereNumber('customer')->name('admin.customer.edit');
         });
 
         // Teams: which staff users see which customers (CustomerAccess).
@@ -223,7 +223,7 @@ Route::middleware(['auth', 'isAdmin'])->group(function () {
             // Teams: Livewire pages; only members change a team (App\Support\Admin\TeamAdministration).
             Route::get('/team', AdminTeamList::class)->name('admin.team.index');
             Route::get('/team/create', AdminTeamForm::class)->name('admin.team.create');
-            Route::get('/team/{team}/edit', AdminTeamForm::class)->name('admin.team.edit');
+            Route::get('/team/{team}/edit', AdminTeamForm::class)->whereNumber('team')->name('admin.team.edit');
         });
 
         // Users: list and form are Livewire pages; saving, inviting, the
@@ -231,14 +231,14 @@ Route::middleware(['auth', 'isAdmin'])->group(function () {
         Route::middleware('can:admin_user')->group(function () {
             Route::get('/user', AdminUserList::class)->name('admin.user.index');
             Route::get('/user/create', AdminUserForm::class)->name('admin.user.create');
-            Route::get('/user/{user}/edit', AdminUserForm::class)->name('admin.user.edit');
+            Route::get('/user/{user}/edit', AdminUserForm::class)->whereNumber('user')->name('admin.user.edit');
         });
 
         // Roles: Livewire pages; the rules in App\Support\Admin\RoleAdministration.
         Route::middleware('can:admin_role')->group(function () {
             Route::get('/role', AdminRoleList::class)->name('admin.role.index');
             Route::get('/role/create', AdminRoleForm::class)->name('admin.role.create');
-            Route::get('/role/{role}/edit', AdminRoleForm::class)->name('admin.role.edit');
+            Route::get('/role/{role}/edit', AdminRoleForm::class)->whereNumber('role')->name('admin.role.edit');
         });
 
         // Operating systems. The list stands in the menu under

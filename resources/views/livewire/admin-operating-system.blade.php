@@ -1,6 +1,6 @@
 <div>
 
-    <div class="flex w-full pl-3 pt-3 gap-3">
+    <div class="flex w-full flex-wrap gap-3 pl-3 pt-3">
         <x-adminkachel :label="__('Betriebssysteme Gesamt')">
             {{ $operatingSystemsCount }}
         </x-adminkachel>

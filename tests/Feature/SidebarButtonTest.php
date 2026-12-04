@@ -34,3 +34,7 @@ test('every sidebar button in the layouts points at a sidebar of the same layout
     expect(file_get_contents(resource_path('views/layouts/navigation-simple.blade.php')))
         ->not->toContain('data-drawer-target=');
 });
+
+test('the changelog opens without signing in - the demo banner links to it', function () {
+    $this->get(route('changelog'))->assertOk()->assertDontSee(__('Benutzermenü öffnen'));
+});

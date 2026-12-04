@@ -63,7 +63,7 @@
                     <x-minitablecard :title="__('Securepoint')" :modell="$eintrag" :array="[
                         'USC-PIN' => $eintrag->usc_pin,
                         'Cloud Backup Passwort' => $eintrag->cloud_backup_password,
-                        'User URL' => $eintrag->url_user,
+                        'Benutzer-URL' => $eintrag->url_user,
                         'Externe URL' => $eintrag->url_external,
                     ]" />
                 </x-card-column>

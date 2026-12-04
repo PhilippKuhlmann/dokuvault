@@ -36,7 +36,11 @@
                         <x-locale-switch class="dark:text-gray-400 hover:bg-cerulean-500 dark:hover:bg-gray-700" />
                         <x-theme-toggle class="dark:text-gray-400 hover:bg-cerulean-500 dark:hover:bg-gray-700" />
                     </div>
-                    <x-nav.benutzermenue />
+                    {{-- The changelog is public (linked from the demo banner and
+                         the login page): without a user there is no menu. --}}
+                    @auth
+                        <x-nav.benutzermenue />
+                    @endauth
                 </div>
             </div>
         </div>
