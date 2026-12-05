@@ -69,3 +69,33 @@ it('markiert nur bis zur naechsten Pfadstufe', function () {
     expect(NavigationState::isActive(route('network.index', $customer)))->toBeFalse()
         ->and(NavigationState::isActive(route('networkmap.index', $customer)))->toBeTrue();
 });
+
+/*
+ * Admin › Dashboard groups the overview at /admin with EOL and the backups of
+ * all customers. /admin is the parent of every admin page, so the overview
+ * link compares exactly - otherwise it would light up and hold the group open
+ * everywhere in the admin area.
+ */
+it('opens the admin dashboard group on its own pages only', function () {
+    $this->actingAs(adminUser());
+
+    $eol = $this->get(route('admin.eol.index'))->assertOk()->getContent();
+    $overview = $this->get(route('admin.dashboard'))->assertOk()->getContent();
+    $users = $this->get(route('admin.user.index'))->assertOk()->getContent();
+
+    expect(gruppeOffen($eol, 'Dashboard'))->toBeTrue()
+        ->and(linkAktiv($eol, route('admin.eol.index')))->toBeTrue()
+        ->and(linkAktiv($eol, route('admin.dashboard')))->toBeFalse()
+        ->and(gruppeOffen($overview, 'Dashboard'))->toBeTrue()
+        ->and(linkAktiv($overview, route('admin.dashboard')))->toBeTrue()
+        ->and(gruppeOffen($users, 'Dashboard'))->toBeFalse()
+        ->and(linkAktiv($users, route('admin.dashboard')))->toBeFalse();
+});
+
+it('lists EOL and the backups of all customers under the admin dashboard', function () {
+    $html = $this->actingAs(adminUser())->get(route('admin.dashboard'))->assertOk()->getContent();
+
+    expect($html)->toContain('Backups aller Kunden')
+        ->not->toContain('aria-controls="dropdown-Betriebssysteme"')
+        ->not->toContain('aria-controls="dropdown-Backups"');
+});

@@ -115,6 +115,7 @@
             ['admin_catalog', $adminPraefix.__('Rack-Katalog'), 'admin.rackcatalogitem.index'],
             ['admin_catalog', $adminPraefix.__('Gerätemodelle'), 'admin.devicemodel.index'],
             ['admin_operatingsystem', $adminPraefix.__('Support-Ende (EOL)'), 'admin.eol.index'],
+            ['admin_backup', $adminPraefix.__('Backups aller Kunden'), 'admin.backups'],
             ['admin_setting', $adminPraefix.__('Allgemein'), 'admin.general.index'],
             ['admin_setting', $adminPraefix.__('Fernwartung'), 'admin.setting.index'],
             ['isAdmin', $adminPraefix.__('Mail'), 'admin.mail.index'],

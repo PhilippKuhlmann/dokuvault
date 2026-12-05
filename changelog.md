@@ -1,5 +1,11 @@
 # Changelog
 
+## 26.12.05
+
+### Changed
+
+- **Admin › Dashboard ist ein Menü.** Darin stehen die Übersicht, *Support-Ende (EOL)* und *Backups aller Kunden* – die beiden Listen über alle Kunden liegen damit gleich neben der Startseite statt in eigenen Menüs „Betriebssysteme“ und „Backups“. Die Backups aller Kunden findet jetzt auch die Befehlspalette.
+
 ## 26.12.04
 
 ### Fixed

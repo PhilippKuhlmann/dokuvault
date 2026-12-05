@@ -5,7 +5,19 @@
         <div data-aside-scroll class="h-full px-3 pb-4 overflow-y-auto [scrollbar-gutter:stable] bg-white dark:bg-gray-900">
             <ul class="space-y-2">
 
-            <x-aside.toplink :label="__('Dashboard')" svg="svg.home" :href="route('admin.dashboard')" />
+            {{-- The overview plus the two cross-customer lists. The overview
+                 link is exact: /admin is the parent of every admin page. --}}
+            <x-aside.dropdown :label="__('Dashboard')" svg="svg.home">
+                <x-slot:links>
+                    <x-aside.dropdownlink :label="__('Übersicht')" href="{{ route('admin.dashboard') }}" exact />
+                    @can('admin_operatingsystem')
+                        <x-aside.dropdownlink :label="__('Support-Ende (EOL)')" href="{{ route('admin.eol.index') }}" />
+                    @endcan
+                    @can('admin_backup')
+                        <x-aside.dropdownlink :label="__('Backups aller Kunden')" href="{{ route('admin.backups') }}" />
+                    @endcan
+                </x-slot:links>
+            </x-aside.dropdown>
 
             {{-- Zwei Bereiche unter einem Menuepunkt: Wer nur Rollen pflegen
                  darf, sieht den Punkt, aber nur die eine Zeile darin. --}}
@@ -45,13 +57,6 @@
                 </x-aside.dropdown>
             @endcan
 
-            @can('admin_operatingsystem')
-                <x-aside.dropdown :label="__('Betriebssysteme')" svg="svg.servers" >
-                    <x-slot:links>
-                        <x-aside.dropdownlink :label="__('Support-Ende (EOL)')" href="{{ route('admin.eol.index') }}" />
-                    </x-slot:links>
-                </x-aside.dropdown>
-            @endcan
 
             @canany(['admin_setting', 'admin_activity', 'admin_apitoken'])
                 <x-aside.dropdown :label="__('Einstellungen')" svg="svg.settings" >
@@ -95,13 +100,6 @@
                 </x-aside.dropdown>
             @endcan
 
-            @can('admin_backup')
-                <x-aside.dropdown :label="__('Backups')" svg="svg.db" >
-                    <x-slot:links>
-                        <x-aside.dropdownlink :label="__('Alle Kunden')" href="{{ route('admin.backups') }}" />
-                    </x-slot:links>
-                </x-aside.dropdown>
-            @endcan
 
             @can('admin_trash')
                 <x-aside.dropdown :label="__('Papierkorb')" svg="svg.trash" >

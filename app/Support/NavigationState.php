@@ -19,8 +19,14 @@ namespace App\Support;
  */
 class NavigationState
 {
-    /** Does this link lead to the page we are on, or to a page below it? */
-    public static function isActive(string $href): bool
+    /**
+     * Does this link lead to the page we are on, or to a page below it?
+     *
+     * $exact drops the "below it" part, for a group entry pointing at the root
+     * of an area (the admin dashboard at /admin) - otherwise it would be the
+     * active entry on every page of that area.
+     */
+    public static function isActive(string $href, bool $exact = false): bool
     {
         $current = rtrim(parse_url(request()->url(), PHP_URL_PATH) ?: '', '/');
         $link = rtrim((string) parse_url($href, PHP_URL_PATH), '/');
@@ -29,7 +35,7 @@ class NavigationState
             return false;
         }
 
-        return $current === $link || str_starts_with($current, $link.'/');
+        return $current === $link || (! $exact && str_starts_with($current, $link.'/'));
     }
 
     /**
@@ -37,13 +43,16 @@ class NavigationState
      *
      * The links arrive as already rendered HTML (the component's slot), so the
      * hrefs are read back out of it instead of being passed along a second time.
+     * An exact link carries data-nav-exact right behind its href.
      */
     public static function groupIsOpen(string $renderedLinks): bool
     {
-        preg_match_all('/href="([^"]*)"/', $renderedLinks, $matches);
+        preg_match_all('/href="([^"]*)"(\s+data-nav-exact)?/', $renderedLinks, $matches, PREG_SET_ORDER);
 
-        foreach ($matches[1] as $href) {
-            if (self::isActive(html_entity_decode($href, ENT_QUOTES | ENT_HTML5))) {
+        foreach ($matches as $match) {
+            $href = html_entity_decode($match[1], ENT_QUOTES | ENT_HTML5);
+
+            if (self::isActive($href, ! empty($match[2]))) {
                 return true;
             }
         }
