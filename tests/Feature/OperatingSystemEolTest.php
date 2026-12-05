@@ -221,3 +221,11 @@ test('a device on the EOL overview links to its list with the device marked', fu
         ->assertOk()
         ->assertSee(route('server.index', [$customer, 'highlight' => $server->id]), false);
 });
+
+test('the admin dashboard calls a past support end EOL, not expired', function () {
+    [$customer, $site, $os, $server] = eolUmgebung('2023-10-10');
+
+    $this->actingAs(adminUser())->get('/admin')
+        ->assertSeeInOrder(['Windows Server 2012 R2 (1 System)', 'EOL'])
+        ->assertDontSee('abgelaufen');
+});

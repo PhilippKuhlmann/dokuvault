@@ -68,8 +68,10 @@
                                 <div class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{{ $e['customer'] ?? '—' }}</div>
                             </div>
                             <div class="shrink-0 text-sm text-right">
+                                {{-- An operating system past its support end has not
+                                     expired - it still runs, it just gets no updates. --}}
                                 @if ($e['days'] < 0)
-                                    <span class="font-medium text-red-600 dark:text-red-400">{{ __('abgelaufen') }}</span>
+                                    <span class="font-medium text-red-600 dark:text-red-400">{{ $e['kind'] === 'eol' ? __('EOL') : __('abgelaufen') }}</span>
                                 @elseif ($e['days'] == 0)
                                     <span class="font-medium text-red-600 dark:text-red-400">{{ __('heute') }}</span>
                                 @elseif ($e['days'] <= 14)

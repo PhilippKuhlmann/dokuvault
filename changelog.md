@@ -6,6 +6,10 @@
 
 - **Admin › Dashboard ist ein Menü.** Darin stehen die Übersicht, *Support-Ende (EOL)* und *Backups aller Kunden* – die beiden Listen über alle Kunden liegen damit gleich neben der Startseite statt in eigenen Menüs „Betriebssysteme“ und „Backups“. Die Backups aller Kunden findet jetzt auch die Befehlspalette.
 
+### Fixed
+
+- **Support-Ende heißt „EOL“, nicht „abgelaufen“.** Ein Windows Server 2012 R2 läuft weiter, er bekommt nur keine Updates mehr – Admin-Dashboard und die Kachel „Support-Ende“ beim Kunden schreiben deshalb „EOL“. „Abgelaufen“ bleibt für das, was wirklich abläuft: Lizenzen, Zertifikate, Garantien.
+
 ## 26.12.04
 
 ### Fixed

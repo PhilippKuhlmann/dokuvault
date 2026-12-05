@@ -138,3 +138,21 @@ test('the dashboard header wraps instead of squeezing the PDF button', function 
         ->toContain('flex flex-wrap items-center justify-between')
         ->toContain('inline-flex items-center gap-1.5 whitespace-nowrap');
 });
+
+/*
+ * A system past its support end has not expired - it still runs, it just gets
+ * no more updates. "abgelaufen" stays for what really expires (licences,
+ * certificates, warranties).
+ */
+test('a past support end reads EOL, not expired', function () {
+    [$customer, $site] = dashboardKunde();
+    $this->actingAs(userWithPermissions(['server_viewAny']));
+
+    $alt = OperatingSystem::factory()->create(['name' => 'Windows Server 2012 R2', 'eol_date' => now()->subYear()]);
+    Server::factory()->create(['customer_id' => $customer->id, 'site_id' => $site->id,
+        'operating_system_id' => $alt->id, 'name' => 'SRV-ALT']);
+
+    $this->get(route('customer.dashboard', $customer))
+        ->assertSeeInOrder(['SRV-ALT', 'EOL'])
+        ->assertDontSee('abgelaufen');
+});

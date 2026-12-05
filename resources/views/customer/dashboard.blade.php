@@ -128,7 +128,7 @@
                 <x-dashboard-tile :title="__('Support-Ende')">
                     <div class="divide-y divide-gray-100 dark:divide-gray-700">
                         @foreach ($endOfSupport as $frist)
-                            <x-dashboard-frist :$frist untertitel :schwelle="90" fern-datum />
+                            <x-dashboard-frist :$frist untertitel :schwelle="90" fern-datum :vorbei="__('EOL')" />
                         @endforeach
                     </div>
                 </x-dashboard-tile>

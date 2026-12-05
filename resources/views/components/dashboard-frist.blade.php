@@ -10,6 +10,9 @@
     'schwelle' => 14,
     // Weit entferntes als Monat statt "in 400 Tagen".
     'fernDatum' => false,
+    // What a date in the past is called. A licence has expired; a device
+    // past its support end still runs, it is EOL.
+    'vorbei' => null,
 ])
 
 {{-- Eine Zeile einer Fristen-Kachel: Name, darunter die Art, rechts die
@@ -24,7 +27,7 @@
         @endif
     </span>
     @if ($frist['tage'] < 0)
-        <span class="shrink-0 text-sm font-medium text-red-600 dark:text-red-400">{{ __('abgelaufen') }}</span>
+        <span class="shrink-0 text-sm font-medium text-red-600 dark:text-red-400">{{ $vorbei ?? __('abgelaufen') }}</span>
     @elseif ($frist['tage'] == 0)
         <span class="shrink-0 text-sm font-medium text-red-600 dark:text-red-400">{{ __('heute') }}</span>
     @elseif ($frist['tage'] <= $schwelle)
