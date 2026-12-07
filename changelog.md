@@ -35,6 +35,8 @@
 ### Security
 
 - **Laravel 13.45 statt 13.42.** Schließt 14 bekannte Sicherheitslücken im Framework, darunter eine als „hoch“ eingestufte: Extreme Zahlenangaben in einem Formularfeld konnten den Server bei der Prüfung lange beschäftigen. Weitere betrafen die Prüfung, ob ein ausgewählter Eintrag existiert (auf MySQL/MariaDB mit Zahl oder Wahrheitswert umgehbar), und Dezimalzahlen. Dazu kleinere Aktualisierungen der mitgelieferten Bibliotheken.
+- **Guzzle 8.6.4.** Schließt eine Lücke, über die Zugangsdaten eines Proxys bei der falschen Gegenstelle landen konnten. Dazu Livewire 4.4.11, Sanctum 4.5 und neuere Build-Werkzeuge (Vite 8.4).
+- **ws 8.23.1** im Screenshot-Werkzeug der Doku: schließt eine Lücke, mit der sich der Speicher volllaufen lassen konnte. Die App selbst nutzt das Paket nicht.
 
 ## 26.12.05
 
