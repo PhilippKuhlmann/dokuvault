@@ -25,6 +25,10 @@
 - **Die USV steht unter „Server“, gleich nach NAS** – nicht mehr unter „Sonstiges“. So ordnen sie auch der Rollen-Editor und die Befehlspalette ein, und im PDF steht sie im Kapitel „Server & Storage“. Das Backup steht im PDF jetzt unter „Dienste“, wie im Menü; das Kapitel „Sonstiges“ gibt es im PDF nicht mehr.
 - **Der Code wird jetzt auch ohne Ausführen geprüft (Larastan).** Bei jedem Push liest ein Prüfwerkzeug den ganzen Code und findet Aufrufe ins Leere, unbekannte Klassen oder falsche Werte – auch an Stellen, die kein Test durchläuft. Was es beim Einführen schon gab, ist eingefroren; rot wird es nur für Neues. Gleich mit erledigt: Alle Beziehungen in den Models tragen ihren Typ, und die Liste der Postfach-Anbieter zählt in der Datenbank, statt alle Einträge zu laden.
 
+### Security
+
+- **Laravel 13.45 statt 13.42.** Schließt 14 bekannte Sicherheitslücken im Framework, darunter eine als „hoch“ eingestufte: Extreme Zahlenangaben in einem Formularfeld konnten den Server bei der Prüfung lange beschäftigen. Weitere betrafen die Prüfung, ob ein ausgewählter Eintrag existiert (auf MySQL/MariaDB mit Zahl oder Wahrheitswert umgehbar), und Dezimalzahlen. Dazu kleinere Aktualisierungen der mitgelieferten Bibliotheken.
+
 ## 26.12.05
 
 ### Changed
