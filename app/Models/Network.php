@@ -6,6 +6,8 @@ use App\Models\Concerns\OwnedByCustomer;
 use App\Models\Concerns\TracksChanges;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Network extends Model
@@ -16,23 +18,23 @@ class Network extends Model
 
     protected $guarded = ['id', 'created_at', 'updated_at', 'deleted_at'];
 
-    public function wifis()
+    public function wifis(): HasMany
     {
         return $this->hasMany(Wifi::class);
     }
 
-    public function customer()
+    public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class);
     }
 
-    public function site()
+    public function site(): BelongsTo
     {
         return $this->belongsTo(Site::class);
     }
 
     /** Reserved ranges - also the scoped binding of {ipRange} in the app routes. */
-    public function ipRanges()
+    public function ipRanges(): HasMany
     {
         return $this->hasMany(IpRange::class);
     }

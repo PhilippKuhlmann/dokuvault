@@ -6,6 +6,7 @@ use App\Models\Concerns\OwnedByCustomer;
 use DateTimeInterface;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Str;
 
 class AgentToken extends Model
@@ -54,12 +55,12 @@ class AgentToken extends Model
         return $this->expires_at !== null && $this->expires_at->isPast();
     }
 
-    public function customer()
+    public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class);
     }
 
-    public function site()
+    public function site(): BelongsTo
     {
         return $this->belongsTo(Site::class);
     }

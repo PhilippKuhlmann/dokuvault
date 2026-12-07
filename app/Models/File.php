@@ -6,6 +6,7 @@ use App\Models\Concerns\OwnedByCustomer;
 use App\Models\Concerns\TracksChanges;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class File extends Model
@@ -76,13 +77,13 @@ class File extends Model
         return collect(config('custom.file_arten'))->flatMap(fn ($a) => $a[1])->all();
     }
 
-    public function customer()
+    public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class);
     }
 
     /** The folder under Dateien, or null at the top level. */
-    public function folder()
+    public function folder(): BelongsTo
     {
         return $this->belongsTo(FileFolder::class, 'file_folder_id');
     }

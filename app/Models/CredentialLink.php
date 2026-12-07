@@ -6,6 +6,8 @@ use App\Models\Concerns\OwnedByCustomer;
 use App\Models\Concerns\TracksChanges;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 /**
  * Links a login entry with a documented object.
@@ -34,18 +36,18 @@ class CredentialLink extends Model
      * Only this one filter on purpose: withoutGlobalScopes() would take the
      * trash along too, and then a deleted login would stay on the device.
      */
-    public function login()
+    public function login(): BelongsTo
     {
         return $this->belongsTo(LoginGeneral::class, 'login_general_id')
             ->withoutGlobalScope(LoginGeneral::SCOPE);
     }
 
-    public function credentialable()
+    public function credentialable(): MorphTo
     {
         return $this->morphTo();
     }
 
-    public function customer()
+    public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class);
     }

@@ -1,0 +1,21 @@
+# Larastan: prueft den Code, ohne ihn auszufuehren (ADR-0015).
+#
+# Stufe 5 findet Aufrufe ins Leere, falsche Argumente und Rueckgabewerte.
+# Was es beim Einfuehren schon gab, steht in phpstan-baseline.neon und wird
+# nicht gemeldet - gemeldet wird nur, was neu dazukommt. Wer eine Stelle aus
+# der Baseline behebt, erzeugt sie neu:
+#   vendor/bin/phpstan analyse --generate-baseline
+includes:
+    - vendor/larastan/larastan/extension.neon
+    - phpstan-baseline.neon
+
+parameters:
+    level: 5
+    paths:
+        - app
+        - config
+        - database
+        - routes
+    # Eine behobene Stelle, die noch in der Baseline steht, faellt auf -
+    # so schrumpft die Liste, statt still zu veralten.
+    reportUnmatchedIgnoredErrors: true

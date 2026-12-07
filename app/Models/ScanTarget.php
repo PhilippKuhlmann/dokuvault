@@ -6,6 +6,8 @@ use App\Models\Concerns\OwnedByCustomer;
 use App\Models\Concerns\TracksChanges;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
@@ -32,19 +34,19 @@ class ScanTarget extends Model
         'other' => 'Sonstiges',
     ];
 
-    public function customer()
+    public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class);
     }
 
     /** The scanners this target is set up on. */
-    public function scanners()
+    public function scanners(): BelongsToMany
     {
         return $this->belongsToMany(Scanner::class)->withTimestamps()->orderBy('name');
     }
 
     /** The sign-in at the target (FTP account, share user), if needed. */
-    public function login()
+    public function login(): BelongsTo
     {
         return $this->belongsTo(LoginGeneral::class, 'login_general_id');
     }

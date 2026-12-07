@@ -7,6 +7,8 @@ use App\Models\Concerns\TracksChanges;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Crypt;
 
@@ -33,14 +35,14 @@ class ADUser extends Model
     }
 
     /** The groups this user is a direct member of (ad_group_ad_user). */
-    public function groups()
+    public function groups(): BelongsToMany
     {
         return $this->belongsToMany(ADGroup::class, 'ad_group_ad_user', 'ad_user_id', 'ad_group_id')
             ->withTimestamps()
             ->orderBy('name');
     }
 
-    public function customer()
+    public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class);
     }

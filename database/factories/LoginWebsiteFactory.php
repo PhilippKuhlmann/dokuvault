@@ -2,11 +2,11 @@
 
 namespace Database\Factories;
 
-use App\Models\Website;
+use App\Models\LoginWebsite;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<Website>
+ * @extends Factory<LoginWebsite>
  */
 class LoginWebsiteFactory extends Factory
 {

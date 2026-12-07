@@ -1,0 +1,2617 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Ternary operator condition is always true\.$#'
+			identifier: ternary.alwaysTrue
+			count: 1
+			path: app/Console/Commands/DemoStats.php
+
+		-
+			message: '#^Parameter \#1 \$boolean of function abort_unless expects bool, array\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/API/Agent/InstallationController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Ups\:\:\$agent_identifier\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/API/Agent/NetworkController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Wifi\:\:\$password\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Controllers/API/Agent/NetworkController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$address\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/API/Agent/NetworkController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:ipable\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Controllers/API/Agent/NetworkController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\ADUser\:\:\$password\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/API/ChecklistReportController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Support\\HigherOrderCollectionProxy\<string, Illuminate\\Database\\Eloquent\\Model, Illuminate\\Database\\Eloquent\\Collection\<int, Illuminate\\Database\\Eloquent\\Model\>\>\:\:awaitsApproval\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Controllers/API/ChecklistReportController.php
+
+		-
+			message: '#^Parameter \#1 \$boolean of function abort_unless expects bool, App\\Models\\Checklist\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/API/ChecklistReportController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Controllers/API/Mobile/AgentController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\AgentToken\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Http/Controllers/API/Mobile/AgentController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Checklist\:\:\$erledigt_count\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/API/Mobile/ChecklistController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Checklist\:\:\$freigabe_count\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/API/Mobile/ChecklistController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\NetworkShare\:\:\$drive_letter\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/API/Mobile/ChecklistController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Controllers/API/Mobile/ChecklistController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Relations\\HasMany\:\:completed\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Controllers/API/Mobile/ChecklistController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Relations\\HasMany\:\:open\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Controllers/API/Mobile/ChecklistController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<\(int\|string\),Illuminate\\Database\\Eloquent\\Collection\<int, Illuminate\\Database\\Eloquent\\Model\>\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Http/Controllers/API/Mobile/ChecklistController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Http/Controllers/API/Mobile/ChecklistController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: array\{id\: int\<0, max\>, name\: string, username\: string\|null\}, Closure\(App\\Models\\ADUser\)\: array\{id\: int\<0, max\>, name\: string, username\: string\|null\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/API/Mobile/ChecklistController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: array\{id\: int\<0, max\>, title\: string, hint\: string\|null, assignee\: string, done\: bool, done_at\: string\|null, done_by\: mixed, needs_approval\: bool, approved\: bool, approved_by\: mixed\}, Closure\(App\\Models\\ChecklistItem\)\: array\{id\: int\<0, max\>, title\: string, hint\: string\|null, assignee\: string, done\: bool, done_at\: string\|null, done_by\: mixed, needs_approval\: bool, approved\: bool, approved_by\: mixed\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/API/Mobile/ChecklistController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Http/Controllers/API/Mobile/ChecklistController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<string,string\>\:\:filter\(\) expects \(callable\(string, string\)\: bool\)\|null, Closure\(mixed, mixed\)\: \(int\<0, max\>\|null\) given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/API/Mobile/ChecklistController.php
+
+		-
+			message: '#^Parameter \#2 \$adUser of method App\\Support\\ChecklistBuilder\:\:startOffboarding\(\) expects App\\Models\\ADUser, Illuminate\\Database\\Eloquent\\Collection\<int, Illuminate\\Database\\Eloquent\\Model\>\|Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/API/Mobile/ChecklistController.php
+
+		-
+			message: '#^Using nullsafe method call on non\-nullable type Carbon\\Carbon\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/API/Mobile/ChecklistController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$customer_id\.$#'
+			identifier: property.notFound
+			count: 6
+			path: app/Http/Controllers/API/Mobile/DeviceController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:scanTargets\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Controllers/API/Mobile/DeviceController.php
+
+		-
+			message: '#^Parameter \#1 \$scanner of method App\\Support\\ScanTargetLinking\:\:add\(\) expects App\\Models\\Scanner, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/API/Mobile/DeviceController.php
+
+		-
+			message: '#^Parameter \#1 \$scanner of method App\\Support\\ScanTargetLinking\:\:remove\(\) expects App\\Models\\Scanner, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/API/Mobile/DeviceController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/API/Mobile/LoginController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$slug\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/API/Mobile/LoginController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/API/Mobile/NetworkController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/API/Mobile/NetworkController.php
+
+		-
+			message: '#^Parameter \#1 \$customer of method App\\Support\\IpPlan\:\:plans\(\) expects App\\Models\\Customer, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/API/Mobile/NetworkController.php
+
+		-
+			message: '#^Parameter \#1 \$kunde of method App\\Support\\MobileObjects\:\:kunde\(\) expects App\\Models\\Customer\|null, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/API/Mobile/NetworkController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$customer_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/API/Mobile/ObjectController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Controllers/API/Mobile/PatchPanelController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$label\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/API/Mobile/PatchPanelController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/API/Mobile/PatchPanelController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$networkSwitch\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/API/Mobile/PatchPanelController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$note\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/API/Mobile/PatchPanelController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$number\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/API/Mobile/PatchPanelController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$outlet\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/API/Mobile/PatchPanelController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$switch_port\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/API/Mobile/PatchPanelController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:syncPorts\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Controllers/API/Mobile/PatchPanelController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Http/Controllers/API/Mobile/PatchPanelController.php
+
+		-
+			message: '#^Parameter \#1 \$kunde of method App\\Support\\MobileObjects\:\:kunde\(\) expects App\\Models\\Customer\|null, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/API/Mobile/PatchPanelController.php
+
+		-
+			message: '#^Parameter \#1 \$panel of method App\\Http\\Controllers\\API\\Mobile\\PatchPanelController\:\:patchPanel\(\) expects App\\Models\\PatchPanel, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/API/Mobile/PatchPanelController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/API/Mobile/RackController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/API/Mobile/RackController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:topUnit\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Controllers/API/Mobile/RackController.php
+
+		-
+			message: '#^Parameter \#1 \$item of method App\\Http\\Controllers\\API\\Mobile\\RackController\:\:mount\(\) expects App\\Models\\RackItem, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/API/Mobile/RackController.php
+
+		-
+			message: '#^Parameter \#1 \$kunde of method App\\Support\\MobileObjects\:\:kunde\(\) expects App\\Models\\Customer\|null, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/API/Mobile/RackController.php
+
+		-
+			message: '#^Parameter \#1 \$rack of method App\\Http\\Controllers\\API\\Mobile\\RackController\:\:rack\(\) expects App\\Models\\Rack, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/API/Mobile/RackController.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>completed_steps" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/API/Mobile/WizardController.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>created_records" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/API/Mobile/WizardController.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>skipped_steps" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/API/Mobile/WizardController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$slug\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Auth/AuthenticatedSessionController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$slug\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Auth/TwoFactorChallengeController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Relations\\HasMany\:\:completed\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Controllers/ChecklistController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Relations\\HasMany\:\:open\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Controllers/ChecklistController.php
+
+		-
+			message: '#^Parameter \#2 \$adUser of method App\\Support\\ChecklistBuilder\:\:startOffboarding\(\) expects App\\Models\\ADUser, Illuminate\\Database\\Eloquent\\Collection\<int, Illuminate\\Database\\Eloquent\\Model\>\|Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/ChecklistController.php
+
+		-
+			message: '#^Constructor of class App\\Http\\Controllers\\CustomerController has an unused parameter \$customer\.$#'
+			identifier: constructor.unusedParameter
+			count: 1
+			path: app/Http/Controllers/CustomerController.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/CustomerTransferController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$image_path\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/DeviceModelController.php
+
+		-
+			message: '#^Access to undefined constant Illuminate\\Database\\Eloquent\\Model\:\:BILDORDNER\.$#'
+			identifier: classConstant.notFound
+			count: 1
+			path: app/Http/Controllers/DeviceModelController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:deleteImage\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Http/Controllers/DeviceModelController.php
+
+		-
+			message: '#^Parameter \#1 \$role of method App\\Models\\User\:\:mayAssign\(\) expects App\\Models\\Role, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/DirectorySettingController.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/EolController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/IpPlanController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Accesspoint\|App\\Models\\Camera\|App\\Models\\NAS\|App\\Models\\NetworkSwitch\|App\\Models\\Printer\|App\\Models\\Ups\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Accesspoint\>\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Camera\>\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\NAS\>\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\NetworkSwitch\>\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Printer\>\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Ups\>\:\:\$agent_identifier\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/NetworkScanFindingController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:syncPorts\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Controllers/PatchPanelController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$image_path\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/RackCatalogItemController.php
+
+		-
+			message: '#^Access to undefined constant Illuminate\\Database\\Eloquent\\Model\:\:BILDORDNER\.$#'
+			identifier: classConstant.notFound
+			count: 1
+			path: app/Http/Controllers/RackCatalogItemController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:deleteImage\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Http/Controllers/RackCatalogItemController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:topUnit\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Controllers/RackController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Computer\|App\\Models\\Server\|App\\Models\\VM\:\:\$remotePassword\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/RemoteConnectController.php
+
+		-
+			message: '#^Parameter \#1 \$boolean of function abort_unless expects bool, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/RemoteConnectController.php
+
+		-
+			message: '#^Method App\\Http\\Middleware\\Authenticate\:\:redirectTo\(\) should return string\|null but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: app/Http/Middleware/Authenticate.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:isArchived\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Middleware/AuthenticateAgent.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Middleware/RecordDemoUsage.php
+
+		-
+			message: '#^Call to function method_exists\(\) with Laravel\\Sanctum\\PersonalAccessToken and ''can'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Http/Middleware/RequireIntegrationToken.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$slug\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Middleware/isCustomer.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Routing\\Route\:\:\$customer\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Middleware/isCustomer.php
+
+		-
+			message: '#^Parameter \#1 \$code of function abort expects Illuminate\\Contracts\\Support\\Responsable\|int\|Symfony\\Component\\HttpFoundation\\Response, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Middleware/isCustomer.php
+
+		-
+			message: '#^Parameter \#2 \$owner of method App\\Support\\CustomerPdf\:\:render\(\) expects App\\Models\\User\|null, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Jobs/ExportCustomerArchive.php
+
+		-
+			message: '#^Parameter \#1 \$customer of method App\\Support\\CustomerPdf\:\:render\(\) expects App\\Models\\Customer, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Jobs/GenerateCustomerPdf.php
+
+		-
+			message: '#^Parameter \#2 \$owner of method App\\Support\\CustomerPdf\:\:render\(\) expects App\\Models\\User\|null, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Jobs/GenerateCustomerPdf.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Contracts\\Auth\\Authenticatable\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Listeners/LogLogin.php
+
+		-
+			message: '#^Parameter \#3 \$nutzer of method App\\Listeners\\LogLogin\:\:schreiben\(\) expects App\\Models\\User\|null, Illuminate\\Contracts\\Auth\\Authenticatable given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Listeners/LogLogin.php
+
+		-
+			message: '#^Using nullsafe property access on non\-nullable type Illuminate\\Contracts\\Auth\\Authenticatable\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Listeners/LogLogin.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Admin/CustomerForm.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$pivot\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Admin/CustomerForm.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/AdminActivityLog.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Livewire/AdminActivityLog.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\AgentInstallation\:\:\$fehler\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Livewire/AdminAgentStats.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\AgentInstallation\:\:\$veraltet\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Livewire/AdminAgentStats.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/AdminAgentStats.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/AdminBackups.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$reference\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/ChecklistProgress.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$title\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/ChecklistProgress.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:checklistOptions\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Livewire/ChecklistProgress.php
+
+		-
+			message: '#^Parameter \#1 \$customer of static method App\\Models\\ChecklistSetting\:\:for\(\) expects App\\Models\\Customer, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Livewire/ChecklistProgress.php
+
+		-
+			message: '#^Parameter \#1 \$punkt of static method App\\Support\\ChecklistActions\:\:release\(\) expects App\\Models\\ChecklistItem, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Livewire/ChecklistProgress.php
+
+		-
+			message: '#^Parameter \#1 \$punkt of static method App\\Support\\ChecklistActions\:\:toggle\(\) expects App\\Models\\ChecklistItem, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Livewire/ChecklistProgress.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\ChecklistSetting\:\:\$fixed_password\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Livewire/ChecklistSettings.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$active\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/ChecklistSettings.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$assignee\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/ChecklistSettings.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/ChecklistSettings.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$kind\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/ChecklistSettings.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/ChecklistSettings.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$needs_approval\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/ChecklistSettings.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Relations\\HasMany\:\:ordered\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Livewire/ChecklistSettings.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$customer_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/CopyPasswordButton.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Foundation\\Http\\FormRequest\:\:rules\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Livewire/DocumentationWizard.php
+
+		-
+			message: '#^Access to an undefined property App\\Livewire\\GlobalSearch\:\:\$groups\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/GlobalSearch.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between mixed and null will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Livewire/ObjectList.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\PasswordHistory\:\:\$value\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/ObjectModal.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/ObjectModal.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\PasswordHistory\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Livewire/ObjectModal.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 11
+			path: app/Livewire/PatchPanelPorts.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$label\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/PatchPanelPorts.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$network_switch_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/PatchPanelPorts.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$note\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/PatchPanelPorts.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$number\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Livewire/PatchPanelPorts.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$outlet\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/PatchPanelPorts.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$switch_port\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/PatchPanelPorts.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>id" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Livewire/PatchPanelPorts.php
+
+		-
+			message: '#^Parameter \#1 \$item of method App\\Livewire\\RackEditor\:\:nurEigeneSeite\(\) expects App\\Models\\RackItem, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 3
+			path: app/Livewire/RackEditor.php
+
+		-
+			message: '#^Parameter \#2 \$item of method App\\Support\\RackLayout\:\:move\(\) expects App\\Models\\RackItem, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Livewire/RackEditor.php
+
+		-
+			message: '#^Parameter \#2 \$item of method App\\Support\\RackLayout\:\:setHeight\(\) expects App\\Models\\RackItem, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Livewire/RackEditor.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$login\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/ADDomain.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Support\\HigherOrderCollectionProxy\<string, Illuminate\\Database\\Eloquent\\Model, Illuminate\\Database\\Eloquent\\Collection\<int, Illuminate\\Database\\Eloquent\\Model\>\>\:\:\$host\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/ADDomain.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/ADDomain.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/ADGroup.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/ADUser.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Accesspoint\:\:\$warranty_until\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Accesspoint.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$login\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Accesspoint.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Accesspoint.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/AgentInstallation.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between int\<22, 32\> and 0 will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Models/AgentInstallation.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Backup.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Camera\:\:\$warranty_until\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Camera.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$login\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Camera.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Camera.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Certificate.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\ChecklistSetting\:\:\$fixed_password\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/ChecklistSetting.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Cluster.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Computer\:\:\$warranty_until\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Computer.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$login\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Computer.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Computer.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/ContactPerson.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/CredentialLink.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/CredentialLink.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Customer.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\DECT\:\:\$warranty_until\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/DECT.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$login\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/DECT.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/DECT.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/DeviceModel.php
+
+		-
+			message: '#^Method App\\Models\\DirectoryGroupRole\:\:roleFor\(\) should return App\\Models\\Role\|null but returns Illuminate\\Database\\Eloquent\\Model\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/DirectoryGroupRole.php
+
+		-
+			message: '#^Offset ''dn'' on array\{dn\: string, name\: string\|null, cn\: string\|null\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Models/DirectoryGroupRole.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Domain.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/DynDNS.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$login\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/FTPServer.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/FTPServer.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/File.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/FileFolder.php
+
+		-
+			message: '#^Method App\\Models\\FileFolder\:\:path\(\) should return Illuminate\\Support\\Collection\<int, App\\Models\\FileFolder\> but returns Illuminate\\Support\\Collection\<int, \$this\(App\\Models\\FileFolder\)\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/FileFolder.php
+
+		-
+			message: '#^Parameter \#1 \$value of method Illuminate\\Support\\Collection\<int,\$this\(App\\Models\\FileFolder\)\>\:\:prepend\(\) expects \$this\(App\\Models\\FileFolder\), App\\Models\\FileFolder given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Models/FileFolder.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Firewall\:\:\$warranty_until\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Firewall.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$height_units\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Models/Firewall.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$login\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Firewall.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$position\.$#'
+			identifier: property.notFound
+			count: 4
+			path: app/Models/Firewall.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$rack\.$#'
+			identifier: property.notFound
+			count: 4
+			path: app/Models/Firewall.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$side\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Models/Firewall.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Firewall.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:topUnit\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Models/Firewall.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/InternetConnection.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\IoTDevice\:\:\$warranty_until\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/IoTDevice.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$login\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/IoTDevice.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/IoTDevice.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/IpAddress.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\IpRange\:\:\$farbe\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/IpRange.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/IpRange.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/LicenseAccess.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/LicenseSoftware.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/LicenseWindows.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$credentialable\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/LoginGeneral.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/LoginGeneral.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/LoginWebsite.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$login\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Machine.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Machine.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Mailbox.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/MailboxProvider.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\NAS\:\:\$warranty_until\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/NAS.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$height_units\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Models/NAS.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$login\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/NAS.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$position\.$#'
+			identifier: property.notFound
+			count: 4
+			path: app/Models/NAS.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$rack\.$#'
+			identifier: property.notFound
+			count: 4
+			path: app/Models/NAS.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$side\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Models/NAS.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/NAS.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:topUnit\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Models/NAS.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Network.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 1
+			path: app/Models/Network.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$agentToken\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/NetworkScanFinding.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$site_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/NetworkScanFinding.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>site_id" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Models/NetworkScanFinding.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\NetworkShare\:\:\$drive_letter\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/NetworkShare.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/NetworkShare.php
+
+		-
+			message: '#^Method App\\Models\\NetworkShare\:\:groupFor\(\) should return App\\Models\\ADGroup\|null but returns Illuminate\\Database\\Eloquent\\Model\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/NetworkShare.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\NetworkSwitch\:\:\$warranty_until\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/NetworkSwitch.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$height_units\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Models/NetworkSwitch.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$login\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/NetworkSwitch.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$position\.$#'
+			identifier: property.notFound
+			count: 4
+			path: app/Models/NetworkSwitch.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$rack\.$#'
+			identifier: property.notFound
+			count: 4
+			path: app/Models/NetworkSwitch.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$side\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Models/NetworkSwitch.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/NetworkSwitch.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:topUnit\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Models/NetworkSwitch.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/OperatingSystem.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\OtherClient\:\:\$warranty_until\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/OtherClient.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$login\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/OtherClient.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/OtherClient.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$height_units\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Models/PatchPanel.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$position\.$#'
+			identifier: property.notFound
+			count: 4
+			path: app/Models/PatchPanel.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$rack\.$#'
+			identifier: property.notFound
+			count: 4
+			path: app/Models/PatchPanel.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$side\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Models/PatchPanel.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/PatchPanel.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:topUnit\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Models/PatchPanel.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:filter\(\) expects \(callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: bool\)\|null, Closure\(App\\Models\\PatchPort\)\: bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Models/PatchPanel.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Permission.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Phone\:\:\$warranty_until\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Phone.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$login\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Phone.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Phone.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\PhoneSystem\:\:\$warranty_until\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/PhoneSystem.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$height_units\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Models/PhoneSystem.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$login\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/PhoneSystem.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$position\.$#'
+			identifier: property.notFound
+			count: 4
+			path: app/Models/PhoneSystem.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$rack\.$#'
+			identifier: property.notFound
+			count: 4
+			path: app/Models/PhoneSystem.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$side\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Models/PhoneSystem.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/PhoneSystem.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:topUnit\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Models/PhoneSystem.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Printer\:\:\$warranty_until\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Printer.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$login\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Printer.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Printer.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Rack.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:filter\(\) expects \(callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: bool\)\|null, Closure\(App\\Models\\RackItem\)\: bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Models/Rack.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/RackCatalogItem.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/RackItem.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:imagePath\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/RackItem.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:imageUrl\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/RackItem.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/RackItem.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Models/RackItem.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Recorder\:\:\$warranty_until\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Recorder.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$height_units\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Models/Recorder.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$login\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Recorder.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$position\.$#'
+			identifier: property.notFound
+			count: 4
+			path: app/Models/Recorder.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$rack\.$#'
+			identifier: property.notFound
+			count: 4
+			path: app/Models/Recorder.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$side\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Models/Recorder.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Recorder.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:topUnit\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Models/Recorder.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Role.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Router\:\:\$warranty_until\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Router.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$height_units\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Models/Router.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$login\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Router.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$position\.$#'
+			identifier: property.notFound
+			count: 4
+			path: app/Models/Router.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$rack\.$#'
+			identifier: property.notFound
+			count: 4
+			path: app/Models/Router.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$side\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Models/Router.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Router.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:topUnit\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Models/Router.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/ScanTarget.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$login\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Scanner.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Scanner.php
+
+		-
+			message: '#^Cannot call method startOfDay\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Models/Scanner.php
+
+		-
+			message: '#^Call to an undefined static method Illuminate\\Database\\Eloquent\\Model\:\:sharesRowsWithoutCustomer\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Models/Scopes/OwnCustomerScope.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$height_units\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Models/SecurepointUMA.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$login\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/SecurepointUMA.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$position\.$#'
+			identifier: property.notFound
+			count: 4
+			path: app/Models/SecurepointUMA.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$rack\.$#'
+			identifier: property.notFound
+			count: 4
+			path: app/Models/SecurepointUMA.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$side\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Models/SecurepointUMA.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/SecurepointUMA.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:topUnit\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Models/SecurepointUMA.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Server\:\:\$warranty_until\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Server.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$height_units\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Models/Server.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$login\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Server.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$position\.$#'
+			identifier: property.notFound
+			count: 4
+			path: app/Models/Server.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$rack\.$#'
+			identifier: property.notFound
+			count: 4
+			path: app/Models/Server.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$side\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Models/Server.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Server.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:topUnit\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Models/Server.php
+
+		-
+			message: '#^PHPDoc type array\<int, string\> of property App\\Models\\Server\:\:\$hidden is not covariant with PHPDoc type list\<string\> of overridden property Illuminate\\Database\\Eloquent\\Model\:\:\$hidden\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/Models/Server.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Service.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Models/SipAccount.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$login\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/SipAccount.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$manufacturer\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/SipAccount.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$model\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/SipAccount.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/SipAccount.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$product\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/SipAccount.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$provider\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/SipAccount.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/SipAccount.php
+
+		-
+			message: '#^Method App\\Models\\SipAccount\:\:numberList\(\) should return Illuminate\\Support\\Collection\<int, string\> but returns Illuminate\\Support\\Collection\<int, non\-falsy\-string\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/SipAccount.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Site.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Team.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Ups\:\:\$warranty_until\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Ups.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$height_units\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Models/Ups.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$login\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Ups.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$position\.$#'
+			identifier: property.notFound
+			count: 4
+			path: app/Models/Ups.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$rack\.$#'
+			identifier: property.notFound
+			count: 4
+			path: app/Models/Ups.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$side\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Models/Ups.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Ups.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:topUnit\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Models/Ups.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$permissions\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Models/User.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Parameter \#1 \$role of method App\\Models\\User\:\:mayAssign\(\) expects App\\Models\\Role, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$login\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/VM.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/VM.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:logPasswordChange\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Wifi.php
+
+		-
+			message: '#^Access to an undefined property Spatie\\Activitylog\\Models\\Activity\:\:\$customer_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Providers/AppServiceProvider.php
+
+		-
+			message: '#^Property App\\Providers\\EventServiceProvider\:\:\$listen \(array\<class\-string, array\<int, class\-string\>\>\) does not accept default value of type array\<string, list\<list\<string\>\|string\>\>\.$#'
+			identifier: property.defaultValue
+			count: 1
+			path: app/Providers/EventServiceProvider.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\VM\:\:\$agent_reported_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Support/AgentReportCards.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:filter\(\) expects \(callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: bool\)\|null, Closure\(App\\Models\\VM\)\: bool given\.$#'
+			identifier: argument.type
+			count: 2
+			path: app/Support/AgentReportCards.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:filter\(\) expects \(callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: bool\)\|null, Closure\(App\\Models\\VM\)\: mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Support/AgentReportCards.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:reject\(\) expects bool\|\(callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: bool\)\|Illuminate\\Database\\Eloquent\\Model, Closure\(App\\Models\\VM\)\: bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Support/AgentReportCards.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$finished_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Support/BackupRunDays.php
+
+		-
+			message: '#^Parameter \#1 \$groupBy of method Illuminate\\Support\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:groupBy\(\) expects \(callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: string\)\|list\<Closure\|string\>\|string, Closure\(App\\Models\\BackupRun\)\: string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Support/BackupRunDays.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:refreshCompletion\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Support/ChecklistActions.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:addomains\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Support/ChecklistAdScript.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Support\\HigherOrderCollectionProxy\<string, Illuminate\\Database\\Eloquent\\Model, Illuminate\\Database\\Eloquent\\Collection\<int, Illuminate\\Database\\Eloquent\\Model\>\>\:\:awaitsApproval\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Support/ChecklistAdScript.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:filter\(\) expects \(callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: bool\)\|null, Closure\(App\\Models\\ChecklistItem\)\: bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Support/ChecklistAdScript.php
+
+		-
+			message: '#^Parameter \#1 \$customer of static method App\\Models\\ChecklistSetting\:\:for\(\) expects App\\Models\\Customer, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Support/ChecklistAdScript.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$description\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Support/ChecklistBuilder.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Support/ChecklistBuilder.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:items\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Support/ChecklistBuilder.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Relations\\HasMany\:\:active\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Support/ChecklistBuilder.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Relations\\HasMany\:\:ordered\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Support/ChecklistBuilder.php
+
+		-
+			message: '#^Method App\\Support\\ChecklistBuilder\:\:startOffboarding\(\) should return App\\Models\\Checklist but returns Illuminate\\Database\\Eloquent\\Model\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Support/ChecklistBuilder.php
+
+		-
+			message: '#^Method App\\Support\\ChecklistBuilder\:\:startOnboarding\(\) should return App\\Models\\Checklist but returns Illuminate\\Database\\Eloquent\\Model\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Support/ChecklistBuilder.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$customer_id\.$#'
+			identifier: property.notFound
+			count: 6
+			path: app/Support/CredentialLinking.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:credentialLinks\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: app/Support/CredentialLinking.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<int\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: app/Support/CustomerAccess.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$eol_date\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Support/CustomerDashboard.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Support/CustomerDashboard.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Support/CustomerDashboard.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$serialNumber\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Support/CustomerDashboard.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:garantieLaeuftAb\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Support/CustomerDashboard.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Spatie\\Activitylog\\Models\\Activity\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Support/CustomerDashboard.php
+
+		-
+			message: '#^Parameter \#2 \$syntax of method Carbon\\Carbon\:\:diffForHumans\(\) expects array\|int\|null, true given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Support/CustomerDashboard.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Support/CustomerTeams.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$pivot\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Support/CustomerTeams.php
+
+		-
+			message: '#^Access to an undefined property NetDNS2\\RR\:\:\$address\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Support/DomainCheck.php
+
+		-
+			message: '#^Access to an undefined property NetDNS2\\RR\:\:\$cname\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Support/DomainCheck.php
+
+		-
+			message: '#^Access to an undefined property NetDNS2\\RR\:\:\$exchange\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Support/DomainCheck.php
+
+		-
+			message: '#^Access to an undefined property NetDNS2\\RR\:\:\$nsdname\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Support/DomainCheck.php
+
+		-
+			message: '#^Access to an undefined property NetDNS2\\RR\:\:\$preference\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Support/DomainCheck.php
+
+		-
+			message: '#^Access to an undefined property NetDNS2\\RR\:\:\$ptrdname\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Support/DomainCheck.php
+
+		-
+			message: '#^Access to an undefined property NetDNS2\\RR\:\:\$text\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Support/DomainCheck.php
+
+		-
+			message: '#^Parameter \#1 \$array \(non\-empty\-list\<string\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: app/Support/DomainCheck.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Support/ExpiringItems.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$customer_id\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Support/IpAssignment.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:ipAddresses\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Support/IpAssignment.php
+
+		-
+			message: '#^Anonymous function has an unused use \$dhcpGenannt\.$#'
+			identifier: closure.unusedUse
+			count: 1
+			path: app/Support/IpPlan.php
+
+		-
+			message: '#^Anonymous function has an unused use \$dhcpGeraete\.$#'
+			identifier: closure.unusedUse
+			count: 1
+			path: app/Support/IpPlan.php
+
+		-
+			message: '#^Anonymous function has an unused use \$rows\.$#'
+			identifier: closure.unusedUse
+			count: 1
+			path: app/Support/IpPlan.php
+
+		-
+			message: '#^Anonymous function has an unused use \$runBereich\.$#'
+			identifier: closure.unusedUse
+			count: 1
+			path: app/Support/IpPlan.php
+
+		-
+			message: '#^Anonymous function has an unused use \$runImPool\.$#'
+			identifier: closure.unusedUse
+			count: 1
+			path: app/Support/IpPlan.php
+
+		-
+			message: '#^Anonymous function has an unused use \$runKind\.$#'
+			identifier: closure.unusedUse
+			count: 1
+			path: app/Support/IpPlan.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between int\<1, 32\> and 0 will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Support/IpPlan.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between null and null will always evaluate to true\.$#'
+			identifier: identical.alwaysTrue
+			count: 1
+			path: app/Support/IpPlan.php
+
+		-
+			message: '#^Ternary operator condition is always false\.$#'
+			identifier: ternary.alwaysFalse
+			count: 1
+			path: app/Support/IpPlan.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: app/Support/IpPlan.php
+
+		-
+			message: '#^Variable \$bereich might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: app/Support/IpPlan.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$customer\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Support/MobileObjects.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$customer_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Support/MobileObjects.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Support/MobileObjects.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Support/MobileObjects.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$operatingSystem\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Support/MobileObjects.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$rackItem\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Support/MobileObjects.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$serialNumber\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Support/MobileObjects.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$site\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Support/MobileObjects.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$site_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Support/MobileObjects.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:hostKeys\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Support/MobileObjects.php
+
+		-
+			message: '#^Parameter \#1 \$boolean of function abort_unless expects bool, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Support/MobileObjects.php
+
+		-
+			message: '#^Parameter \#1 \$ziel of method App\\Support\\MobileObjects\:\:scanZiel\(\) expects App\\Models\\ScanTarget, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Support/MobileObjects.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\InternetConnection\:\:\$bandwidth_down\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Support/NetworkMap.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\InternetConnection\:\:\$bandwidth_up\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Support/NetworkMap.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: array, Closure\(App\\Models\\Site\)\: array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Support/NetworkMap.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:hostKeys\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Support/ObjectForm.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Foundation\\Http\\FormRequest\:\:rules\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Support/ObjectForm.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\PasswordHistory\:\:\$value\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Support/PasswordReveal.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$customer_id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Support/PasswordReveal.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Support/PasswordReveal.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Support/PasswordReveal.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$password\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Support/PasswordReveal.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:istSchluessel\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Support/PasswordReveal.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:passwordHistory\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Support/PasswordReveal.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Support/PatchPortEditing.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$position\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Support/RackLayout.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$side\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Support/RackLayout.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:belegtSeite\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Support/RackLayout.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:label\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Support/RackLayout.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:topUnit\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Support/RackLayout.php
+
+		-
+			message: '#^Call to an undefined static method class\-string\|object\:\:rackMountable\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/Support/RackLayout.php
+
+		-
+			message: '#^Cannot access property \$name on class\-string\|object\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Support/RackLayout.php
+
+		-
+			message: '#^Method App\\Support\\RackLayout\:\:placeCatalog\(\) should return App\\Models\\RackItem but returns Illuminate\\Database\\Eloquent\\Model\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Support/RackLayout.php
+
+		-
+			message: '#^Method App\\Support\\RackLayout\:\:placeDevice\(\) should return App\\Models\\RackItem but returns Illuminate\\Database\\Eloquent\\Model\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Support/RackLayout.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:filter\(\) expects \(callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: bool\)\|null, Closure\(App\\Models\\RackItem\)\: bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Support/RackLayout.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:first\(\) expects \(callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: bool\)\|null, Closure\(App\\Models\\RackItem\)\: bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Support/RackLayout.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>full_depth" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Support/RackLayout.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Server\|App\\Models\\VM\:\:\$services\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Support/ServerMap.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$agent_identifier\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Support/ServerMap.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$ipAddresses\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Support/ServerMap.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Support/ServerMap.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: array, Closure\(App\\Models\\Site\)\: array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Support/ServerMap.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Support/ServerMap.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$address\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Support/ServerToVm.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:ipable\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Support/ServerToVm.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:activityName\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Support/Trash.php
+
+		-
+			message: '#^Call to an undefined static method Illuminate\\Database\\Eloquent\\Model\:\:onlyTrashed\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 2
+			path: app/Support/Trash.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$enabled\.$#'
+			identifier: property.notFound
+			count: 2
+			path: database/seeders/DemoCompanySeeder.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 11
+			path: database/seeders/DemoCompanySeeder.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:credentialLinks\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: database/seeders/DemoCompanySeeder.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:ipAddresses\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: database/seeders/DemoCompanySeeder.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:items\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: database/seeders/DemoCompanySeeder.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:ports\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: database/seeders/DemoCompanySeeder.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:syncPorts\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: database/seeders/DemoCompanySeeder.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:users\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: database/seeders/DemoCompanySeeder.php
+
+		-
+			message: '#^Method Database\\Seeders\\DemoCompanySeeder\:\:activeDirectory\(\) should return array\<string, array\{string\|null, string\|null, string\|null, int\|null, App\\Models\\ADUser, string\}\> but returns non\-empty\-array\<string, array\{''Anna''\|''Dennis''\|''Erika''\|''Frank''\|''Jonas''\|''Julia''\|''Kevin''\|''Laura''\|''Max''\|''Michael''\|''Petra''\|''Sabine''\|''Sandra''\|''Stefan''\|''Tobias'', ''Becker''\|''Braun''\|''Hartmann''\|''Hoffmann''\|''Krüger''\|''Mustermann''\|''Neumann''\|''Richter''\|''Roth''\|''Schneider''\|''Schulz''\|''Wagner''\|''Wolf''\|''Zimmermann'', ''Buchhaltung''\|''Einkauf''\|''Empfang''\|''Fertigung''\|''Geschäftsführung''\|''Konstruktion''\|''Lager''\|''Vertrieb'', 10\|11\|12\|13\|15\|20\|21\|30\|31\|40\|50\|60\|61\|null, Illuminate\\Database\\Eloquent\\Model, ''hh''\|''muc''\}\|array\{null, null, null, null, Illuminate\\Database\\Eloquent\\Model, ''hh''\}\>\.$#'
+			identifier: return.type
+			count: 1
+			path: database/seeders/DemoCompanySeeder.php
+
+		-
+			message: '#^Parameter \#1 \$array of function array_values contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 3
+			path: database/seeders/DemoCompanySeeder.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:each\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: mixed, Closure\(App\\Models\\Scanner\)\: void given\.$#'
+			identifier: argument.type
+			count: 1
+			path: database/seeders/DemoCompanySeeder.php
+
+		-
+			message: '#^Parameter \#1 \$value of function collect contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: database/seeders/DemoCompanySeeder.php
+
+		-
+			message: '#^Parameter \#2 \$login of method Database\\Seeders\\DemoCompanySeeder\:\:link\(\) expects App\\Models\\LoginGeneral, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 15
+			path: database/seeders/DemoCompanySeeder.php
+
+		-
+			message: '#^Parameter \#2 \$panel of closure expects App\\Models\\PatchPanel, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 5
+			path: database/seeders/DemoCompanySeeder.php
+
+		-
+			message: '#^Property Database\\Seeders\\DemoCompanySeeder\:\:\$domain \(App\\Models\\ADDomain\|null\) does not accept Illuminate\\Database\\Eloquent\\Model\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: database/seeders/DemoCompanySeeder.php
+
+		-
+			message: '#^Property Database\\Seeders\\DemoCompanySeeder\:\:\$hamburg \(App\\Models\\Site\) does not accept Illuminate\\Database\\Eloquent\\Model\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: database/seeders/DemoCompanySeeder.php
+
+		-
+			message: '#^Property Database\\Seeders\\DemoCompanySeeder\:\:\$munich \(App\\Models\\Site\) does not accept Illuminate\\Database\\Eloquent\\Model\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: database/seeders/DemoCompanySeeder.php
+
+		-
+			message: '#^Property Database\\Seeders\\DemoCompanySeeder\:\:\$vlan \(array\<string, App\\Models\\Network\>\) does not accept array\<string, Illuminate\\Database\\Eloquent\\Model\>\.$#'
+			identifier: assign.propertyType
+			count: 2
+			path: database/seeders/DemoCompanySeeder.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between mixed and null will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: database/seeders/DemoCompanySeeder.php

@@ -9,6 +9,7 @@ use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Str;
 
@@ -118,97 +119,97 @@ class Customer extends Model
         return $query;
     }
 
-    public function sites()
+    public function sites(): HasMany
     {
         return $this->hasMany(Site::class);
     }
 
-    public function racks()
+    public function racks(): HasMany
     {
         return $this->hasMany(Rack::class);
     }
 
-    public function patchpanels()
+    public function patchpanels(): HasMany
     {
         return $this->hasMany(PatchPanel::class);
     }
 
-    public function clusters()
+    public function clusters(): HasMany
     {
         return $this->hasMany(Cluster::class);
     }
 
-    public function routers()
+    public function routers(): HasMany
     {
         return $this->hasMany(Router::class);
     }
 
-    public function firewalls()
+    public function firewalls(): HasMany
     {
         return $this->hasMany(Firewall::class);
     }
 
-    public function securepointumas()
+    public function securepointumas(): HasMany
     {
         return $this->hasMany(SecurepointUMA::class);
     }
 
-    public function networks()
+    public function networks(): HasMany
     {
         return $this->hasMany(Network::class);
     }
 
-    public function networkswitches()
+    public function networkswitches(): HasMany
     {
         return $this->hasMany(NetworkSwitch::class);
     }
 
-    public function accesspoints()
+    public function accesspoints(): HasMany
     {
         return $this->hasMany(Accesspoint::class);
     }
 
-    public function servers()
+    public function servers(): HasMany
     {
         return $this->hasMany(Server::class);
     }
 
-    public function vms()
+    public function vms(): HasMany
     {
         return $this->hasMany(VM::class);
     }
 
-    public function nas()
+    public function nas(): HasMany
     {
         return $this->hasMany(NAS::class);
     }
 
-    public function addomains()
+    public function addomains(): HasMany
     {
         return $this->hasMany(ADDomain::class);
     }
 
-    public function adusers()
+    public function adusers(): HasMany
     {
         return $this->hasMany(ADUser::class);
     }
 
-    public function adgroups()
+    public function adgroups(): HasMany
     {
         return $this->hasMany(ADGroup::class);
     }
 
-    public function files()
+    public function files(): HasMany
     {
         return $this->hasMany(File::class);
     }
 
-    public function fileFolders()
+    public function fileFolders(): HasMany
     {
         return $this->hasMany(FileFolder::class);
     }
 
-    public function logingenerals()
+    public function logingenerals(): HasMany
     {
         return $this->hasMany(LoginGeneral::class);
     }
@@ -217,82 +218,82 @@ class Customer extends Model
      * The customer's SSH keys - the same table as the logins, kept apart
      * through 'kind' (see App\Models\SshKey).
      */
-    public function sshkeys()
+    public function sshkeys(): HasMany
     {
         return $this->hasMany(SshKey::class);
     }
 
-    public function loginwebsites()
+    public function loginwebsites(): HasMany
     {
         return $this->hasMany(LoginWebsite::class);
     }
 
-    public function phonesystems()
+    public function phonesystems(): HasMany
     {
         return $this->hasMany(PhoneSystem::class);
     }
 
-    public function sipaccounts()
+    public function sipaccounts(): HasMany
     {
         return $this->hasMany(SipAccount::class);
     }
 
-    public function phones()
+    public function phones(): HasMany
     {
         return $this->hasMany(Phone::class);
     }
 
-    public function dects()
+    public function dects(): HasMany
     {
         return $this->hasMany(DECT::class);
     }
 
-    public function mailboxes()
+    public function mailboxes(): HasMany
     {
         return $this->hasMany(Mailbox::class);
     }
 
-    public function wifis()
+    public function wifis(): HasMany
     {
         return $this->hasMany(Wifi::class);
     }
 
-    public function computers()
+    public function computers(): HasMany
     {
         return $this->hasMany(Computer::class);
     }
 
-    public function printers()
+    public function printers(): HasMany
     {
         return $this->hasMany(Printer::class);
     }
 
-    public function scanners()
+    public function scanners(): HasMany
     {
         return $this->hasMany(Scanner::class);
     }
 
-    public function scantargets()
+    public function scantargets(): HasMany
     {
         return $this->hasMany(ScanTarget::class);
     }
 
-    public function ftpservers()
+    public function ftpservers(): HasMany
     {
         return $this->hasMany(FTPServer::class);
     }
 
-    public function dyndns()
+    public function dyndns(): HasMany
     {
         return $this->hasMany(DynDNS::class);
     }
 
-    public function recorders()
+    public function recorders(): HasMany
     {
         return $this->hasMany(Recorder::class);
     }
 
-    public function cameras()
+    public function cameras(): HasMany
     {
         return $this->hasMany(Camera::class);
     }
@@ -307,17 +308,17 @@ class Customer extends Model
      * a token ended in a 500 - the same trap as with the contact person
      * below, except that here no relation existed at all.
      */
-    public function agentTokens()
+    public function agentTokens(): HasMany
     {
         return $this->hasMany(AgentToken::class);
     }
 
-    public function agentInstallations()
+    public function agentInstallations(): HasMany
     {
         return $this->hasMany(AgentInstallation::class);
     }
 
-    public function networkScanFindings()
+    public function networkScanFindings(): HasMany
     {
         return $this->hasMany(NetworkScanFinding::class);
     }
@@ -346,83 +347,83 @@ class Customer extends Model
         return parent::resolveChildRouteBinding($childType, $value, $field);
     }
 
-    public function contactpersons()
+    public function contactpersons(): HasMany
     {
         return $this->hasMany(ContactPerson::class);
     }
 
-    public function licensewindows()
+    public function licensewindows(): HasMany
     {
         return $this->hasMany(LicenseWindows::class);
     }
 
-    public function licensesoftware()
+    public function licensesoftware(): HasMany
     {
         return $this->hasMany(LicenseSoftware::class);
     }
 
-    public function licenseaccesses()
+    public function licenseaccesses(): HasMany
     {
         return $this->hasMany(LicenseAccess::class);
     }
 
-    public function iotdevices()
+    public function iotdevices(): HasMany
     {
         return $this->hasMany(IoTDevice::class);
     }
 
-    public function machines()
+    public function machines(): HasMany
     {
         return $this->hasMany(Machine::class);
     }
 
-    public function otherclients()
+    public function otherclients(): HasMany
     {
         return $this->hasMany(OtherClient::class);
     }
 
-    public function ups()
+    public function ups(): HasMany
     {
         return $this->hasMany(Ups::class);
     }
 
-    public function internetconnections()
+    public function internetconnections(): HasMany
     {
         return $this->hasMany(InternetConnection::class);
     }
 
-    public function domains()
+    public function domains(): HasMany
     {
         return $this->hasMany(Domain::class);
     }
 
-    public function networkshares()
+    public function networkshares(): HasMany
     {
         return $this->hasMany(NetworkShare::class);
     }
 
-    public function checklists()
+    public function checklists(): HasMany
     {
         return $this->hasMany(Checklist::class);
     }
 
-    public function checklistOptions()
+    public function checklistOptions(): HasMany
     {
         return $this->hasMany(ChecklistOption::class);
     }
 
     /** Standard checklist steps this customer has switched off. */
-    public function hiddenChecklistItems()
+    public function hiddenChecklistItems(): BelongsToMany
     {
         return $this->belongsToMany(ChecklistTemplateItem::class, 'checklist_template_item_hidden');
     }
 
-    public function certificates()
+    public function certificates(): HasMany
     {
         return $this->hasMany(Certificate::class);
     }
 
-    public function backups()
+    public function backups(): HasMany
     {
         return $this->hasMany(Backup::class);
     }

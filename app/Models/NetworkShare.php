@@ -7,6 +7,8 @@ use App\Models\Concerns\TracksChanges;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
@@ -28,13 +30,13 @@ class NetworkShare extends Model
         'in_onboarding_form' => 'boolean',
     ];
 
-    public function customer()
+    public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class);
     }
 
     /** The server, VM or NAS that holds the share. */
-    public function host()
+    public function host(): MorphTo
     {
         return $this->morphTo();
     }
@@ -61,12 +63,12 @@ class NetworkShare extends Model
         $this->unsetRelation('host');
     }
 
-    public function readGroup()
+    public function readGroup(): BelongsTo
     {
         return $this->belongsTo(ADGroup::class, 'ad_group_read_id');
     }
 
-    public function writeGroup()
+    public function writeGroup(): BelongsTo
     {
         return $this->belongsTo(ADGroup::class, 'ad_group_write_id');
     }

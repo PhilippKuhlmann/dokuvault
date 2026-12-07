@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
  * One run of a backup job, as reported by an agent (see the migration).
@@ -17,7 +18,7 @@ class BackupRun extends Model
         'finished_at' => 'datetime',
     ];
 
-    public function backup()
+    public function backup(): BelongsTo
     {
         return $this->belongsTo(Backup::class);
     }

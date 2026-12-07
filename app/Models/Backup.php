@@ -8,6 +8,9 @@ use App\Support\LocalTime;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Crypt;
@@ -39,13 +42,13 @@ class Backup extends Model
         );
     }
 
-    public function customer()
+    public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class);
     }
 
     /** Reported runs, newest first. */
-    public function runs()
+    public function runs(): HasMany
     {
         return $this->hasMany(BackupRun::class)->latest('finished_at');
     }
@@ -55,7 +58,7 @@ class Backup extends Model
      * in whole local days - today included. Eager loadable, so a list does
      * not load every run of every job.
      */
-    public function recentRuns()
+    public function recentRuns(): HasMany
     {
         $since = Carbon::now(LocalTime::zone())->subDays(Setting::backupDays() - 1)->startOfDay()->utc();
 
@@ -66,7 +69,7 @@ class Backup extends Model
      * The oldest run kept: days before it stand empty in the grid, not grey
      * - nothing is known about them (job newer, or the runs pruned).
      */
-    public function firstRun()
+    public function firstRun(): HasOne
     {
         return $this->hasOne(BackupRun::class)->oldestOfMany('finished_at');
     }

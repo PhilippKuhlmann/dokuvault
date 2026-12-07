@@ -3,6 +3,7 @@
 namespace App\Models\Concerns;
 
 use App\Models\CredentialLink;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 /**
  * Links a device with any number of logins from "Logins Allgemein".
@@ -13,7 +14,7 @@ use App\Models\CredentialLink;
  */
 trait HasCredentials
 {
-    public function credentialLinks()
+    public function credentialLinks(): MorphMany
     {
         return $this->morphMany(CredentialLink::class, 'credentialable');
     }

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class ChecklistItem extends Model
 {
@@ -14,17 +15,17 @@ class ChecklistItem extends Model
         'done_at' => 'datetime',
     ];
 
-    public function checklist()
+    public function checklist(): BelongsTo
     {
         return $this->belongsTo(Checklist::class);
     }
 
-    public function doneBy()
+    public function doneBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'done_by');
     }
 
-    public function approvedBy()
+    public function approvedBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'approved_by');
     }

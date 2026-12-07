@@ -7,6 +7,7 @@ use App\Models\Concerns\OwnedByCustomer;
 use App\Models\Concerns\TracksChanges;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class FTPServer extends Model
@@ -29,7 +30,7 @@ class FTPServer extends Model
      * of sitting in columns or a table of their own. Otherwise
      * dasselbe Dienstkonto auf drei Servern dreimal dokumentiert.
      */
-    public function customer()
+    public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class);
     }

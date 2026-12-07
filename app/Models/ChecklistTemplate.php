@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * The standard steps of an on- or offboarding. There is one template per
@@ -17,7 +18,7 @@ class ChecklistTemplate extends Model
         return static::where('type', $type)->firstOrFail();
     }
 
-    public function items()
+    public function items(): HasMany
     {
         return $this->hasMany(ChecklistTemplateItem::class)->orderBy('sort')->orderBy('id');
     }

@@ -5,6 +5,8 @@ namespace App\Models;
 use App\Models\Concerns\TracksChanges;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 /**
  * A mounted item in the rack: either a linked documented device
@@ -17,7 +19,7 @@ class RackItem extends Model
 
     protected $guarded = ['id', 'created_at', 'updated_at', 'deleted_at'];
 
-    public function rack()
+    public function rack(): BelongsTo
     {
         return $this->belongsTo(Rack::class);
     }
@@ -33,7 +35,7 @@ class RackItem extends Model
         return $id === null ? null : (int) $id;
     }
 
-    public function device()
+    public function device(): MorphTo
     {
         return $this->morphTo();
     }
@@ -46,7 +48,7 @@ class RackItem extends Model
      * is not possible: the file hangs on the catalog entry. If it goes, the
      * photo goes and the drawn panel takes its place.
      */
-    public function catalogItem()
+    public function catalogItem(): BelongsTo
     {
         return $this->belongsTo(RackCatalogItem::class, 'rack_catalog_item_id');
     }

@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Models\Concerns\OwnedByCustomer;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
  * A program the customer can tick in the onboarding form. Maintained per
@@ -24,13 +25,13 @@ class ChecklistOption extends Model
         'active' => 'boolean',
     ];
 
-    public function customer()
+    public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class);
     }
 
     /** The documented AD group the checklist names for this program. */
-    public function adGroup()
+    public function adGroup(): BelongsTo
     {
         return $this->belongsTo(ADGroup::class, 'ad_group_id');
     }

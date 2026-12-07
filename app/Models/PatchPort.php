@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Models\Concerns\OwnedByCustomer;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
  * A single port of a patch panel: which network outlet it serves and which
@@ -17,12 +18,12 @@ class PatchPort extends Model
 
     protected $guarded = ['id', 'created_at', 'updated_at', 'deleted_at'];
 
-    public function customer()
+    public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class);
     }
 
-    public function panel()
+    public function panel(): BelongsTo
     {
         return $this->belongsTo(PatchPanel::class, 'patch_panel_id');
     }
@@ -51,7 +52,7 @@ class PatchPort extends Model
         return $this->name ?: null;
     }
 
-    public function networkSwitch()
+    public function networkSwitch(): BelongsTo
     {
         return $this->belongsTo(NetworkSwitch::class, 'network_switch_id');
     }

@@ -6,6 +6,8 @@ use App\Models\Concerns\OwnedByCustomer;
 use App\Models\Concerns\TracksChanges;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class IpAddress extends Model
@@ -41,17 +43,17 @@ class IpAddress extends Model
         return $this->istDhcp() ? __(self::MARKE_DHCP) : (string) $this->address;
     }
 
-    public function ipable()
+    public function ipable(): MorphTo
     {
         return $this->morphTo();
     }
 
-    public function network()
+    public function network(): BelongsTo
     {
         return $this->belongsTo(Network::class);
     }
 
-    public function customer()
+    public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class);
     }

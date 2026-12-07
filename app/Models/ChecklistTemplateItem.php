@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Models\Concerns\OwnedByCustomer;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /** A step of a template - standard (customer_id null) or a customer's own. */
 class ChecklistTemplateItem extends Model
@@ -12,7 +13,7 @@ class ChecklistTemplateItem extends Model
 
     protected $guarded = ['id', 'created_at', 'updated_at'];
 
-    public function template()
+    public function template(): BelongsTo
     {
         return $this->belongsTo(ChecklistTemplate::class, 'checklist_template_id');
     }

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Models\Concerns\OwnedByCustomer;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Collection;
 
 /**
@@ -37,17 +38,17 @@ class NetworkScanFinding extends Model
         'camera' => [Camera::class, 'Kamera'],
     ];
 
-    public function customer()
+    public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class);
     }
 
-    public function agentInstallation()
+    public function agentInstallation(): BelongsTo
     {
         return $this->belongsTo(AgentInstallation::class);
     }
 
-    public function network()
+    public function network(): BelongsTo
     {
         return $this->belongsTo(Network::class);
     }

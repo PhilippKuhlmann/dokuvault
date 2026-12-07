@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Crypt;
 
@@ -60,7 +62,7 @@ class LoginGeneral extends Model
         return $this->kind === SshKey::KIND;
     }
 
-    public function links()
+    public function links(): HasMany
     {
         return $this->hasMany(CredentialLink::class, 'login_general_id');
     }
@@ -93,7 +95,7 @@ class LoginGeneral extends Model
         return $this->verwendungen()->map->zielBezeichnung()->sort()->implode(', ');
     }
 
-    public function customer()
+    public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class);
     }

@@ -23,6 +23,7 @@
 - **Alle Rückfragen im Fenster der Anwendung.** Ob Datei, Ordner, IP-Adresse, IP-Bereich, Einbau im Rack, Checklisten-Auswahl, API-Token, Eintrag im Papierkorb, verknüpfter Login, „Erstaufnahme erledigt“ oder „Werte überschreiben“ beim SSH-Schlüssel: Gefragt wird jetzt überall im eigenen Dialog statt im grauen Kasten des Browsers – mit Dunkelmodus, und der Knopf, der etwas löscht, ist rot. Escape schließt nur die Rückfrage, ein offenes Formular dahinter bleibt stehen.
 - **Der Knopf „Dateien auswählen“ ist blau** statt grau auf grauem Feld – im Dunkelmodus war er kaum zu sehen. Gilt überall, wo etwas hochgeladen wird (Dateien, Lizenzen, Gerätemodelle, Rack-Katalog).
 - **Die USV steht unter „Server“, gleich nach NAS** – nicht mehr unter „Sonstiges“. So ordnen sie auch der Rollen-Editor und die Befehlspalette ein, und im PDF steht sie im Kapitel „Server & Storage“. Das Backup steht im PDF jetzt unter „Dienste“, wie im Menü; das Kapitel „Sonstiges“ gibt es im PDF nicht mehr.
+- **Der Code wird jetzt auch ohne Ausführen geprüft (Larastan).** Bei jedem Push liest ein Prüfwerkzeug den ganzen Code und findet Aufrufe ins Leere, unbekannte Klassen oder falsche Werte – auch an Stellen, die kein Test durchläuft. Was es beim Einführen schon gab, ist eingefroren; rot wird es nur für Neues. Gleich mit erledigt: Alle Beziehungen in den Models tragen ihren Typ, und die Liste der Postfach-Anbieter zählt in der Datenbank, statt alle Einträge zu laden.
 
 ## 26.12.05
 

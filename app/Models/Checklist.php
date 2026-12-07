@@ -5,6 +5,8 @@ namespace App\Models;
 use App\Models\Concerns\OwnedByCustomer;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Str;
 
@@ -31,22 +33,22 @@ class Checklist extends Model
     /** How long a downloaded AD script may report back. */
     public const SCRIPT_TOKEN_HOURS = 48;
 
-    public function customer()
+    public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class);
     }
 
-    public function items()
+    public function items(): HasMany
     {
         return $this->hasMany(ChecklistItem::class)->orderBy('sort')->orderBy('id');
     }
 
-    public function requester()
+    public function requester(): BelongsTo
     {
         return $this->belongsTo(User::class, 'requested_by');
     }
 
-    public function adUser()
+    public function adUser(): BelongsTo
     {
         return $this->belongsTo(ADUser::class, 'ad_user_id');
     }

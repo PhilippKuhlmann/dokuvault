@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Models\Concerns\OwnedByCustomer;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Collection;
 
 /**
@@ -74,12 +75,12 @@ class AgentInstallation extends Model
             ->firstOrFail();
     }
 
-    public function customer()
+    public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class);
     }
 
-    public function agentToken()
+    public function agentToken(): BelongsTo
     {
         return $this->belongsTo(AgentToken::class);
     }

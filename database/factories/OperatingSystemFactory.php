@@ -2,11 +2,11 @@
 
 namespace Database\Factories;
 
-use App\Models\ServerOperatingSystem;
+use App\Models\OperatingSystem;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<ServerOperatingSystem>
+ * @extends Factory<OperatingSystem>
  */
 class OperatingSystemFactory extends Factory
 {

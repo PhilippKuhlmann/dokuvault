@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 /**
  * Which server or VM runs a service of an AD domain.
@@ -26,7 +27,7 @@ class ADDomainHost extends Model
     /** Shown behind the name in the selects. */
     private const LABELS = ['server' => 'Server', 'vm' => 'VM', 'nas' => 'NAS'];
 
-    public function host()
+    public function host(): MorphTo
     {
         return $this->morphTo();
     }

@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Models\Concerns\TracksChanges;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class OperatingSystem extends Model
@@ -18,17 +19,17 @@ class OperatingSystem extends Model
         'eol_date' => 'date',
     ];
 
-    public function servers()
+    public function servers(): HasMany
     {
         return $this->hasMany(Server::class);
     }
 
-    public function vms()
+    public function vms(): HasMany
     {
         return $this->hasMany(VM::class);
     }
 
-    public function computers()
+    public function computers(): HasMany
     {
         return $this->hasMany(Computer::class);
     }

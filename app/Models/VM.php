@@ -9,6 +9,7 @@ use App\Models\Concerns\TracksChanges;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Crypt;
 
@@ -66,7 +67,7 @@ class VM extends Model
         });
     }
 
-    public function cluster()
+    public function cluster(): BelongsTo
     {
         return $this->belongsTo(Cluster::class);
     }
@@ -86,12 +87,12 @@ class VM extends Model
         );
     }
 
-    public function operatingSystem()
+    public function operatingSystem(): BelongsTo
     {
         return $this->belongsTo(OperatingSystem::class);
     }
 
-    public function host()
+    public function host(): BelongsTo
     {
         return $this->belongsTo(Server::class, 'server_id');
     }
@@ -102,12 +103,12 @@ class VM extends Model
         return $this->kind === 'lxc';
     }
 
-    public function customer()
+    public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class);
     }
 
-    public function site()
+    public function site(): BelongsTo
     {
         return $this->belongsTo(Site::class);
     }

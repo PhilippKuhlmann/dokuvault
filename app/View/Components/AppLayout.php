@@ -16,10 +16,6 @@ class AppLayout extends Component
 
     /**
      * Create the component instance.
-     *
-     * @param  string  $type
-     * @param  string  $message
-     * @return void
      */
     public function __construct($customer)
     {
