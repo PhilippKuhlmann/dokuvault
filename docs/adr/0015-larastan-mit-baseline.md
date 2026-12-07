@@ -20,7 +20,7 @@ Beim ersten Lauf kamen auf der untersten Stufe 87 Meldungen, fast alle derselben
 * **Stufe 5:** Aufrufe ins Leere, unbekannte Klassen, falsche Argumente und Rückgabewerte. Geprüft werden `app`, `config`, `database`, `routes`.
 * **Rückgabetypen der Beziehungen:** Alle 188 Beziehungsmethoden in `app/Models` tragen ihren Typ (`: HasMany`, `: BelongsTo` …). Damit sind die 87 Meldungen der untersten Stufe weg, und neue Beziehungen schreibt man gleich so.
 * **Baseline:** `phpstan-baseline.neon` hält 614 bestehende Meldungen fest. Behebt jemand eine davon, meldet Larastan den veralteten Eintrag (`reportUnmatchedIgnoredErrors`) – die Baseline wird mit `vendor/bin/phpstan analyse --generate-baseline` neu erzeugt und schrumpft so mit der Zeit.
-* **CI:** eigener Job „Statische Analyse“ im Workflow `tests`, neben dem Code-Stil. Er läuft ohne `.env` und ohne Datenbank.
+* **CI:** eigener Job „Statische Analyse“ im Workflow `tests`, neben dem Code-Stil. Er läuft ohne `.env` und ohne Datenbank, braucht aber einen `APP_KEY` – Larastan startet die Anwendung; der Job setzt einen Wegwerfwert.
 * **Gleich behoben:** `MailboxProvider::all()->count()` lud alle Einträge nur zum Zählen; zwei Factories und ein Kommentar verwiesen auf Klassen, die es nicht mehr gibt.
 
 ## Konsequenzen

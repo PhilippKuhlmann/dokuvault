@@ -39,6 +39,11 @@ jobs:
         run: composer install --prefer-dist --no-progress
 
       - name: Larastan
+        # Larastan startet die Anwendung, und die verlangt einen Schluessel.
+        # Ein Wegwerfwert (32 Null-Bytes): Es wird nichts verschluesselt,
+        # was irgendwo hin geht - und ohne ihn bricht die Analyse ab.
+        env:
+          APP_KEY: 'base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA='
         run: ./vendor/bin/phpstan analyse --memory-limit=2G --no-progress --error-format=github
 
   # The Windows service (agent/windows-service) is Go, not PHP. Vet and test
