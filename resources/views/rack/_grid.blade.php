@@ -129,9 +129,14 @@
                             <button type="button" wire:click="setHeight({{ $item->id }}, {{ $item->height_units - 1 }})"
                                 class="opacity-60 hover:opacity-100" title="{{ __('1 HE niedriger') }}">－</button>
                         @endif
-                        <button type="button" wire:click="remove({{ $item->id }})"
-                            wire:confirm="Einbau entfernen?"
-                            class="text-red-600 hover:text-red-700 dark:text-red-400" title="{{ __('Entfernen') }}">✕</button>
+                        <x-loeschdialog :aktion="'remove('.$item->id.')'"
+                            :frage="__('Einbau entfernen?')" :bestaetigen="__('Entfernen')">
+                            <x-slot:ausloeser>
+                                <button type="button" x-on:click="offen = true"
+                                    class="text-red-600 hover:text-red-700 dark:text-red-400"
+                                    title="{{ __('Entfernen') }}" aria-label="{{ __('Entfernen') }}">✕</button>
+                            </x-slot:ausloeser>
+                        </x-loeschdialog>
                     @endif
                 </span>
             </div>

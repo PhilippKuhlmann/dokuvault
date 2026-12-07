@@ -8,7 +8,7 @@
     'methode' => 'delete',
     // 'rot' for deleting, 'neutral' for steps that can be undone (archive).
     'ton' => 'rot',
-    // The sign in the circle: trash (red), archive (neutral) or download.
+    // The sign in the circle: trash (red), archive (neutral), download, info or link.
     'symbol' => null,
 ])
 
@@ -32,6 +32,11 @@
     ton="neutral": dieselbe Rueckfrage fuer Schritte, die sich zuruecknehmen
     lassen (Kunde archivieren) - blau, mit Archiv-Symbol statt Muelleimer.
 
+    z-[60] und Escape ohne .window: Die Rueckfrage steht auch ueber dem
+    Objekt-Modal (z-50). Dessen Escape lauscht am window und haette das
+    ganze Formular mit zugemacht - .stop haelt den Tastendruck im Dialog,
+    der Fokus steht beim Oeffnen ja auf Abbrechen.
+
     Der Ausloeser kommt als Slot herein und setzt "offen = true" - so behaelt
     jede Aufrufstelle ihren eigenen Knopf: der quadratische Muelleimer in der
     Tabellenzeile, der rote Textknopf in der Loeschen-Karte.
@@ -51,8 +56,8 @@
 
     <template x-teleport="body">
         <div x-show="offen" x-cloak
-            x-on:keydown.escape.window="offen = false"
-            class="fixed inset-0 z-50 flex items-center justify-center p-4">
+            x-on:keydown.escape.stop="offen = false"
+            class="fixed inset-0 z-[60] flex items-center justify-center p-4">
 
             <div x-show="offen" x-transition.opacity.duration.150ms
                 x-on:click="offen = false" aria-hidden="true"
@@ -92,6 +97,10 @@
                                 <x-svg.download class="h-5 w-5" />
                             @elseif ($symbol === 'archive')
                                 <x-svg.archive class="h-5 w-5" />
+                            @elseif ($symbol === 'info')
+                                <x-svg.info class="h-5 w-5" />
+                            @elseif ($symbol === 'link')
+                                <x-svg.link class="h-5 w-5" />
                             @else
                                 <x-svg.trash class="h-5 w-5" />
                             @endif

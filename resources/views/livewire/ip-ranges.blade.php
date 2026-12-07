@@ -37,10 +37,14 @@
                     @endif
 
                     @if ($darfPflegen)
-                        <button type="button" wire:click="delete({{ $bereich->id }})"
-                            wire:confirm="{{ __('Diesen Bereich entfernen?') }}"
-                            title="{{ __('Entfernen') }}"
-                            class="{{ $bereich->farbe['chipLeise'] ?? '' }} hover:opacity-70">&times;</button>
+                        <x-loeschdialog :aktion="'delete('.$bereich->id.')'"
+                            :frage="__('Diesen Bereich entfernen?')" :bestaetigen="__('Entfernen')">
+                            <x-slot:ausloeser>
+                                <button type="button" x-on:click="offen = true"
+                                    title="{{ __('Entfernen') }}" aria-label="{{ __('Entfernen') }}"
+                                    class="{{ $bereich->farbe['chipLeise'] ?? '' }} hover:opacity-70">&times;</button>
+                            </x-slot:ausloeser>
+                        </x-loeschdialog>
                     @endif
                 </span>
             @endforeach

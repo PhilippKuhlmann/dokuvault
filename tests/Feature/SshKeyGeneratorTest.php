@@ -111,7 +111,7 @@ test('der Knopf steht im Modal - beim Anlegen ohne Nachfrage, beim Bearbeiten mi
     expect($anlegen)->toContain('Schlüsselpaar erzeugen');
     expect(str_contains($anlegen, '<x-input.button'))
         ->toBeFalse('Blade hat den Komponenten-Tag nicht übersetzt.');
-    expect(str_contains($anlegen, 'wire:confirm'))
+    expect(str_contains($anlegen, 'Vorhandene Werte überschreiben?'))
         ->toBeFalse('Beim Anlegen gibt es nichts zu überschreiben.');
 
     $schluessel = SshKey::create([
@@ -121,7 +121,10 @@ test('der Knopf steht im Modal - beim Anlegen ohne Nachfrage, beim Bearbeiten mi
     $bearbeiten = Livewire::test(ObjectModal::class, ['typ' => 'sshkey', 'customer' => $customer])
         ->call('bearbeiten', 'sshkey', $schluessel->id)->html();
 
-    expect($bearbeiten)->toContain('wire:confirm');
+    // The app's own question, not confirm() of the browser.
+    expect($bearbeiten)->toContain('Vorhandene Werte überschreiben?')
+        ->and($bearbeiten)->toContain('wire:submit="generate"')
+        ->and($bearbeiten)->not->toContain('wire:confirm');
 });
 
 test('der Knopf im Modal fuellt beide Felder', function () {

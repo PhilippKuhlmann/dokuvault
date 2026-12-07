@@ -344,11 +344,13 @@
                                          er haelt dann nichts, das man zurueckwollte. --}}
                                     @can('file_delete')
                                         @if ($eintrag->files_count + $eintrag->children_count === 0)
-                                            <x-input.symbolknopf wire:click="deleteFolder({{ $eintrag->id }})"
-                                                wire:confirm="{{ __('Leeren Ordner löschen?') }}"
-                                                :titel="__('Löschen')" ton="rot">
-                                                <x-svg.trash class="h-5 w-5" />
-                                            </x-input.symbolknopf>
+                                            <x-loeschdialog :aktion="'deleteFolder('.$eintrag->id.')'" :frage="__('Leeren Ordner löschen?')">
+                                                <x-slot:ausloeser>
+                                                    <x-input.symbolknopf x-on:click="offen = true" :titel="__('Löschen')" ton="rot">
+                                                        <x-svg.trash class="h-5 w-5" />
+                                                    </x-input.symbolknopf>
+                                                </x-slot:ausloeser>
+                                            </x-loeschdialog>
                                         @else
                                             <x-input.symbolknopf disabled :titel="__('Nur leere Ordner lassen sich löschen')" class="opacity-40">
                                                 <x-svg.trash class="h-5 w-5" />
@@ -428,11 +430,15 @@
                                     </x-input.symbolknopf>
 
                                     @can('file_delete')
-                                        <x-input.symbolknopf wire:click="delete({{ $file->id }})"
-                                            wire:confirm="{{ __('Datei in den Papierkorb verschieben?') }}"
-                                            :titel="__('Löschen')" ton="rot">
-                                            <x-svg.trash class="h-5 w-5" />
-                                        </x-input.symbolknopf>
+                                        <x-loeschdialog :aktion="'delete('.$file->id.')'"
+                                            :frage="__('Datei in den Papierkorb verschieben?')"
+                                            :hinweis="__('Der Eintrag landet im Papierkorb und lässt sich von dort wiederherstellen.')">
+                                            <x-slot:ausloeser>
+                                                <x-input.symbolknopf x-on:click="offen = true" :titel="__('Löschen')" ton="rot">
+                                                    <x-svg.trash class="h-5 w-5" />
+                                                </x-input.symbolknopf>
+                                            </x-slot:ausloeser>
+                                        </x-loeschdialog>
                                     @endcan
                                 </div>
                             </td>

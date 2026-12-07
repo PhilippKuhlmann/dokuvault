@@ -112,11 +112,16 @@
                                 @endif
                             </td>
                             <td class="px-4 py-2.5 text-right">
-                                <x-input.symbolknopf wire:click="widerrufen({{ $token->id }})"
-                                    wire:confirm="{{ __('Diesen Token widerrufen? Was ihn benutzt, kommt danach nicht mehr herein.') }}"
-                                    :titel="__('Widerrufen')" ton="rot">
-                                    <x-svg.trash class="h-5 w-5" />
-                                </x-input.symbolknopf>
+                                <x-loeschdialog :aktion="'widerrufen('.$token->id.')'"
+                                    :frage="__('Diesen Token widerrufen?')"
+                                    :hinweis="__('Was ihn benutzt, kommt danach nicht mehr herein.')"
+                                    :bestaetigen="__('Widerrufen')">
+                                    <x-slot:ausloeser>
+                                        <x-input.symbolknopf x-on:click="offen = true" :titel="__('Widerrufen')" ton="rot">
+                                            <x-svg.trash class="h-5 w-5" />
+                                        </x-input.symbolknopf>
+                                    </x-slot:ausloeser>
+                                </x-loeschdialog>
                             </td>
                         </tr>
                     @endforeach

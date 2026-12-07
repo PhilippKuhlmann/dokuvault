@@ -345,13 +345,19 @@
                             {{-- Zwei Varianten statt einer mit @if in den
                                  Attributen: Ein @if innerhalb eines
                                  Komponenten-Tags uebersetzt Blade nicht - der
-                                 Tag stand woertlich im HTML. Und ein leeres
-                                 wire:confirm gilt trotzdem als Nachfrage, haelt
-                                 beim Anlegen also mit einem leeren Dialog an. --}}
+                                 Tag stand woertlich im HTML. Und beim Anlegen
+                                 gibt es nichts zu ueberschreiben, also auch
+                                 nichts zu fragen. --}}
                             @if ($bearbeiteId)
-                                <x-input.button type="button" size="feld" color="gray" wire:click="generate"
-                                    wire:confirm="{{ __('Vorhandene Werte werden überschrieben. Fortfahren?') }}"
-                                    :label="__($erzeugerLabel)" />
+                                <x-loeschdialog aktion="generate" ton="neutral" symbol="info"
+                                    :frage="__('Vorhandene Werte überschreiben?')"
+                                    :hinweis="__('Gespeichert wird erst mit „Speichern“.')"
+                                    :bestaetigen="__('Überschreiben')">
+                                    <x-slot:ausloeser>
+                                        <x-input.button type="button" size="feld" color="gray" x-on:click="offen = true"
+                                            :label="__($erzeugerLabel)" />
+                                    </x-slot:ausloeser>
+                                </x-loeschdialog>
                             @else
                                 <x-input.button type="button" size="feld" color="gray" wire:click="generate"
                                     :label="__($erzeugerLabel)" />

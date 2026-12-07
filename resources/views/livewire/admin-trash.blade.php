@@ -124,12 +124,16 @@
                                 {{ $zeile['geloescht']?->diffForHumans() }}
                             </td>
                             <td class="px-4 py-2.5 text-right">
-                                <x-input.symbolknopf
-                                    wire:click="delete('{{ $zeile['slug'] }}', {{ $zeile['id'] }})"
-                                    wire:confirm="{{ __('Diesen Eintrag endgültig löschen?') }}"
-                                    :titel="__('Endgültig löschen')" ton="rot">
-                                    <x-svg.trash class="h-5 w-5" />
-                                </x-input.symbolknopf>
+                                <x-loeschdialog :aktion="'delete(\''.$zeile['slug'].'\', '.$zeile['id'].')'"
+                                    :frage="__('Diesen Eintrag endgültig löschen?')"
+                                    :hinweis="__('Der Eintrag wird endgültig gelöscht und lässt sich nicht wiederherstellen.')"
+                                    :bestaetigen="__('Endgültig löschen')">
+                                    <x-slot:ausloeser>
+                                        <x-input.symbolknopf x-on:click="offen = true" :titel="__('Endgültig löschen')" ton="rot">
+                                            <x-svg.trash class="h-5 w-5" />
+                                        </x-input.symbolknopf>
+                                    </x-slot:ausloeser>
+                                </x-loeschdialog>
                             </td>
                         </tr>
                     @endforeach

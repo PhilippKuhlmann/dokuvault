@@ -50,9 +50,13 @@
                                  Nebenhandlung dieser Zeile, nicht ihr Zweck.
                                  Dauerhaftes Rot zieht den Blick dorthin, wo man
                                  gerade nicht hinwill. --}}
-                            <button type="button" wire:click="remove({{ $entry->id }})"
-                                wire:confirm="IP-Adresse entfernen?"
-                                class="text-sm text-gray-400 hover:text-red-600 dark:text-gray-500 dark:hover:text-red-400">{{ __('Entfernen') }}</button>
+                            <x-loeschdialog :aktion="'remove('.$entry->id.')'"
+                                :frage="__('IP-Adresse entfernen?')" :bestaetigen="__('Entfernen')">
+                                <x-slot:ausloeser>
+                                    <button type="button" x-on:click="offen = true"
+                                        class="text-sm text-gray-400 hover:text-red-600 dark:text-gray-500 dark:hover:text-red-400">{{ __('Entfernen') }}</button>
+                                </x-slot:ausloeser>
+                            </x-loeschdialog>
                         </td>
                     </tr>
                 @endforeach

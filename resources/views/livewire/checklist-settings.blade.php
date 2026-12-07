@@ -190,7 +190,11 @@
                                 <span class="{{ $toggle }}"></span>
                             </label>
                             <x-input.button type="button" color="gray" size="sm" wire:click="editOption({{ $option->id }})" :label="__('Bearbeiten')" />
-                            <x-input.button type="button" color="gray" size="sm" wire:click="deleteOption({{ $option->id }})" wire:confirm="{{ __('Auswahl wirklich löschen?') }}" :label="__('Löschen')" />
+                            <x-loeschdialog :aktion="'deleteOption('.$option->id.')'" :frage="__('Auswahl wirklich löschen?')">
+                                <x-slot:ausloeser>
+                                    <x-input.button type="button" color="gray" size="sm" x-on:click="offen = true" :label="__('Löschen')" />
+                                </x-slot:ausloeser>
+                            </x-loeschdialog>
                         </div>
                     </div>
                 @endforeach

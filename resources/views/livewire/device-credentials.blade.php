@@ -121,9 +121,16 @@
                             <td class="py-2 pr-4 text-gray-600 dark:text-gray-300">{{ $entry->note ?: '—' }}</td>
                         @endif
                         <td class="py-2 text-right">
-                            <button type="button" wire:click="detach({{ $entry->id }})"
-                                wire:confirm="{{ __('Verknüpfung lösen? Der Login-Eintrag selbst bleibt bestehen.') }}"
-                                class="text-red-600 hover:text-red-700 text-sm">{{ __('Lösen') }}</button>
+                            {{-- Neutral: Der Login bleibt, die Verknuepfung ist schnell wieder gesetzt. --}}
+                            <x-loeschdialog :aktion="'detach('.$entry->id.')'" ton="neutral" symbol="link"
+                                :frage="__('Verknüpfung lösen?')"
+                                :hinweis="__('Der Login-Eintrag selbst bleibt bestehen.')"
+                                :bestaetigen="__('Lösen')">
+                                <x-slot:ausloeser>
+                                    <button type="button" x-on:click="offen = true"
+                                        class="text-red-600 hover:text-red-700 text-sm">{{ __('Lösen') }}</button>
+                                </x-slot:ausloeser>
+                            </x-loeschdialog>
                         </td>
                     </tr>
                 @endforeach
