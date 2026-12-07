@@ -87,10 +87,21 @@
     // In the device sections that was half the rows - "Notiz", "Passwort" and
     // "Port" stood there empty on every single card. 0 is a value and stays
     // ("Einbauten" counts items), only null and the empty string go.
-    $filled = function (array $fields, $item) use ($value) {
+    //
+    // Ordered without passwords (ADR-0014): a field that reads a secret
+    // column is left out like an empty one - the label goes with it, so no
+    // "Passwort" stands there blank. A closure is never a secret: the
+    // template reads secrets by column name only.
+    $geheim = ($pdfSecrets ?? true) ? [] : \App\Support\CustomerPdf::secretColumns();
+
+    $filled = function (array $fields, $item) use ($value, $geheim) {
         $out = [];
 
         foreach ($fields as $label => $field) {
+            if (is_string($field) && in_array($field, $geheim, true)) {
+                continue;
+            }
+
             $v = $value($field, $item);
 
             if ($v !== null && (! is_string($v) || trim($v) !== '')) {

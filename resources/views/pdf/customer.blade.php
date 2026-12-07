@@ -1,3 +1,9 @@
+@php
+    // true: the web page to look at and print (CustomerPdf::html), not the
+    // sheet DomPDF lays out. $page carries what stands above it there.
+    $html ??= false;
+    $page ??= [];
+@endphp
 <!DOCTYPE html>
 <html lang="de">
 
@@ -23,10 +29,26 @@
             anfordert. Ohne ihn faende ein spaeteres <strong> in dieser
             Familie keinen passenden Schnitt, und DomPDF fiele fuer die Stelle
             auf seine Standardschrift zurueck.
+
+            Als Webseite kommt die Schrift vom Server. Die heruntergeladene
+            HTML-Datei traegt sie in sich (data:-URI): Von der Festplatte
+            geoeffnet, sperrt der Browser Schriften eines anderen Ursprungs
+            (CORS), und die Datei stuende in Times da.
         --}}
-        @font-face { font-family: 'Space Grotesk'; font-weight: 400; src: url('fonts/SpaceGrotesk-Regular.ttf'); }
-        @font-face { font-family: 'Space Grotesk'; font-weight: 600; src: url('fonts/SpaceGrotesk-Semibold.ttf'); }
-        @font-face { font-family: 'Space Grotesk'; font-weight: 700; src: url('fonts/SpaceGrotesk-Bold.ttf'); }
+        @php
+            $fontSrc = function (string $file) use ($html, $page) {
+                if (! $html) {
+                    return 'fonts/' . $file;
+                }
+
+                return ($page['standalone'] ?? false)
+                    ? 'data:font/ttf;base64,' . base64_encode(file_get_contents(public_path('fonts/' . $file)))
+                    : asset('fonts/' . $file);
+            };
+        @endphp
+        @font-face { font-family: 'Space Grotesk'; font-weight: 400; src: url('{{ $fontSrc('SpaceGrotesk-Regular.ttf') }}'); }
+        @font-face { font-family: 'Space Grotesk'; font-weight: 600; src: url('{{ $fontSrc('SpaceGrotesk-Semibold.ttf') }}'); }
+        @font-face { font-family: 'Space Grotesk'; font-weight: 700; src: url('{{ $fontSrc('SpaceGrotesk-Bold.ttf') }}'); }
 
         {{--
             Die Farben stehen als feste Werte da, weil DomPDF keine
@@ -46,7 +68,7 @@
         --}}
 
         * { box-sizing: border-box; }
-        html { font-family: 'Space Grotesk'; color: #111827; font-size: 12px; }
+        html { font-family: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif; color: #111827; font-size: 12px; }
         /* In DomPDF wird der body-Rand als Seitenrand auf JEDER Seite angewendet
            -> Druckränder für Drucker ohne Randlosdruck. Oben und unten mehr:
               dort zeichnet der Job Kopf- und Fußzeile auf die Leinwand, und was
@@ -170,15 +192,41 @@
         .rackview td { padding: 0; vertical-align: top; }
         .rackview img { display: block; }
         .rackview-scale {
-            width: 20px; height: 16px; text-align: right; padding-right: 4px !important;
-            font-size: 6px; color: #9ca3af; background: #e5e7eb;
+            width: 20px; height: 20px; text-align: right; padding-right: 4px !important;
+            font-size: 7px; color: #6b7280; background: #e5e7eb; vertical-align: middle !important;
         }
-        .rackview-slot { width: 330px; height: 16px; }
-        .rackview-empty { width: 330px; height: 16px; background: #ffffff; }
+        .rackview-slot { width: 217px; height: 20px; }
+        .rackview-empty { width: 217px; height: 20px; background: #ffffff; }
+        .rackview-label {
+            width: 230px; padding: 0 8px !important; vertical-align: middle !important;
+            background: #ffffff; border-left: 3px solid #9ca3af; border-top: 1px solid #f3f4f6;
+        }
+        .rackview-name { font-size: 9px; font-weight: bold; color: #111827; }
+        .rackview-meta { font-size: 7px; color: #6b7280; padding-left: 6px; }
+        .rackview-free { width: 230px; background: #f9fafb; border-left: 3px solid #f9fafb; }
     </style>
+    @if ($html)
+        @include('pdf._web-head')
+    @endif
 </head>
 
 <body>
+    @php
+        // Rendered by CustomerPdf with both; a template rendered on its own
+        // (tests, a preview) shows everything, as before ADR-0014.
+        $secrets ??= true;
+        // In the order of the sheet: the first one carries no page break
+        // before it (x-pdf.chapter first), whatever order they came in.
+        $chapters = array_values(array_intersect(array_keys(\App\Support\CustomerPdf::CHAPTERS), $chapters ?? array_keys(\App\Support\CustomerPdf::CHAPTERS)));
+    @endphp
+
+    @if ($html && ($page['tools'] ?? false))
+        @include('pdf._web-tools')
+    @endif
+    @if ($html)
+        @include('pdf._web-nav')
+    @endif
+
 
     {{-- Deckblatt --}}
     <div class="cover">
@@ -189,16 +237,33 @@
         <div class="cover-date">{{ __('Stand') }}: {{ \App\Support\LocalTime::display(now(), 'd.m.Y') }}</div>
 
         {{-- Das Blatt traegt Kennwoerter, BMC-Zugaenge und WLAN-Schluessel.
-             Wer es ausgedruckt liegen laesst, gibt das Netz her. --}}
+             Wer es ausgedruckt liegen laesst, gibt das Netz her. Ohne
+             Kennwoerter bestellt, sagt der Deckel das - und dass der Rest
+             trotzdem kein Aushang ist. --}}
         <div class="cover-note">
-            {{ __('Dieses Dokument enthält Zugangsdaten und Kennwörter. Bitte entsprechend aufbewahren, weitergeben und vernichten.') }}
+            @if ($secrets)
+                {{ __('Dieses Dokument enthält Zugangsdaten und Kennwörter. Bitte entsprechend aufbewahren, weitergeben und vernichten.') }}
+            @else
+                {{ __('Ohne Kennwörter erstellt. Es enthält trotzdem Benutzernamen, Adressen und Aufbau des Netzes – bitte nicht offen weitergeben.') }}
+            @endif
         </div>
     </div>
 
     {{-- Inhalt. Die Seitenzahlen stammen aus einem vorhergehenden
          Rendervorgang (siehe GenerateCustomerPdf); beim ersten Durchlauf ist
          $toc leer und die Seite entfaellt ganz. --}}
-    @if (! empty($toc))
+    {{-- Auf der Webseite gibt es keine Seitenzahlen - dort springt das
+         Inhaltsverzeichnis zu den Kapiteln. --}}
+    @if ($html)
+        <div class="toc web-toc">
+            <div class="toc-title">{{ __('Inhalt') }}</div>
+            <ol>
+                @foreach ($chapters as $schluessel)
+                    <li><a href="#kapitel-{{ $schluessel }}">{{ __(\App\Support\CustomerPdf::CHAPTERS[$schluessel]) }}</a></li>
+                @endforeach
+            </ol>
+        </div>
+    @elseif (! empty($toc))
         <div class="toc">
             <div class="toc-title">{{ __('Inhalt') }}</div>
             {{-- Zwei Spalten: 57 Zeilen liefen sonst auf eine dritte Seite,
@@ -245,9 +310,11 @@
         $mayView = fn (string $class) => ($pdfOwner ?? null) && \Illuminate\Support\Facades\Gate::forUser($pdfOwner)->allows('viewAny', $class);
         $deviceTitle = fn ($x) => $x->name ?: (trim(($x->manufacturer ?? '') . ' ' . ($x->model ?? '')) ?: '#' . $x->id);
         $date = fn ($d) => $d ? \Carbon\Carbon::parse($d)->format('d.m.Y') : '';
+        $remoteLabel = \App\Models\Setting::remoteAccess()['id_label'];
     @endphp
 
-    <x-pdf.chapter :title="__('Stammdaten')" first />
+    @if (in_array('stammdaten', $chapters, true))
+    <x-pdf.chapter :title="__('Stammdaten')" :first="$chapters[0] === 'stammdaten'" :anker="'stammdaten'" />
 
     <x-pdf.section :title="__('Standorte')" :items="$customer->sites" :groups="[
         'Adresse' => ['Straße' => fn($s) => trim(($s->street ?? '').' '.($s->house_number ?? '')), 'PLZ / Ort' => fn($s) => trim(($s->zip ?? '').' '.($s->city ?? ''))],
@@ -257,7 +324,10 @@
         'Kontakt' => ['Funktion' => 'role', 'Telefon' => 'phone', 'E-Mail' => 'mail'],
     ]" />
 
-    <x-pdf.chapter :title="__('Netzwerk')" />
+    @endif
+
+    @if (in_array('netzwerk', $chapters, true))
+    <x-pdf.chapter :title="__('Netzwerk')" :first="$chapters[0] === 'netzwerk'" :anker="'netzwerk'" />
 
     <x-pdf.section :title="__('Internet / WAN')" :items="$customer->internetconnections" :titleField="fn($i) => trim(($i->provider ?? '').' '.($i->product ? '– '.$i->product : ''))" :groups="[
         'Vertrag' => ['Anbieter' => 'provider', 'Produkt' => 'product', 'Vertragsnummer' => 'contract_number', 'Anschlussart' => 'connection_type'],
@@ -269,6 +339,7 @@
     <x-pdf.section :title="__('Firewalls')" :items="$customer->firewalls" :titleField="$deviceTitle" :groups="[
         'Allgemein' => ['Hersteller' => 'manufacturer', 'Modell' => 'model', 'Seriennummer' => 'serialNumber', 'Firmware' => 'firmware', 'Kaufdatum' => fn($g) => $g->purchase_date?->format('d.m.Y'), 'Garantie bis' => fn($g) => $g->warranty_until?->format('d.m.Y'), 'Support-Ende' => fn($g) => $g->eol_date?->format('d.m.Y'), 'Lieferant' => 'supplier'],
         'Zugang' => ['Oberfläche' => 'management_url', 'Port' => 'port'],
+        'Securepoint' => ['USC-PIN' => 'usc_pin', 'Cloud Backup Passwort' => 'cloud_backup_password', 'Benutzer-URL' => 'url_user', 'Externe URL' => 'url_external'],
         'Subscription' => ['Läuft bis' => fn($f) => $date($f->subscription_until)],
         'Sonstiges' => ['Notizen' => 'notes'],
     ]" />
@@ -353,7 +424,10 @@
         @endif
     @endforeach
 
-    <x-pdf.chapter :title="__('Server & Storage')" />
+    @endif
+
+    @if (in_array('server', $chapters, true))
+    <x-pdf.chapter :title="__('Server & Storage')" :first="$chapters[0] === 'server'" :anker="'server'" />
 
     {{-- The server map first: the overview before the cards. Built with the
          rights of whoever ordered the export, like every section. --}}
@@ -373,12 +447,14 @@
 
     <x-pdf.section :title="__('Server')" :items="$customer->servers" :groups="[
         'Hardware' => ['Hersteller' => 'manufacturer', 'Modell' => 'model', 'Seriennummer' => 'serialNumber', 'Bauform' => fn($s) => __(config('custom.server_form_factors')[$s->form_factor] ?? ''), 'Einbautiefe' => fn($s) => $s->form_factor === 'rack' ? __(config('custom.server_depths')[(int) $s->full_depth] ?? '') : null, 'Höheneinheiten' => fn($s) => $s->form_factor === 'rack' ? $s->height_units.' HE' : null, 'Betriebssystem' => fn($s) => $s->operatingSystem?->name, 'Cluster' => fn($s) => $s->cluster?->name, 'Kaufdatum' => fn($g) => $g->purchase_date?->format('d.m.Y'), 'Garantie bis' => fn($g) => $g->warranty_until?->format('d.m.Y'), 'Support-Ende' => fn($g) => $g->eol_date?->format('d.m.Y'), 'Lieferant' => 'supplier'],
+        'Fernwartung' => [$remoteLabel => 'remoteID', 'Passwort' => 'remotePassword'],
         'BMC' => ['IP' => 'bmcIp', 'Benutzer' => 'bmcUser', 'Passwort' => 'bmcPassword'],
     ]" />
 
     <x-pdf.section :title="__('VMs')" :items="$customer->vms" :groups="[
         'Allgemein' => ['Host' => fn($v) => $v->host?->name],
         'Betriebssystem' => ['OS' => fn($v) => $v->operatingSystem?->name],
+        'Fernwartung' => [$remoteLabel => 'remoteID', 'Passwort' => 'remotePassword'],
     ]" />
 
     <x-pdf.section :title="__('NAS')" :items="$customer->nas" :groups="[
@@ -391,11 +467,22 @@
         'Technik' => ['Kapazität' => 'capacity', 'Laufzeit' => 'runtime'],
     ]" />
 
-    <x-pdf.chapter :title="__('Clients')" />
+    {{-- Netzlaufwerke: wo sie liegen und wer sie per AD-Gruppe lesen oder
+         beschreiben darf - nach dem Laufwerksbuchstaben, wie im Explorer. --}}
+    <x-pdf.section :title="__('Netzlaufwerke')" :items="$customer->networkshares()->with('host', 'readGroup', 'writeGroup')->orderByRaw('drive_letter is null')->orderBy('drive_letter')->orderBy('name')->get()" :titleField="fn($n) => $n->label()" :groups="[
+        'Freigabe' => ['Pfad' => 'path', 'Server / NAS' => fn($n) => $n->host?->name, 'Beschreibung' => 'description'],
+        'Berechtigungen' => ['Lesen' => fn($n) => $n->readGroup?->name, 'Schreiben' => fn($n) => $n->writeGroup?->name, 'Sensibel (Freigabe nötig)' => fn($n) => $n->sensitive ? __('Ja') : null],
+    ]" />
+
+    @endif
+
+    @if (in_array('clients', $chapters, true))
+    <x-pdf.chapter :title="__('Clients')" :first="$chapters[0] === 'clients'" :anker="'clients'" />
 
     <x-pdf.section :title="__('Computer')" :items="$customer->computers" :groups="[
         'Allgemein' => ['Hersteller' => 'manufacturer', 'Modell' => 'model', 'Seriennummer' => 'serialNumber', 'Kaufdatum' => fn($g) => $g->purchase_date?->format('d.m.Y'), 'Garantie bis' => fn($g) => $g->warranty_until?->format('d.m.Y'), 'Support-Ende' => fn($g) => $g->eol_date?->format('d.m.Y'), 'Lieferant' => 'supplier'],
         'Betriebssystem' => ['OS' => fn($c) => $c->operatingSystem?->name],
+        'Fernwartung' => [$remoteLabel => 'remoteID', 'Passwort' => 'remotePassword'],
     ]" />
 
     <x-pdf.section :title="__('Drucker')" :items="$customer->printers" :groups="[
@@ -428,7 +515,10 @@
         'Netzwerk' => ['Port' => 'port'],
     ]" />
 
-    <x-pdf.chapter :title="__('Active Directory')" />
+    @endif
+
+    @if (in_array('ad', $chapters, true))
+    <x-pdf.chapter :title="__('Active Directory')" :first="$chapters[0] === 'ad'" :anker="'ad'" />
 
     <x-pdf.section :title="__('AD-Domänen')" :items="$customer->addomains" titleField="domain" :groups="[
         'Domäne' => ['Domäne' => 'domain', 'NetBIOS' => 'netbios', 'UPN-Suffixe' => 'upn_suffixes', 'Funktionsebene' => fn($d) => $d->functionalLevelLabel()],
@@ -446,7 +536,10 @@
         'Gruppe' => ['Name' => 'name', 'Beschreibung' => 'description'],
     ]" />
 
-    <x-pdf.chapter :title="__('Telefonie')" />
+    @endif
+
+    @if (in_array('telefonie', $chapters, true))
+    <x-pdf.chapter :title="__('Telefonie')" :first="$chapters[0] === 'telefonie'" :anker="'telefonie'" />
 
     <x-pdf.section :title="__('Telefonanlagen')" :items="$customer->phonesystems" :titleField="$deviceTitle" :groups="[
         'Allgemein' => ['Modell' => 'model', 'Seriennummer' => 'serialNumber', 'Kaufdatum' => fn($g) => $g->purchase_date?->format('d.m.Y'), 'Garantie bis' => fn($g) => $g->warranty_until?->format('d.m.Y'), 'Support-Ende' => fn($g) => $g->eol_date?->format('d.m.Y'), 'Lieferant' => 'supplier'],
@@ -469,7 +562,10 @@
         'Netzwerk' => ['MAC' => 'mac'],
     ]" />
 
-    <x-pdf.chapter :title="__('E-Mail')" />
+    @endif
+
+    @if (in_array('email', $chapters, true))
+    <x-pdf.chapter :title="__('E-Mail')" :first="$chapters[0] === 'email'" :anker="'email'" />
 
     <x-pdf.section :title="__('E-Mail-Archivierung')" :items="$customer->securepointumas" :titleField="fn($u) => $u->name ?: ($u->manufacturer ?: 'E-Mail-Archivierung #'.$u->id)" :groups="[
         'Allgemein' => ['Hersteller / Produkt' => 'manufacturer', 'Art' => 'type'],
@@ -482,7 +578,10 @@
         'Server' => ['POP3' => fn($m) => $m->mailboxProvider?->pop3server, 'IMAP' => fn($m) => $m->mailboxProvider?->imapserver, 'SMTP' => fn($m) => $m->mailboxProvider?->smtpserver],
     ]" />
 
-    <x-pdf.chapter :title="__('Kamera / Funk')" />
+    @endif
+
+    @if (in_array('kamera', $chapters, true))
+    <x-pdf.chapter :title="__('Kamera / Funk')" :first="$chapters[0] === 'kamera'" :anker="'kamera'" />
 
     <x-pdf.section :title="__('Recorder')" :items="$customer->recorders" :titleField="$deviceTitle" :groups="[
         'Allgemein' => ['Hersteller' => 'manufacturer', 'Modell' => 'model', 'Seriennummer' => 'serialNumber', 'Kaufdatum' => fn($g) => $g->purchase_date?->format('d.m.Y'), 'Garantie bis' => fn($g) => $g->warranty_until?->format('d.m.Y'), 'Support-Ende' => fn($g) => $g->eol_date?->format('d.m.Y'), 'Lieferant' => 'supplier'],
@@ -495,7 +594,10 @@
     ]" />
 
 
-    <x-pdf.chapter :title="__('Logins')" />
+    @endif
+
+    @if (in_array('logins', $chapters, true))
+    <x-pdf.chapter :title="__('Logins')" :first="$chapters[0] === 'logins'" :anker="'logins'" />
 
     <x-pdf.section :title="__('Logins – Allgemein')" :items="$customer->logingenerals" :groups="[
         'Login' => ['Beschreibung' => 'description', 'Benutzer' => 'username', 'Passwort' => 'password'],
@@ -503,9 +605,10 @@
     ]" />
 
     {{-- Der private Schluessel steht bewusst nicht im PDF: Er waere in einem
-         weitergereichten Dokument nicht mehr einzufangen. --}}
+         weitergereichten Dokument nicht mehr einzufangen. Die Passphrase
+         steht drin - wie jedes Kennwort, und ohne Schluessel nutzlos. --}}
     <x-pdf.section :title="__('SSH-Schlüssel')" :items="$customer->sshkeys" :groups="[
-        'Schlüssel' => ['Benutzer' => 'username', 'Verfahren' => fn ($k) => $k->algorithmName(), 'Fingerprint' => 'fingerprint', 'Beschreibung' => 'description'],
+        'Schlüssel' => ['Benutzer' => 'username', 'Passphrase' => 'password', 'Verfahren' => fn ($k) => $k->algorithmName(), 'Fingerprint' => 'fingerprint', 'Beschreibung' => 'description'],
         'Verwendung' => ['Verwendet bei' => fn ($k) => $k->verwendetBei() ?: '—'],
     ]" />
 
@@ -513,7 +616,10 @@
         'Login' => ['URL' => 'url', 'Benutzer' => 'username', 'Passwort' => 'password'],
     ]" />
 
-    <x-pdf.chapter :title="__('Lizenzen')" />
+    @endif
+
+    @if (in_array('lizenzen', $chapters, true))
+    <x-pdf.chapter :title="__('Lizenzen')" :first="$chapters[0] === 'lizenzen'" :anker="'lizenzen'" />
 
     <x-pdf.section :title="__('Lizenzen – Windows')" :items="$customer->licensewindows" :titleField="fn($l) => $l->operatingSystem?->name ?: 'Windows-Lizenz #'.$l->id" :groups="[
         'Lizenz' => ['Lizenzschlüssel' => 'key'],
@@ -529,7 +635,10 @@
         'Lizenz' => ['Lizenzschlüssel' => 'key'],
     ]" />
 
-    <x-pdf.chapter :title="__('Dienste')" />
+    @endif
+
+    @if (in_array('dienste', $chapters, true))
+    <x-pdf.chapter :title="__('Dienste')" :first="$chapters[0] === 'dienste'" :anker="'dienste'" />
 
     {{-- Die Zugaenge stehen im Abschnitt "Logins - Allgemein" mit dem Server
          unter "Verwendet bei" - wie bei jedem anderen Geraet auch. --}}
@@ -556,6 +665,8 @@
         'Zeitplan' => ['Zeitplan' => 'schedule', 'Aufbewahrung' => 'retention', 'Letzter Erfolg' => fn($b) => $date($b->last_success)],
         'Login' => ['Passwort' => 'password'],
     ]" />
+
+    @endif
 
 </body>
 

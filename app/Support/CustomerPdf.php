@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use App\Models\Customer;
+use App\Models\PdfExport;
 use App\Models\User;
 use Barryvdh\DomPDF\Facade\Pdf;
 use DOMElement;
@@ -26,13 +27,99 @@ use Illuminate\Support\Str;
 final class CustomerPdf
 {
     /**
+     * The chapters of the sheet, in its order - what Kunde › PDF offers to
+     * choose from (ADR-0014). The keys are stored with the job.
+     *
+     * @var array<string, string>
+     */
+    public const CHAPTERS = [
+        'stammdaten' => 'Stammdaten',
+        'netzwerk' => 'Netzwerk',
+        'server' => 'Server & Storage',
+        'clients' => 'Clients',
+        'ad' => 'Active Directory',
+        'telefonie' => 'Telefonie',
+        'email' => 'E-Mail',
+        'kamera' => 'Kamera / Funk',
+        'logins' => 'Logins',
+        'lizenzen' => 'Lizenzen',
+        'dienste' => 'Dienste',
+    ];
+
+    /**
+     * Columns that hold a password, key or PIN - left out of a sheet ordered
+     * without passwords. The same list that keeps them out of JSON and
+     * drives the password history, plus the few that are no passwords one
+     * changes (OwnedByCustomer::OTHER_SECRETS - a trait constant is read
+     * through a class that uses it).
+     *
+     * @return list<string>
+     */
+    public static function secretColumns(): array
+    {
+        return array_merge(config('custom.secret_columns', []), PdfExport::OTHER_SECRETS);
+    }
+
+    /**
+     * What was chosen, as stored with a job: null for everything (with
+     * passwords, every chapter), else secrets and the chapters - only known
+     * keys, in the order of the sheet, whatever the browser sent.
+     *
+     * @param  array<mixed>  $chapters
+     * @return array{secrets: bool, chapters: list<string>}|null
+     */
+    public static function options(bool $withoutSecrets, array $chapters): ?array
+    {
+        $chapters = array_values(array_intersect(array_keys(self::CHAPTERS), array_map('strval', $chapters)));
+
+        return $withoutSecrets || count($chapters) < count(self::CHAPTERS)
+            ? ['secrets' => ! $withoutSecrets, 'chapters' => $chapters]
+            : null;
+    }
+
+    /**
+     * The same sheet as a web page, to look at and print (ADR-0014): no
+     * DomPDF, no page numbers, the drawings inside the page. Cheap enough
+     * for a request - the expensive part of the PDF is laying it out.
+     *
+     * @param  list<string>|null  $chapters
+     * @param  array<string, mixed>  $page  what the page shows above the sheet (tools, the PDF job)
+     */
+    public function html(Customer $customer, ?User $owner, bool $secrets = true, ?array $chapters = null, array $page = []): string
+    {
+        View::share('pdfOwner', $owner);
+        View::share('pdfSecrets', $secrets);
+
+        try {
+            return view('pdf.customer', [
+                'customer' => $customer,
+                'svgDir' => null,
+                'toc' => [],
+                'secrets' => $secrets,
+                'chapters' => $chapters,
+                'html' => true,
+                'page' => $page,
+            ])->render();
+        } finally {
+            View::share('pdfOwner', null);
+            View::share('pdfSecrets', true);
+        }
+    }
+
+    /**
      * @param  User|null  $owner  whose rights decide what the sheet shows -
      *                            every section checks the viewAny right of
      *                            this user (components/pdf/section); without
      *                            one the sections stay empty
+     * @param  bool  $secrets  false leaves every password, key and PIN out
+     * @param  list<string>|null  $chapters  keys of CHAPTERS, null for all
      */
-    public function render(Customer $customer, ?User $owner): string
+    public function render(Customer $customer, ?User $owner, bool $secrets = true, ?array $chapters = null): string
     {
+        $chapters = $chapters === null
+            ? array_keys(self::CHAPTERS)
+            : array_values(array_intersect(array_keys(self::CHAPTERS), $chapters));
+
         // The rack front views are SVG. DomPDF renders them only from an
         // image file inside its chroot, hence a short-lived folder - which
         // also goes away when rendering fails.
@@ -40,6 +127,7 @@ final class CustomerPdf
         File::ensureDirectoryExists($svgDir);
 
         View::share('pdfOwner', $owner);
+        View::share('pdfSecrets', $secrets);
 
         try {
             // Rendered twice. Which page a section begins on is only known
@@ -57,7 +145,7 @@ final class CustomerPdf
             $pdf = '';
 
             for ($lauf = 0; $lauf < 3; $lauf++) {
-                [$pdf, $marken] = $this->sheet($customer, $svgDir, $toc);
+                [$pdf, $marken] = $this->sheet($customer, $svgDir, $toc, $secrets, $chapters);
 
                 $vorspann = $this->vorspann($marken);
                 $neu = [];
@@ -80,6 +168,7 @@ final class CustomerPdf
         } finally {
             File::deleteDirectory($svgDir);
             View::share('pdfOwner', null);
+            View::share('pdfSecrets', true);
         }
     }
 
@@ -92,9 +181,10 @@ final class CustomerPdf
      * page is only decided once everything before it has been laid out.
      *
      * @param  list<array{kind: string, title: string, page: int}>  $toc
+     * @param  list<string>  $chapters
      * @return array{0: string, 1: array<string, array{kind: string, title: string, page: int}>}
      */
-    private function sheet(Customer $customer, string $svgDir, array $toc): array
+    private function sheet(Customer $customer, string $svgDir, array $toc, bool $secrets, array $chapters): array
     {
         $marken = [];
 
@@ -102,6 +192,8 @@ final class CustomerPdf
             'customer' => $customer,
             'svgDir' => $svgDir,
             'toc' => $toc,
+            'secrets' => $secrets,
+            'chapters' => $chapters,
         ]);
 
         $pdf->getDomPDF()->setCallbacks([

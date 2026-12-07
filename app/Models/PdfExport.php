@@ -6,6 +6,7 @@ use App\Models\Concerns\OwnedByCustomer;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 /**
  * A job for a customer's PDF export.
@@ -42,6 +43,7 @@ class PdfExport extends Model
     protected $casts = [
         'finished_at' => 'datetime',
         'size' => 'integer',
+        'options' => 'array',
     ];
 
     /**
@@ -77,6 +79,34 @@ class PdfExport extends Model
     public function scopeArchives($query)
     {
         return $query->where('kind', self::KIND_ARCHIVE);
+    }
+
+    /** Whether the sheet carries the passwords - it does unless ordered without (ADR-0014). */
+    public function withSecrets(): bool
+    {
+        return (bool) ($this->options['secrets'] ?? true);
+    }
+
+    /**
+     * The chapters ordered, as keys of CustomerPdf::CHAPTERS - null for all.
+     *
+     * @return list<string>|null
+     */
+    public function chapters(): ?array
+    {
+        return $this->options['chapters'] ?? null;
+    }
+
+    /** The name of the PDF on the user's disk - it says when the passwords are missing. */
+    public function downloadName(string $customerName): string
+    {
+        return Str::slug($customerName).'-dokumentation'.($this->withSecrets() ? '' : '-ohne-kennwoerter').'.pdf';
+    }
+
+    /** The line in the activity log for its download, web and app alike. */
+    public function downloadLog(): string
+    {
+        return $this->withSecrets() ? 'PDF mit Zugangsdaten heruntergeladen' : 'PDF ohne Kennwörter heruntergeladen';
     }
 
     public function isArchive(): bool

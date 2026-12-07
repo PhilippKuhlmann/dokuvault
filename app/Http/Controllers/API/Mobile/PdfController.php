@@ -10,7 +10,6 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /**
@@ -94,11 +93,11 @@ class PdfController extends Controller
             ->performedOn($customer)
             ->causedBy($request->user())
             ->withProperties(['objekt' => $customer->name, 'attributes' => ['IP' => $request->ip()]])
-            ->log('PDF mit Zugangsdaten heruntergeladen');
+            ->log($pdfExport->downloadLog());
 
         return Storage::disk('local')->download(
             $pdfExport->path,
-            Str::slug($customer->name).'-dokumentation.pdf'
+            $pdfExport->downloadName($customer->name)
         );
     }
 

@@ -1,7 +1,6 @@
 <?php
 
 use App\Livewire\CopyPasswordButton;
-use App\Livewire\PdfExportStatus;
 use App\Livewire\SecretField;
 use App\Models\Customer;
 use App\Models\PdfExport;
@@ -63,7 +62,8 @@ test('without passwords: no PDF and no remote link', function () {
     $this->actingAs($user);
 
     $this->post(route('customer.view-pdf', $own))->assertForbidden();
-    Livewire::test(PdfExportStatus::class, ['customer' => $own])->call('start')->assertForbidden();
+    // Nor the documentation as a web page: it shows the same passwords.
+    $this->get(route('customer.documentation', $own))->assertForbidden();
     $this->get(route('remote.connect', ['server', $server->id]))->assertForbidden();
     $this->get(route('server.index', $own))->assertOk()
         ->assertSee('Nur lesen, ohne Kennwörter')
@@ -76,6 +76,6 @@ test('read: passwords may be revealed and a PDF ordered - nothing else written',
 
     expect(app(PasswordReveal::class)->fromField(Server::class, $server->id, 'bmcPassword', $user))->toBe('Bmc-Geheim-1');
 
-    Livewire::test(PdfExportStatus::class, ['customer' => $own])->call('start')->assertOk();
+    $this->post(route('customer.view-pdf', $own))->assertRedirect();
     expect(PdfExport::where('customer_id', $own->id)->exists())->toBeTrue();
 });

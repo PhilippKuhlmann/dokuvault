@@ -1,14 +1,12 @@
 <?php
 
 use App\Jobs\GenerateCustomerPdf;
-use App\Livewire\PdfExportStatus;
 use App\Models\Customer;
 use App\Models\PdfExport;
 use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
-use Livewire\Livewire;
 use Spatie\Activitylog\Models\Activity;
 
 /**
@@ -23,9 +21,8 @@ test('der Klick legt einen Auftrag an statt zu rendern', function () {
     $this->actingAs(userWithPermissions(['create_pdf']));
     $customer = Customer::factory()->create();
 
-    Livewire::test(PdfExportStatus::class, ['customer' => $customer])
-        ->call('start')
-        ->assertDispatched('notice');
+    $this->post(route('customer.view-pdf', $customer))
+        ->assertRedirect(route('customer.documentation', [$customer, 'pdf' => PdfExport::where('customer_id', $customer->id)->value('id')]));
 
     Queue::assertPushed(GenerateCustomerPdf::class);
     expect(PdfExport::where('customer_id', $customer->id)->sole()->status)->toBe(PdfExport::OFFEN);
@@ -37,8 +34,8 @@ test('ein zweiter Klick erzeugt keinen zweiten Auftrag', function () {
     $customer = Customer::factory()->create();
 
     // Wer zweimal klickt, soll nicht zweimal denselben Berg Arbeit ausloesen.
-    $komponente = Livewire::test(PdfExportStatus::class, ['customer' => $customer]);
-    $komponente->call('start')->call('start');
+    $this->post(route('customer.view-pdf', $customer));
+    $this->post(route('customer.view-pdf', $customer));
 
     expect(PdfExport::where('customer_id', $customer->id)->count())->toBe(1);
     Queue::assertPushed(GenerateCustomerPdf::class, 1);

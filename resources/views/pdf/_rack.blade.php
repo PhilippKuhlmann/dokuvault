@@ -11,7 +11,7 @@
     seines chroot (dem Projektverzeichnis). Den Ordner legt CustomerController
     ::viewPDF an und löscht ihn nach dem Rendern wieder.
 
-    Erwartet zusätzlich: $svgDir (absoluter Pfad).
+    Erwartet zusätzlich: $svgDir (absoluter Pfad; null auf der Webseite - dann stehen die Bilder als data:-URI in der Seite).
 --}}
 @php
     $seite = $seite ?? 'front';
@@ -42,7 +42,15 @@
         }
     }
 
-    $rowHeight = 16;   // px je Höheneinheit im PDF
+    // px je Höheneinheit. Die Zeichnung ist genau 10,857-mal so breit wie
+    // eine HE hoch - das Seitenverhältnis einer 19"-Blende (482,6 mm zu
+    // 44,45 mm), wie in rack/_rackview. Vorher stand sie 330 px breit auf
+    // 16 px: doppelt so flach wie echt, die Blenden waren kaum zu erkennen.
+    // 20 px halten auch einen 42-HE-Schrank auf einer A4-Seite.
+    $rowHeight = 20;
+    $faceWidth = (int) round($rowHeight * 10.857);
+
+    $typeLabels = collect(config('custom.rack_device_types'))->map(fn ($v) => __($v[1]));
 @endphp
 
 <table class="rackview" cellspacing="0" cellpadding="0">
@@ -72,20 +80,38 @@
                             'drawing' => $item->zeichnung(),
                             'plate' => $plate,
                             'tint' => $tint,
-                            'width' => 330,
+                            'width' => $faceWidth,
                             'height' => $slotHeight,
                         ])->render();
 
-                        $bild = $svgDir . '/item-' . $item->id . '.svg';
-                        file_put_contents($bild, $svg);
+                        // Auf der Webseite steht die Zeichnung in der Seite
+                        // selbst - auch in der heruntergeladenen HTML-Datei,
+                        // die sonst auf Dateien zeigte, die es nicht gibt.
+                        if ($svgDir === null) {
+                            $bild = 'data:image/svg+xml;base64,' . base64_encode($svg);
+                        } else {
+                            $bild = $svgDir . '/item-' . $item->id . '.svg';
+                            file_put_contents($bild, $svg);
+                        }
+                    } elseif ($svgDir === null) {
+                        $bild = is_file($bild)
+                            ? 'data:' . (mime_content_type($bild) ?: 'image/png') . ';base64,' . base64_encode(file_get_contents($bild))
+                            : null;
                     }
                 @endphp
                 <td class="rackview-slot" rowspan="{{ $item->height_units }}">
-                    <img src="{{ $bild }}" width="330" height="{{ $slotHeight }}"
+                    <img src="{{ $bild }}" width="{{ $faceWidth }}" height="{{ $slotHeight }}"
                         alt="{{ $item->label() }}">
+                </td>
+                {{-- Die Belegung daneben, wie am Bildschirm: Die Zeichnung
+                     zeigt, wie der Schrank aussieht, die Zeile, was darin steckt. --}}
+                <td class="rackview-label" rowspan="{{ $item->height_units }}" style="border-left-color: {{ $tint }};">
+                    <span class="rackview-name">{{ $item->label() }}</span>
+                    <span class="rackview-meta">{{ $key ? $typeLabels[$key] . ' · ' : '' }}{{ $item->height_units }} HE</span>
                 </td>
             @elseif (! isset($covered[$u]))
                 <td class="rackview-empty">&nbsp;</td>
+                <td class="rackview-free">&nbsp;</td>
             @endif
         </tr>
     @endfor

@@ -6,9 +6,11 @@
     'hinweis' => null,
     'bestaetigen' => null,
     'methode' => 'delete',
+    // A form target, e.g. "_blank": the documentation opens in a new tab.
+    'ziel' => null,
     // 'rot' for deleting, 'neutral' for steps that can be undone (archive).
     'ton' => 'rot',
-    // The sign in the circle: trash (red), archive (neutral), download, info or link.
+    // The sign in the circle: trash (red), archive (neutral), download, document, info or link.
     'symbol' => null,
 ])
 
@@ -71,7 +73,7 @@
                 x-transition:leave-start="opacity-100 scale-100"
                 x-transition:leave-end="opacity-0 scale-95"
                 role="dialog" aria-modal="true" aria-label="{{ $frage }}"
-                class="relative w-full max-w-md rounded-lg border border-gray-200 bg-white shadow-xl
+                class="relative max-h-full w-full max-w-md overflow-y-auto rounded-lg border border-gray-200 bg-white shadow-xl
                        dark:border-gray-700 dark:bg-gray-800">
 
                 {{-- Das Formular umschliesst den ganzen Dialog, nicht nur den
@@ -81,6 +83,8 @@
                      traegt type="button" und schickt deshalb nichts ab. --}}
                 @if ($aktion)
                 <form wire:submit="{{ $aktion }}" x-on:submit="offen = false">
+                @elseif ($methode === 'get')
+                <form method="GET" action="{{ $url }}" @if ($ziel) target="{{ $ziel }}" @endif x-on:submit="offen = false">
                 @else
                 <form method="POST" action="{{ $url }}" x-on:submit="offen = false">
                     @csrf
@@ -97,6 +101,8 @@
                                 <x-svg.download class="h-5 w-5" />
                             @elseif ($symbol === 'archive')
                                 <x-svg.archive class="h-5 w-5" />
+                            @elseif ($symbol === 'document')
+                                <x-svg.document class="h-5 w-5" />
                             @elseif ($symbol === 'info')
                                 <x-svg.info class="h-5 w-5" />
                             @elseif ($symbol === 'link')

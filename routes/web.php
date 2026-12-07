@@ -330,6 +330,8 @@ Route::post('/{customer}/view-pdf', [CustomerController::class, 'viewPDF'])->nam
 // Collect the finished PDF. Only the person who ordered it may load it - it
 // holds every credential of the customer.
 Route::get('/{customer}/pdf/{pdfExport}', [CustomerController::class, 'downloadPDF'])->name('customer.pdf-download');
+Route::get('/{customer}/pdf/{pdfExport}/status', [CustomerController::class, 'pdfStatus'])->name('customer.pdf-status');
+Route::get('/{customer}/dokumentation', [CustomerController::class, 'documentation'])->name('customer.documentation');
 
 Route::middleware(['auth', 'isCustomer'])->group(function () {
     Route::prefix('{customer}')->group(function () {

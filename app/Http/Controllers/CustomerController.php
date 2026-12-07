@@ -7,6 +7,11 @@ use App\Models\Customer;
 use App\Models\DocumentationRun;
 use App\Models\PdfExport;
 use App\Support\CustomerDashboard;
+use App\Support\CustomerPdf;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
@@ -117,28 +122,132 @@ class CustomerController extends Controller
      * gegen das Zeitlimit. Jetzt legt der Klick einen Auftrag an, den der
      * Scheduler abarbeitet; die Seite fragt den Stand ab.
      */
-    public function viewPDF(Customer $customer)
+    public function viewPDF(Request $request, Customer $customer): RedirectResponse
     {
         $this->authorize('create_pdf');
 
-        $laufend = PdfExport::documents()->where('customer_id', $customer->id)
-            ->where('user_id', auth()->id())
-            ->whereIn('status', [PdfExport::OFFEN, PdfExport::LAEUFT])
-            ->exists();
+        // Ordered from the documentation page, with what was chosen there
+        // (ADR-0014). Without fields it is the whole PDF, as before.
+        $options = CustomerPdf::options($request->boolean('ohne_kennwoerter'), (array) $request->input('kapitel', array_keys(CustomerPdf::CHAPTERS)));
+
+        if ($options !== null && $options['chapters'] === []) {
+            return back()->with('warnung', __('Mindestens ein Kapitel auswählen.'));
+        }
 
         // Kein zweiter Auftrag, solange einer laeuft: Wer zweimal klickt, soll
-        // nicht zweimal 370 MB anfordern.
-        if (! $laufend) {
+        // nicht zweimal 370 MB anfordern. Die Seite zeigt dann den laufenden.
+        $export = PdfExport::documents()->where('customer_id', $customer->id)
+            ->where('user_id', auth()->id())
+            ->whereIn('status', [PdfExport::OFFEN, PdfExport::LAEUFT])
+            ->latest('id')
+            ->first();
+
+        if (! $export) {
             $export = PdfExport::create([
                 'customer_id' => $customer->id,
                 'user_id' => auth()->id(),
                 'status' => PdfExport::OFFEN,
+                'options' => $options,
             ]);
 
             GenerateCustomerPdf::dispatch($export->id);
         }
 
-        return back()->with('success', __('PDF wird erstellt — der Stand steht auf dieser Seite.'));
+        return redirect()->route('customer.documentation', [$customer, ...self::query($options), 'pdf' => $export->id]);
+    }
+
+    /**
+     * The documentation as a web page, to look at and print - and to keep as
+     * PDF or HTML (ADR-0014, like the reports of PK95 Backup).
+     *
+     * ?download=1 sends the same page as a file, without the tools above it.
+     * The page shows every password the PDF would: looking at it is in the
+     * log like the PDF download.
+     */
+    public function documentation(Request $request, Customer $customer): Response
+    {
+        $this->authorize('create_pdf');
+
+        $options = CustomerPdf::options($request->boolean('ohne_kennwoerter'), (array) $request->input('kapitel', array_keys(CustomerPdf::CHAPTERS)));
+        $secrets = $options['secrets'] ?? true;
+        $chapters = $options['chapters'] ?? null;
+        abort_if($chapters === [], 404);
+
+        $download = $request->boolean('download');
+
+        // The job the page waits for: only one of this user and customer.
+        $pdf = $request->filled('pdf')
+            ? PdfExport::documents()->where('customer_id', $customer->id)->where('user_id', auth()->id())->find($request->integer('pdf'))
+            : null;
+
+        activity()
+            ->event('dokumentation_angesehen')
+            ->performedOn($customer)
+            ->causedBy(auth()->user())
+            ->withProperties(['objekt' => $customer->name, 'attributes' => [
+                'IP' => $request->ip(),
+                'Art' => $download ? 'HTML heruntergeladen' : 'angesehen',
+                'Kennwörter' => $secrets ? 'ja' : 'nein',
+            ]])
+            ->log($download ? 'Dokumentation als HTML heruntergeladen' : 'Dokumentation angesehen');
+
+        ini_set('memory_limit', '512M');
+
+        $html = (new CustomerPdf)->html($customer, auth()->user(), $secrets, $chapters, [
+            'tools' => ! $download,
+            // The file is opened from disk: fonts from the server would be
+            // blocked there (CORS), so they travel inside it.
+            'standalone' => $download,
+            'query' => self::query($options),
+            'pdf' => $pdf,
+        ]);
+
+        $headers = ['Content-Type' => 'text/html; charset=utf-8', 'Cache-Control' => 'no-store, private'];
+
+        if ($download) {
+            $name = Str::slug($customer->name).'-dokumentation'.($secrets ? '' : '-ohne-kennwoerter').'.html';
+            $headers['Content-Disposition'] = 'attachment; filename="'.$name.'"';
+        }
+
+        return response($html, 200, $headers);
+    }
+
+    /** Where a PDF job stands - asked by the documentation page every three seconds. */
+    public function pdfStatus(Customer $customer, PdfExport $pdfExport): JsonResponse
+    {
+        $this->authorize('create_pdf');
+
+        abort_if($pdfExport->customer_id !== $customer->id || $pdfExport->isArchive(), 404);
+        abort_if($pdfExport->user_id !== auth()->id(), 403);
+
+        return response()->json([
+            'status' => $pdfExport->status,
+            'download' => $pdfExport->istFertig() ? route('customer.pdf-download', [$customer, $pdfExport, 'download' => 1]) : null,
+            'label' => __('PDF herunterladen'),
+            // Nobody works the queue: say so instead of waiting in silence.
+            'hint' => $pdfExport->haengt()
+                ? __('Wartet seit über fünf Minuten – läuft auf dem Server die geplante Aufgabe (schedule:run)?')
+                : null,
+        ]);
+    }
+
+    /**
+     * The choice as a query: what the page, the HTML download and the PDF
+     * order pass on. Nothing for the whole documentation.
+     *
+     * @param  array{secrets: bool, chapters: list<string>}|null  $options
+     * @return array<string, mixed>
+     */
+    private static function query(?array $options): array
+    {
+        if ($options === null) {
+            return [];
+        }
+
+        return array_filter([
+            'ohne_kennwoerter' => $options['secrets'] ? null : 1,
+            'kapitel' => $options['chapters'],
+        ], fn ($wert) => $wert !== null);
     }
 
     /**
@@ -147,7 +256,7 @@ class CustomerController extends Controller
      * Nur an den Besteller: Die Datei enthaelt alle Zugangsdaten des Kunden,
      * eine ID in der Adresse darf also nicht genuegen.
      */
-    public function downloadPDF(Customer $customer, PdfExport $pdfExport)
+    public function downloadPDF(Request $request, Customer $customer, PdfExport $pdfExport)
     {
         $this->authorize('create_pdf');
 
@@ -156,18 +265,29 @@ class CustomerController extends Controller
         abort_unless($pdfExport->istFertig() && $pdfExport->path, 404);
         abort_unless(Storage::disk('local')->exists($pdfExport->path), 410);
 
-        // The PDF carries every password of the customer - its download
-        // belongs in the log like a single password looked at.
+        // Opened in the browser's own viewer by default, as a file only with
+        // ?download=1 - look first, then keep it.
+        $ansehen = ! $request->boolean('download');
+
+        // The PDF carries every password of the customer - looking at it
+        // belongs in the log as much as downloading it, like a single
+        // password looked at.
         activity()
             ->event('pdf_heruntergeladen')
             ->performedOn($customer)
             ->causedBy(auth()->user())
-            ->withProperties(['objekt' => $customer->name, 'attributes' => ['IP' => request()->ip()]])
-            ->log('PDF mit Zugangsdaten heruntergeladen');
+            ->withProperties(['objekt' => $customer->name, 'attributes' => [
+                'IP' => $request->ip(),
+                'Art' => $ansehen ? 'angesehen' : 'heruntergeladen',
+            ]])
+            ->log($pdfExport->downloadLog());
 
-        return Storage::disk('local')->download(
+        // no-store: the viewer tab must not leave it in the browser cache.
+        return Storage::disk('local')->response(
             $pdfExport->path,
-            Str::slug($customer->name).'-dokumentation.pdf'
+            $pdfExport->downloadName($customer->name),
+            ['Content-Type' => 'application/pdf', 'Cache-Control' => 'no-store, private'],
+            $ansehen ? 'inline' : 'attachment',
         );
     }
 }

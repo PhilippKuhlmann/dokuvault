@@ -218,8 +218,8 @@ test('ein Export erscheint beim Kunden nicht als PDF', function () {
     $auftrag = PdfExport::withoutGlobalScopes()->archives()->sole();
 
     Livewire::test(PdfExportStatus::class, ['customer' => $kunde])
-        ->assertSee('PDF erstellen')
-        ->assertDontSee('PDF laden');
+        ->assertSee('Ansehen und drucken')
+        ->assertDontSee('PDF ansehen');
     $this->get(route('customer.pdf-download', [$kunde, $auftrag]))->assertNotFound();
 });
 

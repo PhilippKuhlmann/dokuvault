@@ -51,7 +51,7 @@ class GenerateCustomerPdf implements ShouldQueue
         ini_set('memory_limit', '1G');
 
         try {
-            $pdf = (new CustomerPdf)->render($export->customer, $export->user);
+            $pdf = (new CustomerPdf)->render($export->customer, $export->user, $export->withSecrets(), $export->chapters());
 
             $path = 'pdf-exports/'.$export->customer_id.'/'
                 .now()->format('Y-m-d_His').'_'.$export->id.'_dokumentation.pdf';

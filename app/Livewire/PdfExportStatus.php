@@ -2,20 +2,19 @@
 
 namespace App\Livewire;
 
-use App\Jobs\GenerateCustomerPdf;
 use App\Livewire\Concerns\ScopedToCustomer;
 use App\Models\Customer;
 use App\Models\PdfExport;
-use Illuminate\Support\Facades\Gate;
 use Livewire\Attributes\Locked;
 use Livewire\Component;
 
 /**
- * Button and state of the PDF export.
+ * "Ansehen und drucken" and the state of the last PDF (ADR-0014).
  *
- * The PDF comes into being in the background - without this display there
- * would be no telling after the click whether anything is happening. It is
- * polled only while a job runs; once it is finished the polling stops.
+ * The button opens the documentation as a web page in a new tab, with the
+ * choice made in the dialog; there it is printed or kept as PDF or HTML. The
+ * PDF is ordered there and made in the background - this display shows it
+ * on the dashboard as well, polled only while a job runs.
  */
 class PdfExportStatus extends Component
 {
@@ -29,29 +28,6 @@ class PdfExportStatus extends Component
         $this->onlyOwnCustomer($customer->id);
 
         $this->customerId = $customer->id;
-    }
-
-    public function start(): void
-    {
-        Gate::authorize('create_pdf');
-
-        $kunde = Customer::findOrFail($this->customerId);
-
-        // No second job while one runs: whoever clicks twice should not set
-        // the same mountain of work going twice.
-        if ($this->auftrag()?->laeuftNoch()) {
-            return;
-        }
-
-        $export = PdfExport::create([
-            'customer_id' => $kunde->id,
-            'user_id' => auth()->id(),
-            'status' => PdfExport::OFFEN,
-        ]);
-
-        GenerateCustomerPdf::dispatch($export->id);
-
-        $this->dispatch('notice', text: __('PDF wird erstellt.'));
     }
 
     /**
