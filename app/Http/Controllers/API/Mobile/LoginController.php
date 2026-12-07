@@ -73,7 +73,7 @@ class LoginController extends Controller
 
         // Vor der Codepruefung, wie im Browser: Sonst ist ein
         // Wiederherstellungscode schon verbraucht, wenn die Sperre auffaellt.
-        if ($nutzer->isDisabled()) {
+        if ($nutzer->isBlocked()) {
             throw ValidationException::withMessages([
                 'code' => __('Dieser Zugang ist deaktiviert. Wenden Sie sich an Ihre Administration.'),
             ]);

@@ -22,6 +22,11 @@ use App\Models\Server;
 use App\Models\Site;
 use App\Models\Team;
 use App\Models\User;
+use Database\Seeders\DemoCompanySeeder;
+use Database\Seeders\MailboxProvidorsSeeder;
+use Database\Seeders\OperatingSystemsSeeder;
+use Database\Seeders\PermissionRoleSeeder;
+use Database\Seeders\ServiceSeeder;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Features\SupportTesting\Testable;
@@ -384,4 +389,21 @@ function newestRecordMatchingNothing(Closure $create): void
 {
     test()->travel(1)->minutes();
     $create();
+}
+
+/**
+ * The demo customer Mustermann with everything there is - servers, VMs,
+ * racks, AD, checklists, licences, files. The fixture for "every table".
+ */
+function demoKunde(): Customer
+{
+    test()->seed([
+        PermissionRoleSeeder::class,
+        OperatingSystemsSeeder::class,
+        MailboxProvidorsSeeder::class,
+        ServiceSeeder::class,
+        DemoCompanySeeder::class,
+    ]);
+
+    return Customer::where('name', 'Mustermann')->sole();
 }

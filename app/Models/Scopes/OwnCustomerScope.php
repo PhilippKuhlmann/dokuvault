@@ -35,6 +35,13 @@ class OwnCustomerScope implements Scope
             // Rows without a customer stay: they are nobody's to hide.
             CustomerAccess::exceptHidden($builder, $column, $user);
 
+            // Rows of deleted customers and of archived ones - but the
+            // customer the request works on (CustomerAccess). Only with a
+            // user: the queue writes the PDF of an archived customer too.
+            if ($user && ($weg = CustomerAccess::excludedFromLists())) {
+                $builder->where(fn (Builder $query) => $query->whereNull($column)->orWhereNotIn($column, $weg));
+            }
+
             return;
         }
 

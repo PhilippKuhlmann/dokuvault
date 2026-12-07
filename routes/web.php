@@ -7,6 +7,7 @@ use App\Http\Controllers\BrandingController;
 use App\Http\Controllers\ChangelogController;
 use App\Http\Controllers\ChecklistController;
 use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\CustomerTransferController;
 use App\Http\Controllers\DeviceModelController;
 use App\Http\Controllers\DirectorySettingController;
 use App\Http\Controllers\EolController;
@@ -216,6 +217,16 @@ Route::middleware(['auth', 'isAdmin'])->group(function () {
             Route::get('/customer', AdminCustomerList::class)->name('admin.customer.index');
             Route::get('/customer/create', AdminCustomerForm::class)->name('admin.customer.create');
             Route::get('/customer/{customer}/edit', AdminCustomerForm::class)->whereNumber('customer')->name('admin.customer.edit');
+
+            // Export and import (ADR-0012). Admin role only: the archive holds
+            // every password of the customer.
+            Route::middleware('can:isAdmin')->group(function () {
+                Route::get('/customer/import', [CustomerTransferController::class, 'create'])->name('admin.customer.import');
+                Route::middleware('demo.blocked')->group(function () {
+                    Route::post('/customer/import', [CustomerTransferController::class, 'store'])->name('admin.customer.import.store');
+                    Route::post('/customer/{customer}/export', [CustomerTransferController::class, 'export'])->whereNumber('customer')->name('admin.customer.export');
+                });
+            });
         });
 
         // Teams: which staff users see which customers (CustomerAccess).

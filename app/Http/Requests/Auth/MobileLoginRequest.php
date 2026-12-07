@@ -59,7 +59,7 @@ class MobileLoginRequest extends LoginRequest
 
         // Wie im Browser erst nach dem richtigen Kennwort: Wer es kennt, weiss
         // says anyway that the account exists.
-        if ($nutzer->isDisabled()) {
+        if ($nutzer->isBlocked()) {
             throw ValidationException::withMessages([
                 'username' => __('Dieser Zugang ist deaktiviert. Wenden Sie sich an Ihre Administration.'),
             ]);

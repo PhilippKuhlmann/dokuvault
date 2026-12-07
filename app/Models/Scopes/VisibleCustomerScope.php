@@ -13,16 +13,24 @@ use Illuminate\Database\Eloquent\Scope;
  * route binding by slug goes through this scope too.
  *
  * The customer's data is hidden by OwnCustomerScope, with the same rule
- * (CustomerAccess).
+ * (CustomerAccess). Archived customers are left out of lists the same way.
  */
 class VisibleCustomerScope implements Scope
 {
     public function apply(Builder $builder, Model $model): void
     {
-        $hidden = CustomerAccess::hiddenIdsQuery(auth()->user());
+        $user = auth()->user();
+        $hidden = CustomerAccess::hiddenIdsQuery($user);
 
         if ($hidden) {
             $builder->whereNotIn($model->qualifyColumn('id'), $hidden);
+        }
+
+        // Archived customers are not in the lists - the one the request
+        // works on stays (CustomerAccess::archivedExceptCurrent). Its page is
+        // reached through Customer::resolveRouteBinding.
+        if ($user && ($archiviert = CustomerAccess::archivedExceptCurrent())) {
+            $builder->whereNotIn($model->qualifyColumn('id'), $archiviert);
         }
     }
 }

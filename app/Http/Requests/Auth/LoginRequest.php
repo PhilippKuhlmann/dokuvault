@@ -90,7 +90,7 @@ class LoginRequest extends FormRequest
         // Normalfall kommt weiterhin mit einem aus.
         $nutzer = User::where('username', $this->input('username'))->first();
 
-        if ($nutzer?->isDisabled()) {
+        if ($nutzer?->isBlocked()) {
             // Erst bei stimmendem Kennwort den Grund nennen: Wer es kennt,
             // weiss ohnehin, dass es den Zugang gibt - "Zugangsdaten falsch"
             // schickte ihn nur los, ein Kennwort zu suchen, das er gar nicht
@@ -153,7 +153,7 @@ class LoginRequest extends FormRequest
             $this->failedAttempt();
         }
 
-        if ($nutzer->isDisabled()) {
+        if ($nutzer->isBlocked()) {
             throw ValidationException::withMessages([
                 'username' => __('Dieser Zugang ist deaktiviert. Wenden Sie sich an Ihre Administration.'),
             ]);

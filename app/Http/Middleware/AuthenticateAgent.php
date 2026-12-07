@@ -38,6 +38,12 @@ class AuthenticateAgent
             abort(401, __('Dieser Agent ist in DokuVault gesperrt.'));
         }
 
+        // An archived customer is read only - for its agents too. The data
+        // stays as it was on the day of the archive.
+        if ($token->customer->isArchived()) {
+            abort(403, __('Dieser Kunde ist in DokuVault archiviert.'));
+        }
+
         $token->forceFill(['last_used_at' => now()])->saveQuietly();
 
         /*

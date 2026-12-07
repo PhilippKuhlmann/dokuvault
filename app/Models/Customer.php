@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Models\Concerns\TracksChanges;
 use App\Models\Scopes\VisibleCustomerScope;
 use App\Support\CustomerAccess;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -26,8 +27,22 @@ class Customer extends Model
         // them (App\Support\CustomerAccess).
         static::addGlobalScope(new VisibleCustomerScope);
         // Name, number, teams: only with full access (CustomerAccess).
-        static::updating(fn ($customer) => CustomerAccess::assertWritable($customer->id));
-        static::deleting(fn ($customer) => CustomerAccess::assertWritable($customer->id));
+        // The team level, not the capped one: an archived customer has to be
+        // restorable and deletable (CustomerAccess::teamLevelFor).
+        $guard = function ($customer) {
+            if (auth()->user() && ! CustomerAccess::canManageCustomer(auth()->user(), $customer->id)) {
+                throw new AuthorizationException(__('Bei diesem Kunden hast du nur Lesezugriff.'));
+            }
+        };
+        static::updating($guard);
+        static::deleting($guard);
+        static::restoring($guard);
+
+        // Archive, delete, restore change what the lists leave out - at once,
+        // not on the next request.
+        static::saved(fn () => CustomerAccess::flush());
+        static::deleted(fn () => CustomerAccess::flush());
+        static::restored(fn () => CustomerAccess::flush());
 
         // Only on the final delete - a customer in the trash keeps its data.
         // Through Eloquent, so the files go too (see PdfExport).
@@ -59,6 +74,48 @@ class Customer extends Model
     public function getRouteKeyName()
     {
         return 'slug';
+    }
+
+    protected function casts(): array
+    {
+        return ['archived_at' => 'datetime'];
+    }
+
+    public function isArchived(): bool
+    {
+        return $this->archived_at !== null;
+    }
+
+    /**
+     * The page of an archived customer opens - read only. The lists leave it
+     * out (VisibleCustomerScope), the address does not: whoever has a link
+     * or a bookmark still finds the documentation. Teams still hide.
+     */
+    public function resolveRouteBinding($value, $field = null)
+    {
+        $query = static::withoutGlobalScope(VisibleCustomerScope::class)
+            ->where($field ?? $this->getRouteKeyName(), $value);
+
+        if ($hidden = CustomerAccess::hiddenIdsQuery(auth()->user())) {
+            $query->whereNotIn('id', $hidden);
+        }
+
+        return $query->first();
+    }
+
+    /**
+     * Every customer the user may see, archived ones included - for
+     * Admin › Kunden, which shows the archive.
+     */
+    public static function includingArchived()
+    {
+        $query = static::withoutGlobalScope(VisibleCustomerScope::class);
+
+        if ($hidden = CustomerAccess::hiddenIdsQuery(auth()->user())) {
+            $query->whereNotIn('id', $hidden);
+        }
+
+        return $query;
     }
 
     public function sites()

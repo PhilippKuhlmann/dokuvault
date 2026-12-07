@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\DB;
 use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
@@ -259,6 +260,20 @@ class User extends Authenticatable
     public function isDisabled(): bool
     {
         return $this->deactivated_at !== null;
+    }
+
+    /**
+     * Whether the account may not sign in: deactivated, or a customer login
+     * of a customer that was archived or deleted. Kept apart from
+     * isDisabled(): that is the switch in the user form, and an archive must
+     * not tick it - restoring the customer opens the logins again.
+     */
+    public function isBlocked(): bool
+    {
+        return $this->isDisabled() || ($this->customer_id !== null && DB::table('customers')
+            ->where('id', $this->customer_id)
+            ->where(fn ($q) => $q->whereNotNull('archived_at')->orWhereNotNull('deleted_at'))
+            ->exists());
     }
 
     /**

@@ -59,7 +59,7 @@ class TwoFactorChallengeController extends Controller
      */
     private function gesperrtAbweisen(Request $request, User $nutzer): ?RedirectResponse
     {
-        if (! $nutzer->isDisabled()) {
+        if (! $nutzer->isBlocked()) {
             return null;
         }
 

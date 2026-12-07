@@ -6,6 +6,10 @@
     'hinweis' => null,
     'bestaetigen' => null,
     'methode' => 'delete',
+    // 'rot' for deleting, 'neutral' for steps that can be undone (archive).
+    'ton' => 'rot',
+    // The sign in the circle: trash (red), archive (neutral) or download.
+    'symbol' => null,
 ])
 
 {{--
@@ -25,6 +29,9 @@
     der Tastatur wegdrueckt, soll dabei nichts loeschen. Escape und ein Klick
     auf die Abdeckung tun dasselbe.
 
+    ton="neutral": dieselbe Rueckfrage fuer Schritte, die sich zuruecknehmen
+    lassen (Kunde archivieren) - blau, mit Archiv-Symbol statt Muelleimer.
+
     Der Ausloeser kommt als Slot herein und setzt "offen = true" - so behaelt
     jede Aufrufstelle ihren eigenen Knopf: der quadratische Muelleimer in der
     Tabellenzeile, der rote Textknopf in der Loeschen-Karte.
@@ -32,6 +39,8 @@
 
 @php
     $frage ??= __('Objekt wirklich unwiderruflich löschen?');
+    $neutral = $ton === 'neutral';
+    $symbol ??= $neutral ? 'archive' : 'trash';
 @endphp
 
 <div x-data="{ offen: false }"
@@ -68,15 +77,24 @@
                 @if ($aktion)
                 <form wire:submit="{{ $aktion }}" x-on:submit="offen = false">
                 @else
-                <form method="POST" action="{{ $url }}">
+                <form method="POST" action="{{ $url }}" x-on:submit="offen = false">
                     @csrf
                     @method($methode)
                 @endif
 
                     <div class="flex gap-4 p-6">
-                        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full
-                                     bg-red-100 text-red-600 dark:bg-red-900 dark:text-red-400" aria-hidden="true">
-                            <x-svg.trash class="h-5 w-5" />
+                        <span @class([
+                            'flex h-10 w-10 shrink-0 items-center justify-center rounded-full',
+                            'bg-red-100 text-red-600 dark:bg-red-900 dark:text-red-400' => ! $neutral,
+                            'bg-cerulean-100 text-cerulean-600 dark:bg-cerulean-900 dark:text-cerulean-300' => $neutral,
+                        ]) aria-hidden="true">
+                            @if ($symbol === 'download')
+                                <x-svg.download class="h-5 w-5" />
+                            @elseif ($symbol === 'archive')
+                                <x-svg.archive class="h-5 w-5" />
+                            @else
+                                <x-svg.trash class="h-5 w-5" />
+                            @endif
                         </span>
                         <div class="min-w-0 flex-1">
                             <h2 class="font-DINPro-bold text-gray-900 dark:text-gray-100">{{ $frage }}</h2>
@@ -94,7 +112,7 @@
                         <x-input.button type="button" color="gray" x-ref="abbrechen"
                             x-on:click="offen = false" :label="__('Abbrechen')" />
 
-                        <x-input.button color="red" :label="$bestaetigen ?? __('Löschen')" />
+                        <x-input.button :color="$neutral ? 'blue' : 'red'" :label="$bestaetigen ?? __('Löschen')" />
                     </div>
                 </form>
             </div>

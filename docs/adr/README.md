@@ -36,3 +36,5 @@ Akzeptierte ADRs werden **nicht umgeschrieben**. Ändert sich die Entscheidung, 
 | [0008](0008-tests-sqlite-produktion-mysql.md) | Tests auf SQLite, Produktion auf MySQL | Akzeptiert |
 | [0009](0009-loeschen-heisst-papierkorb.md) | Löschen heißt Papierkorb | Akzeptiert |
 | [0010](0010-dateiordner-nur-in-der-datenbank.md) | Dateiordner nur in der Datenbank | Akzeptiert |
+| [0011](0011-kunden-archivieren-und-loeschen.md) | Kunden archivieren und löschen | Akzeptiert |
+| [0012](0012-kunden-export-und-import.md) | Kunden exportieren und importieren | Akzeptiert |

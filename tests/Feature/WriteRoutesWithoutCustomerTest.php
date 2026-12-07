@@ -41,6 +41,8 @@ const REVIEWED_WRITE_ROUTES = [
     'DELETE api/servers/{server}',
     // A new customer: teams and levels through CustomerTeams.
     'POST api/customers',
+    // An import writes a new customer only - admin role (CustomerTransferController).
+    'POST admin/customer/import',
     // The checklist script reports with a token, not as a user.
     'POST api/checklist-report',
     // The own account, sign-in, setup - no customer data.

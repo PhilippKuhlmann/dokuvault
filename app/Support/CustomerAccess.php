@@ -117,8 +117,34 @@ class CustomerAccess
      * there the role alone decides, as before.
      */
 
-    /** The user's level on the customer, or null when it is hidden from them. */
+    /**
+     * The user's level on the customer, or null when it is hidden from them.
+     *
+     * An archived customer is read by everyone and written by nobody: the
+     * level is capped at "read" there, whatever the team says - and with it
+     * every pencil, "new" and delete vanishes and the model guard refuses
+     * the write (OwnedByCustomer). Calls without a user (agents, queue,
+     * console) are not capped; the agent API refuses archived customers
+     * itself.
+     */
     public static function levelFor(?User $user, ?int $customerId): ?string
+    {
+        $level = self::teamLevelFor($user, $customerId);
+
+        if ($user && $customerId && $level === self::FULL && self::isArchived($customerId)) {
+            return self::READ;
+        }
+
+        return $level;
+    }
+
+    /**
+     * The level the teams give, without the cap of the archive - for the
+     * customer itself: archiving, restoring, deleting. Those are writes on
+     * the customer, not on its data, and an archived customer must be
+     * restorable.
+     */
+    public static function teamLevelFor(?User $user, ?int $customerId): ?string
     {
         if (! $user || $user->customer_id || ! $customerId || ! self::anyAssigned()) {
             return self::FULL;
@@ -242,6 +268,84 @@ class CustomerAccess
         return self::levelFor($user, $customerId) === self::FULL;
     }
 
+    /** Full access through the teams, archived or not - see teamLevelFor(). */
+    public static function canManageCustomer(?User $user, ?int $customerId): bool
+    {
+        return self::teamLevelFor($user, $customerId) === self::FULL;
+    }
+
+    /*
+     * Archived and deleted customers.
+     *
+     * Both are gone from every list for a signed-in user: the customer from
+     * VisibleCustomerScope (deleted ones through SoftDeletes), its rows from
+     * OwnCustomerScope - the EOL list, the backups of all customers, the
+     * search and the dashboard count without them, without each of them
+     * having to know. An archived customer stays readable on its own pages:
+     * the customer the request works on (currentCustomerId) is let through.
+     */
+
+    public static function isArchived(int $customerId): bool
+    {
+        return in_array($customerId, self::inactive()['archived'], true);
+    }
+
+    /**
+     * Customers whose rows are left out of lists right now: every deleted
+     * one, every archived one but the current.
+     *
+     * @return list<int>
+     */
+    public static function excludedFromLists(): array
+    {
+        $inactive = self::inactive();
+        $current = self::currentCustomerId();
+
+        return array_values(array_merge(
+            $inactive['deleted'],
+            array_filter($inactive['archived'], fn ($id) => $id !== $current),
+        ));
+    }
+
+    /**
+     * Archived customers but the current - for VisibleCustomerScope. Deleted
+     * ones need no list there: SoftDeletes leaves them out already, and
+     * withTrashed() has to find them (Admin › Kunden › Gelöscht, the trash).
+     *
+     * @return list<int>
+     */
+    public static function archivedExceptCurrent(): array
+    {
+        $current = self::currentCustomerId();
+
+        return array_values(array_filter(self::inactive()['archived'], fn ($id) => $id !== $current));
+    }
+
+    /**
+     * Archived and deleted customer ids, once per request - a
+     * handful of rows, and most installations have none.
+     *
+     * @return array{archived: list<int>, deleted: list<int>}
+     */
+    private static function inactive(): array
+    {
+        $known = request()->attributes->get('customer_access.inactive');
+
+        if ($known === null) {
+            $rows = DB::table('customers')
+                ->where(fn ($q) => $q->whereNotNull('archived_at')->orWhereNotNull('deleted_at'))
+                ->get(['id', 'archived_at', 'deleted_at']);
+
+            $known = [
+                'archived' => $rows->whereNull('deleted_at')->whereNotNull('archived_at')->pluck('id')->map(fn ($id) => (int) $id)->values()->all(),
+                'deleted' => $rows->whereNotNull('deleted_at')->pluck('id')->map(fn ($id) => (int) $id)->values()->all(),
+            ];
+            request()->attributes->set('customer_access.inactive', $known);
+        }
+
+        return $known;
+    }
+
     /**
      * Stops a write of the signed-in user on a customer where their teams
      * only read - a 403, whatever path the write came by.
@@ -287,6 +391,7 @@ class CustomerAccess
         request()->attributes->remove('customer_access.levels');
         request()->attributes->remove('customer_access.team_levels');
         request()->attributes->remove('customer_access.any');
+        request()->attributes->remove('customer_access.inactive');
     }
 
     /** Abilities that write: the four per kind end in _create, _update, _delete. */
