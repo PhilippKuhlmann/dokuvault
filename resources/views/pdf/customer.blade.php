@@ -445,13 +445,13 @@
         'Cluster' => ['Art' => fn($c) => $c->typeLabel(), 'Knoten' => fn($c) => $c->servers->pluck('name')->implode(', '), 'Notiz' => 'note'],
     ]" />
 
-    <x-pdf.section :title="__('Server')" :items="$customer->servers" :groups="[
+    <x-pdf.section :title="__('Server')" :items="$customer->servers()->with('cluster', 'operatingSystem')->get()" :groups="[
         'Hardware' => ['Hersteller' => 'manufacturer', 'Modell' => 'model', 'Seriennummer' => 'serialNumber', 'Bauform' => fn($s) => __(config('custom.server_form_factors')[$s->form_factor] ?? ''), 'Einbautiefe' => fn($s) => $s->form_factor === 'rack' ? __(config('custom.server_depths')[(int) $s->full_depth] ?? '') : null, 'Höheneinheiten' => fn($s) => $s->form_factor === 'rack' ? $s->height_units.' HE' : null, 'Betriebssystem' => fn($s) => $s->operatingSystem?->name, 'Cluster' => fn($s) => $s->cluster?->name, 'Kaufdatum' => fn($g) => $g->purchase_date?->format('d.m.Y'), 'Garantie bis' => fn($g) => $g->warranty_until?->format('d.m.Y'), 'Support-Ende' => fn($g) => $g->eol_date?->format('d.m.Y'), 'Lieferant' => 'supplier'],
         'Fernwartung' => [$remoteLabel => 'remoteID', 'Passwort' => 'remotePassword'],
         'BMC' => ['IP' => 'bmcIp', 'Benutzer' => 'bmcUser', 'Passwort' => 'bmcPassword'],
     ]" />
 
-    <x-pdf.section :title="__('VMs')" :items="$customer->vms" :groups="[
+    <x-pdf.section :title="__('VMs')" :items="$customer->vms()->with('host', 'operatingSystem')->get()" :groups="[
         'Allgemein' => ['Host' => fn($v) => $v->host?->name],
         'Betriebssystem' => ['OS' => fn($v) => $v->operatingSystem?->name],
         'Fernwartung' => [$remoteLabel => 'remoteID', 'Passwort' => 'remotePassword'],
@@ -479,7 +479,7 @@
     @if (in_array('clients', $chapters, true))
     <x-pdf.chapter :title="__('Clients')" :first="$chapters[0] === 'clients'" :anker="'clients'" />
 
-    <x-pdf.section :title="__('Computer')" :items="$customer->computers" :groups="[
+    <x-pdf.section :title="__('Computer')" :items="$customer->computers()->with('operatingSystem')->get()" :groups="[
         'Allgemein' => ['Hersteller' => 'manufacturer', 'Modell' => 'model', 'Seriennummer' => 'serialNumber', 'Kaufdatum' => fn($g) => $g->purchase_date?->format('d.m.Y'), 'Garantie bis' => fn($g) => $g->warranty_until?->format('d.m.Y'), 'Support-Ende' => fn($g) => $g->eol_date?->format('d.m.Y'), 'Lieferant' => 'supplier'],
         'Betriebssystem' => ['OS' => fn($c) => $c->operatingSystem?->name],
         'Fernwartung' => [$remoteLabel => 'remoteID', 'Passwort' => 'remotePassword'],
@@ -490,7 +490,7 @@
         'Netzwerk' => ['Port' => 'port'],
     ]" />
 
-    <x-pdf.section :title="__('Scanner')" :items="$customer->scanners" :groups="[
+    <x-pdf.section :title="__('Scanner')" :items="$customer->scanners()->with('scanTargets')->get()" :groups="[
         'Allgemein' => ['Hersteller' => 'manufacturer', 'Modell' => 'model', 'Seriennummer' => 'serialNumber', 'Kaufdatum' => fn($g) => $g->purchase_date?->format('d.m.Y'), 'Garantie bis' => fn($g) => $g->warranty_until?->format('d.m.Y'), 'Support-Ende' => fn($g) => $g->eol_date?->format('d.m.Y'), 'Lieferant' => 'supplier'],
         'Scan-Ziele' => ['Ziele' => fn($s) => $s->scanTargets->map(fn($z) => $z->name ?: $z->target)->implode(', ')],
     ]" />
@@ -506,7 +506,7 @@
         'Netzwerk' => ['Port' => 'port', 'URL' => 'url'],
     ]" />
 
-    <x-pdf.section :title="__('Maschinen')" :items="$customer->machines" :groups="[
+    <x-pdf.section :title="__('Maschinen')" :items="$customer->machines()->with('site')->get()" :groups="[
         'Allgemein' => ['Standort' => fn($m) => $m->site?->name],
     ]" />
 
@@ -573,7 +573,7 @@
         'URL' => ['Admin-URL' => 'urlAdmin', 'Benutzer-URL' => 'urlUser'],
     ]" />
 
-    <x-pdf.section :title="__('E-Mail Postfächer')" :items="$customer->mailboxes" titleField="mailAdress" :groups="[
+    <x-pdf.section :title="__('E-Mail Postfächer')" :items="$customer->mailboxes()->with('mailboxProvider')->get()" titleField="mailAdress" :groups="[
         'Login' => ['E-Mail' => 'mailAdress', 'Benutzer' => 'username', 'Passwort' => 'password'],
         'Server' => ['POP3' => fn($m) => $m->mailboxProvider?->pop3server, 'IMAP' => fn($m) => $m->mailboxProvider?->imapserver, 'SMTP' => fn($m) => $m->mailboxProvider?->smtpserver],
     ]" />
@@ -621,7 +621,7 @@
     @if (in_array('lizenzen', $chapters, true))
     <x-pdf.chapter :title="__('Lizenzen')" :first="$chapters[0] === 'lizenzen'" :anker="'lizenzen'" />
 
-    <x-pdf.section :title="__('Lizenzen – Windows')" :items="$customer->licensewindows" :titleField="fn($l) => $l->operatingSystem?->name ?: 'Windows-Lizenz #'.$l->id" :groups="[
+    <x-pdf.section :title="__('Lizenzen – Windows')" :items="$customer->licensewindows()->with('operatingSystem')->get()" :titleField="fn($l) => $l->operatingSystem?->name ?: 'Windows-Lizenz #'.$l->id" :groups="[
         'Lizenz' => ['Lizenzschlüssel' => 'key'],
     ]" />
 

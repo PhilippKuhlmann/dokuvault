@@ -235,7 +235,7 @@ class DirectorySettingController extends Controller
     {
         abort_unless(in_array($richtung, ['up', 'down'], true), 404);
 
-        $alle = DirectoryGroupRole::where('source', $directoryGroupRole->source)->orderBy('position')->orderBy('id')->get()->values();
+        $alle = DirectoryGroupRole::with('role')->where('source', $directoryGroupRole->source)->orderBy('position')->orderBy('id')->get()->values();
         $index = $alle->search(fn ($z) => $z->id === $directoryGroupRole->id);
         $ziel = $richtung === 'up' ? $index - 1 : $index + 1;
 

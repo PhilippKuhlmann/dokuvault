@@ -24,6 +24,13 @@
 - **Der Knopf „Dateien auswählen“ ist blau** statt grau auf grauem Feld – im Dunkelmodus war er kaum zu sehen. Gilt überall, wo etwas hochgeladen wird (Dateien, Lizenzen, Gerätemodelle, Rack-Katalog).
 - **Die USV steht unter „Server“, gleich nach NAS** – nicht mehr unter „Sonstiges“. So ordnen sie auch der Rollen-Editor und die Befehlspalette ein, und im PDF steht sie im Kapitel „Server & Storage“. Das Backup steht im PDF jetzt unter „Dienste“, wie im Menü; das Kapitel „Sonstiges“ gibt es im PDF nicht mehr.
 - **Der Code wird jetzt auch ohne Ausführen geprüft (Larastan).** Bei jedem Push liest ein Prüfwerkzeug den ganzen Code und findet Aufrufe ins Leere, unbekannte Klassen oder falsche Werte – auch an Stellen, die kein Test durchläuft. Was es beim Einführen schon gab, ist eingefroren; rot wird es nur für Neues. Gleich mit erledigt: Alle Beziehungen in den Models tragen ihren Typ, und die Liste der Postfach-Anbieter zählt in der Datenbank, statt alle Einträge zu laden.
+- **Neues Nachladen in Listen fällt jetzt auf.** Fragt eine Liste zu jeder Zeile einzeln die Datenbank (N+1), brechen die Tests ab; lokal und im Docker-Test steht eine Warnung im Log. In Produktion ändert sich nichts.
+
+### Fixed
+
+- **Die App zeigt den Standort wieder bei allen Geräten.** Bei 16 Arten – Computer, Drucker, Scanner, Switches, Accesspoints, Telefone, Kameras, Maschinen und weitere – fehlte im Code die Verbindung vom Gerät zu seinem Standort. Gespeichert war er, angezeigt wurde er in der iOS-App nicht; im PDF fehlte er bei den Maschinen.
+- **Das Feld „Typ“ bei Servern ist weg.** Was man dort eintrug, wurde nie gespeichert – die Spalte dafür gab es nicht. Ein Test prüft jetzt für jedes Formular, dass jedes Feld eine Spalte hat.
+- **Listen und PDF laden schneller.** WLAN, Postfächer, SIP-Anschlüsse, Patchfelder, AD-Domänen und mehrere Abschnitte des PDFs (Server, VMs, Computer, Scanner, Maschinen, Postfächer, Windows-Lizenzen) fragten zu jeder Zeile einzeln nach Netz, Anbieter, Betriebssystem oder Host. Jetzt geschieht das mit einer Abfrage für die ganze Liste.
 
 ### Security
 

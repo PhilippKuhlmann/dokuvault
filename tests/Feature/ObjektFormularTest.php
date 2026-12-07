@@ -1122,3 +1122,26 @@ test('a select shows its label before Alpine starts, so it does not grow on load
     $ohneAuswahl = Blade::render('<x-input.select name="x"><option value="">— bitte wählen —</option></x-input.select>');
     expect($ohneAuswahl)->toMatch('/x-text="beschriftung"[^>]*>— bitte wählen —<\/span>/');
 });
+
+test('jedes Formularfeld hat eine Spalte, in der es landet', function () {
+    // The server form carried a field "Typ" for a column servers never had:
+    // whatever was typed was dropped without a word. Fields of the special
+    // kinds are stored elsewhere (files, links, hosts) - all others need a
+    // column of their own.
+    $eigeneAblage = ['verknuepfung', 'datei', 'host'];
+
+    foreach (config('forms') as $art => $definition) {
+        if (! is_array($definition) || empty($definition['model']) || empty($definition['felder'])) {
+            continue;
+        }
+        $tabelle = (new $definition['model'])->getTable();
+
+        foreach ($definition['felder'] as $feld) {
+            if (in_array($feld['type'], $eigeneAblage, true)) {
+                continue;
+            }
+            expect(Illuminate\Support\Facades\Schema::hasColumn($tabelle, $feld['name']))
+                ->toBeTrue("$art.{$feld['name']} has no column in $tabelle");
+        }
+    }
+});

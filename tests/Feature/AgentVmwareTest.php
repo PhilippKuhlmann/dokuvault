@@ -63,7 +63,7 @@ test('VMware-Agent legt Host und VMs beim Kunden des Tokens an', function () {
     expect($server)->not->toBeNull();
     expect($server->operatingSystem->name)->toBe('VMware ESXi');
 
-    $vms = VM::where('customer_id', $customer->id)->get();
+    $vms = VM::with('operatingSystem')->where('customer_id', $customer->id)->get();
     expect($vms)->toHaveCount(2);
     expect($vms->pluck('server_id')->unique()->all())->toBe([$server->id]);
     expect($vms->firstWhere('agent_identifier', 'vm-2202')->operatingSystem->name)->toBe('Linux');

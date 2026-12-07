@@ -3,12 +3,16 @@
 use App\Models\ADDomain;
 use App\Models\ADGroup;
 use App\Models\ADUser;
+use App\Models\Computer;
 use App\Models\Customer;
 use App\Models\LicenseAccess;
 use App\Models\OperatingSystem;
 use App\Models\Server;
 use App\Models\Site;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 
 function objektAppToken(array $rechte, ?Customer $kunde = null): string
@@ -343,4 +347,35 @@ test('ohne Standortbezug gibt es keine Auswahl', function () {
 
     expect(test()->withToken($token)->getJson("/api/mobile/customers/{$kunde->slug}/domain")
         ->assertOk()->json('sites'))->toBeNull();
+});
+
+test('die App nennt den Standort auch bei Computer, Drucker und Switch', function () {
+    // Sixteen kinds had site_id without the relation: $computer->site was
+    // null, the app showed no site at all.
+    $kunde = Customer::factory()->create();
+    $standort = Site::factory()->create(['customer_id' => $kunde->id, 'name' => 'Werk Nord']);
+    $computer = Computer::create(['customer_id' => $kunde->id, 'site_id' => $standort->id, 'name' => 'PC-01']);
+
+    $antwort = $this->withToken(objektAppToken(['computer_viewAny'], $kunde))
+        ->getJson('/api/mobile/objects/computer/'.$computer->id)
+        ->assertOk();
+
+    $felder = collect($antwort->json('groups'))->flatMap(fn ($gruppe) => $gruppe['fields'])->keyBy('name');
+    expect($felder['site_id']['value'] ?? null)->toBe('Werk Nord');
+});
+
+test('jedes Model mit site_id kennt seinen Standort', function () {
+    foreach (glob(app_path('Models/*.php')) as $datei) {
+        $klasse = 'App\\Models\\'.basename($datei, '.php');
+        if (! is_subclass_of($klasse, Model::class)) {
+            continue;
+        }
+        $modell = new $klasse;
+        if (! Schema::hasColumn($modell->getTable(), 'site_id')) {
+            continue;
+        }
+
+        expect(method_exists($modell, 'site') && $modell->site() instanceof BelongsTo)
+            ->toBeTrue("$klasse has site_id but no site() relation");
+    }
 });

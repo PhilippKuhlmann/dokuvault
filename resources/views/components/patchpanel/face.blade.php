@@ -5,7 +5,8 @@
     // 1 HE stehen nebeneinander, ein 48er auf 2 HE bekommt zwei Reihen zu 24.
     // Die Luecke nach je sechs Buchsen gibt es am echten Feld auch - damit
     // findet man Port 19 durch Abzaehlen der Bloecke statt der Buchsen.
-    $ports = $panel->ports->keyBy('number');
+    // The switch of every port in one query - each port asks for it below.
+    $ports = $panel->loadMissing('ports.networkSwitch')->ports->keyBy('number');
     $proReihe = (int) ceil(max($panel->port_count, 1) / max($panel->height_units, 1));
     $reihen = collect(range(1, max($panel->port_count, 1)))->chunk($proReihe);
     $belegt = $panel->ports->filter(fn ($p) => $p->isDocumented())->count();

@@ -71,6 +71,9 @@ class ADDomain extends Model
 
     protected function hostsIn(string $role)
     {
+        // The machines in one query per kind, not one per row.
+        $this->loadMissing('hosts.host');
+
         return $this->hosts->where('role', $role)->map->host->filter()->sortBy('name');
     }
 

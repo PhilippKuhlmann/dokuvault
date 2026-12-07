@@ -478,6 +478,7 @@ return [
     'wifi' => [
         'model' => Wifi::class, 'request' => WifiRequest::class,
         'relation' => 'wifis', 'einzahl' => 'WLAN', 'suchfelder' => ['ssid', 'encryption'],
+        'mitladen' => ['network'],
         'felder' => [
             ['name' => 'site_id', 'label' => 'Standort', 'type' => 'standort'],
             ['name' => 'ssid', 'label' => 'SSID', 'type' => 'text'],
@@ -554,7 +555,6 @@ return [
         'felder' => [
             ['name' => 'site_id', 'label' => 'Standort', 'type' => 'standort', 'gruppe' => 'Grunddaten'],
             ['name' => 'name', 'label' => 'Name', 'type' => 'text', 'gruppe' => 'Grunddaten'],
-            ['name' => 'type', 'label' => 'Typ', 'type' => 'text', 'gruppe' => 'Grunddaten'],
             ['name' => 'manufacturer', 'label' => 'Hersteller', 'type' => 'text', 'gruppe' => 'Grunddaten'],
             ['name' => 'model', 'label' => 'Modell', 'type' => 'text', 'gruppe' => 'Grunddaten'],
             ['name' => 'serialNumber', 'label' => 'Seriennummer', 'type' => 'text', 'gruppe' => 'Grunddaten'],
@@ -638,6 +638,7 @@ return [
     'mailbox' => [
         'model' => Mailbox::class, 'request' => MailboxRequest::class,
         'relation' => 'mailboxes', 'einzahl' => 'Postfach', 'suchfelder' => ['name', 'mailAdress', 'username'],
+        'mitladen' => ['mailboxProvider'],
         'felder' => [
             ['name' => 'name', 'label' => 'Name', 'type' => 'text'],
             ['name' => 'mailAdress', 'label' => 'E-Mail Adresse', 'type' => 'email'],
@@ -880,6 +881,7 @@ return [
         // Always open: a handful of entries at most (x-card, object-list).
         'foldable' => false,
         'relation' => 'sipaccounts', 'einzahl' => 'SIP-Anschluss',
+        'mitladen' => ['phoneSystem', 'internetConnection'],
         'suchfelder' => ['provider', 'main_number', 'numbers', 'contract_number'],
         // SIP credentials via the credentials block: single numbers often
         // have one login each, a trunk one for all.

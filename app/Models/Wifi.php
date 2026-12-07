@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasSite;
 use App\Models\Concerns\OwnedByCustomer;
 use App\Models\Concerns\TracksChanges;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -14,6 +15,7 @@ use Illuminate\Support\Facades\Crypt;
 class Wifi extends Model
 {
     use HasFactory, SoftDeletes;
+    use HasSite;
     use OwnedByCustomer;
     use TracksChanges;
 

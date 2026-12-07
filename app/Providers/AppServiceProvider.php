@@ -13,6 +13,7 @@ use App\Support\Changelog;
 use App\Support\Directory\DirectoryClient;
 use App\Support\Directory\PhpLdapClient;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Session\Middleware\AuthenticateSession;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Blade;
@@ -48,6 +49,24 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+        // A relation loaded per row of a list costs one query per row (N+1).
+        // Outside production that is caught: the tests stop on it, so a new
+        // one turns CI red; local and the Docker trial (APP_ENV=local) only
+        // log a warning - a trial user should not get an error page for a
+        // slow list. Production keeps loading lazily.
+        //
+        // Only this one of the three strict switches (shouldBeStrict): the
+        // code reads columns generically (port_count on any rack device,
+        // customer_id on any model) and expects null where there is none, and
+        // forms send fields that are handled apart (ip).
+        Model::preventLazyLoading(! $this->app->isProduction());
+
+        if (! $this->app->runningUnitTests()) {
+            Model::handleLazyLoadingViolationUsing(function (Model $model, string $relation) {
+                logger()->warning('N+1: '.$model::class.'::'.$relation.' is lazy loaded per row.');
+            });
+        }
+
         // Pages change through Livewire.navigate, which keeps scripts and
         // styles. After a deploy their hashed names change: then the next
         // page change loads the page in full instead of running old code.

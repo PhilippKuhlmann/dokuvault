@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Models\Concerns\HasCredentials;
 use App\Models\Concerns\HasIpAddresses;
+use App\Models\Concerns\HasSite;
 use App\Models\Concerns\OwnedByCustomer;
 use App\Models\Concerns\TracksChanges;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -16,6 +17,7 @@ class Machine extends Model
     use HasCredentials;
     use HasFactory, SoftDeletes;
     use HasIpAddresses;
+    use HasSite;
     use OwnedByCustomer;
     use TracksChanges;
 

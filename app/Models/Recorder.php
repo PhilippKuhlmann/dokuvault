@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Models\Concerns\HasCredentials;
 use App\Models\Concerns\HasIpAddresses;
 use App\Models\Concerns\HasProcurement;
+use App\Models\Concerns\HasSite;
 use App\Models\Concerns\IsMountable;
 use App\Models\Concerns\OwnedByCustomer;
 use App\Models\Concerns\TracksChanges;
@@ -19,6 +20,7 @@ class Recorder extends Model
     use HasFactory, SoftDeletes;
     use HasIpAddresses;
     use HasProcurement;
+    use HasSite;
     use IsMountable;
     use OwnedByCustomer;
     use TracksChanges;

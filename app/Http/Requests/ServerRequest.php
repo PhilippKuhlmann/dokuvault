@@ -42,7 +42,6 @@ class ServerRequest extends FormRequest
             // Nullable: the vast majority of servers stand alone.
             'cluster_id' => ['nullable', new BelongsToCustomer('clusters')],
             'name' => 'required|max:255',
-            'type' => 'max:255',
             'manufacturer' => 'max:255',
             'model' => 'max:255',
             'form_factor' => ['required', Rule::in(array_keys(config('custom.server_form_factors')))],
@@ -69,7 +68,6 @@ class ServerRequest extends FormRequest
             'site_id' => 'Standort',
             'cluster_id' => 'Cluster',
             'name' => 'Name',
-            'type' => 'Typ',
             'manufacturer' => 'Hersteller',
             'model' => 'Modell',
             'serialNumber' => 'Seriennummer',

@@ -70,7 +70,7 @@ test('Hyper-V-Agent legt Host und VMs beim Kunden des Tokens an', function () {
     // Das "Microsoft "-Praefix wird gekappt, wie beim Windows-Client-Agenten.
     expect($server->operatingSystem->name)->toBe('Windows Server 2022 Standard');
 
-    $vms = VM::where('customer_id', $customer->id)->get();
+    $vms = VM::with('operatingSystem')->where('customer_id', $customer->id)->get();
     expect($vms)->toHaveCount(2);
     expect($vms->pluck('server_id')->unique()->all())->toBe([$server->id]);
 

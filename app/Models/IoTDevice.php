@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Models\Concerns\HasCredentials;
 use App\Models\Concerns\HasIpAddresses;
 use App\Models\Concerns\HasProcurement;
+use App\Models\Concerns\HasSite;
 use App\Models\Concerns\OwnedByCustomer;
 use App\Models\Concerns\TracksChanges;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -18,6 +19,7 @@ class IoTDevice extends Model
     use HasFactory, SoftDeletes;
     use HasIpAddresses;
     use HasProcurement;
+    use HasSite;
     use OwnedByCustomer;
     use TracksChanges;
 
