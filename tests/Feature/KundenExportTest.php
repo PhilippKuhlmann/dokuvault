@@ -5,6 +5,7 @@ use App\Models\File;
 use App\Models\FileFolder;
 use App\Models\IpAddress;
 use App\Models\LoginGeneral;
+use App\Models\PdfExport;
 use App\Support\CustomerTransfer\CustomerExport;
 use App\Support\CustomerTransfer\CustomerImport;
 use App\Support\CustomerTransfer\TransferFailed;
@@ -14,31 +15,6 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 use Spatie\Activitylog\Models\Activity;
-
-/** Mustermann plus what the demo lacks: a folder in a folder with a file. */
-function exportKunde(): Customer
-{
-    Storage::fake('local');
-    $kunde = demoKunde();
-
-    $vpn = FileFolder::create(['customer_id' => $kunde->id, 'name' => 'Test-Mitte']);
-    $otp = FileFolder::create(['customer_id' => $kunde->id, 'name' => 'Test-Unten', 'parent_id' => $vpn->id]);
-    // The parent comes after the child: on import the column has to wait.
-    $vpn->update(['parent_id' => FileFolder::create(['customer_id' => $kunde->id, 'name' => 'Test-Oben'])->id]);
-
-    Storage::disk('local')->put($kunde->slug.'/files/otp-mueller.png', 'PNG-Inhalt');
-    File::create([
-        'customer_id' => $kunde->id, 'file_folder_id' => $otp->id,
-        'name' => 'otp-mueller', 'extension' => 'png', 'file_path' => $kunde->slug.'/files/otp-mueller.png',
-    ]);
-
-    return $kunde;
-}
-
-function exportDatei(): string
-{
-    return tempnam(sys_get_temp_dir(), 'dv-export-');
-}
 
 /** Export and import in one go - the copy. */
 function kopieVon(Customer $kunde, string $name = 'Kopie'): Customer
@@ -226,13 +202,16 @@ test('Admins laden den Export herunter und importieren ihn ueber die Seite', fun
     $alt = exportKunde();
     $admin = adminUser();
 
-    $antwort = $this->actingAs($admin)->post(route('admin.customer.export', $alt->id), [
+    // Ordered here, made by the job - the test queue runs it at once.
+    $this->actingAs($admin)->post(route('admin.customer.export', $alt->id), [
         'password' => 'geheim-genug-123', 'password_confirmation' => 'geheim-genug-123',
-    ]);
+    ])->assertRedirect();
+    $auftrag = PdfExport::withoutGlobalScopes()->archives()->sole();
+
+    $antwort = $this->actingAs($admin)->get(route('admin.customer.export.download', $auftrag->id));
     $antwort->assertOk()->assertDownload('mustermann-'.now()->format('Y-m-d').'.dokuvault.zip');
-    $datei = $antwort->baseResponse->getFile()->getPathname();
     $kopie = exportDatei();
-    copy($datei, $kopie);
+    file_put_contents($kopie, Storage::disk('local')->get($auftrag->path));
 
     expect(Activity::where('event', 'kunde_exportiert')->where('subject_id', $alt->id)->exists())->toBeTrue();
 
@@ -258,6 +237,8 @@ test('ein kurzes oder ungleiches Passwort exportiert nichts', function () {
     $this->actingAs(adminUser())->post(route('admin.customer.export', $alt->id), [
         'password' => 'geheim-genug-123', 'password_confirmation' => 'geheim-genug-124',
     ])->assertRedirect();
+
+    expect(PdfExport::withoutGlobalScopes()->count())->toBe(0);
 });
 
 test('ein falsches Passwort beim Import steht als Fehler auf der Seite', function () {

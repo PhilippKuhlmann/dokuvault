@@ -42,6 +42,11 @@ final class CustomerImport
 
     private Customer $customer;
 
+    /** Dateien.zip, taken out of the archive once it is needed (format 2). */
+    private ?ZipArchive $inner = null;
+
+    private ?string $innerPath = null;
+
     public function __construct(private readonly TransferMap $map = new TransferMap) {}
 
     /** @return list<string> */
@@ -78,6 +83,10 @@ final class CustomerImport
             throw $e;
         } finally {
             $zip->close();
+            $this->inner?->close();
+            if ($this->innerPath) {
+                @unlink($this->innerPath);
+            }
         }
     }
 
@@ -304,10 +313,43 @@ final class CustomerImport
         }
 
         if (isset($value['$file'], $value['path'])) {
-            return $this->writeFile($zip, (string) $value['$file'], (string) $value['path']);
+            $source = isset($value['zip']) ? $this->inner($zip, (string) $value['zip']) : $zip;
+
+            return $this->writeFile($source, (string) $value['$file'], (string) $value['path']);
         }
 
         throw new TransferFailed(__('Die Datei ist kein DokuVault-Export.'));
+    }
+
+    /**
+     * The archive of files inside the archive. Written to a temporary file
+     * rather than held in memory - it is as large as the customer's files.
+     */
+    private function inner(ZipArchive $zip, string $name): ZipArchive
+    {
+        if ($name !== CustomerExport::FILES_ZIP) {
+            throw new TransferFailed(__('Die Datei ist kein DokuVault-Export.'));
+        }
+
+        if (! $this->inner) {
+            $stream = $zip->getStream($name);
+            if ($stream === false) {
+                throw new TransferFailed(__('Das Passwort stimmt nicht.'));
+            }
+            $this->innerPath = tempnam(sys_get_temp_dir(), 'dokuvault-import-');
+            $out = fopen($this->innerPath, 'wb');
+            stream_copy_to_stream($stream, $out);
+            fclose($out);
+            fclose($stream);
+
+            $this->inner = new ZipArchive;
+            if ($this->inner->open($this->innerPath, ZipArchive::RDONLY) !== true) {
+                $this->inner = null;
+                throw new TransferFailed(__('Das Passwort stimmt nicht.'));
+            }
+        }
+
+        return $this->inner;
     }
 
     private function writeFile(ZipArchive $zip, string $entry, string $path): string

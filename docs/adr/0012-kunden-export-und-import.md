@@ -1,6 +1,6 @@
 # [ADR-0012] Kunden exportieren und importieren
 
-* **Status:** Akzeptiert
+* **Status:** Akzeptiert, teilweise abgelöst durch [ADR-0013](0013-kundenexport-mit-pdf-im-hintergrund.md) (Aufbau des ZIP, Export im Hintergrund)
 * **Datum:** 2026-12-07
 * **Entscheider:** Philipp Kuhlmann
 

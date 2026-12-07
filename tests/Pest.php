@@ -10,6 +10,8 @@ use App\Models\ChecklistOption;
 use App\Models\Computer;
 use App\Models\Customer;
 use App\Models\Domain;
+use App\Models\File;
+use App\Models\FileFolder;
 use App\Models\Firewall;
 use App\Models\InternetConnection;
 use App\Models\Network;
@@ -29,6 +31,7 @@ use Database\Seeders\PermissionRoleSeeder;
 use Database\Seeders\ServiceSeeder;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
 use Livewire\Features\SupportTesting\Testable;
 use PragmaRX\Google2FA\Google2FA;
 use Spatie\Activitylog\Models\Activity;
@@ -406,4 +409,29 @@ function demoKunde(): Customer
     ]);
 
     return Customer::where('name', 'Mustermann')->sole();
+}
+
+/** Mustermann plus what the demo lacks: a folder in a folder with a file. */
+function exportKunde(): Customer
+{
+    Storage::fake('local');
+    $kunde = demoKunde();
+
+    $vpn = FileFolder::create(['customer_id' => $kunde->id, 'name' => 'Test-Mitte']);
+    $otp = FileFolder::create(['customer_id' => $kunde->id, 'name' => 'Test-Unten', 'parent_id' => $vpn->id]);
+    // The parent comes after the child: on import the column has to wait.
+    $vpn->update(['parent_id' => FileFolder::create(['customer_id' => $kunde->id, 'name' => 'Test-Oben'])->id]);
+
+    Storage::disk('local')->put($kunde->slug.'/files/otp-mueller.png', 'PNG-Inhalt');
+    File::create([
+        'customer_id' => $kunde->id, 'file_folder_id' => $otp->id,
+        'name' => 'otp-mueller', 'extension' => 'png', 'file_path' => $kunde->slug.'/files/otp-mueller.png',
+    ]);
+
+    return $kunde;
+}
+
+function exportDatei(): string
+{
+    return tempnam(sys_get_temp_dir(), 'dv-export-');
 }

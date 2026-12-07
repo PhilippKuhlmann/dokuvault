@@ -225,6 +225,7 @@ Route::middleware(['auth', 'isAdmin'])->group(function () {
                 Route::middleware('demo.blocked')->group(function () {
                     Route::post('/customer/import', [CustomerTransferController::class, 'store'])->name('admin.customer.import.store');
                     Route::post('/customer/{customer}/export', [CustomerTransferController::class, 'export'])->whereNumber('customer')->name('admin.customer.export');
+                    Route::get('/customer/export/{export}/download', [CustomerTransferController::class, 'download'])->whereNumber('export')->name('admin.customer.export.download');
                 });
             });
         });

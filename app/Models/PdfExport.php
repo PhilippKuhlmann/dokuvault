@@ -23,6 +23,12 @@ class PdfExport extends Model
         return true;
     }
 
+    /** The customer documentation as a PDF. */
+    public const KIND_PDF = 'pdf';
+
+    /** A customer export: the encrypted ZIP, with the PDF inside (ADR-0013). */
+    public const KIND_ARCHIVE = 'archiv';
+
     public const OFFEN = 'offen';
 
     public const LAEUFT = 'laeuft';
@@ -59,6 +65,23 @@ class PdfExport extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    /** Only the PDFs - what Kunde › PDF and the app show. */
+    public function scopeDocuments($query)
+    {
+        return $query->where('kind', self::KIND_PDF);
+    }
+
+    /** Only the customer exports - what Admin › Kunden shows. */
+    public function scopeArchives($query)
+    {
+        return $query->where('kind', self::KIND_ARCHIVE);
+    }
+
+    public function isArchive(): bool
+    {
+        return $this->kind === self::KIND_ARCHIVE;
     }
 
     public function istFertig(): bool

@@ -62,7 +62,7 @@ class PdfExportStatus extends Component
      */
     public function auftrag(): ?PdfExport
     {
-        return PdfExport::where('customer_id', $this->customerId)
+        return PdfExport::documents()->where('customer_id', $this->customerId)
             ->where('user_id', auth()->id())
             ->latest('id')
             ->first();

@@ -21,8 +21,11 @@ use RuntimeException;
  */
 final class TransferMap
 {
-    /** Bumped when the layout of the archive changes, not with the schema. */
-    public const FORMAT = 1;
+    /**
+     * Bumped when the layout of the archive changes, not with the schema.
+     * 2: files in Dateien.zip under their names, PDF and readme (ADR-0013).
+     */
+    public const FORMAT = 2;
 
     /**
      * Tables with a customer_id that stay behind.

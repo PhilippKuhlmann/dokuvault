@@ -73,7 +73,7 @@ class PdfController extends Controller
         // Der Auftrag eines anderen Kunden ist nicht dieser - und der
         // eines anderen Nutzers geht niemanden etwas an, auch nicht, wer
         // denselben Kunden sehen darf.
-        abort_if($pdfExport->customer_id !== $customer->id, 404);
+        abort_if($pdfExport->customer_id !== $customer->id || $pdfExport->isArchive(), 404);
         abort_if($pdfExport->user_id !== $request->user()->id, 403);
         abort_unless($pdfExport->istFertig() && $pdfExport->path, 404);
 
@@ -105,7 +105,7 @@ class PdfController extends Controller
     /** Der letzte Auftrag dieses Nutzers zu diesem Kunden. */
     private function auftrag(Request $request, Customer $customer): ?PdfExport
     {
-        return PdfExport::where('customer_id', $customer->id)
+        return PdfExport::documents()->where('customer_id', $customer->id)
             ->where('user_id', $request->user()->id)
             ->latest('id')
             ->first();

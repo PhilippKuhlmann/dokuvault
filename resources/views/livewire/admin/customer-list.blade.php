@@ -40,6 +40,52 @@
         @endforeach
     </div>
 
+    {{-- The user's own exports: made in the background (ADR-0013), collected
+         here. The poll runs only while one is being made. --}}
+    @if ($exporte->isNotEmpty())
+        <div class="mx-3 mt-3 rounded-lg border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800">
+            @if ($nachfragen)
+                <div wire:poll.3s class="hidden"></div>
+            @endif
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 px-4 py-2 dark:border-gray-700">
+                <h2 class="text-sm font-DINPro-bold text-gray-900 dark:text-gray-100">{{ __('Deine Exporte') }}</h2>
+                <span class="text-xs text-gray-500 dark:text-gray-400">{{ __('Sie werden nach :stunden Stunden vom Server gelöscht.', ['stunden' => \App\Models\Setting::pdfStunden()]) }}</span>
+            </div>
+            <ul class="divide-y divide-gray-100 dark:divide-gray-700">
+                @foreach ($exporte as $export)
+                    <li wire:key="export-{{ $export->id }}" class="flex flex-wrap items-center justify-between gap-3 px-4 py-2 text-sm">
+                        <div class="flex flex-col">
+                            <span class="text-gray-900 dark:text-gray-100">{{ $export->kundenname }}</span>
+                            <span class="text-xs text-gray-500 dark:text-gray-400">{{ \App\Support\LocalTime::display($export->created_at) }}</span>
+                        </div>
+                        @if ($export->istFertig())
+                            <a href="{{ route('admin.customer.export.download', $export->id) }}" download
+                                class="inline-flex items-center gap-1.5 rounded-lg bg-cerulean-600 px-3 py-1.5 text-sm font-DINPro-bold text-white shadow-xs transition-colors hover:bg-cerulean-700 focus:outline-hidden focus:ring-2 focus:ring-cerulean-500 focus:ring-offset-2">
+                                <x-svg.download class="h-4 w-4" />
+                                {{ __('Herunterladen') }}
+                                @if ($export->groesseLesbar())
+                                    <span class="font-normal opacity-80">({{ $export->groesseLesbar() }})</span>
+                                @endif
+                            </a>
+                        @elseif ($export->haengt())
+                            <span class="text-amber-700 dark:text-amber-400">{{ __('Wartet seit über fünf Minuten – läuft auf dem Server die geplante Aufgabe (schedule:run)?') }}</span>
+                        @elseif ($export->laeuftNoch())
+                            <span class="inline-flex items-center gap-2 text-gray-500 dark:text-gray-400">
+                                <svg class="h-4 w-4 animate-spin text-cerulean-600" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
+                                </svg>
+                                {{ __('Wird erstellt …') }}
+                            </span>
+                        @else
+                            <span class="text-red-600 dark:text-red-400" title="{{ $export->error }}">{{ __('Erstellung fehlgeschlagen.') }}</span>
+                        @endif
+                    </li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     {{-- Endgueltig loeschen: kein confirm(), sondern den Namen eintippen -
          das laesst sich nicht rueckgaengig machen und betrifft alles. --}}
     @if ($endgueltig)
@@ -108,7 +154,7 @@
                                         <x-loeschdialog :url="route('admin.customer.export', $customer->id)" methode="post"
                                             ton="neutral" symbol="download"
                                             :frage="__('„:name“ exportieren?', ['name' => $customer->name])"
-                                            :hinweis="__('Geräte, Zugangsdaten, Dateien und Checklisten als ZIP-Datei – zum Umziehen in eine andere Installation oder als Sicherung.')"
+                                            :hinweis="__('Geräte, Zugangsdaten, Dateien und Checklisten als ZIP-Datei – für den Kunden, zum Umziehen in eine andere Installation oder als Sicherung. Sie wird im Hintergrund erstellt und erscheint dann oben auf dieser Seite.')"
                                             :bestaetigen="__('Exportieren')">
                                             <x-slot:ausloeser>
                                                 <x-input.symbolknopf x-on:click="offen = true" :titel="__('Exportieren')">
@@ -122,6 +168,7 @@
                                                     <div>
                                                         <p class="font-DINPro-bold">{{ __('Alle Kennwörter stehen in der Datei im Klartext.') }}</p>
                                                         <p class="mt-1">{{ __('Geschützt sind sie nur durch das Passwort, das du hier festlegst. Wer Datei und Passwort hat, hat alle Zugangsdaten dieses Kunden. Datei sicher ablegen, Passwort getrennt davon aufbewahren – ohne das Passwort lässt sie sich nicht wieder importieren.') }}</p>
+                                                        <p class="mt-1">{{ __('Zum Öffnen braucht man ein Programm wie 7-Zip (Windows) oder Keka (macOS) – die Bordmittel können verschlüsselte ZIP-Dateien nicht öffnen.') }}</p>
                                                     </div>
                                                 </div>
                                                 <div class="flex flex-col gap-2">
@@ -129,6 +176,11 @@
                                                         autocomplete="new-password" :placeholder="__('Passwort (mind. :n Zeichen)', ['n' => \App\Http\Controllers\CustomerTransferController::MIN_PASSWORD])" :aria-label="__('Passwort')" />
                                                     <x-input.field type="password" name="password_confirmation" required
                                                         autocomplete="new-password" :placeholder="__('Passwort wiederholen')" :aria-label="__('Passwort wiederholen')" />
+                                                    <label class="mt-1 inline-flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
+                                                        <input type="checkbox" name="with_pdf" value="1" checked
+                                                            class="rounded border-gray-300 text-cerulean-600 focus:ring-cerulean-500 dark:border-gray-600 dark:bg-gray-700">
+                                                        {{ __('PDF-Dokumentation beilegen') }}
+                                                    </label>
                                                 </div>
                                             </x-slot:felder>
                                         </x-loeschdialog>

@@ -121,7 +121,7 @@ class CustomerController extends Controller
     {
         $this->authorize('create_pdf');
 
-        $laufend = PdfExport::where('customer_id', $customer->id)
+        $laufend = PdfExport::documents()->where('customer_id', $customer->id)
             ->where('user_id', auth()->id())
             ->whereIn('status', [PdfExport::OFFEN, PdfExport::LAEUFT])
             ->exists();
@@ -151,7 +151,7 @@ class CustomerController extends Controller
     {
         $this->authorize('create_pdf');
 
-        abort_if($pdfExport->customer_id !== $customer->id, 404);
+        abort_if($pdfExport->customer_id !== $customer->id || $pdfExport->isArchive(), 404);
         abort_if($pdfExport->user_id !== auth()->id(), 403);
         abort_unless($pdfExport->istFertig() && $pdfExport->path, 404);
         abort_unless(Storage::disk('local')->exists($pdfExport->path), 410);

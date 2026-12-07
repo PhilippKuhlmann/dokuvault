@@ -4,9 +4,11 @@ namespace App\Livewire\Admin;
 
 use App\Livewire\Concerns\AdminArea;
 use App\Models\Customer;
+use App\Models\PdfExport;
 use App\Models\Setting;
 use App\Support\CustomerAccess;
 use App\Support\CustomerPurge;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Gate;
 use Livewire\Attributes\Url;
 use Livewire\Component;
@@ -152,7 +154,33 @@ class CustomerList extends Component
                 'geloescht' => Customer::includingArchived()->onlyTrashed()->count(),
             ],
             'endgueltig' => $this->endgueltigId ? Customer::includingArchived()->onlyTrashed()->find($this->endgueltigId) : null,
+            'exporte' => $exporte = $this->exports(),
+            // Ask again only while one is made - and not forever when no
+            // worker runs (PdfExport::haengt).
+            'nachfragen' => $exporte->contains(fn (PdfExport $e) => $e->laeuftNoch() && ! $e->haengt()),
         ])->layout('layouts.admin.app');
+    }
+
+    /**
+     * The user's own customer exports still on the server (ADR-0013) - for
+     * the archived and deleted customers too, hence past the scopes.
+     *
+     * @return Collection<int, PdfExport>
+     */
+    private function exports(): Collection
+    {
+        if (! Gate::allows('isAdmin')) {
+            return collect();
+        }
+
+        $exporte = PdfExport::withoutGlobalScopes()->archives()
+            ->where('user_id', auth()->id())
+            ->latest('id')->limit(5)->get();
+
+        $namen = Customer::withoutGlobalScopes()->withTrashed()
+            ->whereIn('id', $exporte->pluck('customer_id'))->pluck('name', 'id');
+
+        return $exporte->each(fn (PdfExport $e) => $e->setAttribute('kundenname', $namen[$e->customer_id] ?? '—'));
     }
 
     /**

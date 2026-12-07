@@ -81,6 +81,9 @@ test('every download from storage checks the stored path', function () {
         // the job writes under pdf-exports/{customer_id}/, not under the
         // slug. The controller checks that folder itself.
         'Http/Controllers/API/Mobile/PdfController.php',
+        // Customer export: path written by the job under pdf-exports/{id}/,
+        // checked there; only whoever ordered it downloads it.
+        'Http/Controllers/CustomerTransferController.php',
     ];
 
     $unchecked = [];
