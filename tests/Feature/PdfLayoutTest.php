@@ -95,12 +95,12 @@ test('the cover says the document holds credentials', function () {
     expect(layoutHtml(layoutCustomer()))->toContain('Zugangsdaten und Kennwörter');
 });
 
-test('the twelve chapters mark themselves for the contents', function () {
+test('the eleven chapters mark themselves for the contents', function () {
     // The chapters were comments in the template before, and nothing but
     // comments: the sheet ran 45 sections deep with no structure above them.
     $html = layoutHtml(layoutCustomer());
 
-    expect(substr_count($html, 'data-toc-chapter='))->toBe(12)
+    expect(substr_count($html, 'data-toc-chapter='))->toBe(11)
         ->and($html)->toContain('Active Directory');
 });
 

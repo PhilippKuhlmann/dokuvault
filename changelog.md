@@ -1,5 +1,11 @@
 # Changelog
 
+## 26.12.07
+
+### Changed
+
+- **Die USV steht unter „Server“, gleich nach NAS** – nicht mehr unter „Sonstiges“. So ordnen sie auch der Rollen-Editor und die Befehlspalette ein, und im PDF steht sie im Kapitel „Server & Storage“. Das Backup steht im PDF jetzt unter „Dienste“, wie im Menü; das Kapitel „Sonstiges“ gibt es im PDF nicht mehr.
+
 ## 26.12.05
 
 ### Changed

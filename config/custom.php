@@ -156,7 +156,7 @@ return [
     'rechte_menue' => [
         'Kunde' => ['site', 'contactperson'],
         'Netzwerk' => ['internetconnection', 'firewall', 'router', 'network', 'wifi', 'networkswitch', 'accesspoint', 'rack', 'patchpanel'],
-        'Server' => ['server', 'cluster', 'vm', 'nas', 'networkshare'],
+        'Server' => ['server', 'cluster', 'vm', 'nas', 'ups', 'networkshare'],
         'Clients' => ['computer', 'printer', 'scanner', 'scantarget', 'iotdevice', 'machine', 'otherclient'],
         'AD' => ['addomain', 'aduser', 'adgroup'],
         'Telefon' => ['phonesystem', 'sipaccount', 'phone', 'dect'],
@@ -165,7 +165,7 @@ return [
         'Kamera' => ['recorder', 'camera'],
         'Lizenzen' => ['licensewindows', 'licenseaccess', 'licensesoftware'],
         'Dienste' => ['ftpserver', 'dyndns', 'domain', 'certificate', 'backup'],
-        'Sonstiges' => ['ups', 'file'],
+        'Sonstiges' => ['file'],
     ],
 
     /*

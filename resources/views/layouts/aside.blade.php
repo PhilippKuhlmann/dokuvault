@@ -92,7 +92,7 @@
                 </x-aside.dropdown>
             @endcanany
 
-            @canany(['server_viewAny', 'vm_viewAny', 'nas_viewAny', 'cluster_viewAny', 'networkshare_viewAny'])
+            @canany(['server_viewAny', 'vm_viewAny', 'nas_viewAny', 'ups_viewAny', 'cluster_viewAny', 'networkshare_viewAny'])
                 <x-aside.dropdown :label="__('Server')" svg="svg.servers">
                     <x-slot:links>
                         @can('server_viewAny')
@@ -107,6 +107,9 @@
                         @endcan
                         @can('nas_viewAny')
                             <x-aside.dropdownlink :label="__('NAS')" href="{{ route('nas.index', $customer) }}" />
+                        @endcan
+                        @can('ups_viewAny')
+                            <x-aside.dropdownlink :label="__('USV')" href="{{ route('ups.index', $customer) }}" />
                         @endcan
                         @can('networkshare_viewAny')
                             <x-aside.dropdownlink :label="__('Netzlaufwerke')" href="{{ route('networkshare.index', $customer) }}" />
@@ -270,12 +273,9 @@
             @endcan
 
             @php $wizardPermissions = collect(config('custom.wizard_steps'))->pluck('permission')->all(); @endphp
-            @canany(['file_viewAny', 'ups_viewAny', 'see_hidden', ...$wizardPermissions])
+            @canany(['file_viewAny', 'see_hidden', ...$wizardPermissions])
                 <x-aside.dropdown :label="__('Sonstiges')" svg="svg.settings">
                     <x-slot:links>
-                        @can('ups_viewAny')
-                            <x-aside.dropdownlink :label="__('USV')" href="{{ route('ups.index', $customer) }}" />
-                        @endcan
                         @can('file_viewAny')
                             <x-aside.dropdownlink :label="__('Dateien')" href="{{ route('file.index', $customer) }}" />
                         @endcan

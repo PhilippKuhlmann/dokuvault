@@ -386,6 +386,11 @@
         'Netzwerk' => ['Port' => 'port'],
     ]" />
 
+    <x-pdf.section :title="__('USV')" :items="$customer->ups" :groups="[
+        'Allgemein' => ['Hersteller' => 'manufacturer', 'Modell' => 'model', 'Seriennummer' => 'serialNumber', 'Kaufdatum' => fn($g) => $g->purchase_date?->format('d.m.Y'), 'Garantie bis' => fn($g) => $g->warranty_until?->format('d.m.Y'), 'Support-Ende' => fn($g) => $g->eol_date?->format('d.m.Y'), 'Lieferant' => 'supplier'],
+        'Technik' => ['Kapazität' => 'capacity', 'Laufzeit' => 'runtime'],
+    ]" />
+
     <x-pdf.chapter :title="__('Clients')" />
 
     <x-pdf.section :title="__('Computer')" :items="$customer->computers" :groups="[
@@ -544,13 +549,6 @@
     <x-pdf.section :title="__('Zertifikate')" :items="$customer->certificates" :groups="[
         'Allgemein' => ['Domain / CN' => 'common_name', 'Aussteller' => 'issuer', 'Typ' => 'type'],
         'Gültigkeit' => ['Ausgestellt am' => fn($c) => $date($c->issued_date), 'Ablaufdatum' => fn($c) => $date($c->expiry_date)],
-    ]" />
-
-    <x-pdf.chapter :title="__('Sonstiges')" />
-
-    <x-pdf.section :title="__('USV')" :items="$customer->ups" :groups="[
-        'Allgemein' => ['Hersteller' => 'manufacturer', 'Modell' => 'model', 'Seriennummer' => 'serialNumber', 'Kaufdatum' => fn($g) => $g->purchase_date?->format('d.m.Y'), 'Garantie bis' => fn($g) => $g->warranty_until?->format('d.m.Y'), 'Support-Ende' => fn($g) => $g->eol_date?->format('d.m.Y'), 'Lieferant' => 'supplier'],
-        'Technik' => ['Kapazität' => 'capacity', 'Laufzeit' => 'runtime'],
     ]" />
 
     <x-pdf.section :title="__('Backup')" :items="$customer->backups" :groups="[
