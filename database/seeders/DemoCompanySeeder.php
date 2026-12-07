@@ -19,6 +19,7 @@ use App\Models\DECT;
 use App\Models\Domain;
 use App\Models\DynDNS;
 use App\Models\File;
+use App\Models\FileFolder;
 use App\Models\Firewall;
 use App\Models\FTPServer;
 use App\Models\InternetConnection;
@@ -1324,18 +1325,22 @@ class DemoCompanySeeder extends Seeder
         }
     }
 
-    /** Two documents of the customer under Dateien. */
+    /** Documents of the customer under Dateien - one loose, one in a folder, and an empty folder. */
     private function files(): void
     {
+        $vertraege = FileFolder::forceCreate(['customer_id' => $this->customer->id, 'name' => 'Verträge']);
+        $vpn = FileFolder::forceCreate(['customer_id' => $this->customer->id, 'name' => 'VPN']);
+        FileFolder::forceCreate(['customer_id' => $this->customer->id, 'name' => 'OTP-Codes', 'parent_id' => $vpn->id]);
+
         foreach ([
-            ['Wartungsvertrag 2026', 'Wartungsvertrag_2026.pdf', 'Wartungsvertrag Mustermann - IT-Betreuung 2026'],
-            ['Netzplan Zentrale Hamburg', 'Netzplan_Hamburg.pdf', 'Netzplan Zentrale Hamburg - VLAN-Übersicht'],
-        ] as [$name, $file, $text]) {
+            ['Wartungsvertrag 2026', 'Wartungsvertrag_2026.pdf', 'Wartungsvertrag Mustermann - IT-Betreuung 2026', $vertraege->id],
+            ['Netzplan Zentrale Hamburg', 'Netzplan_Hamburg.pdf', 'Netzplan Zentrale Hamburg - VLAN-Übersicht', null],
+        ] as [$name, $file, $text, $folderId]) {
             $path = $this->customer->slug.'/files/'.$file;
             $pdf = $this->pdf($text);
             Storage::disk('local')->put($path, $pdf);
             File::forceCreate([
-                'customer_id' => $this->customer->id, 'name' => $name, 'extension' => 'pdf',
+                'customer_id' => $this->customer->id, 'file_folder_id' => $folderId, 'name' => $name, 'extension' => 'pdf',
                 'size' => strlen($pdf), 'file_path' => $path,
             ]);
         }

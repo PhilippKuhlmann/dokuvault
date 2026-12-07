@@ -146,6 +146,11 @@ class Customer extends Model
         return $this->hasMany(File::class);
     }
 
+    public function fileFolders()
+    {
+        return $this->hasMany(FileFolder::class);
+    }
+
     public function logingenerals()
     {
         return $this->hasMany(LoginGeneral::class);

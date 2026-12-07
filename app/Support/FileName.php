@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Str;
 
 /**
  * Build a file name from a label and an uploaded file that is nothing but a
@@ -30,15 +31,17 @@ class FileName
     /**
      * The complete name to store under.
      *
-     * The timestamp stands at the front so two files of the same name do not
-     * overwrite each other - it is no protection against the escape, and never
-     * was: a "../" behind it still takes effect.
+     * Timestamp and a short random part stand at the front so two files of
+     * the same name do not overwrite each other - the timestamp alone did not
+     * hold once several files went up within one second (Mehrfach-Upload).
+     * It is no protection against the escape, and never was: a "../" behind
+     * it still takes effect.
      */
     public static function fuer(UploadedFile $datei, ?string $bezeichnung = null): string
     {
         $name = self::bereinigen((string) ($bezeichnung ?: pathinfo($datei->getClientOriginalName(), PATHINFO_FILENAME)));
 
-        return time().'_'.$name.'.'.self::extension($datei);
+        return time().'_'.Str::lower(Str::random(6)).'_'.$name.'.'.self::extension($datei);
     }
 
     /**

@@ -2,8 +2,14 @@
 
 ## 26.12.07
 
+### Added
+
+- **Ordner unter „Dateien“.** Ordner lassen sich anlegen, verschachteln (bis fünf Ebenen, z. B. *VPN › OTP-Codes*), umbenennen und löschen, sobald sie leer sind. Oben zeigt ein Pfad, wo man gerade ist; ein Klick springt zurück. Dateien und Ordner lassen sich anhaken und gesammelt in einen anderen Ordner verschieben. Die Suche schaut in alle Ordner und nennt bei jedem Treffer, wo er liegt.
+- **Mehrere Dateien auf einmal hochladen.** Einfach mehrere Dateien auswählen – sie landen im gerade offenen Ordner, jede unter ihrem Dateinamen. Dateien lassen sich auch hineinziehen: aufs Hochladen-Feld oder in die Liste (landen im offenen Ordner) oder direkt auf einen Ordner (landen darin). Beim Loslassen geht der Upload sofort los, am Ende meldet sich die Seite mit „5 von 5 Dateien hochgeladen“. Ein Zähler zeigt den Fortschritt, eine abgelehnte Datei hält die übrigen nicht auf.
+
 ### Changed
 
+- **Der Knopf „Dateien auswählen“ ist blau** statt grau auf grauem Feld – im Dunkelmodus war er kaum zu sehen. Gilt überall, wo etwas hochgeladen wird (Dateien, Lizenzen, Gerätemodelle, Rack-Katalog).
 - **Die USV steht unter „Server“, gleich nach NAS** – nicht mehr unter „Sonstiges“. So ordnen sie auch der Rollen-Editor und die Befehlspalette ein, und im PDF steht sie im Kapitel „Server & Storage“. Das Backup steht im PDF jetzt unter „Dienste“, wie im Menü; das Kapitel „Sonstiges“ gibt es im PDF nicht mehr.
 
 ## 26.12.05

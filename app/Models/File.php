@@ -80,4 +80,10 @@ class File extends Model
     {
         return $this->belongsTo(Customer::class);
     }
+
+    /** The folder under Dateien, or null at the top level. */
+    public function folder()
+    {
+        return $this->belongsTo(FileFolder::class, 'file_folder_id');
+    }
 }

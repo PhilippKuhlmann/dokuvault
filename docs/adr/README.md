@@ -35,3 +35,4 @@ Akzeptierte ADRs werden **nicht umgeschrieben**. Ändert sich die Entscheidung, 
 | [0007](0007-eine-regel-eine-stelle.md) | Eine Regel, eine Stelle | Akzeptiert |
 | [0008](0008-tests-sqlite-produktion-mysql.md) | Tests auf SQLite, Produktion auf MySQL | Akzeptiert |
 | [0009](0009-loeschen-heisst-papierkorb.md) | Löschen heißt Papierkorb | Akzeptiert |
+| [0010](0010-dateiordner-nur-in-der-datenbank.md) | Dateiordner nur in der Datenbank | Akzeptiert |

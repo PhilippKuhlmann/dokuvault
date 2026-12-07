@@ -239,26 +239,160 @@ export function komponentenRegistrieren(Alpine) {
         },
     }));
 
-    // File upload: takes the name from the chosen file and shows its size.
-    Alpine.data('dateiupload', () => ({
+    // File upload, one or many. One file: the name comes from it and stays
+    // editable. Several: each keeps its own name. They go up one request per
+    // file - fifty in one request would hit PHP's max_file_uploads (20) and
+    // post_max_size and lose the rest without a word. The folder is read
+    // from the Livewire list at upload time, so the panel can stay
+    // wire:ignore and still follow the open folder.
+    Alpine.data('dateiupload', (url, limit, fertigText) => ({
         dateiname: '',
-        groesse: null,
+        dateien: [],
+        laeuft: false,
+        fertig: 0,
+        fehler: [],
+        // Drag and drop onto the panel. A counter instead of a flag: moving
+        // over a child element fires dragleave on the parent, and the frame
+        // would flicker.
+        ziehen: 0,
+        ueber() { this.ziehen++; },
+        weg() { this.ziehen = Math.max(0, this.ziehen - 1); },
+        // dragover must be cancelled, otherwise the browser does not allow the drop.
+        halten() {},
+        rahmen() {
+            return this.ziehen > 0
+                ? 'outline-2 outline-dashed outline-offset-4 outline-cerulean-400 dark:outline-cerulean-500'
+                : '';
+        },
+        // Dropping is the decision already - the files go up at once, into
+        // the open folder.
+        fallen(e) {
+            this.ziehen = 0;
+            const dateien = Array.from((e.dataTransfer && e.dataTransfer.files) || []);
+            if (! dateien.length || this.laeuft) return;
+            this.dateien = dateien;
+            this.dateiname = '';
+            this.fehler = [];
+            this.hochladen();
+        },
         uebernehmen(feld) {
-            const datei = feld.files[0];
-            if (! datei) return;
-            this.groesse = datei.size;
-            if (! this.dateiname) {
-                this.dateiname = datei.name.replace(/\.[^.]+$/, '');
+            this.dateien = Array.from(feld.files);
+            this.fehler = [];
+            this.fertig = 0;
+            if (this.dateien.length === 1 && ! this.dateiname) {
+                this.dateiname = this.dateien[0].name.replace(/\.[^.]+$/, '');
+            }
+            if (this.dateien.length !== 1) {
+                this.dateiname = '';
             }
         },
+        einzeln() { return this.dateien.length <= 1; },
+        mehrere() { return this.dateien.length > 1; },
+        gesamt() { return this.dateien.reduce((s, d) => s + d.size, 0); },
+        zuGross() { return this.dateien.filter((d) => d.size > limit).length; },
         lesbar() {
-            if (this.groesse === null) return '';
+            if (! this.dateien.length) return '';
             const e = ['B', 'KB', 'MB', 'GB'];
-            let w = this.groesse;
+            let w = this.gesamt();
             let i = 0;
             while (w >= 1024 && i < e.length - 1) { w /= 1024; i++; }
 
             return (i === 0 ? w : w.toFixed(1).replace('.', ',')) + ' ' + e[i];
+        },
+        // Files dropped onto the list or a folder row (ablage below): they
+        // go up through this panel, into the folder they were dropped on.
+        ablegen(detail) {
+            if (this.laeuft || ! detail.dateien.length) return;
+            this.dateien = detail.dateien;
+            this.dateiname = '';
+            this.fehler = [];
+            this.hochladen(detail.ordner);
+        },
+        // ziel: folder id from a drop; without it the open folder.
+        async hochladen(ziel) {
+            if (! this.dateien.length || this.laeuft) return;
+            this.laeuft = true;
+            this.fertig = 0;
+            this.fehler = [];
+            const token = document.querySelector('meta[name=csrf-token]').content;
+            const ordner = ziel !== undefined ? ziel : this.$wire.ordner;
+
+            for (const datei of this.dateien) {
+                const daten = new FormData();
+                daten.append('file', datei);
+                if (this.dateien.length === 1 && this.dateiname) daten.append('name', this.dateiname);
+                if (ordner) daten.append('folder', ordner);
+                try {
+                    const antwort = await fetch(url, {
+                        method: 'POST',
+                        body: daten,
+                        headers: { 'X-CSRF-TOKEN': token, Accept: 'application/json' },
+                    });
+                    if (antwort.ok) {
+                        this.fertig++;
+                    } else {
+                        const json = await antwort.json().catch(() => ({}));
+                        const meldung = (json.errors && Object.values(json.errors)[0][0]) || json.message || antwort.status;
+                        this.fehler.push(datei.name + ': ' + meldung);
+                    }
+                } catch (e) {
+                    this.fehler.push(datei.name + ': ' + e.message);
+                }
+            }
+
+            this.laeuft = false;
+            // The counter stands up in the panel - whoever dropped at the
+            // bottom of the list gets the result where the notices appear,
+            // and the errors are scrolled into view.
+            window.dispatchEvent(new CustomEvent('notice', {
+                detail: { text: fertigText.replace(':fertig', this.fertig).replace(':gesamt', this.dateien.length) },
+            }));
+            if (! this.fehler.length) {
+                this.dateien = [];
+                this.dateiname = '';
+                this.$refs.feld.value = '';
+            } else {
+                this.$el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            this.$wire.$refresh();
+        },
+    }));
+
+    // Drop target for files: the whole list. Where the pointer is decides
+    // the folder - over a folder row (data-ablage-ordner) that folder, else
+    // the open one. One component instead of one per row: the list and a row
+    // lit up at the same time, and nobody could tell where the files would
+    // land. It only marks and hands over; the upload itself runs in
+    // dateiupload, which listens for "dateien-ablegen". Only drags that carry
+    // files count - a dragged link or text is no upload.
+    //
+    // darf: whether the user may upload at all. offen: name of the open
+    // folder. vorlage: the sign, ":name" stands for the target.
+    Alpine.data('ablage', (darf, offen, vorlage) => ({
+        ziehen: 0,
+        zielId: null,
+        zielName: offen,
+        traegtDateien(e) {
+            return darf && !! e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files');
+        },
+        ueber(e) { if (this.traegtDateien(e)) this.ziehen++; },
+        weg() { this.ziehen = Math.max(0, this.ziehen - 1); },
+        ziel(e) {
+            const zeile = e.target instanceof Element ? e.target.closest('[data-ablage-ordner]') : null;
+            this.zielId = zeile ? Number(zeile.dataset.ablageOrdner) : null;
+            this.zielName = zeile ? zeile.dataset.ablageName : offen;
+        },
+        aktiv() { return this.ziehen > 0; },
+        istZiel(id) { return this.ziehen > 0 && this.zielId === id; },
+        hinweis() { return vorlage.replace(':name', this.zielName); },
+        fallen(e) {
+            this.ziel(e);
+            this.ziehen = 0;
+            const dateien = Array.from((e.dataTransfer && e.dataTransfer.files) || []);
+            if (! darf || ! dateien.length) return;
+            window.dispatchEvent(new CustomEvent('dateien-ablegen', {
+                detail: { dateien, ordner: this.zielId !== null ? this.zielId : this.$wire.ordner },
+            }));
         },
     }));
 
