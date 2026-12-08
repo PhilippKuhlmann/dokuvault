@@ -5,6 +5,7 @@
 ### Internal
 
 - **Alle Admin-Seiten prüfen ihre Rechte gleich.** Die 17 älteren Livewire-Seiten im Admin-Bereich (Einstellungen, Statistik, Protokoll, Papierkorb, Backups, API-Token, Betriebssysteme) nutzen jetzt denselben Baustein `AdminArea` wie Kunden, Benutzer, Teams und Rollen: Bei jeder Aktion auf der offenen Seite wird erneut gefragt, ob man in den Admin-Bereich darf und das Recht der Seite hat – nicht nur beim ersten Aufruf. Die verstreuten Einzelprüfungen in den Methoden entfallen. Ein Test stellt sicher, dass jede neue Livewire-Seite unter `/admin` den Baustein nutzt.
+- **Schnellere und gründlichere Prüfung bei GitHub.** Die Tests laufen parallel auf allen Kernen statt nacheinander. Neu geprüft wird, ob sich jede Blade-Vorlage übersetzen lässt (auch die, die kein Test aufruft), und ob eines der PHP-Pakete eine bekannte Sicherheitslücke hat (`composer audit`). Composer lädt seine Pakete aus einem Cache, solange sich `composer.lock` nicht ändert.
 
 ## 26.12.07
 
