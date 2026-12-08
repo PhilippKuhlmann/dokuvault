@@ -63,7 +63,7 @@ test('the code from the seeder creates the first administrator', function () {
     $admin = User::where('username', 'chefin')->sole();
     expect($admin->role_id)->toBe(Role::IS_ADMIN)
         ->and(Hash::check('Ein-Gutes-Kennwort-2026', $admin->password))->toBeTrue()
-        ->and(Setting::wert(Setting::SETUP_CODE))->toBeNull()
+        ->and(Setting::read(Setting::SETUP_CODE))->toBeNull()
         ->and(InitialSetup::pending())->toBeFalse();
 
     // The page is gone for good, and the normal login works.
@@ -107,7 +107,7 @@ test('SETUP_TOKEN from the environment works instead of a generated code', funct
     config(['custom.setup_token' => 'mein-fester-code-123']);
     $this->seed(ProductionDatabaseSeeder::class);
 
-    expect(Setting::wert(Setting::SETUP_CODE))->toBeNull()
+    expect(Setting::read(Setting::SETUP_CODE))->toBeNull()
         ->and(InitialSetup::pending())->toBeTrue();
 
     $this->post(route('setup.store'), setupForm('mein-fester-code-123'))
@@ -147,7 +147,7 @@ test('setup:code refuses once an administrator exists', function () {
 
     $this->artisan('setup:code')->assertFailed();
 
-    expect(Setting::wert(Setting::SETUP_CODE))->toBeNull();
+    expect(Setting::read(Setting::SETUP_CODE))->toBeNull();
 });
 
 test('without a setup code nothing changes - existing installations', function () {

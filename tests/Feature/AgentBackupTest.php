@@ -186,7 +186,7 @@ test('the period of the grid is a setting and the page needs its right', functio
 });
 
 test('a number of runs saved before 26.11.22 is no period', function () {
-    Setting::setzen(Setting::BACKUP_VERLAUF, 10);
+    Setting::write(Setting::BACKUP_VERLAUF, 10);
 
     expect(Setting::backupDays())->toBe(14);
 });
@@ -216,7 +216,7 @@ test('the customer sees the last runs on the backup card', function () {
 });
 
 test('only the configured number of runs is kept', function () {
-    Setting::setzen(Setting::BACKUP_AUFBEWAHRUNG, 20);
+    Setting::write(Setting::BACKUP_AUFBEWAHRUNG, 20);
     [$customer, $plain] = backupToken();
 
     $this->withToken($plain)->postJson('/api/agent/backup', ['jobs' => [veeamJob(['runs' => laeufe(30)])]]);
@@ -235,7 +235,7 @@ test('lowering the retention in the admin area deletes old runs at once', functi
         ->set('aufbewahrung', 15)
         ->assertHasNoErrors();
 
-    expect(Setting::backupAufbewahrung())->toBe(15)
+    expect(Setting::backupRetention())->toBe(15)
         ->and($backup->runs()->count())->toBe(15)
         ->and($backup->runs()->first()->finished_at->equalTo($neuester))->toBeTrue();
 });
@@ -247,5 +247,5 @@ test('the retention keeps at least ten runs', function () {
         ->set('aufbewahrung', 5)
         ->assertHasErrors('aufbewahrung');
 
-    expect(Setting::backupAufbewahrung())->toBe(100);
+    expect(Setting::backupRetention())->toBe(100);
 });

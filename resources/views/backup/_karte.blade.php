@@ -1,7 +1,6 @@
-{{-- Ein Eintrag in der Liste. Als eigenes Teilstueck, damit die
-     generische Liste (App\Livewire\ObjektListe) es einbinden kann -
-     die Karte bleibt beim Typ, weil gerade ihre Unterschiede die
-     Information tragen. --}}
+{{-- One entry in the list. A partial of its own so the generic list
+     (App\Livewire\ObjectList) can include it - the card stays with the type,
+     because its very differences carry the information. --}}
     {{-- plain + own grid instead of the card's flowing columns: there a
          long source ("alle Gaeste ausser ...") pushed "Letzte Laeufe"
          into the middle column on one card and left it right on the next.

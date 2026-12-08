@@ -96,7 +96,7 @@ class ObjectList extends Component
         $position = $abfrage->pluck('id')->search($id);
 
         if ($position !== false) {
-            $this->setPage(intdiv($position, Setting::seiteListe()) + 1);
+            $this->setPage(intdiv($position, Setting::listPageSize()) + 1);
         }
     }
 
@@ -258,15 +258,15 @@ class ObjectList extends Component
         if ($this->search !== '') {
             // The escaping was already here, but without an ESCAPE clause: on
             // MySQL that went well, on SQLite a term with an underscore found
-            // nothing at all. whereEnthaelt brings both along.
-            $abfrage->whereEnthaelt($einstellung['suchfelder'], $this->search);
+            // nothing at all. whereContains brings both along.
+            $abfrage->whereContains($einstellung['suchfelder'], $this->search);
         }
 
         $this->filterAnwenden($abfrage);
         $this->sortierungAnwenden($abfrage);
 
         return view('livewire.object-list', [
-            'eintraege' => $abfrage->paginate(Setting::seiteListe()),
+            'eintraege' => $abfrage->paginate(Setting::listPageSize()),
             'filterDefinition' => $this->filterDefinition(),
             'sortierungen' => $this->sortierungen(),
             'gefiltert' => $this->gefiltert(),

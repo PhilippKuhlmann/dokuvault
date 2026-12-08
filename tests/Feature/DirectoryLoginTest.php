@@ -25,10 +25,10 @@ const AD_GUID = 'a1b2c3d4e5f60718293a4b5c6d7e8f90';
 
 function adEinschalten(): void
 {
-    Setting::setzen(LdapConfig::ENABLED, '1');
-    Setting::setzen(LdapConfig::HOST, 'dc01.firma.local');
-    Setting::setzen(LdapConfig::BASE_DN, 'DC=firma,DC=local');
-    Setting::setzen(LdapConfig::DOMAIN, 'firma');
+    Setting::write(LdapConfig::ENABLED, '1');
+    Setting::write(LdapConfig::HOST, 'dc01.firma.local');
+    Setting::write(LdapConfig::BASE_DN, 'DC=firma,DC=local');
+    Setting::write(LdapConfig::DOMAIN, 'firma');
 }
 
 /** @param  array<int, string>  $gruppen  sAMAccountNames */
@@ -295,7 +295,7 @@ test('the settings page saves the connection, the password encrypted and kept wh
 
     expect(LdapConfig::enabled())->toBeTrue()
         ->and(LdapConfig::bindPassword())->toBe('Dienst!2026')
-        ->and(Setting::wert(LdapConfig::BIND_PASSWORD))->not->toBe('Dienst!2026');
+        ->and(Setting::read(LdapConfig::BIND_PASSWORD))->not->toBe('Dienst!2026');
 
     // Saved again without a password, same server: it stays.
     $this->patch(route('admin.directory.update'), [
@@ -456,7 +456,7 @@ test('in the user admin a directory account can be locked, but not given another
 
 test('with the switch off a new directory account needs no second factor', function () {
     adEinschalten();
-    Setting::setzen(LdapConfig::REQUIRE_2FA, '0');
+    Setting::write(LdapConfig::REQUIRE_2FA, '0');
     adRollen();
     adAttrappe(adKonto());
 
@@ -528,7 +528,7 @@ test('a directory account gets no invitation', function () {
 function adVerbindungEintragen(): void
 {
     adEinschalten();
-    Setting::setzen(LdapConfig::BIND_DN, 'CN=svc,DC=firma,DC=local');
+    Setting::write(LdapConfig::BIND_DN, 'CN=svc,DC=firma,DC=local');
     LdapConfig::setBindPassword('Dienst!2026');
 }
 
@@ -718,7 +718,7 @@ test('the directory password parameters are marked sensitive, so no trace carrie
 
 test('the stored service account password is removed on its own, the connection stays', function () {
     LdapConfig::setBindPassword('Dienst!2026');
-    Setting::setzen(LdapConfig::HOST, 'dc01.firma.local');
+    Setting::write(LdapConfig::HOST, 'dc01.firma.local');
     $this->actingAs(userWithPermissions(['admin_setting']));
 
     $this->delete(route('admin.directory.password'))

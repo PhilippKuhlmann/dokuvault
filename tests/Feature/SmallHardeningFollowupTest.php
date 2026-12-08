@@ -36,9 +36,9 @@ test('the checklist script file name contains only plain characters', function (
 });
 
 test('the PDF retention is capped on read', function () {
-    Setting::setzen(Setting::PDF_STUNDEN, 999999);
+    Setting::write(Setting::PDF_STUNDEN, 999999);
 
-    expect(Setting::pdfStunden())->toBe(8760);
+    expect(Setting::pdfHours())->toBe(8760);
 });
 
 test('deleting a user removes their API tokens', function () {

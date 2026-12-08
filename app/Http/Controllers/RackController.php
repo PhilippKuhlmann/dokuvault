@@ -15,7 +15,7 @@ class RackController extends Controller
 
         $racks = $this->getFilteredQuery(Rack::class, $customer)
             ->with('items.device', 'items.catalogItem')
-            ->latest()->paginate(Setting::seiteListe());
+            ->latest()->paginate(Setting::listPageSize());
 
         return view('rack.index', compact('customer', 'racks'));
     }

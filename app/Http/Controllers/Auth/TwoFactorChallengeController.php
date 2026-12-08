@@ -82,8 +82,8 @@ class TwoFactorChallengeController extends Controller
             return $abweisung;
         }
 
-        // Code, Bremse und Protokoll der Fehlversuche - dieselbe Pruefung wie
-        // bei der Anmeldung aus der App, siehe ZweiteStufePruefung.
+        // Code, brake and log of failed attempts - the same check as for
+        // signing in from the app, see TwoFactorCheck.
         $mitZettel = $this->pruefung->check($nutzer, (string) $request->input('code'), $request->ip());
 
         $gemerkt = (bool) $request->session()->get(self::GEMERKT);

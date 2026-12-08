@@ -9,7 +9,7 @@ use Illuminate\Validation\ValidationException;
 
 /**
  * Reserved ranges of a network: the rules for creating and deleting one.
- * Shared by the block in the browser (Livewire\IpBereiche) and the iOS app
+ * Shared by the block in the browser (Livewire\IpRanges) and the iOS app
  * (Mobile\NetworkController).
  */
 class IpRangeEditing

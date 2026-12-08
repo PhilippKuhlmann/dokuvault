@@ -25,7 +25,7 @@ class LocalDatabaseSeeder extends Seeder
 
         // Times in the demo as a German MSP sees them - the backup page and
         // every timestamp said UTC otherwise.
-        Setting::setzen(Setting::APP_TIMEZONE, 'Europe/Berlin');
+        Setting::write(Setting::APP_TIMEZONE, 'Europe/Berlin');
 
         // Dienste-Katalog: derselbe Standard-Katalog wie eine neue Produktion
         // (ServiceSeeder) - lokal, Demo und Produktion sehen gleich aus.

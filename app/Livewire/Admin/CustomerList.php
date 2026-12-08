@@ -142,11 +142,11 @@ class CustomerList extends Component
         $query = $basis()->with('teams:id,name')->orderBy('name');
 
         if ($this->search !== '') {
-            $query->whereEnthaelt(['name', 'customer_number', 'slug'], $this->search);
+            $query->whereContains(['name', 'customer_number', 'slug'], $this->search);
         }
 
         return view('livewire.admin.customer-list', [
-            'customers' => $query->paginate(Setting::seiteAdmin()),
+            'customers' => $query->paginate(Setting::adminPageSize()),
             'total' => Customer::count(),
             'anzahl' => [
                 'aktiv' => Customer::count(),

@@ -9,10 +9,10 @@ use App\Models\VM;
 use App\Support\SiteFilter;
 
 /*
- * Der in der Seitenleiste gewählte Standort (session('site')) muss die
- * Gerätelisten filtern. Seit die Listen über App\Livewire\ObjektListe laufen,
- * wurde er dort nicht mehr angewandt - die Liste zeigte alle Geräte des Kunden,
- * egal welcher Standort gewählt war.
+ * The site chosen in the sidebar (session('site')) must filter the device
+ * lists. When the lists moved to App\Livewire\ObjectList, it was no longer
+ * applied there - the list showed every device of the customer, whatever
+ * site was chosen.
  */
 test('die Geräteliste zeigt nur Geräte des gewählten Standorts', function () {
     $customer = Customer::factory()->create();

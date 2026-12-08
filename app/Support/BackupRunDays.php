@@ -13,7 +13,7 @@ use Illuminate\Support\Carbon;
  *
  * Per day the worst run counts (failed over warning over ok). A day without
  * a run is "none"; a day before the oldest run kept is "unknown" - the job
- * may be newer, or its runs were pruned (Setting::backupAufbewahrung).
+ * may be newer, or its runs were pruned (Setting::backupRetention).
  */
 class BackupRunDays
 {

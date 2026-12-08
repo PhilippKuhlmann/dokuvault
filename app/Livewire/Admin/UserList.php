@@ -75,7 +75,7 @@ class UserList extends Component
         $query = $this->users()->with(['role.permissions', 'customer'])->orderBy('name');
 
         if ($this->search !== '') {
-            $query->whereEnthaelt(['name', 'username', 'email'], $this->search);
+            $query->whereContains(['name', 'username', 'email'], $this->search);
         }
 
         match ($this->filter) {
@@ -86,7 +86,7 @@ class UserList extends Component
             default => null,
         };
 
-        $users = $query->paginate(Setting::seiteAdmin());
+        $users = $query->paginate(Setting::adminPageSize());
         $admin = new UserAdministration(auth()->user());
         $admin->prime($users->getCollection());
 

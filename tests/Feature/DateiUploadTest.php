@@ -160,7 +160,7 @@ test('die Obergrenze lässt sich einstellen und gilt sofort', function () {
     // Nicht fest 5 MB: Womit die Maschine laeuft, entscheidet die php.ini. Auf
     // der CI steht upload_max_filesize auf dem PHP-Standard von 2M, und ein
     // Test, der mehr verlangt, prueft nur die dortige Einstellung.
-    $mb = max(1, min(5, (int) floor(Setting::serverGrenzeKb() / 1024)));
+    $mb = max(1, min(5, (int) floor(Setting::serverLimitKb() / 1024)));
 
     Livewire::test(AdminGeneral::class)
         ->set('uploadMb', $mb)
@@ -174,7 +174,7 @@ test('mehr als der Server annimmt geht nicht', function () {
     // mitten im Hochladen ab, ohne verständliche Meldung.
     $this->actingAs(userWithPermissions(['admin_setting']));
 
-    $zuViel = (int) floor(Setting::serverGrenzeKb() / 1024) + 1;
+    $zuViel = (int) floor(Setting::serverLimitKb() / 1024) + 1;
 
     Livewire::test(AdminGeneral::class)
         ->set('uploadMb', $zuViel)
@@ -183,9 +183,9 @@ test('mehr als der Server annimmt geht nicht', function () {
 
 test('die Grenze wird auch dann gedeckelt, wenn sie schon zu hoch in der Einstellung steht', function () {
     // Etwa nach einem Umzug auf einen Server mit engeren Grenzen.
-    Setting::setzen(Setting::UPLOAD_MAX_KB, Setting::serverGrenzeKb() * 10);
+    Setting::write(Setting::UPLOAD_MAX_KB, Setting::serverLimitKb() * 10);
 
-    expect(Setting::uploadMaxKb())->toBe(Setting::serverGrenzeKb());
+    expect(Setting::uploadMaxKb())->toBe(Setting::serverLimitKb());
 });
 
 test('ohne Einstellung gilt der Wert aus der Konfiguration - gedeckelt', function () {
@@ -193,6 +193,6 @@ test('ohne Einstellung gilt der Wert aus der Konfiguration - gedeckelt', functio
     // upload_max_filesize=2M sind es 2 MB, egal was in der Konfiguration steht.
     expect(Setting::uploadMaxKb())->toBe(min(
         (int) config('custom.datei_max_kb'),
-        Setting::serverGrenzeKb(),
+        Setting::serverLimitKb(),
     ));
 });

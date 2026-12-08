@@ -36,13 +36,13 @@ class AgentTokenController extends Controller
         $suche = trim((string) $request->query('suche', ''));
         $installations = AgentInstallation::where('customer_id', $customer->id)
             ->with('agentToken')
-            ->when($suche !== '', fn ($q) => $q->whereEnthaelt(['hostname', 'domain'], $suche))
+            ->when($suche !== '', fn ($q) => $q->whereContains(['hostname', 'domain'], $suche))
             // Problems first: what stopped reporting heads the list, across
             // all pages. A failed role is only known inside the JSON of the
             // last results - that one is sorted up within the page below.
             ->orderByRaw('CASE WHEN last_seen_at IS NULL OR last_seen_at < ? THEN 0 ELSE 1 END', [now()->subHours(Setting::agentSilentHours())])
             ->orderBy('hostname')
-            ->paginate(Setting::seiteListe(), ['*'], 'agenten')
+            ->paginate(Setting::listPageSize(), ['*'], 'agenten')
             ->withQueryString()
             ->fragment('installierte-agenten');
 
@@ -289,12 +289,12 @@ class AgentTokenController extends Controller
     }
 
     /**
-     * Weiterleitung nach dem Anlegen oder Erneuern: zeigt den Klartext-Token
-     * once and builds the finished scripts for it.
+     * Redirect after creating or renewing: shows the plain token once and
+     * builds the finished scripts for it.
      *
      * One session key for all agents instead of one per agent: otherwise
-     * every new agent would have to be named here, in the redirect and in the view
-     * einzeln nachgetragen werden.
+     * every new agent would have to be added here, in the redirect and in the
+     * view one by one.
      */
     protected function withNewToken(Customer $customer, AgentToken $token, string $plain)
     {

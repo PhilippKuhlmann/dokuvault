@@ -84,7 +84,7 @@ class Backup extends Model
 
     /**
      * Records reported runs (status + end time); one already known is
-     * updated, not doubled. Beyond Setting::backupAufbewahrung the oldest
+     * updated, not doubled. Beyond Setting::backupRetention the oldest
      * are dropped - the table must not grow forever.
      *
      * @param  array<int, array{status: string, finished_at: string}>  $runs
@@ -98,6 +98,6 @@ class Backup extends Model
             );
         }
 
-        $this->pruneRuns(Setting::backupAufbewahrung());
+        $this->pruneRuns(Setting::backupRetention());
     }
 }

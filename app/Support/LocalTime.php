@@ -23,7 +23,7 @@ class LocalTime
     /** Without a setting it stays with whatever the configuration says. */
     public static function zone(): string
     {
-        $eigene = trim((string) Setting::wert(Setting::APP_TIMEZONE));
+        $eigene = trim((string) Setting::read(Setting::APP_TIMEZONE));
 
         return $eigene !== '' && in_array($eigene, DateTimeZone::listIdentifiers(), true)
             ? $eigene

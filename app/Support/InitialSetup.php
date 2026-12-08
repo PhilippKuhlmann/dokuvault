@@ -27,11 +27,11 @@ class InitialSetup
         // Done is done: a SETUP_TOKEN left in the .env must not reopen the
         // page once the last admin is gone. Only the console (setup:code)
         // starts it again.
-        if (filled(Setting::wert(Setting::SETUP_DONE))) {
+        if (filled(Setting::read(Setting::SETUP_DONE))) {
             return false;
         }
 
-        if (blank(config('custom.setup_token')) && blank(Setting::wert(Setting::SETUP_CODE))) {
+        if (blank(config('custom.setup_token')) && blank(Setting::read(Setting::SETUP_CODE))) {
             return false;
         }
 
@@ -51,8 +51,8 @@ class InitialSetup
     {
         $code = implode('-', str_split(Str::upper(Str::random(20)), 5));
 
-        Setting::setzen(Setting::SETUP_CODE, Hash::make($code));
-        Setting::setzen(Setting::SETUP_DONE, null);
+        Setting::write(Setting::SETUP_CODE, Hash::make($code));
+        Setting::write(Setting::SETUP_DONE, null);
 
         return $code;
     }
@@ -70,7 +70,7 @@ class InitialSetup
             return true;
         }
 
-        $hash = Setting::wert(Setting::SETUP_CODE);
+        $hash = Setting::read(Setting::SETUP_CODE);
 
         // Case-insensitive: the generated code is upper case, typed from a
         // log it often is not.
@@ -80,7 +80,7 @@ class InitialSetup
     /** The code has done its job - it must not open anything again. */
     public static function finish(): void
     {
-        Setting::setzen(Setting::SETUP_CODE, null);
-        Setting::setzen(Setting::SETUP_DONE, now()->toIso8601String());
+        Setting::write(Setting::SETUP_CODE, null);
+        Setting::write(Setting::SETUP_DONE, now()->toIso8601String());
     }
 }

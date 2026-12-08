@@ -22,7 +22,7 @@ class Kernel extends ConsoleKernel
         //
         // The time is meant in the time zone set under Admin -> Allgemein -
         // "01:30" in the form is 01:30 local, not UTC (that was 03:30 in
-        // Germany). Stored and logged stays UTC, see App\Support\Zeit.
+        // Germany). Stored and logged stays UTC, see App\Support\LocalTime.
         try {
             $aktiv = BackupSettings::aktiv();
             $uhrzeit = BackupSettings::timeOfDay();

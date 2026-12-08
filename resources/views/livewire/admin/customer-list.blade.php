@@ -49,7 +49,7 @@
             @endif
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 px-4 py-2 dark:border-gray-700">
                 <h2 class="text-sm font-DINPro-bold text-gray-900 dark:text-gray-100">{{ __('Deine Exporte') }}</h2>
-                <span class="text-xs text-gray-500 dark:text-gray-400">{{ __('Sie werden nach :stunden Stunden vom Server gelöscht.', ['stunden' => \App\Models\Setting::pdfStunden()]) }}</span>
+                <span class="text-xs text-gray-500 dark:text-gray-400">{{ __('Sie werden nach :stunden Stunden vom Server gelöscht.', ['stunden' => \App\Models\Setting::pdfHours()]) }}</span>
             </div>
             <ul class="divide-y divide-gray-100 dark:divide-gray-700">
                 @foreach ($exporte as $export)

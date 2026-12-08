@@ -11,9 +11,8 @@ use Illuminate\Database\Eloquent\Model;
  * Passive rack element (patch panel, blanking plate, shelf ...) maintained in
  * the admin area and mountable in every rack.
  *
- * On mounting the label is copied into rack_items - an entry changed later
- * geaenderter oder geloeschter Katalogeintrag veraendert also keine
- * bestehende Rack-Dokumentation.
+ * On mounting the label is copied into rack_items - a catalog entry changed
+ * or deleted later therefore changes no existing rack documentation.
  */
 class RackCatalogItem extends Model
 {

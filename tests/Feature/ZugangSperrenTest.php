@@ -178,14 +178,14 @@ test('die Benutzerliste zeigt den gesperrten Zugang als solchen', function () {
 // --- Was der Pruefdurchlauf gefunden hat ------------------------------------
 
 /*
- * Der abgewiesene Versuch darf nicht als Anmeldung im Protokoll stehen.
+ * The refused attempt must not stand in the log as a sign-in.
  *
- * Die Pruefung sass zuerst hinter Auth::attempt(). attempt() meldet bei
- * richtigem Kennwort an und feuert dabei das Login-Ereignis; daran haengt
- * AnmeldungProtokollieren. Das nachgeschobene logout() nahm die Sitzung
- * zurueck, den Protokolleintrag und last_login_at aber nicht - jeder Versuch
- * eines Gesperrten stand als erfolgreiche Anmeldung da. Ausgerechnet dieses
- * Protokoll ist der Grund, einen Zugang zu sperren statt ihn zu loeschen.
+ * The check first sat behind Auth::attempt(). With the right password
+ * attempt() signs in and fires the Login event; LogLogin listens to it. The
+ * logout() afterwards took back the session, but not the log entry and
+ * last_login_at - every attempt of a locked account showed as a successful
+ * sign-in. That very log is the reason to lock an account instead of
+ * deleting it.
  */
 test('der abgewiesene Versuch steht nicht als Anmeldung im Protokoll', function () {
     $nutzer = gesperrterNutzer();

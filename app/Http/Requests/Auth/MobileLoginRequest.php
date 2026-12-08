@@ -47,7 +47,7 @@ class MobileLoginRequest extends LoginRequest
 
         // validate() instead of attempt(): it signs nobody in and needs no
         // session. In exchange it fires no Failed event - that is written by
-        // AnmeldungProtokollieren ins Protokoll, also hier von Hand.
+        // LogLogin into the activity log, so it is done by hand here.
         if (! Auth::validate($zugang)) {
             event(new Failed('sanctum', Auth::getLastAttempted(), $zugang));
 

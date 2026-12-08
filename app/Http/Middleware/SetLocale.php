@@ -38,9 +38,9 @@ class SetLocale
         ])->first(fn ($wert) => $wert && in_array($wert, $erlaubt, true));
 
         // The last stage is the setting of the installation, no longer
-        // config/app.php - see Setting::language(), which drops unknown values
-        // ohnehin verwirft.
-        App::setLocale($sprache ?? Setting::sprache());
+        // config/app.php - see Setting::locale(), which drops unknown values
+        // anyway.
+        App::setLocale($sprache ?? Setting::locale());
 
         return $next($request);
     }

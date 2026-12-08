@@ -19,15 +19,15 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 
 /**
- * On- und Offboarding-Checklisten in der App: sehen, abhaken, freigeben.
+ * On- and offboarding checklists in the app: view, tick off, approve.
  *
- * Drei Rechte wie im Browser: checklist_manage (die IT arbeitet die Listen
- * ab), checklist_request (der Kunde meldet einen neuen Mitarbeiter) und
- * checklist_approve (die Leitung des Kunden gibt heikle Laufwerke frei).
- * Jedes davon darf die Listen sehen.
+ * Three permissions as in the browser: checklist_manage (IT works through
+ * the lists), checklist_request (the customer reports a new employee) and
+ * checklist_approve (the customer's management approves sensitive drives).
+ * Each of them may see the lists.
  *
- * Abgehakt und freigegeben wird in App\Support\Checklistenpflege, derselben
- * Klasse, die die Livewire-Komponente ruft.
+ * Ticking off and approving happen in App\Support\ChecklistActions, the same
+ * class the Livewire component calls.
  */
 class ChecklistController extends Controller
 {

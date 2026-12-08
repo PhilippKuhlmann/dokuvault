@@ -17,16 +17,16 @@ use Livewire\Livewire;
 // password brake, and the backup time in the set time zone.
 
 test('without settings the old defaults hold, out of range falls back', function () {
-    expect(Setting::agentIntervall())->toBe(60)
+    expect(Setting::agentInterval())->toBe(60)
         ->and(Setting::agentSilentHours())->toBe(3)
         ->and(Setting::agentTokenDays())->toBe(365)
-        ->and(Setting::statistikApiTage())->toBe(90)
-        ->and(Setting::statistikMonate())->toBe(24)
-        ->and(Setting::kennwortAbrufe())->toBe(30);
+        ->and(Setting::statsApiDays())->toBe(90)
+        ->and(Setting::statsMonths())->toBe(24)
+        ->and(Setting::passwordRevealsPerMinute())->toBe(30);
 
-    Setting::setzen(Setting::AGENT_STILL_STUNDEN, 0);
-    Setting::setzen(Setting::AGENT_INTERVALL, 45);
-    expect(Setting::agentSilentHours())->toBe(3)->and(Setting::agentIntervall())->toBe(60);
+    Setting::write(Setting::AGENT_STILL_STUNDEN, 0);
+    Setting::write(Setting::AGENT_INTERVALL, 45);
+    expect(Setting::agentSilentHours())->toBe(3)->and(Setting::agentInterval())->toBe(60);
 });
 
 test('the agent page stores the defaults and they take effect', function () {
@@ -56,7 +56,7 @@ test('the agent page stores the defaults and they take effect', function () {
 });
 
 test('a token beyond the maximum validity is refused', function () {
-    Setting::setzen(Setting::AGENT_TOKEN_MAX_TAGE, 30);
+    Setting::write(Setting::AGENT_TOKEN_MAX_TAGE, 30);
     $this->actingAs(userWithPermissions(['agent_manage']));
     $customer = Customer::factory()->create();
     $site = Site::factory()->create(['customer_id' => $customer->id]);
@@ -76,9 +76,9 @@ test('statistics retention and the password brake are stored', function () {
     Livewire::test(AdminSecurity::class)
         ->set('kennwortAbrufe', 5)->assertHasNoErrors();
 
-    expect(Setting::statistikApiTage())->toBe(365)
-        ->and(Setting::statistikMonate())->toBe(24)
-        ->and(Setting::kennwortAbrufe())->toBe(5);
+    expect(Setting::statsApiDays())->toBe(365)
+        ->and(Setting::statsMonths())->toBe(24)
+        ->and(Setting::passwordRevealsPerMinute())->toBe(5);
 });
 
 test('the settings pages need the settings right', function () {
@@ -88,7 +88,7 @@ test('the settings pages need the settings right', function () {
 });
 
 test('the backup runs at its time in the set time zone', function () {
-    Setting::setzen(Setting::APP_TIMEZONE, 'Europe/Berlin');
+    Setting::write(Setting::APP_TIMEZONE, 'Europe/Berlin');
 
     // The schedule as the kernel builds it now - not the one from boot,
     // before the setting existed.
@@ -111,9 +111,9 @@ test('the agent page refuses values outside the offer and keeps the stored ones'
         ->set('stillStunden', 169)->assertHasErrors('stillStunden')
         ->set('tokenMaxTage', 0)->assertHasErrors('tokenMaxTage');
 
-    expect(Setting::wert(Setting::AGENT_INTERVALL))->toBeNull()
-        ->and(Setting::wert(Setting::AGENT_STILL_STUNDEN))->toBeNull()
-        ->and(Setting::agentIntervall())->toBe(60)
+    expect(Setting::read(Setting::AGENT_INTERVALL))->toBeNull()
+        ->and(Setting::read(Setting::AGENT_STILL_STUNDEN))->toBeNull()
+        ->and(Setting::agentInterval())->toBe(60)
         ->and(Setting::agentSilentHours())->toBe(3)
         ->and(Setting::agentTokenMaxDays())->toBe(1095);
 });
@@ -131,5 +131,5 @@ test('the agent page checks the right again on every change', function () {
 
     $page->set('stillStunden', 24)->assertForbidden();
 
-    expect(Setting::wert(Setting::AGENT_STILL_STUNDEN))->toBeNull();
+    expect(Setting::read(Setting::AGENT_STILL_STUNDEN))->toBeNull();
 });

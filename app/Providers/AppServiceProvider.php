@@ -168,6 +168,7 @@ class AppServiceProvider extends ServiceProvider
          * The isCustomer middleware and the API have long asked the same
          * question this way. The earlier gradations isCustomerR and
          * isCustomerRW are gone: whether someone may only read is told by the
+         * permission matrix.
          */
         Gate::define('isCustomer', function (User $user) {
             return $user->customer_id !== null;
@@ -198,27 +199,27 @@ class AppServiceProvider extends ServiceProvider
     protected function registerSearch(): void
     {
         // "%term%" - finds the term in any position.
-        Builder::macro('whereEnthaelt', fn (string|array $spalten, string $begriff) => $this->sucheAnwenden($spalten, '%'.static::sucheMaskieren($begriff).'%'));
+        Builder::macro('whereContains', fn (string|array $columns, string $term) => $this->applyLikeSearch($columns, '%'.static::escapeLike($term).'%'));
 
         // "term%" - only at the start. An expensive difference: on an indexed
         // column the prefix form can use the index, "%term%" cannot.
         // Measured at 4 million AD users: 3 ms against 2788 ms.
-        Builder::macro('whereBeginntMit', fn (string|array $spalten, string $begriff) => $this->sucheAnwenden($spalten, static::sucheMaskieren($begriff).'%'));
+        Builder::macro('whereStartsWith', fn (string|array $columns, string $term) => $this->applyLikeSearch($columns, static::escapeLike($term).'%'));
 
-        Builder::macro('sucheAnwenden', function (string|array $spalten, string $muster) {
-            return $this->where(function ($abfrage) use ($spalten, $muster) {
-                foreach ((array) $spalten as $spalte) {
+        Builder::macro('applyLikeSearch', function (string|array $columns, string $pattern) {
+            return $this->where(function ($query) use ($columns, $pattern) {
+                foreach ((array) $columns as $column) {
                     // ESCAPE bound instead of as a literal: MySQL and SQLite
                     // treat backslashes in strings differently.
-                    $abfrage->orWhereRaw(
-                        $abfrage->getGrammar()->wrap($spalte).' LIKE ? ESCAPE ?',
-                        [$muster, '\\']
+                    $query->orWhereRaw(
+                        $query->getGrammar()->wrap($column).' LIKE ? ESCAPE ?',
+                        [$pattern, '\\']
                     );
                 }
             });
         });
 
-        Builder::macro('sucheMaskieren', fn (string $begriff) => addcslashes($begriff, '%_\\'));
+        Builder::macro('escapeLike', fn (string $term) => addcslashes($term, '%_\\'));
     }
 
     /**
@@ -256,11 +257,11 @@ class AppServiceProvider extends ServiceProvider
         }
 
         try {
-            $tage = Setting::rememberTage();
+            $tage = Setting::rememberDays();
 
             config([
-                'session.lifetime' => Setting::sitzungMinuten(),
-                'session.expire_on_close' => Setting::sitzungBeimSchliessen(),
+                'session.lifetime' => Setting::sessionMinutes(),
+                'session.expire_on_close' => Setting::sessionEndsWithBrowser(),
             ]);
         } catch (Throwable) {
             // Without a table the default. For the session it already stands
@@ -288,7 +289,7 @@ class AppServiceProvider extends ServiceProvider
         }
 
         try {
-            $host = trim((string) Setting::wert(Setting::MAIL_HOST));
+            $host = trim((string) Setting::read(Setting::MAIL_HOST));
         } catch (Throwable) {
             return;
         }
@@ -302,19 +303,19 @@ class AppServiceProvider extends ServiceProvider
         config([
             'mail.default' => 'smtp',
             'mail.mailers.smtp.host' => $host,
-            'mail.mailers.smtp.port' => (int) Setting::wert(Setting::MAIL_PORT, 587),
-            'mail.mailers.smtp.username' => Setting::wert(Setting::MAIL_USERNAME) ?: null,
+            'mail.mailers.smtp.port' => (int) Setting::read(Setting::MAIL_PORT, 587),
+            'mail.mailers.smtp.username' => Setting::read(Setting::MAIL_USERNAME) ?: null,
             'mail.mailers.smtp.password' => $kennwort,
             // Empty really means "without" - null would be the same here, but
             // the select knows three states and should be able to hit all three.
-            'mail.mailers.smtp.encryption' => Setting::wert(Setting::MAIL_ENCRYPTION) ?: null,
+            'mail.mailers.smtp.encryption' => Setting::read(Setting::MAIL_ENCRYPTION) ?: null,
         ]);
 
-        if ($absender = trim((string) Setting::wert(Setting::MAIL_FROM_ADDRESS))) {
+        if ($absender = trim((string) Setting::read(Setting::MAIL_FROM_ADDRESS))) {
             config(['mail.from.address' => $absender]);
         }
 
-        if ($name = trim((string) Setting::wert(Setting::MAIL_FROM_NAME))) {
+        if ($name = trim((string) Setting::read(Setting::MAIL_FROM_NAME))) {
             config(['mail.from.name' => $name]);
         }
 

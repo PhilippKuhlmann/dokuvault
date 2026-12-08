@@ -51,7 +51,7 @@
         {{-- Der Hinweis aus den Einstellungen, etwa wer bei Fragen zum Zugang
              hilft. Escaped, kein {!! !!}: Dies ist die eine Seite, die jeder
              erreicht - auch ohne Zugang. --}}
-        @if ($hinweis = \App\Models\Setting::anmeldeHinweis())
+        @if ($hinweis = \App\Models\Setting::loginNotice())
             <x-slot:fuss>{{ $hinweis }}</x-slot:fuss>
         @endif
     </x-anmeldeblatt>

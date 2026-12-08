@@ -93,7 +93,7 @@ test('das Modal zeigt den Verlauf erst auf Klick', function () {
 
 test('the history in the modal is braked and logged like any other reveal', function () {
     $this->actingAs(userWithPermissions(['firewall_viewAny', 'firewall_update']));
-    Setting::setzen(Setting::KENNWORT_ABRUFE, '1');
+    Setting::write(Setting::KENNWORT_ABRUFE, '1');
 
     $firewall = firewallMitKennwort('Vorher!2026');
     $firewall->update(['cloud_backup_password' => 'Nachher!2026']);
@@ -167,7 +167,7 @@ test('der Geraetename steht im Eintrag, nicht in einer Nachfrage', function () {
 
 test('die Frist gilt fuer Protokoll und Kennwoerter zusammen', function () {
     $this->actingAs(userWithPermissions(['firewall_update']));
-    Setting::setzen(Setting::PROTOKOLL_TAGE, 90);
+    Setting::write(Setting::PROTOKOLL_TAGE, 90);
 
     $firewall = firewallMitKennwort('Alt!2026');
     $firewall->update(['cloud_backup_password' => 'Neu!2026']);
@@ -186,7 +186,7 @@ test('die Frist gilt fuer Protokoll und Kennwoerter zusammen', function () {
 
 test('ohne Frist bleibt das Protokoll unangetastet', function () {
     $this->actingAs(userWithPermissions(['firewall_update']));
-    Setting::setzen(Setting::PROTOKOLL_TAGE, 0);
+    Setting::write(Setting::PROTOKOLL_TAGE, 0);
 
     $firewall = firewallMitKennwort('Alt!2026');
     $firewall->update(['cloud_backup_password' => 'Neu!2026']);
@@ -213,7 +213,7 @@ test('die Frist laesst sich einstellen', function () {
 
 test('eine unsinnige Frist wird abgelehnt', function () {
     $this->actingAs(userWithPermissions(['admin_activity']));
-    Setting::setzen(Setting::PROTOKOLL_TAGE, 90);
+    Setting::write(Setting::PROTOKOLL_TAGE, 90);
 
     Livewire::test(AdminLogRetention::class)
         ->set('tage', -5)

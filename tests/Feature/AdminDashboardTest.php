@@ -53,8 +53,8 @@ test('Nicht-Admin wird vom Admin-Dashboard abgewiesen', function () {
 
 test('the admin dashboard warns of an operating system with the EOL deadline, not the contract one', function () {
     $this->actingAs(adminUser());
-    Setting::setzen(Setting::FRIST_VERTRAEGE, 30);
-    Setting::setzen(Setting::FRIST_EOL, 200);
+    Setting::write(Setting::FRIST_VERTRAEGE, 30);
+    Setting::write(Setting::FRIST_EOL, 200);
 
     $customer = Customer::factory()->create();
     $site = Site::factory()->create(['customer_id' => $customer->id]);

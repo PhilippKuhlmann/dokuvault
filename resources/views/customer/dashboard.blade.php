@@ -82,10 +82,10 @@
              content. --}}
         <div class="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
 
-            {{-- Die vier Fristen-Kacheln. Jede Zeile ist dieselbe
-                 (x-dashboard-frist); die Tage und die Rechte stehen in
-                 Kundenuebersicht, die auch die iOS-App bedient. Ohne das
-                 Recht kommt die Kachel leer zurück und fällt hier weg. --}}
+            {{-- The four deadline tiles. Every row is the same
+                 (x-dashboard-frist); the days and the permissions live in
+                 CustomerDashboard, which serves the iOS app as well. Without
+                 the permission the tile comes back empty and is left out. --}}
 
             @if ($expiringLicenses->isNotEmpty())
                 <x-dashboard-tile :title="__('Ablaufende Lizenzen')">

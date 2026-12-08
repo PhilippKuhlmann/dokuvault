@@ -90,11 +90,11 @@ class AdminActivityLog extends Component
             // for a field but for what one remembers - a name, an IP, a serial
             // number.
             //
-            // whereEnthaelt instead of like: a term like "SRV_01" would
+            // whereContains instead of like: a term like "SRV_01" would
             // otherwise find "SRV101" too, and a search for "%" returned all 863 entries.
             ->when($this->suche !== '', fn ($a) => $a->where(
-                fn ($teil) => $teil->whereEnthaelt(['properties', 'subject_type'], $this->suche)
-                    ->orWhereHas('causer', fn ($c) => $c->whereEnthaelt('name', $this->suche))
+                fn ($teil) => $teil->whereContains(['properties', 'subject_type'], $this->suche)
+                    ->orWhereHas('causer', fn ($c) => $c->whereContains('name', $this->suche))
             ))
             ->latest('id');
 

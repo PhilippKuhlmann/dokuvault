@@ -10,7 +10,7 @@ class MailboxProviderController extends Controller
 {
     public function index()
     {
-        $mailboxproviders = MailboxProvider::paginate(Setting::seiteAdmin());
+        $mailboxproviders = MailboxProvider::paginate(Setting::adminPageSize());
         $mailboxprovidersCount = MailboxProvider::count();
 
         return view('admin.mailboxprovider.index', compact('mailboxproviders', 'mailboxprovidersCount'));

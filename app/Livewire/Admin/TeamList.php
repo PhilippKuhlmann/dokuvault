@@ -37,11 +37,11 @@ class TeamList extends Component
         $query = Team::withCount(['members', 'customers'])->with('members:id,name')->orderBy('name');
 
         if ($this->search !== '') {
-            $query->whereEnthaelt(['name', 'description'], $this->search);
+            $query->whereContains(['name', 'description'], $this->search);
         }
 
         return view('livewire.admin.team-list', [
-            'teams' => $query->paginate(Setting::seiteAdmin()),
+            'teams' => $query->paginate(Setting::adminPageSize()),
             'total' => Team::count(),
             'lastAdded' => Team::latest('created_at')->latest('id')->first(),
             'mine' => auth()->user()->teams()->pluck('teams.id')->all(),

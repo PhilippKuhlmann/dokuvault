@@ -10,7 +10,7 @@ class ServiceController extends Controller
 {
     public function index()
     {
-        $services = Service::orderBy('name')->paginate(Setting::seiteAdmin());
+        $services = Service::orderBy('name')->paginate(Setting::adminPageSize());
         $servicesCount = Service::count();
 
         return view('admin.service.index', compact('services', 'servicesCount'));

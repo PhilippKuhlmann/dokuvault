@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\Validator;
  * The IPAM in the iOS app: VLANs with their IP plan and reserved ranges.
  *
  * The browser has this on two pages - the VLAN list (NetworkQuickCreate) and
- * the IP plan (IpPlanController, IpBereiche). The app gets one list with the
+ * the IP plan (IpPlanController, IpRanges). The app gets one list with the
  * usage per network and one detail with the plan. Same rules, same
  * computation (NetworkEditing, IpPlan, IpRangeEditing). Every route sits
  * below the customer with scoped bindings: a network of another customer is

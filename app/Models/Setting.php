@@ -98,7 +98,7 @@ class Setting extends Model
      */
     public static function appName(): string
     {
-        $eigener = trim((string) self::wert(self::APP_NAME));
+        $eigener = trim((string) self::read(self::APP_NAME));
 
         return $eigener !== '' ? $eigener : (string) config('app.name');
     }
@@ -112,12 +112,12 @@ class Setting extends Model
      * sitting in plain text there.
      *
      * The fallback to the raw value is for the case that someone set the row
-     * by hand - better a password that works than a
-     * Ausnahme beim ersten Mailversand.
+     * by hand - better a password that works than an exception on the first
+     * mail sent.
      */
     public static function mailPassword(): ?string
     {
-        $roh = (string) self::wert(self::MAIL_PASSWORD);
+        $roh = (string) self::read(self::MAIL_PASSWORD);
 
         if ($roh === '') {
             return null;
@@ -133,7 +133,7 @@ class Setting extends Model
     /** Set the SMTP password; null deletes it. */
     public static function setMailPassword(?string $kennwort): void
     {
-        self::setzen(self::MAIL_PASSWORD, $kennwort === null || $kennwort === ''
+        self::write(self::MAIL_PASSWORD, $kennwort === null || $kennwort === ''
             ? null
             : Crypt::encryptString($kennwort));
     }
@@ -148,10 +148,10 @@ class Setting extends Model
      */
     public static function uploadMaxKb(): int
     {
-        $eigene = (int) self::wert(self::UPLOAD_MAX_KB);
+        $eigene = (int) self::read(self::UPLOAD_MAX_KB);
         $gewuenscht = $eigene > 0 ? $eigene : (int) config('custom.datei_max_kb');
 
-        return max(1, min($gewuenscht, self::serverGrenzeKb()));
+        return max(1, min($gewuenscht, self::serverLimitKb()));
     }
 
     /**
@@ -191,7 +191,7 @@ class Setting extends Model
     /** Eight is Laravel's default and thereby what applied silently before. */
     public static function passwordMinLength(): int
     {
-        $eigene = (int) self::wert(self::PW_MIN);
+        $eigene = (int) self::read(self::PW_MIN);
 
         return $eigene >= 8 ? min($eigene, 64) : 8;
     }
@@ -235,7 +235,7 @@ class Setting extends Model
     /** A checkbox from the settings. */
     private static function ja(string $schluessel): bool
     {
-        return (bool) self::wert($schluessel, false);
+        return (bool) self::read($schluessel, false);
     }
 
     /**
@@ -246,7 +246,7 @@ class Setting extends Model
      * limit of its own in front of that (in our case nginx
      * client_max_body_size) - PHP cannot see it, hence the note on the page.
      */
-    public static function serverGrenzeKb(): int
+    public static function serverLimitKb(): int
     {
         $inKb = fn (string $wert) => match (strtolower(substr(trim($wert), -1))) {
             'g' => (int) $wert * 1024 * 1024,
@@ -262,15 +262,15 @@ class Setting extends Model
     }
 
     /** The setting key of a logo place. */
-    public static function logoSchluessel(string $stelle): string
+    public static function logoKey(string $stelle): string
     {
         return 'app_logo_'.$stelle;
     }
 
     /** Path of the logo of one place, or null when none is stored there. */
-    public static function logoPfad(string $stelle): ?string
+    public static function logoPath(string $stelle): ?string
     {
-        $pfad = trim((string) self::wert(self::logoSchluessel($stelle)));
+        $pfad = trim((string) self::read(self::logoKey($stelle)));
 
         return $pfad !== '' ? $pfad : null;
     }
@@ -324,7 +324,7 @@ class Setting extends Model
     public static function fileFormats(): array
     {
         $erlaubt = array_map('strtolower', config('custom.datei_formate', []));
-        $eigene = array_filter(explode(',', (string) self::wert(self::DATEI_FORMATE)));
+        $eigene = array_filter(explode(',', (string) self::read(self::DATEI_FORMATE)));
 
         $auswahl = array_values(array_intersect($erlaubt, array_map('strtolower', $eigene)));
 
@@ -343,7 +343,7 @@ class Setting extends Model
      */
     public static function expiryMailKinds(): array
     {
-        $chosen = array_filter(explode(',', (string) self::wert(self::EXPIRY_MAIL_KINDS)));
+        $chosen = array_filter(explode(',', (string) self::read(self::EXPIRY_MAIL_KINDS)));
 
         return array_values(array_intersect(self::EXPIRY_KINDS, $chosen)) ?: self::EXPIRY_KINDS;
     }
@@ -357,7 +357,7 @@ class Setting extends Model
      */
     public static function autoCheck(): bool
     {
-        $own = self::wert(self::AUTO_CHECK);
+        $own = self::read(self::AUTO_CHECK);
 
         return $own === null ? true : (bool) $own;
     }
@@ -377,9 +377,9 @@ class Setting extends Model
      * this one. An unknown value is dropped - it would otherwise reach
      * App::setLocale() unchecked from the database.
      */
-    public static function sprache(): string
+    public static function locale(): string
     {
-        $eigene = (string) self::wert(self::APP_LOCALE);
+        $eigene = (string) self::read(self::APP_LOCALE);
 
         return array_key_exists($eigene, config('custom.locales', []))
             ? $eigene
@@ -387,19 +387,19 @@ class Setting extends Model
     }
 
     /** A sentence on the sign-in page, for instance who helps with questions. */
-    public static function anmeldeHinweis(): string
+    public static function loginNotice(): string
     {
-        return trim((string) self::wert(self::ANMELDE_HINWEIS));
+        return trim((string) self::read(self::ANMELDE_HINWEIS));
     }
 
     /** Rows per page in a customer's lists. */
-    public static function seiteListe(): int
+    public static function listPageSize(): int
     {
         return self::zahl(self::SEITE_LISTE, (int) config('custom.seiten.liste'));
     }
 
     /** Rows per page in the lists of the admin area. */
-    public static function seiteAdmin(): int
+    public static function adminPageSize(): int
     {
         return self::zahl(self::SEITE_ADMIN, (int) config('custom.seiten.admin'));
     }
@@ -441,7 +441,7 @@ class Setting extends Model
     }
 
     /** How long an idle session lasts, in minutes. */
-    public static function sitzungMinuten(): int
+    public static function sessionMinutes(): int
     {
         return self::zahl(self::SITZUNG_MINUTEN, (int) config('session.lifetime'));
     }
@@ -452,15 +452,15 @@ class Setting extends Model
      * The session only. Whoever ticked "stay signed in" gets back in all the
      * same - there is a cookie of its own for that, with its own lifetime.
      */
-    public static function sitzungBeimSchliessen(): bool
+    public static function sessionEndsWithBrowser(): bool
     {
-        $eigene = self::wert(self::SITZUNG_SCHLIESSEN);
+        $eigene = self::read(self::SITZUNG_SCHLIESSEN);
 
         return $eigene === null ? (bool) config('session.expire_on_close') : (bool) $eigene;
     }
 
     /** Wie lange "Angemeldet bleiben" gilt, in Tagen. */
-    public static function rememberTage(): int
+    public static function rememberDays(): int
     {
         return self::zahl(self::REMEMBER_TAGE, (int) config('custom.remember_days', 30));
     }
@@ -474,7 +474,7 @@ class Setting extends Model
      */
     private static function zahl(string $schluessel, int $standard): int
     {
-        $eigene = (int) self::wert($schluessel);
+        $eigene = (int) self::read($schluessel);
 
         return $eigene > 0 ? $eigene : $standard;
     }
@@ -501,7 +501,7 @@ class Setting extends Model
      */
     public static function backupDays(): int
     {
-        $wert = (int) self::wert(self::BACKUP_VERLAUF);
+        $wert = (int) self::read(self::BACKUP_VERLAUF);
 
         return in_array($wert, self::BACKUP_DAY_OPTIONS, true) ? $wert : 14;
     }
@@ -511,9 +511,9 @@ class Setting extends Model
      * (default 100). Days before the oldest kept run stand empty in the
      * grid - a job running every hour needs more than 100 for 30 days.
      */
-    public static function backupAufbewahrung(): int
+    public static function backupRetention(): int
     {
-        $wert = (int) self::wert(self::BACKUP_AUFBEWAHRUNG);
+        $wert = (int) self::read(self::BACKUP_AUFBEWAHRUNG);
 
         return $wert >= 10 && $wert <= 10000 ? $wert : 100;
     }
@@ -552,15 +552,15 @@ class Setting extends Model
     public static function clamped(string $schluessel): int
     {
         [$standard, $min, $max] = self::ZAHLEN[$schluessel];
-        $wert = (int) self::wert($schluessel);
+        $wert = (int) self::read($schluessel);
 
         return $wert >= $min && $wert <= $max ? $wert : $standard;
     }
 
     /** Interval of an agent without its own (minutes, one of custom.agent_intervalle). */
-    public static function agentIntervall(): int
+    public static function agentInterval(): int
     {
-        $wert = (int) self::wert(self::AGENT_INTERVALL);
+        $wert = (int) self::read(self::AGENT_INTERVALL);
 
         return array_key_exists($wert, config('custom.agent_intervalle'))
             ? $wert
@@ -585,19 +585,19 @@ class Setting extends Model
     }
 
     /** How long the API statistics (per hour and endpoint) are kept. */
-    public static function statistikApiTage(): int
+    public static function statsApiDays(): int
     {
         return self::clamped(self::STATISTIK_API_TAGE);
     }
 
     /** How long the nightly snapshots (system, data growth) are kept. */
-    public static function statistikMonate(): int
+    public static function statsMonths(): int
     {
         return self::clamped(self::STATISTIK_MONATE);
     }
 
     /** Passwords one user may fetch per minute before the brake holds. */
-    public static function kennwortAbrufe(): int
+    public static function passwordRevealsPerMinute(): int
     {
         return self::clamped(self::KENNWORT_ABRUFE);
     }
@@ -627,7 +627,7 @@ class Setting extends Model
      * file lies around up to an hour longer. Set one hour and you get up to
      * two.
      */
-    public static function pdfStunden(): int
+    public static function pdfHours(): int
     {
         // Capped on read as well: a value written past the form (database,
         // import) must not keep exports for years.
@@ -643,7 +643,7 @@ class Setting extends Model
      */
     private static function deadline(string $schluessel, string $konfiguration): int
     {
-        $eigene = (int) self::wert($schluessel);
+        $eigene = (int) self::read($schluessel);
 
         return $eigene > 0 ? $eigene : (int) config('custom.fristen.'.$konfiguration);
     }
@@ -651,7 +651,7 @@ class Setting extends Model
     /** Retention of the activity log in days, 0 when unlimited. */
     public static function activityDays(): int
     {
-        return (int) self::wert(self::PROTOKOLL_TAGE, 0);
+        return (int) self::read(self::PROTOKOLL_TAGE, 0);
     }
 
     /**
@@ -664,24 +664,24 @@ class Setting extends Model
      * queries instead of none. Measured: 114 queries for a page that does
      * with eight. An array is never null and gets cached.
      */
-    private static function alle(): array
+    private static function cachedValues(): array
     {
         // once() instead of a static property: that would have outlived the
         // process - between two tests, and in a queue worker across a change
-        // as well. once() applies to the request and is reset by the
-        // Testumgebung zurueckgesetzt.
+        // as well. once() applies to the request and is reset by the test
+        // environment.
         return once(fn () => Cache::rememberForever(
             'settings.alle',
             fn () => static::query()->pluck('value', 'key')->all()
         ));
     }
 
-    public static function wert(string $key, $standard = null)
+    public static function read(string $key, $default = null)
     {
-        return self::alle()[$key] ?? $standard;
+        return self::cachedValues()[$key] ?? $default;
     }
 
-    public static function setzen(string $key, $value): void
+    public static function write(string $key, $value): void
     {
         static::updateOrCreate(['key' => $key], ['value' => $value]);
         Cache::forget('settings.alle');
@@ -700,11 +700,11 @@ class Setting extends Model
     public static function remoteAccess(): array
     {
         $tools = config('custom.remote_tools');
-        $key = static::wert(self::REMOTE_TOOL, 'rustdesk');
+        $key = static::read(self::REMOTE_TOOL, 'rustdesk');
         $tool = $tools[$key] ?? $tools['rustdesk'];
 
         if ($key === 'custom') {
-            $tool['url'] = static::wert(self::REMOTE_PATTERN) ?: '';
+            $tool['url'] = static::read(self::REMOTE_PATTERN) ?: '';
         }
 
         return $tool + ['key' => $key];
@@ -730,6 +730,7 @@ class Setting extends Model
 
         // A pattern with {password} needs a password too - otherwise a link
         // would come out that leads to the password prompt instead of the
+        // connection.
         if (str_contains($tool['url'], '{password}') && blank($passwort)) {
             return null;
         }

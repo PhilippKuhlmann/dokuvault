@@ -1110,7 +1110,7 @@ return [
     ],
 
     // How many passwords per minute and user: Admin -> Einstellungen ->
-    // Sicherheit (Setting::kennwortAbrufe, default 30).
+    // Sicherheit (Setting::passwordRevealsPerMinute, default 30).
 
     /*
     |--------------------------------------------------------------------------

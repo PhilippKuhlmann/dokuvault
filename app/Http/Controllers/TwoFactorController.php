@@ -226,9 +226,8 @@ class TwoFactorController extends Controller
     }
 
     /**
-     * Siehe User::istDemoGeschuetzt(): Auf der Demo teilen sich alle Besucher
-     * einen Zugang. Wer dort eine zweite Stufe einrichtet, sperrt alle
-     * uebrigen aus.
+     * See User::isDemoProtected(): on the demo all visitors share one account.
+     * Whoever sets up a second factor there locks everyone else out.
      */
     private function demoGesperrt(Request $request): ?RedirectResponse
     {

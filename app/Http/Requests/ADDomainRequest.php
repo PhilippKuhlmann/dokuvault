@@ -36,7 +36,7 @@ class ADDomainRequest extends FormRequest
             'entra_connect' => 'nullable|boolean',
             'notes' => 'nullable|max:5000',
             // Domain controllers, Entra Connect and CA are 'host' fields: their
-            // rules come from ObjektFormular, which knows the customer's machines.
+            // rules come from ObjectModal, which knows the customer's machines.
         ];
     }
 

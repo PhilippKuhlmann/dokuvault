@@ -6,11 +6,11 @@ use App\Models\ChecklistItem;
 use App\Models\Customer;
 
 /**
- * Checklisten in der App: sehen, abhaken, freigeben.
+ * Checklists in the app: view, tick off, approve.
  *
- * Abgehakt wird in App\Support\Checklistenpflege, derselben Klasse, die die
- * Seite im Browser ruft - hier geht es um die Rechte und darum, was ueber
- * die Leitung geht.
+ * Ticking off happens in App\Support\ChecklistActions, the same class the
+ * page in the browser calls - this is about the permissions and about what
+ * goes over the wire.
  */
 function checklistenToken(array $rechte, ?Customer $kunde = null): string
 {

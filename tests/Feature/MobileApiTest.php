@@ -428,7 +428,7 @@ test('die Bremse gilt auch in der App', function () {
     $link = mobilZugang(mobilServer(Customer::factory()->create()));
     $token = mobilToken(mobilNutzer(['server_viewAny', 'logingeneral_viewAny']));
 
-    foreach (range(1, Setting::kennwortAbrufe()) as $abruf) {
+    foreach (range(1, Setting::passwordRevealsPerMinute()) as $abruf) {
         $this->withToken($token)->postJson('/api/mobile/credentials/'.$link->id.'/password')->assertOk();
     }
 

@@ -93,22 +93,20 @@ use App\Support\SshKeyGenerator;
 
 /*
 |--------------------------------------------------------------------------
-| Formulare im Modal
+| Forms in the modal
 |--------------------------------------------------------------------------
 |
-| Anlegen und Bearbeiten laufen fuer diese Typen ueber ein Modal statt ueber
-| eigene Seiten - dasselbe Muster wie beim VLAN. Statt vierzig Livewire-
-| Komponenten gibt es eine (App\Livewire\ObjektFormular), die sich von hier
-| beschreiben laesst.
+| Creating and editing run through a modal for these types instead of pages
+| of their own - the same pattern as for the VLAN. Instead of forty Livewire
+| components there is one (App\Livewire\ObjectModal), described from here.
 |
-| Die Feldlisten wurden aus den bestehenden Formularen ausgelesen und gegen
-| die rules() des jeweiligen Requests geprueft: Nur Typen, bei denen beide
-| deckungsgleich sind, stehen hier. Wo Datei-Uploads, Auswahllisten oder
-| Schalter im Spiel sind (Lizenzen, WLAN, Postfach, AD-Benutzer, Schrank),
-| bleiben die Seiten vorerst - ein stiller Feldverlust waere teurer als der
-| gesparte Klick. Ein Test haelt diese Deckungsgleichheit fest.
+| The field lists were read from the former forms and checked against the
+| rules() of the respective request: only types where both match stand here.
+| Where file uploads, select lists or switches are involved (licences, WLAN,
+| mailbox, AD user, rack), the pages stay for now - a silently lost field
+| would cost more than the click saved. A test holds this match in place.
 |
-| 'relation' ist die Methode am Customer, ueber die angelegt wird.
+| 'relation' is the method on Customer through which records are created.
 |
 */
 return [

@@ -21,7 +21,7 @@ class DeviceModelController extends Controller
     public function index()
     {
         return view('admin.devicemodel.index', [
-            'deviceModels' => DeviceModel::ordered()->paginate(Setting::seiteAdmin()),
+            'deviceModels' => DeviceModel::ordered()->paginate(Setting::adminPageSize()),
             'deviceModelsCount' => DeviceModel::count(),
         ]);
     }

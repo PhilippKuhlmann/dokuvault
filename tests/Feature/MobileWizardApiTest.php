@@ -4,11 +4,11 @@ use App\Models\Customer;
 use App\Models\DocumentationRun;
 
 /**
- * Der Erstaufnahme-Assistent in der App.
+ * The onboarding wizard in the app.
  *
- * Der Ablauf selbst steht in App\Support\Erstaufnahme und wird von der
- * Livewire-Komponente mitbenutzt (dafuer gibt es DocumentationWizardTest).
- * Hier geht es darum, was ueber die Leitung geht und dass die Rechte halten.
+ * The flow itself lives in App\Support\WizardFlow and is shared with the
+ * Livewire component (DocumentationWizardTest covers that). This is about
+ * what goes over the wire and that the permissions hold.
  */
 function assistentToken(array $rechte, ?Customer $kunde = null): string
 {

@@ -11,26 +11,26 @@ use Illuminate\Validation\ValidationException;
 use Throwable;
 
 /**
- * Der Mailversand der Installation.
+ * Mail sending of the installation.
  *
- * Was hier steht, gilt statt der .env - siehe
- * AppServiceProvider::mailEinstellungenAnwenden(). Wer nichts eintraegt,
- * behaelt die Werte aus der Umgebung.
+ * What is set here applies instead of the .env - see
+ * AppServiceProvider::applyMailSettings(). Whoever enters nothing keeps the
+ * values from the environment.
  */
 class MailSettingController extends Controller
 {
     public function index()
     {
         return view('admin.mail.index', [
-            'host' => Setting::wert(Setting::MAIL_HOST),
-            'port' => Setting::wert(Setting::MAIL_PORT),
-            'username' => Setting::wert(Setting::MAIL_USERNAME),
+            'host' => Setting::read(Setting::MAIL_HOST),
+            'port' => Setting::read(Setting::MAIL_PORT),
+            'username' => Setting::read(Setting::MAIL_USERNAME),
             // Das Kennwort selbst geht nie wieder hinaus - nur die Auskunft,
             // ob eines hinterlegt ist.
             'hatKennwort' => Setting::mailPassword() !== null,
-            'encryption' => Setting::wert(Setting::MAIL_ENCRYPTION, 'tls'),
-            'from_address' => Setting::wert(Setting::MAIL_FROM_ADDRESS),
-            'from_name' => Setting::wert(Setting::MAIL_FROM_NAME),
+            'encryption' => Setting::read(Setting::MAIL_ENCRYPTION, 'tls'),
+            'from_address' => Setting::read(Setting::MAIL_FROM_ADDRESS),
+            'from_name' => Setting::read(Setting::MAIL_FROM_NAME),
             // Woher die Werte kaemen, wenn hier nichts steht.
             'ausUmgebung' => [
                 'host' => config('mail.mailers.smtp.host'),
@@ -46,21 +46,21 @@ class MailSettingController extends Controller
 
         // The stored password belongs to the server it was entered for: with
         // another server it has to be typed again, or it would be sent there.
-        $serverChanged = mb_strtolower(trim((string) ($daten['mail_host'] ?? ''))) !== mb_strtolower(trim((string) Setting::wert(Setting::MAIL_HOST)))
-            || (int) ($daten['mail_port'] ?? 0) !== (int) Setting::wert(Setting::MAIL_PORT)
-            || (string) ($daten['mail_encryption'] ?? '') !== (string) Setting::wert(Setting::MAIL_ENCRYPTION, 'tls');
+        $serverChanged = mb_strtolower(trim((string) ($daten['mail_host'] ?? ''))) !== mb_strtolower(trim((string) Setting::read(Setting::MAIL_HOST)))
+            || (int) ($daten['mail_port'] ?? 0) !== (int) Setting::read(Setting::MAIL_PORT)
+            || (string) ($daten['mail_encryption'] ?? '') !== (string) Setting::read(Setting::MAIL_ENCRYPTION, 'tls');
         if ($serverChanged && ($daten['mail_password'] ?? '') === '' && Setting::mailPassword() !== null) {
             throw ValidationException::withMessages(['mail_password' => __('Bei geändertem Server das Kennwort bitte neu eingeben.')]);
         }
 
-        Setting::setzen(Setting::MAIL_HOST, $daten['mail_host'] ?: null);
-        Setting::setzen(Setting::MAIL_PORT, $daten['mail_port'] ?: null);
-        Setting::setzen(Setting::MAIL_USERNAME, $daten['mail_username'] ?: null);
+        Setting::write(Setting::MAIL_HOST, $daten['mail_host'] ?: null);
+        Setting::write(Setting::MAIL_PORT, $daten['mail_port'] ?: null);
+        Setting::write(Setting::MAIL_USERNAME, $daten['mail_username'] ?: null);
         // Leer heisst "ohne Verschluesselung" und ist eine bewusste Wahl -
         // nicht "nicht gesetzt".
-        Setting::setzen(Setting::MAIL_ENCRYPTION, $daten['mail_encryption'] ?: '');
-        Setting::setzen(Setting::MAIL_FROM_ADDRESS, $daten['mail_from_address'] ?: null);
-        Setting::setzen(Setting::MAIL_FROM_NAME, $daten['mail_from_name'] ?: null);
+        Setting::write(Setting::MAIL_ENCRYPTION, $daten['mail_encryption'] ?: '');
+        Setting::write(Setting::MAIL_FROM_ADDRESS, $daten['mail_from_address'] ?: null);
+        Setting::write(Setting::MAIL_FROM_NAME, $daten['mail_from_name'] ?: null);
 
         // Ein leeres Kennwortfeld heisst "unveraendert", nicht "loeschen" -
         // sonst waere jedes Speichern der uebrigen Felder ein stiller Verlust.

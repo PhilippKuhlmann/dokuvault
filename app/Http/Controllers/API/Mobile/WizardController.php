@@ -11,14 +11,13 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 /**
- * Der Erstaufnahme-Assistent in der App: Schritt fuer Schritt durch die
- * Grunddaten eines neuen Kunden.
+ * The onboarding wizard in the app: step by step through the basic data of
+ * a new customer.
  *
- * Der Ablauf kommt aus App\Support\Erstaufnahme, derselben Klasse, die die
- * Livewire-Komponente im Browser fuehrt. Das Ausfuellen macht die App mit
- * dem Formular, das der Server ohnehin beschreibt
- * (`customers/{slug}/forms/{typ}`) - der Assistent sagt nur, welcher Typ
- * gerade dran ist und was schon erfasst wurde.
+ * The flow comes from App\Support\WizardFlow, the same class that drives the
+ * Livewire component in the browser. The app fills in the fields with the
+ * form the server describes anyway (`customers/{slug}/forms/{typ}`) - the
+ * wizard only says which type is next and what has been recorded already.
  */
 class WizardController extends Controller
 {

@@ -116,7 +116,7 @@ class AdminBackupSettings extends Component
     {
         abort_unless(str_contains($schluessel, '_geheim_') && array_key_exists($schluessel, BackupSettings::STANDARD), 404);
 
-        Setting::setzen($schluessel, '');
+        Setting::write($schluessel, '');
         BackupSettings::anwenden();
         $this->dispatch('notice', text: __('Gelöscht.'));
     }

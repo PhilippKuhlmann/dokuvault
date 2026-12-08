@@ -73,11 +73,10 @@
                  Zugangsdaten holt sich die Komponente daraus. --}}
             <td scope="row" class="py-2.5 px-4"><x-credentialsinline :device="$value" /></td>
         @elseif ($key == 'geheim')
-            {{-- $value ist [Modell, Feldname]: Das Geheimnis kommt erst auf
-                 Klick über den Server (App\Livewire\GeheimFeld), nicht als
-                 Klartext ins ausgelieferte HTML. Vorher stand der Wert im DOM
-                 und war nur per JavaScript verdeckt - in einer Liste mit vielen
-                 Zeilen also alle Kennwörter auf einmal. --}}
+            {{-- $value is [model, field]: the secret comes from the server on
+                 click (App\Livewire\SecretField), not as plain text in the
+                 delivered HTML. It used to stand in the DOM, hidden only by
+                 JavaScript - in a list with many rows, every password at once. --}}
             {{-- Without a stored value a dash, not the masked field: an AD user
                  without a password (by hand or from the agent) looked like one
                  with a password, and "show" revealed nothing. Checked on the

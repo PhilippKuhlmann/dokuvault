@@ -31,7 +31,7 @@ class SearchCustomer extends Component
         if ($this->search) {
             // Fetch one more than is shown: that settles whether there are
             // more without counting a second time.
-            $treffer = Customer::whereEnthaelt('name', $this->search)
+            $treffer = Customer::whereContains('name', $this->search)
                 // A user tied to one customer sees only that one. The route
                 // does send them to their dashboard, but Livewire does not
                 // call through it - and the mere name of another customer is

@@ -51,12 +51,12 @@ class BackupHealth
             $status[$schluessel]['meldung'] = mb_strimwidth($fehler, 0, 500, '…');
         }
 
-        Setting::setzen(self::SCHLUESSEL, json_encode($status));
+        Setting::write(self::SCHLUESSEL, json_encode($status));
     }
 
     protected static function gelesen(): array
     {
-        $status = json_decode((string) Setting::wert(self::SCHLUESSEL, ''), true);
+        $status = json_decode((string) Setting::read(self::SCHLUESSEL, ''), true);
 
         return is_array($status) ? $status : [];
     }

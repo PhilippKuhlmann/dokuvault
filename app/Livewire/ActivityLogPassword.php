@@ -38,7 +38,7 @@ class ActivityLogPassword extends Component
         // here all the same - the call comes from the browser.
         Gate::authorize('admin_activity');
 
-        // Every value through Kennwortabruf: brake, log entry, customer and
+        // Every value through PasswordReveal: brake, log entry, customer and
         // the right to see that kind of object - like every other reveal.
         try {
             $this->werte = PasswordHistory::whereIn('id', $this->ids)

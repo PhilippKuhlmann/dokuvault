@@ -31,7 +31,7 @@ class CustomerController extends Controller
         $customers = null;
 
         if (request('search')) {
-            $customers = Customer::whereEnthaelt('name', request('search'))->get();
+            $customers = Customer::whereContains('name', request('search'))->get();
             if ($customers->isempty()) {
                 $customers = null;
             }
@@ -44,9 +44,9 @@ class CustomerController extends Controller
 
     public function dashboard(Customer $customer)
     {
-        // Fristen, Standorte, Ansprechpartner, Agenten und die letzten
-        // Aenderungen rechnet Kundenuebersicht - dieselbe Klasse bedient die
-        // iOS-App, damit beide dieselben Tage zeigen.
+        // Deadlines, sites, contacts, agents and the latest changes are
+        // computed by CustomerDashboard - the same class serves the iOS app,
+        // so both show the same days.
         $uebersicht = new CustomerDashboard($customer, auth()->user());
 
         $sites = $uebersicht->sites();

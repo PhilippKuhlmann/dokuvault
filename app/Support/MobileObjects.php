@@ -14,15 +14,15 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Gate;
 
 /**
- * Wie die App ein dokumentiertes Objekt zu sehen bekommt.
+ * How the app gets to see a documented object.
  *
- * Die Felder kommen aus config/forms.php - derselben Beschreibung, aus der das
- * Modal im Browser sein Formular baut. Eine eigene Liste fuer die App waere
- * nach dem naechsten neuen Feld veraltet, ohne dass es jemand merkt.
+ * The fields come from config/forms.php - the same description the modal in
+ * the browser builds its form from. A list of its own for the app would be
+ * out of date after the next new field, without anyone noticing.
  *
- * Geheimnisse gehen hier nie hinaus, nur die Tatsache, dass eines gesetzt
- * ist. Den Wert gibt es einzeln ueber App\Support\Kennwortabruf - mit Bremse
- * und Protokolleintrag, wie im Browser.
+ * Secrets never go out here, only the fact that one is set. The value comes
+ * one at a time through App\Support\PasswordReveal - with the brake and a log
+ * entry, as in the browser.
  */
 class MobileObjects
 {

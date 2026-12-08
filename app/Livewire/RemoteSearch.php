@@ -37,7 +37,7 @@ class RemoteSearch extends Component
                 // customer's. The search used to match the customer only -
                 // whoever typed "SRV-DC01" got nothing and took the device for
                 // not set up.
-                ->when($this->search, fn ($q) => $q->whereEnthaelt(['customers.name', $tabelle.'.name'], $this->search))
+                ->when($this->search, fn ($q) => $q->whereContains(['customers.name', $tabelle.'.name'], $this->search))
                 ->orderBy('customers.name')
                 ->get();
         };

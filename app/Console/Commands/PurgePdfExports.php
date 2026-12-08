@@ -22,7 +22,7 @@ class PurgePdfExports extends Command
 
     public function handle(): int
     {
-        $cutoff = now()->subHours(Setting::pdfStunden());
+        $cutoff = now()->subHours(Setting::pdfHours());
         $count = 0;
 
         // Deleting the row deletes the file as well, see PdfExport::booted().

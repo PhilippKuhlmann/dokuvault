@@ -80,7 +80,7 @@ Schedule::command('activity:prune')->dailyAt('03:40');
 // (90 days by default, Einstellungen -> Fristen): for the question "when does
 // the load come, is the server enough" a quarter is plenty.
 Schedule::call(fn () => DB::table('api_request_stats')
-    ->where('stunde', '<', now()->subDays(Setting::statistikApiTage()))->delete())
+    ->where('stunde', '<', now()->subDays(Setting::statsApiDays()))->delete())
     ->dailyAt('03:50')->name('api-stats-cleanup');
 
 // Domains and certificates checked against the internet (RDAP, DNS, TLS) -

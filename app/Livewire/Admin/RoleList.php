@@ -34,11 +34,11 @@ class RoleList extends Component
         $query = Role::with('permissions')->withCount('permissions')->orderBy('name');
 
         if ($this->search !== '') {
-            $query->whereEnthaelt(['name', 'description'], $this->search);
+            $query->whereContains(['name', 'description'], $this->search);
         }
 
         return view('livewire.admin.role-list', [
-            'roles' => $query->paginate(Setting::seiteAdmin()),
+            'roles' => $query->paginate(Setting::adminPageSize()),
             'total' => Role::count(),
             'lastAdded' => Role::latest('created_at')->latest('id')->first(),
             'admin' => new RoleAdministration(auth()->user()),

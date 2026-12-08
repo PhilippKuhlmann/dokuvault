@@ -15,7 +15,7 @@ class PatchPanelController extends Controller
 
         $patchpanels = $this->getFilteredQuery(PatchPanel::class, $customer)
             ->with(['ports.networkSwitch', 'rackItem.rack'])
-            ->latest()->paginate(Setting::seiteListe());
+            ->latest()->paginate(Setting::listPageSize());
 
         return view('patchpanel.index', compact('customer', 'patchpanels'));
     }

@@ -17,8 +17,8 @@ class SettingController extends Controller
     {
         return view('admin.setting.index', [
             'tools' => config('custom.remote_tools'),
-            'aktuell' => Setting::wert(Setting::REMOTE_TOOL, 'rustdesk'),
-            'muster' => Setting::wert(Setting::REMOTE_PATTERN),
+            'aktuell' => Setting::read(Setting::REMOTE_TOOL, 'rustdesk'),
+            'muster' => Setting::read(Setting::REMOTE_PATTERN),
         ]);
     }
 
@@ -36,8 +36,8 @@ class SettingController extends Controller
             $this->checkPattern($request);
         }
 
-        Setting::setzen(Setting::REMOTE_TOOL, $daten['remote_tool']);
-        Setting::setzen(Setting::REMOTE_PATTERN, $daten['remote_pattern'] ?? null);
+        Setting::write(Setting::REMOTE_TOOL, $daten['remote_tool']);
+        Setting::write(Setting::REMOTE_PATTERN, $daten['remote_pattern'] ?? null);
 
         return redirect(route('admin.setting.index'))->with('success', __('Einstellungen gespeichert.'));
     }

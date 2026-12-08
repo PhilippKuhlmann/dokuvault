@@ -104,7 +104,7 @@ test('die Rueckfrage bleibt stehen, bis man sie beantwortet', function () {
         ->assertSet('loeschenGefragt', true);
 });
 
-/** Wie AdminPapierkorb, holt aber nur einen Eintrag je Art. */
+/** Like AdminTrash, but fetches only one entry per kind. */
 class PapierkorbMitEngerGrenze extends AdminTrash
 {
     protected const HOECHSTENS_JE_ART = 1;

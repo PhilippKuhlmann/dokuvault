@@ -191,7 +191,7 @@ test('ausgenommene Einträge und abgeschaltete Prüfung werden übersprungen', f
     expect($aus->refresh()->checked_at)->toBeNull()
         ->and($an->refresh()->checked_at)->not->toBeNull();
 
-    Setting::setzen(Setting::AUTO_CHECK, '0');
+    Setting::write(Setting::AUTO_CHECK, '0');
     $an->update(['checked_at' => null]);
 
     $this->artisan('domains:check')->assertSuccessful();

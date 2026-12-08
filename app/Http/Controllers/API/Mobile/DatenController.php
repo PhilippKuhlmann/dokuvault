@@ -30,7 +30,7 @@ class DatenController extends Controller
 
         $kunden = Customer::query()
             ->when($nutzer->hasCustomer(), fn ($abfrage) => $abfrage->whereKey($nutzer->customer_id))
-            ->when($suche !== '', fn ($abfrage) => $abfrage->whereEnthaelt('name', $suche))
+            ->when($suche !== '', fn ($abfrage) => $abfrage->whereContains('name', $suche))
             ->orderBy('name')
             ->limit(MobileObjects::LISTE_HOECHSTENS)
             ->get();
@@ -100,7 +100,7 @@ class DatenController extends Controller
         ]);
     }
 
-    /** Dieselbe Suche wie im Browser, siehe GlobaleSuche. */
+    /** The same search as in the browser, see App\Support\Search. */
     public function suche(Request $request, Search $suche): JsonResponse
     {
         $gruppen = $suche->groups($request->user(), (string) $request->query('q'))

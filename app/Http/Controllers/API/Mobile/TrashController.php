@@ -11,11 +11,11 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 
 /**
- * Der Papierkorb in der App: sehen, was geloescht wurde, und es zurueckholen.
+ * The trash in the app: see what was deleted and bring it back.
  *
- * Gerechnet wird in App\Support\Papierkorb, derselben Klasse, die die Seite
- * im Browser fuellt - einschliesslich der Grenze von hundert Eintraegen je
- * Art und der Frage, wer was sehen darf.
+ * Computed in App\Support\Trash, the same class that fills the page in the
+ * browser - including the cap of a hundred entries per kind and the question
+ * of who may see what.
  */
 class TrashController extends Controller
 {

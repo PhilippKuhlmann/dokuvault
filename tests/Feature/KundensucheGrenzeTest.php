@@ -31,7 +31,7 @@ test('die Kundensuche zeigt hoechstens fuenfzig Treffer und sagt es', function (
         ->assertSee('Weitere Treffer vorhanden');
 
     // Gross- oder kleingeschrieben ist gleichgueltig: Die Suche laeuft ueber
-    // whereEnthaelt und erzeugt LIKE in Grossbuchstaben.
+    // whereContains und erzeugt LIKE in Grossbuchstaben.
     $kundenAbfrage = collect($abfragen)->first(fn ($sql) => str_contains($sql, 'customers')
         && str_contains(strtolower($sql), 'like'));
 

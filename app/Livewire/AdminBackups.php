@@ -44,13 +44,13 @@ class AdminBackups extends Component
     public function mount(): void
     {
         $this->days = Setting::backupDays();
-        $this->aufbewahrung = Setting::backupAufbewahrung();
+        $this->aufbewahrung = Setting::backupRetention();
     }
 
     public function updatedDays(): void
     {
         $this->days = in_array($this->days, Setting::BACKUP_DAY_OPTIONS, true) ? $this->days : 14;
-        Setting::setzen(Setting::BACKUP_VERLAUF, $this->days);
+        Setting::write(Setting::BACKUP_VERLAUF, $this->days);
     }
 
     /**
@@ -63,7 +63,7 @@ class AdminBackups extends Component
             'aufbewahrung' => __('Höchstens speichern'),
         ]);
 
-        Setting::setzen(Setting::BACKUP_AUFBEWAHRUNG, $this->aufbewahrung);
+        Setting::write(Setting::BACKUP_AUFBEWAHRUNG, $this->aufbewahrung);
 
         $geloescht = 0;
         Backup::has('runs', '>', $this->aufbewahrung)->each(function (Backup $backup) use (&$geloescht) {

@@ -52,7 +52,7 @@ class LdapConfig
 
     public static function requireTwoFactor(): bool
     {
-        return Setting::wert(self::REQUIRE_2FA, '1') !== '0';
+        return Setting::read(self::REQUIRE_2FA, '1') !== '0';
     }
 
     public static function extensionLoaded(): bool
@@ -67,7 +67,7 @@ class LdapConfig
      */
     public static function enabled(): bool
     {
-        return (bool) Setting::wert(self::ENABLED)
+        return (bool) Setting::read(self::ENABLED)
             && filled(self::host())
             && filled(self::baseDn());
     }
@@ -83,17 +83,17 @@ class LdapConfig
 
     public static function host(): ?string
     {
-        return Setting::wert(self::HOST);
+        return Setting::read(self::HOST);
     }
 
     public static function port(): int
     {
-        return (int) (Setting::wert(self::PORT) ?: (self::encryption() === 'ldaps' ? 636 : 389));
+        return (int) (Setting::read(self::PORT) ?: (self::encryption() === 'ldaps' ? 636 : 389));
     }
 
     public static function encryption(): string
     {
-        $wert = Setting::wert(self::ENCRYPTION);
+        $wert = Setting::read(self::ENCRYPTION);
 
         return in_array($wert, ['starttls', 'none'], true) ? $wert : 'ldaps';
     }
@@ -106,28 +106,28 @@ class LdapConfig
 
     public static function verifyCert(): bool
     {
-        return Setting::wert(self::VERIFY_CERT, '1') !== '0';
+        return Setting::read(self::VERIFY_CERT, '1') !== '0';
     }
 
     public static function baseDn(): ?string
     {
-        return Setting::wert(self::BASE_DN);
+        return Setting::read(self::BASE_DN);
     }
 
     public static function bindDn(): ?string
     {
-        return Setting::wert(self::BIND_DN);
+        return Setting::read(self::BIND_DN);
     }
 
     public static function domain(): string
     {
-        return strtoupper(trim((string) Setting::wert(self::DOMAIN))) ?: 'AD';
+        return strtoupper(trim((string) Setting::read(self::DOMAIN))) ?: 'AD';
     }
 
     /** The service account's password in plain text, or null. */
     public static function bindPassword(): ?string
     {
-        $roh = (string) Setting::wert(self::BIND_PASSWORD);
+        $roh = (string) Setting::read(self::BIND_PASSWORD);
 
         if ($roh === '') {
             return null;
@@ -143,7 +143,7 @@ class LdapConfig
     /** Set the service account's password; null deletes it. */
     public static function setBindPassword(?string $kennwort): void
     {
-        Setting::setzen(self::BIND_PASSWORD, $kennwort === null || $kennwort === ''
+        Setting::write(self::BIND_PASSWORD, $kennwort === null || $kennwort === ''
             ? null
             : Crypt::encryptString($kennwort));
     }

@@ -92,10 +92,10 @@ test('auch im Modal genuegt der Host allein', function () {
         'operating_system_id' => $os->id, 'name' => 'pve01',
     ]);
 
-    // Der Weg, der beim Browsertest scheiterte: Das Modal blendet das
-    // Standortfeld aus, schickt also nichts mit. Frueher lag die Ableitung im
-    // FormRequest - dessen prepareForValidation laeuft hier aber nie, weil
-    // ObjektFormular den Request nur fuer seine rules() erzeugt.
+    // The path that failed in the browser test: the modal hides the site
+    // field and so sends nothing. The derivation used to sit in the
+    // FormRequest - but its prepareForValidation never runs here, because
+    // ObjectModal creates the request only for its rules().
     Livewire::test(ObjectModal::class, ['typ' => 'vm', 'customer' => $customer])
         ->call('neu')
         ->set('form.server_id', $host->id)

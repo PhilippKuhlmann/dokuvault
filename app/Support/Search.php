@@ -123,7 +123,7 @@ class Search
     {
         $groups = collect();
 
-        // Raw: escaping the LIKE placeholders is done by whereEnthaelt.
+        // Raw: escaping the LIKE placeholders is done by whereContains.
         // Escaped twice, "srv_01" would become a term searching for the
         // backslash itself - and finding nothing at all.
         if (strlen($roh) < 2) {
@@ -164,19 +164,19 @@ class Search
             // "Rack HH-01" and searched for as "HH-01".
             $nurAnfang = in_array($slug, self::MASSENHAFT, true);
 
-            // whereBeginntMit / whereEnthaelt instead of like: without escaping
+            // whereStartsWith / whereContains instead of like: without escaping
             // an underscore in the term stood for any character - "SRV_01" also
             // found "SRV101" - and a percent sign for the entire stock.
             // percent sign for the entire stock.
             $query->where(function ($q) use ($columns, $roh, $nurAnfang, $hatIpBlock) {
                 $nurAnfang
-                    ? $q->whereBeginntMit($columns, $roh)
-                    : $q->whereEnthaelt($columns, $roh);
+                    ? $q->whereStartsWith($columns, $roh)
+                    : $q->whereContains($columns, $roh);
 
                 if ($hatIpBlock) {
                     $q->orWhereHas('ipAddresses', fn ($ip) => $nurAnfang
-                        ? $ip->whereBeginntMit('address', $roh)
-                        : $ip->whereEnthaelt('address', $roh));
+                        ? $ip->whereStartsWith('address', $roh)
+                        : $ip->whereContains('address', $roh));
                 }
             });
 

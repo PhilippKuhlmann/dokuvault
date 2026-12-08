@@ -10,8 +10,8 @@ use Illuminate\Database\Eloquent\Builder;
  *
  * The trait holds together what would otherwise stand seventeen times over in
  * the models: the date casts and the question whether the warranty runs out
- * soon. At the same time it is the marker - Customer::ablaufendeGarantien()
- * looks through class_uses_recursive for exactly the models that use it. A new
+ * soon. At the same time it is the marker - CustomerDashboard and ExpiringItems
+ * look through class_uses_recursive for exactly the models that use it. A new
  * device kind is therefore included with one line, without a second list to
  * maintain.
  */

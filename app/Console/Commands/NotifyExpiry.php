@@ -54,7 +54,7 @@ class NotifyExpiry extends Command
 
             try {
                 // The recipient's language - the scheduler has no request to take it from.
-                $user->notify((new ExpiryNotice($new))->locale(array_key_exists((string) $user->locale, config('custom.locales', [])) ? $user->locale : Setting::sprache()));
+                $user->notify((new ExpiryNotice($new))->locale(array_key_exists((string) $user->locale, config('custom.locales', [])) ? $user->locale : Setting::locale()));
             } catch (Throwable $e) {
                 report($e);
                 $this->error($user->username.': '.$e->getMessage());

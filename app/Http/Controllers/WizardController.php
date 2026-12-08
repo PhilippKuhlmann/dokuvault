@@ -18,8 +18,8 @@ class WizardController extends Controller
     /**
      * "Mark as done" from the dashboard: closes an open run of this user. If
      * there is none (entry through "start"), one that is already closed is
-     * created - the dashboard only asks whether there is one for the customer
-     * einen abgeschlossenen Durchlauf gibt.
+     * created - the dashboard only asks whether the customer has a completed
+     * run.
      */
     public function complete(Customer $customer)
     {
@@ -34,7 +34,8 @@ class WizardController extends Controller
     {
         // The fine-grained check (which steps are visible) is done by
         // App\Livewire\DocumentationWizard in mount() - here only the coarse
-        // access: without a single _create permission from the wizard steps there is nothing to
+        // access: without a single _create permission from the wizard steps
+        // there is nothing to do.
         $hasAnyStepPermission = collect(config('custom.wizard_steps'))
             ->contains(fn (array $step) => Gate::allows($step['permission']));
 

@@ -51,7 +51,7 @@ class AdminNotifications extends Component
 
         // In the fixed order, not in the order of clicking.
         $this->kinds = array_values(array_intersect(Setting::EXPIRY_KINDS, $this->kinds));
-        Setting::setzen(Setting::EXPIRY_MAIL_KINDS, implode(',', $this->kinds));
+        Setting::write(Setting::EXPIRY_MAIL_KINDS, implode(',', $this->kinds));
 
         $this->dispatch('notice', text: __('Gespeichert.'));
     }
@@ -101,9 +101,9 @@ class AdminNotifications extends Component
     {
         // Logins of customers hidden by teams are not listed (CustomerAccess).
         $users = CustomerAccess::exceptHidden(User::with('customer'))
-            ->when($this->search !== '', fn ($q) => $q->whereEnthaelt(['name', 'username', 'email'], $this->search))
+            ->when($this->search !== '', fn ($q) => $q->whereContains(['name', 'username', 'email'], $this->search))
             ->orderByDesc('expiry_mail')->orderBy('name')
-            ->paginate(Setting::seiteAdmin());
+            ->paginate(Setting::adminPageSize());
 
         return view('livewire.admin-notifications', [
             'users' => $users,

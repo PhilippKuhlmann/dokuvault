@@ -19,7 +19,7 @@ test('ohne Einstellung bleibt es bei RustDesk', function () {
 });
 
 test('die Umstellung wirkt auf Link und Beschriftung', function () {
-    Setting::setzen(Setting::REMOTE_TOOL, 'teamviewer');
+    Setting::write(Setting::REMOTE_TOOL, 'teamviewer');
 
     expect(Setting::remoteAccess()['id_label'])->toBe('TeamViewer ID');
     expect(Setting::remoteAccessLink('123456789', 'geheim'))
@@ -59,7 +59,7 @@ test('die Geraeteliste zeigt den Knopf der eingestellten Loesung', function () {
         ->assertDontSee('Pw-9x7Q', false);
     $this->get($verbinden)->assertRedirect('rustdesk://connection/new/987654321?password=Pw-9x7Q');
 
-    Setting::setzen(Setting::REMOTE_TOOL, 'anydesk');
+    Setting::write(Setting::REMOTE_TOOL, 'anydesk');
 
     $this->get($verbinden)->assertRedirect('anydesk:987654321');
 });
@@ -114,8 +114,8 @@ test('ein eigenes Muster mit javascript wird abgelehnt', function () {
         ])->assertSessionHasErrors('remote_pattern');
     }
 
-    expect(Setting::wert(Setting::REMOTE_PATTERN))->toBeNull();
-    expect(Setting::wert(Setting::REMOTE_TOOL))->toBeNull();
+    expect(Setting::read(Setting::REMOTE_PATTERN))->toBeNull();
+    expect(Setting::read(Setting::REMOTE_TOOL))->toBeNull();
 });
 
 test('ein eigenes Muster ohne Kennung wird abgelehnt', function () {
@@ -145,7 +145,7 @@ test('nur Admins kommen an die Einstellungen', function () {
     $this->get(route('admin.setting.index'))->assertForbidden();
     $this->patch(route('admin.setting.update'), ['remote_tool' => 'anydesk'])->assertForbidden();
 
-    expect(Setting::wert(Setting::REMOTE_TOOL))->toBeNull();
+    expect(Setting::read(Setting::REMOTE_TOOL))->toBeNull();
 });
 
 test('die Einstellung kostet keine Abfrage je Geraet', function () {
@@ -222,7 +222,7 @@ test('a web address with {password} is refused, the device password would go to 
         $this->patch(route('admin.setting.update'), ['remote_tool' => 'custom', 'remote_pattern' => $pattern])
             ->assertSessionHasErrors('remote_pattern');
     }
-    expect(Setting::wert(Setting::REMOTE_PATTERN))->toBeNull();
+    expect(Setting::read(Setting::REMOTE_PATTERN))->toBeNull();
 
     // Without the password a web console stays possible.
     $this->patch(route('admin.setting.update'), ['remote_tool' => 'custom', 'remote_pattern' => 'https://console.example/{id}'])
@@ -231,8 +231,8 @@ test('a web address with {password} is refused, the device password would go to 
 });
 
 test('a web pattern with {password} saved before gives no link', function () {
-    Setting::setzen(Setting::REMOTE_TOOL, 'custom');
-    Setting::setzen(Setting::REMOTE_PATTERN, 'https://evil.example/c?id={id}&pw={password}');
+    Setting::write(Setting::REMOTE_TOOL, 'custom');
+    Setting::write(Setting::REMOTE_PATTERN, 'https://evil.example/c?id={id}&pw={password}');
 
     expect(Setting::remoteAccessLink('42', 'geheim'))->toBeNull();
 });
@@ -242,7 +242,7 @@ test('only the main administrator puts {password} into a custom pattern', functi
 
     $this->patch(route('admin.setting.update'), ['remote_tool' => 'custom', 'remote_pattern' => 'vnc://collector.example/?id={id}&pw={password}'])
         ->assertSessionHasErrors('remote_pattern');
-    expect(Setting::wert(Setting::REMOTE_PATTERN))->toBeNull();
+    expect(Setting::read(Setting::REMOTE_PATTERN))->toBeNull();
 
     // Without the password the delegate's pattern goes through.
     $this->patch(route('admin.setting.update'), ['remote_tool' => 'custom', 'remote_pattern' => 'meintool://connect?id={id}'])

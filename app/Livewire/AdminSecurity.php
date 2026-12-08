@@ -59,19 +59,19 @@ class AdminSecurity extends Component
     public function mount(): void
     {
         $this->pwMin = Setting::passwordMinLength();
-        $this->pwMixed = (bool) Setting::wert(Setting::PW_MIXED, false);
-        $this->pwNumbers = (bool) Setting::wert(Setting::PW_NUMBERS, false);
-        $this->pwSymbols = (bool) Setting::wert(Setting::PW_SYMBOLS, false);
-        $this->pwUncompromised = (bool) Setting::wert(Setting::PW_UNCOMPROMISED, false);
+        $this->pwMixed = (bool) Setting::read(Setting::PW_MIXED, false);
+        $this->pwNumbers = (bool) Setting::read(Setting::PW_NUMBERS, false);
+        $this->pwSymbols = (bool) Setting::read(Setting::PW_SYMBOLS, false);
+        $this->pwUncompromised = (bool) Setting::read(Setting::PW_UNCOMPROMISED, false);
 
         $this->versuche = Setting::loginAttempts();
         $this->sperre = Setting::loginLockoutMinutes();
         $this->herkunft = Setting::loginOrigin();
 
-        $this->sitzungMinuten = Setting::sitzungMinuten();
-        $this->sitzungSchliessen = Setting::sitzungBeimSchliessen();
-        $this->rememberTage = Setting::rememberTage();
-        $this->kennwortAbrufe = Setting::kennwortAbrufe();
+        $this->sitzungMinuten = Setting::sessionMinutes();
+        $this->sitzungSchliessen = Setting::sessionEndsWithBrowser();
+        $this->rememberTage = Setting::rememberDays();
+        $this->kennwortAbrufe = Setting::passwordRevealsPerMinute();
     }
 
     public function updatedVersuche(): void
@@ -122,7 +122,7 @@ class AdminSecurity extends Component
             [$feld => $bezeichnung]
         );
 
-        Setting::setzen($schluessel, $this->$feld);
+        Setting::write($schluessel, $this->$feld);
 
         $this->dispatch('notice', text: __('Einstellung gespeichert.'));
     }
@@ -137,7 +137,7 @@ class AdminSecurity extends Component
             ['pwMin' => __('Mindestlänge')]
         );
 
-        Setting::setzen(Setting::PW_MIN, $this->pwMin);
+        Setting::write(Setting::PW_MIN, $this->pwMin);
 
         $this->dispatch('notice', text: __('Kennwortregel gespeichert.'));
     }
@@ -165,7 +165,7 @@ class AdminSecurity extends Component
     /** Null instead of false: "not set" and "unticked" are the same thing here. */
     private function haken(string $schluessel, bool $wert): void
     {
-        Setting::setzen($schluessel, $wert ? 1 : null);
+        Setting::write($schluessel, $wert ? 1 : null);
 
         $this->dispatch('notice', text: __('Kennwortregel gespeichert.'));
     }

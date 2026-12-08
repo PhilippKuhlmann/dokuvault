@@ -50,8 +50,9 @@ class AgentScript
 
     /**
      * An installer from resources/agents/install/ with the DokuVault address,
-     * the token and the kind of agent (proxmox, linux) filled in - handed out right after creating a token
-     * (AgentTokenController::dienstInstaller).
+     * the token and the kind of agent (proxmox, linux) filled in. Handed out right after
+     * creating a token (AgentTokenController::linuxInstaller) and fetched by the
+     * installed agent itself (API\Agent\InstallationController).
      */
     public static function rendernInstaller(string $datei, string $token, string $art = 'proxmox'): string
     {

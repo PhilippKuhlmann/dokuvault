@@ -60,7 +60,7 @@ class StatsSnapshot extends Command
         }
 
         // Two years are enough to see growth; older days go.
-        DB::table('statistik_werte')->where('datum', '<', now()->subMonths(Setting::statistikMonate())->toDateString())->delete();
+        DB::table('statistik_werte')->where('datum', '<', now()->subMonths(Setting::statsMonths())->toDateString())->delete();
 
         $this->info(count($zeilen).' Kennzahlen fuer '.$heute.' gespeichert.');
 

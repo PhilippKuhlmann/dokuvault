@@ -41,9 +41,9 @@ class DirectorySettingController extends Controller
             'gruppenFehler' => $gruppenFehler,
             // DN -> name, to show a stored DN by its name in the list.
             'gruppenNamen' => collect($gruppen ?? [])->mapWithKeys(fn ($g) => [mb_strtolower($g['dn']) => $g['name']])->all(),
-            'enabled' => (bool) Setting::wert(LdapConfig::ENABLED),
+            'enabled' => (bool) Setting::read(LdapConfig::ENABLED),
             'host' => LdapConfig::host(),
-            'port' => Setting::wert(LdapConfig::PORT),
+            'port' => Setting::read(LdapConfig::PORT),
             'encryption' => LdapConfig::encryption(),
             'unverschluesselt' => LdapConfig::unencrypted(),
             'verifyCert' => LdapConfig::verifyCert(),
@@ -52,7 +52,7 @@ class DirectorySettingController extends Controller
             'bindDn' => LdapConfig::bindDn(),
             // The password never goes out again - only whether one is set.
             'hatKennwort' => LdapConfig::bindPassword() !== null,
-            'domain' => Setting::wert(LdapConfig::DOMAIN),
+            'domain' => Setting::read(LdapConfig::DOMAIN),
             'extension' => LdapConfig::extensionLoaded(),
             'zuordnungen' => $zuordnungen,
             // Rows whose role the viewer may not hand out are shown but locked.
@@ -88,7 +88,7 @@ class DirectorySettingController extends Controller
         // for: another server, port or a weaker connection - type it again,
         // or it would be sent wherever the new values point.
         $serverChanged = mb_strtolower(trim((string) ($daten['host'] ?? ''))) !== mb_strtolower(trim((string) LdapConfig::host()))
-            || (int) ($daten['port'] ?? 0) !== (int) Setting::wert(LdapConfig::PORT)
+            || (int) ($daten['port'] ?? 0) !== (int) Setting::read(LdapConfig::PORT)
             || $daten['encryption'] !== LdapConfig::encryption()
             || $request->boolean('verify_cert') !== LdapConfig::verifyCert();
         if ($serverChanged && ($daten['bind_password'] ?? '') === '' && LdapConfig::bindPassword() !== null) {
@@ -110,11 +110,11 @@ class DirectorySettingController extends Controller
 
         // ?? null: a field left out of the request (an older form, a
         // script) is "empty", not an error.
-        Setting::setzen(LdapConfig::ENABLED, $request->boolean('enabled') ? '1' : null);
-        Setting::setzen(LdapConfig::HOST, ($daten['host'] ?? null) ?: null);
-        Setting::setzen(LdapConfig::PORT, ($daten['port'] ?? null) ?: null);
-        Setting::setzen(LdapConfig::ENCRYPTION, $daten['encryption']);
-        Setting::setzen(LdapConfig::VERIFY_CERT, $request->boolean('verify_cert') ? '1' : '0');
+        Setting::write(LdapConfig::ENABLED, $request->boolean('enabled') ? '1' : null);
+        Setting::write(LdapConfig::HOST, ($daten['host'] ?? null) ?: null);
+        Setting::write(LdapConfig::PORT, ($daten['port'] ?? null) ?: null);
+        Setting::write(LdapConfig::ENCRYPTION, $daten['encryption']);
+        Setting::write(LdapConfig::VERIFY_CERT, $request->boolean('verify_cert') ? '1' : '0');
 
         // The second factor for new directory accounts: a security decision,
         // so it is logged like the encryption.
@@ -127,10 +127,10 @@ class DirectorySettingController extends Controller
                     ? 'Neue AD-Benutzer müssen die zweite Stufe einrichten'
                     : 'Neue AD-Benutzer müssen die zweite Stufe nicht mehr einrichten');
         }
-        Setting::setzen(LdapConfig::REQUIRE_2FA, $zweiteStufe ? '1' : '0');
-        Setting::setzen(LdapConfig::BASE_DN, ($daten['base_dn'] ?? null) ?: null);
-        Setting::setzen(LdapConfig::BIND_DN, ($daten['bind_dn'] ?? null) ?: null);
-        Setting::setzen(LdapConfig::DOMAIN, ($daten['domain'] ?? null) ?: null);
+        Setting::write(LdapConfig::REQUIRE_2FA, $zweiteStufe ? '1' : '0');
+        Setting::write(LdapConfig::BASE_DN, ($daten['base_dn'] ?? null) ?: null);
+        Setting::write(LdapConfig::BIND_DN, ($daten['bind_dn'] ?? null) ?: null);
+        Setting::write(LdapConfig::DOMAIN, ($daten['domain'] ?? null) ?: null);
 
         // Empty means "unchanged", as with the mail password - deleting has
         // its own button.

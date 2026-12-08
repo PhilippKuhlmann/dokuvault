@@ -22,8 +22,8 @@ test('ohne Einstellung gilt die Konfiguration', function () {
     expect(Setting::loginAttempts())->toBe(config('custom.anmeldung.versuche'))
         ->and(Setting::loginLockoutMinutes())->toBe(config('custom.anmeldung.sperre_minuten'))
         ->and(Setting::loginOrigin())->toBe(config('custom.anmeldung.versuche_je_herkunft'))
-        ->and(Setting::sitzungMinuten())->toBe((int) config('session.lifetime'))
-        ->and(Setting::rememberTage())->toBe((int) config('custom.remember_days'));
+        ->and(Setting::sessionMinutes())->toBe((int) config('session.lifetime'))
+        ->and(Setting::rememberDays())->toBe((int) config('custom.remember_days'));
 });
 
 /*
@@ -33,7 +33,7 @@ test('ohne Einstellung gilt die Konfiguration', function () {
 */
 
 test('die eingestellte Zahl entscheidet, wann gesperrt wird', function () {
-    Setting::setzen(Setting::ANMELDUNG_VERSUCHE, 2);
+    Setting::write(Setting::ANMELDUNG_VERSUCHE, 2);
 
     $nutzer = userWithPermissions([]);
     $nutzer->forceFill(['password' => Hash::make('Richtiges-Kennwort-2026')])->save();
@@ -56,7 +56,7 @@ test('die eingestellte Zahl entscheidet, wann gesperrt wird', function () {
 test('eine höhere Zahl lässt den vierten Versuch noch durch', function () {
     // Die Gegenprobe: Mit der Vorgabe von fuenf waere hier gesperrt worden,
     // wenn die Einstellung nichts bewirkte.
-    Setting::setzen(Setting::ANMELDUNG_VERSUCHE, 10);
+    Setting::write(Setting::ANMELDUNG_VERSUCHE, 10);
 
     $nutzer = userWithPermissions([]);
     $nutzer->forceFill(['password' => Hash::make('Richtiges-Kennwort-2026')])->save();
@@ -77,8 +77,8 @@ test('Anmeldung und zweite Stufe folgen derselben Quelle', function () {
     // Die Invariante: Beide Zahlen standen einzeln im Code, die zweite mit dem
     // Kommentar "wie bei der Anmeldung selbst". Ein Kommentar haelt zwei
     // Zahlen nicht zusammen.
-    Setting::setzen(Setting::ANMELDUNG_VERSUCHE, 3);
-    Setting::setzen(Setting::ANMELDUNG_SPERRE, 7);
+    Setting::write(Setting::ANMELDUNG_VERSUCHE, 3);
+    Setting::write(Setting::ANMELDUNG_SPERRE, 7);
 
     $login = new ReflectionClass(LoginRequest::class);
     $zweite = new ReflectionClass(TwoFactorChallengeController::class);
@@ -94,7 +94,7 @@ test('Anmeldung und zweite Stufe folgen derselben Quelle', function () {
 });
 
 test('die zweite Stufe sperrt nach der eingestellten Zahl', function () {
-    Setting::setzen(Setting::ANMELDUNG_VERSUCHE, 2);
+    Setting::write(Setting::ANMELDUNG_VERSUCHE, 2);
 
     $nutzer = userWithPermissions([]);
     $nutzer->forceFill([
@@ -118,18 +118,18 @@ test('die zweite Stufe sperrt nach der eingestellten Zahl', function () {
 });
 
 test('die Sitzungsdauer aus den Einstellungen schlägt die .env', function () {
-    Setting::setzen(Setting::SITZUNG_MINUTEN, 45);
+    Setting::write(Setting::SITZUNG_MINUTEN, 45);
 
     // Der Provider legt sie beim Hochfahren in die Konfiguration - StartSession
     // liest sie erst danach, als Middleware.
     $this->app->register(AppServiceProvider::class, true);
 
-    expect(Setting::sitzungMinuten())->toBe(45)
+    expect(Setting::sessionMinutes())->toBe(45)
         ->and((int) config('session.lifetime'))->toBe(45);
 });
 
 test('„Angemeldet bleiben“ folgt der eingestellten Zahl', function () {
-    Setting::setzen(Setting::REMEMBER_TAGE, 7);
+    Setting::write(Setting::REMEMBER_TAGE, 7);
 
     $this->app->register(AppServiceProvider::class, true);
 
@@ -189,9 +189,9 @@ test('die Seite speichert beim Ändern, ohne Knopf', function () {
     expect(Setting::loginAttempts())->toBe(3)
         ->and(Setting::loginLockoutMinutes())->toBe(30)
         ->and(Setting::loginOrigin())->toBe(50)
-        ->and(Setting::sitzungMinuten())->toBe(240)
-        ->and(Setting::rememberTage())->toBe(14)
-        ->and(Setting::sitzungBeimSchliessen())->toBeTrue();
+        ->and(Setting::sessionMinutes())->toBe(240)
+        ->and(Setting::rememberDays())->toBe(14)
+        ->and(Setting::sessionEndsWithBrowser())->toBeTrue();
 });
 
 test('null Versuche wäre eine Anmeldung, die niemanden durchlässt', function () {

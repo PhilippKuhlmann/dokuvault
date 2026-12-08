@@ -33,7 +33,7 @@ class AgentController extends Controller
 
         $installationen = AgentInstallation::where('customer_id', $customer->id)
             ->with('agentToken')
-            ->when($suche !== '', fn ($abfrage) => $abfrage->whereEnthaelt(['hostname', 'domain'], $suche))
+            ->when($suche !== '', fn ($abfrage) => $abfrage->whereContains(['hostname', 'domain'], $suche))
             ->orderBy('kind')
             ->orderBy('hostname')
             ->limit(self::HOECHSTENS + 1)

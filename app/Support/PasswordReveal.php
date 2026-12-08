@@ -185,7 +185,7 @@ class PasswordReveal
     {
         $schluessel = 'kennwort-ansehen:'.$nutzer->id;
 
-        if (RateLimiter::tooManyAttempts($schluessel, Setting::kennwortAbrufe())) {
+        if (RateLimiter::tooManyAttempts($schluessel, Setting::passwordRevealsPerMinute())) {
             throw new TooManyPasswordReveals(RateLimiter::availableIn($schluessel));
         }
 

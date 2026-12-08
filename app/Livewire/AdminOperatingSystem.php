@@ -40,11 +40,11 @@ class AdminOperatingSystem extends Component
         $abfrage = OperatingSystem::orderBy('name');
 
         if ($this->suche !== '') {
-            $abfrage->whereEnthaelt('name', $this->suche);
+            $abfrage->whereContains('name', $this->suche);
         }
 
         return view('livewire.admin-operating-system', [
-            'operatingSystems' => $abfrage->paginate(Setting::seiteAdmin()),
+            'operatingSystems' => $abfrage->paginate(Setting::adminPageSize()),
             'operatingSystemsCount' => OperatingSystem::count(),
         ])->layout('layouts.admin.app');
     }

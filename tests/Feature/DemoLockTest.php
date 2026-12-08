@@ -27,8 +27,8 @@ test('mail, directory, remote pattern and backup download are refused in the dem
     $this->patch(route('admin.setting.update'), ['remote_tool' => 'custom', 'remote_pattern' => 'x://{id}'])->assertForbidden();
     $this->get(route('admin.backup.download', ['path' => 'x.zip']))->assertForbidden();
 
-    expect(Setting::wert(Setting::MAIL_HOST))->toBeNull()
-        ->and(Setting::wert(Setting::REMOTE_PATTERN))->toBeNull();
+    expect(Setting::read(Setting::MAIL_HOST))->toBeNull()
+        ->and(Setting::read(Setting::REMOTE_PATTERN))->toBeNull();
 });
 
 test('the pages stay visible, with the fields disabled and a note', function () {
@@ -44,7 +44,7 @@ test('the general, security and backup settings refuse every change in the demo'
     Livewire::test(AdminSecurity::class)->set('versuche', 1)->assertForbidden();
     Livewire::test(AdminBackupSettings::class)->call('jetztSichern')->assertForbidden();
 
-    expect(Setting::wert(Setting::APP_NAME))->not->toBe('Gehackt');
+    expect(Setting::read(Setting::APP_NAME))->not->toBe('Gehackt');
 });
 
 test('the certificate check reaches no internal address in the demo, staff or not', function () {
@@ -66,7 +66,7 @@ test('the certificate check reaches no internal address in the demo, staff or no
 });
 
 test('the demo sends no mail, whatever server is stored', function () {
-    Setting::setzen(Setting::MAIL_HOST, 'smtp.fremd.example');
+    Setting::write(Setting::MAIL_HOST, 'smtp.fremd.example');
 
     (new ReflectionMethod(AppServiceProvider::class, 'applyMailSettings'))->invoke(app()->getProvider(AppServiceProvider::class));
 

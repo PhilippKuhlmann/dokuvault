@@ -111,8 +111,8 @@ class LoginController extends Controller
 
         $token = $nutzer->createToken(trim('App '.$geraet), ['mobil'], $ablauf);
 
-        // Dasselbe Ereignis wie im Browser: "Angemeldet" ins Protokoll und
-        // "zuletzt angemeldet" am Benutzer, siehe AnmeldungProtokollieren.
+        // The same event as in the browser: "Angemeldet" into the log and
+        // "last signed in" on the user, see LogLogin.
         event(new Login('sanctum', $nutzer, false));
 
         return response()->json([

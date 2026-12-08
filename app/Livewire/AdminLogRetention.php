@@ -40,7 +40,7 @@ class AdminLogRetention extends Component
             ['tage' => __('Aufbewahrung')]
         );
 
-        Setting::setzen(Setting::PROTOKOLL_TAGE, $this->tage);
+        Setting::write(Setting::PROTOKOLL_TAGE, $this->tage);
 
         $this->dispatch('notice', text: $this->tage === 0
             ? __('Das Protokoll wird unbegrenzt aufbewahrt.')

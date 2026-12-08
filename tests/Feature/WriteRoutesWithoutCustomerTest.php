@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Route;
  * Not listed: the agent API (token, no user) and Livewire - its
  * components announce their customer (ScopedToCustomer), watched by the
  * second test below. The admin area is listed: a login of a customer
- * handed out there was the way around "read" once (UserController).
+ * handed out there was the way around "read" once (now UserAdministration).
  */
 const REVIEWED_WRITE_ROUTES = [
     // Mobile objects: MobileObjects::finden() announces the object's customer;
@@ -59,11 +59,11 @@ const REVIEWED_WRITE_ROUTES = [
     'POST einladung/{token}', 'PUT einladung/{token}', 'PATCH einladung/{token}', 'DELETE einladung/{token}',
 
     // Admin - customers and their logins: CustomerAccess checked by hand
-    // (Customer updating/deleting, CustomerTeams, UserController::onlyWritable).
+    // (Customer updating/deleting, CustomerTeams, UserAdministration::onlyWritable).
     'POST admin/customer', 'PATCH admin/customer/{customer}',
     'POST admin/user', 'PATCH admin/user/{user}', 'DELETE admin/user/{user}',
     'POST admin/user/{user}/invite', 'DELETE admin/user/{user}/two-factor',
-    // Teams: members only (TeamController::onlyMember).
+    // Teams: members only (TeamAdministration::authorizeMember).
     'POST admin/team', 'PATCH admin/team/{team}', 'DELETE admin/team/{team}',
     // Settings and catalogues of the installation - no customer's data.
     'POST admin/role', 'PATCH admin/role/{role}',

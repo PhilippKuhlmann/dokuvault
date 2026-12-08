@@ -18,7 +18,7 @@ use Illuminate\Validation\Rule;
 /**
  * Creating and editing one type from config/forms.php for one customer.
  *
- * Shared by the modal in the browser (App\Livewire\ObjektFormular) and the
+ * Shared by the modal in the browser (App\Livewire\ObjectModal) and the
  * iOS app, so both validate with the same request, offer the same choices and
  * store the same way. Permissions stay with the caller.
  *

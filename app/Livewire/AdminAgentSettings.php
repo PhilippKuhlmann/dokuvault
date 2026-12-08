@@ -35,7 +35,7 @@ class AdminAgentSettings extends Component
 
     public function mount(): void
     {
-        $this->intervall = Setting::agentIntervall();
+        $this->intervall = Setting::agentInterval();
         $this->stillStunden = Setting::agentSilentHours();
         $this->tokenTage = Setting::agentTokenDays();
         $this->tokenMaxTage = Setting::agentTokenMaxDays();
@@ -44,7 +44,7 @@ class AdminAgentSettings extends Component
 
     public function updatedAutoCheck(): void
     {
-        Setting::setzen(Setting::AUTO_CHECK, $this->autoCheck ? '1' : '0');
+        Setting::write(Setting::AUTO_CHECK, $this->autoCheck ? '1' : '0');
         $this->dispatch('notice', text: __('Einstellung gespeichert.'));
     }
 
@@ -56,7 +56,7 @@ class AdminAgentSettings extends Component
             ['intervall' => __('Intervall')]
         );
 
-        Setting::setzen(Setting::AGENT_INTERVALL, $this->intervall);
+        Setting::write(Setting::AGENT_INTERVALL, $this->intervall);
         $this->dispatch('notice', text: __('Einstellung gespeichert.'));
     }
 
@@ -78,7 +78,7 @@ class AdminAgentSettings extends Component
 
         if ($this->tokenTage > $this->tokenMaxTage) {
             $this->tokenTage = $this->tokenMaxTage;
-            Setting::setzen(Setting::AGENT_TOKEN_TAGE, $this->tokenTage);
+            Setting::write(Setting::AGENT_TOKEN_TAGE, $this->tokenTage);
         }
     }
 
@@ -92,7 +92,7 @@ class AdminAgentSettings extends Component
             [$feld => $bezeichnung]
         );
 
-        Setting::setzen($schluessel, $this->$feld);
+        Setting::write($schluessel, $this->$feld);
         $this->dispatch('notice', text: __('Einstellung gespeichert.'));
     }
 

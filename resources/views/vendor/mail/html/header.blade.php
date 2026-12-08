@@ -7,7 +7,7 @@
      in den meisten Mailprogrammen gar nicht erst angezeigt. Ein Name, der
      immer ankommt, ist besser als ein Bild, das es meistens nicht tut. --}}
 @php
-    $eigenesLogo = App\Models\Setting::logoPfad('login') ? route('branding.logo', 'login') : null;
+    $eigenesLogo = App\Models\Setting::logoPath('login') ? route('branding.logo', 'login') : null;
     $name = App\Models\Setting::appName();
 @endphp
 <tr>

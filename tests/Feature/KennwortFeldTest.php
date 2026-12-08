@@ -105,7 +105,7 @@ test('kopieren gibt den Wert heraus, ohne aufzudecken', function () {
 });
 
 test('die Bremse stoppt das reihenweise Abgreifen', function () {
-    Setting::setzen(Setting::KENNWORT_ABRUFE, 1);
+    Setting::write(Setting::KENNWORT_ABRUFE, 1);
     $this->actingAs(userWithPermissions(['logingeneral_viewAny']));
     $link = eineVerknuepfung('Nur-Einmal-2026');
 

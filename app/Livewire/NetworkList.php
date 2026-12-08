@@ -80,12 +80,12 @@ class NetworkList extends Component
         // The bracketed expression is needed so the OR does not undo the
         // customer and site filter.
         if ($this->search !== '') {
-            $query->whereEnthaelt(['description', 'vlanId', 'network', 'gateway'], $this->search);
+            $query->whereContains(['description', 'vlanId', 'network', 'gateway'], $this->search);
         }
 
         return view('livewire.network-list', [
             'customer' => $customer,
-            'networks' => $query->orderBy('vlanId')->paginate(Setting::seiteListe()),
+            'networks' => $query->orderBy('vlanId')->paginate(Setting::listPageSize()),
         ]);
     }
 }

@@ -129,7 +129,7 @@ class AgentInstallation extends Model
             $roles[] = $role;
         }
 
-        if (! $installation->exists && $interval && $interval !== Setting::agentIntervall()) {
+        if (! $installation->exists && $interval && $interval !== Setting::agentInterval()) {
             // The nearest offered interval: 45 from an old install becomes 30.
             $installation->interval_minutes = collect(array_keys(config('custom.agent_intervalle')))
                 ->sortBy(fn ($m) => abs($m - $interval))
@@ -162,7 +162,7 @@ class AgentInstallation extends Model
 
     public function intervalMinutes(): int
     {
-        return $this->interval_minutes ?: Setting::agentIntervall();
+        return $this->interval_minutes ?: Setting::agentInterval();
     }
 
     /**

@@ -20,7 +20,7 @@ class RackCatalogItemController extends Controller
 
     public function index()
     {
-        $rackCatalogItems = RackCatalogItem::ordered()->paginate(Setting::seiteAdmin());
+        $rackCatalogItems = RackCatalogItem::ordered()->paginate(Setting::adminPageSize());
         $rackCatalogItemsCount = RackCatalogItem::count();
 
         return view('admin.rackcatalogitem.index', compact('rackCatalogItems', 'rackCatalogItemsCount'));

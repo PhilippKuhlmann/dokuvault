@@ -42,9 +42,9 @@ class AdminRetention extends Component
         $this->vertraege = Setting::contractDeadline();
         $this->garantie = Setting::warrantyDeadline();
         $this->eol = Setting::eolDeadline();
-        $this->pdfStunden = Setting::pdfStunden();
-        $this->statistikApiTage = Setting::statistikApiTage();
-        $this->statistikMonate = Setting::statistikMonate();
+        $this->pdfStunden = Setting::pdfHours();
+        $this->statistikApiTage = Setting::statsApiDays();
+        $this->statistikMonate = Setting::statsMonths();
     }
 
     public function updatedVertraege(): void
@@ -69,7 +69,7 @@ class AdminRetention extends Component
         // longer than a few days is not meant anyway.
         $this->check('pdfStunden', 1, 8760, __('Aufbewahrung der PDF-Ausgaben'));
 
-        Setting::setzen(Setting::PDF_STUNDEN, $this->pdfStunden);
+        Setting::write(Setting::PDF_STUNDEN, $this->pdfStunden);
 
         $this->dispatch('notice', text: __('Frist gespeichert.'));
     }
@@ -90,7 +90,7 @@ class AdminRetention extends Component
         [, $min, $max] = Setting::ZAHLEN[$schluessel];
         $this->check($feld, $min, $max, $bezeichnung);
 
-        Setting::setzen($schluessel, $this->$feld);
+        Setting::write($schluessel, $this->$feld);
 
         $this->dispatch('notice', text: __('Frist gespeichert.'));
     }
@@ -111,7 +111,7 @@ class AdminRetention extends Component
     {
         $this->check($feld, 1, 1825, $bezeichnung);
 
-        Setting::setzen($schluessel, $this->$feld);
+        Setting::write($schluessel, $this->$feld);
 
         $this->dispatch('notice', text: __('Frist gespeichert.'));
     }

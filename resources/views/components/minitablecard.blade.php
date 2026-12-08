@@ -5,18 +5,18 @@
      meisten Geraeten die zweite IP - als leere Zeilen sah die Karte
      lueckenhaft aus. Dieselbe Regel wie in der Schrankliste. --}}
 @php
-    // A value [model, column] is a secret fetched on click (GeheimFeld) -
+    // A value [model, column] is a secret fetched on click (SecretField) -
     // filled when the column is.
     $istGeheim = fn ($v) => is_array($v) && ($v[0] ?? null) instanceof \Illuminate\Database\Eloquent\Model;
     $gefuellt = array_filter($array, fn ($v) => $istGeheim($v) ? filled($v[0]->{$v[1]}) : filled($v));
 
-    // Diese Beschriftungen tragen ein Geheimnis, das direkt am Modell haengt.
-    // Ist ein Modell uebergeben, holt GeheimFeld den Wert erst auf Klick, statt
-    // ihn in den DOM zu legen.
+    // These labels carry a secret stored directly on the model. When a model
+    // is passed, SecretField fetches the value on click instead of putting
+    // it into the DOM.
     //
-    // 'Passwort' steht bewusst nicht darin: Geraete haben kein eigenes Kennwort
-    // mehr (das laeuft ueber die verknuepften Zugangsdaten), und bei der
-    // Fernwartung, die ohne Modell kommt, bleibt es das einfache Feld.
+    // 'Passwort' is deliberately missing: devices no longer have a password
+    // of their own (that runs through the linked credentials), and remote
+    // access, which comes without a model, keeps the plain field.
     $geheimFelder = [
         'BMC Passwort' => 'bmcPassword',
         'DSRM Passwort' => 'dsrmpassword',
@@ -47,8 +47,8 @@
                                 width="w-full" :key="'gf-'.class_basename($value[0]).'-'.$value[0]->id.'-'.$value[1]" />
                         </td>
                     @elseif ($modell && array_key_exists($key, $geheimFelder))
-                        {{-- Geheimnis am Modell: erst auf Klick ueber den Server
-                             (App\Livewire\GeheimFeld), nicht als Klartext im HTML. --}}
+                        {{-- Secret on the model: fetched from the server on click
+                             (App\Livewire\SecretField), not as plain text in the HTML. --}}
                         <td scope="row">
                             <livewire:secret-field :modell="get_class($modell)" :id="$modell->id" :feld="$geheimFelder[$key]"
                                 width="w-full" :key="'gf-'.class_basename($modell).'-'.$modell->id.'-'.$geheimFelder[$key]" />

@@ -190,9 +190,9 @@ test('die Geräteliste zeigt die Zugangsdaten ohne Umweg über das Formular', fu
     [$customer, $site, $vm, $login] = zugangsUmgebung();
     $vm->credentialLinks()->create(['customer_id' => $customer->id, 'login_general_id' => $login->id]);
 
-    // Der Zugang steht inline in der Liste - Name und Feld, aber nicht der
-    // Klartext. Der kommt erst auf Klick über den Server (KennwortFeld);
-    // vorher lag er im ausgelieferten HTML und war nur per CSS verdeckt.
+    // The credential stands inline in the list - name and field, but not
+    // the plain text. That comes from the server on click (PasswordField);
+    // before, it lay in the delivered HTML, hidden only by CSS.
     $this->actingAs($nutzer)->get("/{$customer->slug}/vm")
         ->assertSee('Zugangsdaten')
         ->assertSee('Linux root')

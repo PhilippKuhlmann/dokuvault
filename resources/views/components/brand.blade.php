@@ -3,7 +3,7 @@
 {{-- Wortmarke mit Logo. Dieselbe Zeichnung liegt als public/favicon.png
      mit weisser Kachel fuer den Browser-Reiter. --}}
 <span class="flex items-center gap-2">
-    @if (\App\Models\Setting::logoPfad('header'))
+    @if (\App\Models\Setting::logoPath('header'))
         {{-- Eigenes Logo statt des eingebauten Motivs. Ohne festen Rahmen:
              Ein fremdes Logo hat sein eigenes Seitenverhaeltnis, in ein
              Quadrat gezwungen wuerde es verzerrt oder beschnitten. --}}

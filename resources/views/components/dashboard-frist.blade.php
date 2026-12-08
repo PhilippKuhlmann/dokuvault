@@ -1,5 +1,5 @@
 @props([
-    // Eine Zeile aus Kundenuebersicht: name, art, datum, tage, typ, id, url.
+    // A row from CustomerDashboard: name, art, datum, tage, typ, id, url.
     'frist',
     // Die Art unter dem Namen - bei Garantien und Support-Ende nötig, weil
     // dort Geräte aller Arten in einer Kachel stehen. In einer Kachel, die

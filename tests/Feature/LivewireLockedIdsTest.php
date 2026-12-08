@@ -12,7 +12,7 @@ use Livewire\Features\SupportLockedProperties\CannotUpdateLockedPropertyExceptio
 use Livewire\Livewire;
 use Symfony\Component\Finder\Finder;
 
-// Security audit finding: IpBereiche checked the customer in mount() only.
+// Security audit finding: IpRanges checked the customer in mount() only.
 // customerId and networkId stayed writable from the browser, so a customer
 // user could switch them to another customer's network after mounting and
 // read, create and delete its IP ranges.
@@ -27,7 +27,7 @@ function lockedTestNetwork(Customer $customer, string $network): Network
     ]);
 }
 
-test('IpBereiche cannot be pointed at another customer after mounting', function () {
+test('IpRanges cannot be pointed at another customer after mounting', function () {
     $own = Customer::factory()->create();
     $other = Customer::factory()->create();
     $ownNetwork = lockedTestNetwork($own, '10.1.1.0');

@@ -60,7 +60,7 @@ test('a customer in the trash keeps its exports, the final delete removes them',
 
 test('the purge also removes files without a row once they are past the retention', function () {
     $customer = Customer::factory()->create();
-    $hours = Setting::pdfStunden();
+    $hours = Setting::pdfHours();
 
     $orphanOld = "pdf-exports/{$customer->id}/verwaist-alt.pdf";
     $orphanNew = "pdf-exports/{$customer->id}/verwaist-neu.pdf";

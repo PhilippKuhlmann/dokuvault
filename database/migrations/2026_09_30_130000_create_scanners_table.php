@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('manufacturer')->nullable();
             $table->string('model')->nullable();
             $table->string('serialNumber')->nullable();
-            // Beschaffung (siehe HatBeschaffung), wie bei den anderen Geraeten.
+            // Procurement (see HasProcurement), as for the other devices.
             $table->date('purchase_date')->nullable();
             $table->date('warranty_until')->nullable();
             $table->date('eol_date')->nullable();

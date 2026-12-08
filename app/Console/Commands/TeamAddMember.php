@@ -9,9 +9,9 @@ use Illuminate\Console\Command;
 /**
  * The way back into a team nobody may change any more - its last member
  * left the company, or was deactivated. In the app only a member may change
- * a team (TeamController); on the server whoever holds the console holds
- * everything anyway, so this asks nothing more. Logged like a change in the
- * app.
+ * a team (TeamAdministration::authorizeMember); on the server whoever holds
+ * the console holds everything anyway, so this asks nothing more. Logged
+ * like a change in the app.
  */
 class TeamAddMember extends Command
 {

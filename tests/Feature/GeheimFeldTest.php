@@ -10,7 +10,7 @@ use Livewire\Livewire;
 use Spatie\Activitylog\Models\Activity;
 
 /**
- * Eine Firewall mit gesetzten Geheimnissen - das Testobjekt für GeheimFeld.
+ * A firewall with secrets set - the test object for SecretField.
  */
 function eineGeheimFirewall(array $werte = []): Firewall
 {
@@ -71,7 +71,7 @@ test('die Einsicht steht im Protokoll - ohne den Wert', function () {
 });
 
 test('die Bremse stoppt das reihenweise Abgreifen', function () {
-    Setting::setzen(Setting::KENNWORT_ABRUFE, 1);
+    Setting::write(Setting::KENNWORT_ABRUFE, 1);
     $this->actingAs(userWithPermissions(['firewall_viewAny']));
     $fw = eineGeheimFirewall(['cloud_backup_password' => 'Nur-Einmal-2026']);
 

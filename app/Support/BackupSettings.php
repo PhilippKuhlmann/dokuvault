@@ -55,7 +55,7 @@ class BackupSettings
     {
         $werte = [];
         foreach (self::STANDARD as $schluessel => $standard) {
-            $wert = Setting::wert($schluessel, $standard);
+            $wert = Setting::read($schluessel, $standard);
             if (str_contains($schluessel, '_geheim_') && filled($wert)) {
                 try {
                     $wert = Crypt::decryptString($wert);
@@ -79,7 +79,7 @@ class BackupSettings
             if (str_contains($schluessel, '_geheim_') && $wert !== '') {
                 $wert = Crypt::encryptString($wert);
             }
-            Setting::setzen($schluessel, $wert);
+            Setting::write($schluessel, $wert);
         }
     }
 

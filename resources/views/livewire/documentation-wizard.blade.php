@@ -159,12 +159,12 @@
                  Auswahl "Vorhandenen Standort verwenden" - zweimal dieselbe Liste
                  untereinander sagt nichts Zusaetzliches. --}}
             @if ($entries->isNotEmpty() && $step['key'] !== 'site')
-                {{-- Bearbeiten direkt hier im Modal, sofern der Nutzer aendern darf:
-                     die meisten Schritte ueber die config-getriebene ObjektFormular-
-                     Komponente ($imModal, Event object-edit), 'network' ueber
-                     sein eigenes VLAN-Modal NetworkQuickCreate ($netzModal, Event
-                     vlan-edit). Ohne Aenderungsrecht fuehrt der Eintrag weiter
-                     in seine Liste (neuer Tab). --}}
+                {{-- Edit right here in the modal if the user may change it: most
+                     steps through the config-driven ObjectModal component
+                     ($imModal, event object-edit), 'network' through its own VLAN
+                     modal NetworkQuickCreate ($netzModal, event vlan-edit).
+                     Without the right to change, the entry leads on to its list
+                     (new tab). --}}
                 @php($imModal = array_key_exists($step['key'], config('forms')) && auth()->user()?->can($step['key'].'_update'))
                 @php($netzModal = $step['key'] === 'network' && auth()->user()?->can('network_update'))
                 @php($ziel = Route::has($step['key'].'.edit') ? $step['key'].'.edit' : ($step['key'].'.index'))

@@ -87,9 +87,9 @@ test('ohne das Recht admin_setting kommt niemand auf die Seite', function () {
 // --- Der Satz, den die Benutzer lesen ---------------------------------------
 
 test('der Hinweis nennt, was verlangt wird', function () {
-    Setting::setzen(Setting::PW_MIN, 12);
-    Setting::setzen(Setting::PW_MIXED, 1);
-    Setting::setzen(Setting::PW_SYMBOLS, 1);
+    Setting::write(Setting::PW_MIN, 12);
+    Setting::write(Setting::PW_MIXED, 1);
+    Setting::write(Setting::PW_SYMBOLS, 1);
 
     expect(Setting::passwordNotice())
         ->toContain('12')
@@ -99,7 +99,7 @@ test('der Hinweis nennt, was verlangt wird', function () {
 
 test('der Hinweis steht unter jedem Kennwortfeld', function () {
     // Wer ein Sonderzeichen verlangt, ohne es hinzuschreiben, lässt raten.
-    Setting::setzen(Setting::PW_MIN, 14);
+    Setting::write(Setting::PW_MIN, 14);
 
     $nutzer = userWithPermissions(['admin_user']);
     $this->actingAs($nutzer);
@@ -119,7 +119,7 @@ test('der Hinweis steht unter jedem Kennwortfeld', function () {
 // --- Die Wirkung an allen vier Stellen --------------------------------------
 
 test('die Regel gilt beim Kennwortwechsel im eigenen Profil', function () {
-    Setting::setzen(Setting::PW_MIN, 16);
+    Setting::write(Setting::PW_MIN, 16);
 
     $nutzer = userWithPermissions([]);
     $nutzer->forceFill(['password' => Hash::make('Altes-Kennwort-2026')])->save();
@@ -137,7 +137,7 @@ test('die Regel gilt beim Kennwortwechsel im eigenen Profil', function () {
 });
 
 test('die Regel gilt, wenn ein Administrator einen Benutzer anlegt', function () {
-    Setting::setzen(Setting::PW_MIN, 16);
+    Setting::write(Setting::PW_MIN, 16);
 
     $this->actingAs(userWithPermissions(['admin_user']));
 
@@ -154,7 +154,7 @@ test('die Regel gilt, wenn ein Administrator einen Benutzer anlegt', function ()
 });
 
 test('die Regel gilt beim Einlösen einer Einladung', function () {
-    Setting::setzen(Setting::PW_MIN, 16);
+    Setting::write(Setting::PW_MIN, 16);
 
     $nutzer = userWithPermissions([]);
     $nutzer->forceFill(['email' => 'eingeladen@example.test'])->save();
@@ -170,7 +170,7 @@ test('die Regel gilt beim Einlösen einer Einladung', function () {
 });
 
 test('die Regel gilt beim Zurücksetzen eines vergessenen Kennworts', function () {
-    Setting::setzen(Setting::PW_MIN, 16);
+    Setting::write(Setting::PW_MIN, 16);
 
     $nutzer = userWithPermissions([]);
     $nutzer->forceFill(['email' => 'vergessen@example.test'])->save();
@@ -190,8 +190,8 @@ test('die Regel gilt beim Zurücksetzen eines vergessenen Kennworts', function (
 test('dokumentierte Kundenkennwörter bleiben unberührt', function () {
     // Dort wird festgehalten, was ist, nicht was sein soll. Ein Kunde mit
     // einem schwachen Kennwort muss dokumentierbar bleiben.
-    Setting::setzen(Setting::PW_MIN, 20);
-    Setting::setzen(Setting::PW_SYMBOLS, 1);
+    Setting::write(Setting::PW_MIN, 20);
+    Setting::write(Setting::PW_SYMBOLS, 1);
 
     $this->actingAs(userWithPermissions(['logingeneral_create']));
 

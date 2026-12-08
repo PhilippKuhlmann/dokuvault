@@ -548,10 +548,10 @@ test('ein gebündeltes form-Update mit null-Key wirft keine Exception', function
 });
 
 test('vorhandene Einträge öffnen im Assistenten das Bearbeiten-Modal, wenn man ändern darf', function () {
-    // "Schon erfasst"-Chips sind jetzt Bearbeiten-Auslöser: statt in einem neuen Tab
-    // die Liste zu öffnen, lösen sie object-edit aus und das eingebettete
-    // ObjektFormular-Modal (dieselbe config-getriebene Komponente wie in den Listen)
-    // öffnet mit dem Datensatz - sofern der Nutzer das _update-Recht hat.
+    // "Schon erfasst" chips now trigger editing: instead of opening the list
+    // in a new tab they dispatch object-edit, and the embedded ObjectModal
+    // (the same config-driven component as in the lists) opens with the
+    // record - provided the user has the _update permission.
     $this->actingAs(userWithPermissions(['contactperson_create', 'contactperson_update', 'contactperson_viewAny']));
     $customer = Customer::factory()->create();
     ContactPerson::factory()->create(['customer_id' => $customer->id, 'last_name' => 'Musterfrau']);
@@ -606,7 +606,7 @@ test('nach dem Speichern im Modal rendert der Assistent neu (Liste aktuell)', fu
         ->assertOk();
 });
 
-test('ObjektFormular ohne Knopf zeigt den eigenen Neu-Button nicht', function () {
+test('ObjectModal ohne Knopf zeigt den eigenen Neu-Button nicht', function () {
     // Im Assistenten wird nur das Bearbeiten-Modal eingebettet - der eigene grüne
     // "Neu"-Knopf der Komponente wäre neben dem "Hinzufügen" des Assistenten doppelt.
     $this->actingAs(userWithPermissions(['contactperson_create']));

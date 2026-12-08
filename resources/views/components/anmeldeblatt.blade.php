@@ -49,7 +49,7 @@
                  Ein eigenes Logo bringt seine eigene Form mit und steht deshalb
                  fuer sich, ohne Schriftzug daneben; den Namen traegt dann das
                  alt-Attribut. --}}
-            @if (\App\Models\Setting::logoPfad('login'))
+            @if (\App\Models\Setting::logoPath('login'))
                 <h1 class="mb-8">
                     <img src="{{ route('branding.logo', 'login') }}" alt="{{ \App\Models\Setting::appName() }}"
                         class="h-14 w-auto max-w-[14rem] object-contain" />

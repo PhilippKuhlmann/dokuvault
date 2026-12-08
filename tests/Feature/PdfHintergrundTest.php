@@ -121,7 +121,7 @@ test('der Aufraeumbefehl loescht alte Ausgaben mitsamt Datei', function () {
         'customer_id' => $customer->id, 'user_id' => $nutzer->id,
         'status' => PdfExport::FERTIG, 'path' => 'pdf-exports/test.pdf',
     ]);
-    $alt->forceFill(['created_at' => now()->subHours(Setting::pdfStunden() + 1)])->save();
+    $alt->forceFill(['created_at' => now()->subHours(Setting::pdfHours() + 1)])->save();
 
     $this->artisan('pdf:purge')->assertSuccessful();
 

@@ -72,22 +72,20 @@ class LoginRequest extends FormRequest
             return;
         }
 
-        // Die Sperre wird VOR der Anmeldung geprueft, nicht danach.
+        // The lock is checked BEFORE signing in, not after.
         //
-        // Vorher stand sie hinter Auth::attempt(), und das war falsch:
-        // attempt() meldet bei richtigem Kennwort an und feuert dabei
-        // Illuminate\Auth\Events\Login. Daran haengt AnmeldungProtokollieren,
-        // das last_login_at setzt und "Angemeldet" ins Protokoll schreibt. Das
-        // nachgeschobene logout() nimmt die Sitzung zurueck, den Eintrag aber
-        // nicht: Jeder abgewiesene Versuch eines Gesperrten stand als
-        // erfolgreiche Anmeldung im Protokoll, mit frischem Datum in der
-        // Spalte "Zuletzt angemeldet". Ausgerechnet dieses Protokoll ist der
-        // Grund, einen Zugang zu sperren statt ihn zu loeschen.
+        // It used to stand behind Auth::attempt(), and that was wrong:
+        // with the right password attempt() signs in and fires
+        // Illuminate\Auth\Events\Login. LogLogin listens to that, sets
+        // last_login_at and writes "Angemeldet" into the log. The logout()
+        // afterwards takes the session back, but not the entry: every refused
+        // attempt of a locked account stood in the log as a successful sign-in,
+        // with a fresh date in the column "Zuletzt angemeldet". That very log
+        // is the reason to lock an account instead of deleting it.
         //
-        // Auth::validate() prueft dieselben Zugangsdaten, meldet aber
-        // niemanden an und feuert kein Login-Ereignis. Der zweite
-        // Hash-Durchlauf faellt nur bei gesperrten Zugaengen an - der
-        // Normalfall kommt weiterhin mit einem aus.
+        // Auth::validate() checks the same credentials, but signs nobody in
+        // and fires no Login event. The second hash run only happens for
+        // locked accounts - the normal case still gets by with one.
         $nutzer = User::where('username', $this->input('username'))->first();
 
         if ($nutzer?->isBlocked()) {

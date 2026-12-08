@@ -203,7 +203,7 @@ class FileList extends Component
     /** Tick every file and folder the page shows right now. */
     public function selectAll(): void
     {
-        $this->auswahlDateien = $this->query()->paginate(Setting::seiteListe())->pluck('id')->map(fn ($id) => (string) $id)->all();
+        $this->auswahlDateien = $this->query()->paginate(Setting::listPageSize())->pluck('id')->map(fn ($id) => (string) $id)->all();
         $this->auswahlOrdner = $this->gefiltert() ? [] : $this->subfolders()->pluck('id')->map(fn ($id) => (string) $id)->all();
     }
 
@@ -310,7 +310,7 @@ class FileList extends Component
         }
 
         $gefiltert = $this->gefiltert();
-        $files = $this->query()->with($gefiltert ? 'folder' : [])->paginate(Setting::seiteListe());
+        $files = $this->query()->with($gefiltert ? 'folder' : [])->paginate(Setting::listPageSize());
 
         return view('livewire.file-list', [
             'customer' => Customer::findOrFail($this->customerId),
@@ -341,7 +341,7 @@ class FileList extends Component
     {
         $abfrage = File::where('customer_id', $this->customerId)
             ->when(! $this->gefiltert(), fn ($a) => $a->where('file_folder_id', $this->ordner))
-            ->when($this->suche !== '', fn ($a) => $a->whereEnthaelt(['name', 'extension'], $this->suche))
+            ->when($this->suche !== '', fn ($a) => $a->whereContains(['name', 'extension'], $this->suche))
             ->when($this->tage > 0, fn ($a) => $a->where('created_at', '>=', $this->grenze()))
             ->when($this->art !== '', fn ($a) => $this->limitToType($a));
 

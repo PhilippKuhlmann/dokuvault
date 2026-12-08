@@ -38,7 +38,7 @@ test('der Name wird beim Tippen gespeichert, ohne Speichern-Knopf', function () 
 test('ein leeres Namensfeld heisst zurueck zur Konfiguration, nicht leerer Name', function () {
     config(['app.name' => 'DokuVault']);
     $this->actingAs(adminUser());
-    Setting::setzen(Setting::APP_NAME, 'Alter Name');
+    Setting::write(Setting::APP_NAME, 'Alter Name');
 
     Livewire::test(AdminGeneral::class)->set('name', '');
 
@@ -52,7 +52,7 @@ test('ein zu langer Name wird abgelehnt und nicht gespeichert', function () {
         ->set('name', str_repeat('a', 61))
         ->assertHasErrors('name');
 
-    expect(Setting::wert(Setting::APP_NAME))->toBeNull();
+    expect(Setting::read(Setting::APP_NAME))->toBeNull();
 });
 
 test('ein ausgewaehltes Logo ist damit schon gesetzt', function () {
@@ -63,8 +63,8 @@ test('ein ausgewaehltes Logo ist damit schon gesetzt', function () {
         ->set('logo_header', UploadedFile::fake()->image('k.png', 200, 40))
         ->assertHasNoErrors();
 
-    expect(Setting::logoPfad('header'))->not->toBeNull();
-    Storage::disk('local')->assertExists(Setting::logoPfad('header'));
+    expect(Setting::logoPath('header'))->not->toBeNull();
+    Storage::disk('local')->assertExists(Setting::logoPath('header'));
 });
 
 test('jede der drei Stellen laesst sich einzeln belegen', function () {
@@ -80,7 +80,7 @@ test('jede der drei Stellen laesst sich einzeln belegen', function () {
     Livewire::test(AdminGeneral::class)
         ->set('logo_favicon', UploadedFile::fake()->image('quadrat.png', 64, 64));
 
-    $pfade = collect(Setting::LOGO_STELLEN)->map(fn ($s) => Setting::logoPfad($s));
+    $pfade = collect(Setting::LOGO_STELLEN)->map(fn ($s) => Setting::logoPath($s));
 
     expect($pfade->filter()->count())->toBe(3);
     expect($pfade->unique()->count())->toBe(3);
@@ -108,12 +108,12 @@ test('ein neues Logo laesst keine Leiche zurueck', function () {
     Storage::fake('local');
     $this->actingAs(adminUser());
     Livewire::test(AdminGeneral::class)->set('logo_header', UploadedFile::fake()->image('alt.png'));
-    $alt = Setting::logoPfad('header');
+    $alt = Setting::logoPath('header');
 
     Livewire::test(AdminGeneral::class)->set('logo_header', UploadedFile::fake()->image('neu.png'));
 
     Storage::disk('local')->assertMissing($alt);
-    Storage::disk('local')->assertExists(Setting::logoPfad('header'));
+    Storage::disk('local')->assertExists(Setting::logoPath('header'));
 });
 
 test('der Entfernen-Knopf raeumt Einstellung und Datei weg', function () {
@@ -121,15 +121,15 @@ test('der Entfernen-Knopf raeumt Einstellung und Datei weg', function () {
     $this->actingAs(adminUser());
     Livewire::test(AdminGeneral::class)->set('logo_header', UploadedFile::fake()->image('k.png'));
     Livewire::test(AdminGeneral::class)->set('logo_login', UploadedFile::fake()->image('a.png'));
-    $kopfzeile = Setting::logoPfad('header');
+    $kopfzeile = Setting::logoPath('header');
 
     // Ein Knopf, kein Haken mit Speichern danach.
     Livewire::test(AdminGeneral::class)->call('entfernen', 'header');
 
-    expect(Setting::logoPfad('header'))->toBeNull();
+    expect(Setting::logoPath('header'))->toBeNull();
     Storage::disk('local')->assertMissing($kopfzeile);
     // Die Anmeldeseite behaelt ihres.
-    expect(Setting::logoPfad('login'))->not->toBeNull();
+    expect(Setting::logoPath('login'))->not->toBeNull();
 });
 
 test('SVG wird abgelehnt', function () {
@@ -142,7 +142,7 @@ test('SVG wird abgelehnt', function () {
         ->set('logo_login', UploadedFile::fake()->create('logo.svg', 10, 'image/svg+xml'))
         ->assertHasErrors('logo_login');
 
-    expect(Setting::logoPfad('login'))->toBeNull();
+    expect(Setting::logoPath('login'))->toBeNull();
 });
 
 test('eine unbekannte Stelle beim Entfernen ergibt 404', function () {
@@ -198,10 +198,10 @@ test('ohne das Recht admin_setting bleibt die Seite zu', function () {
 */
 
 test('ohne Einstellung gelten Sprache, Seitengröße und Hinweis aus der Konfiguration', function () {
-    expect(Setting::sprache())->toBe(config('app.locale'))
-        ->and(Setting::seiteListe())->toBe(config('custom.seiten.liste'))
-        ->and(Setting::seiteAdmin())->toBe(config('custom.seiten.admin'))
-        ->and(Setting::anmeldeHinweis())->toBe('');
+    expect(Setting::locale())->toBe(config('app.locale'))
+        ->and(Setting::listPageSize())->toBe(config('custom.seiten.liste'))
+        ->and(Setting::adminPageSize())->toBe(config('custom.seiten.admin'))
+        ->and(Setting::loginNotice())->toBe('');
 });
 
 /*
@@ -211,7 +211,7 @@ test('ohne Einstellung gelten Sprache, Seitengröße und Hinweis aus der Konfigu
 */
 
 test('die Sprache der Installation greift, wenn der Browser nichts Passendes verlangt', function () {
-    Setting::setzen(Setting::APP_LOCALE, 'en');
+    Setting::write(Setting::APP_LOCALE, 'en');
 
     // Vor der Korrektur an SetLocale kam diese Stufe nie zum Zug:
     // getPreferredLanguage() liefert bei unbekannter Browsersprache die erste
@@ -223,7 +223,7 @@ test('die Sprache der Installation greift, wenn der Browser nichts Passendes ver
 });
 
 test('der Browser schlägt die Sprache der Installation', function () {
-    Setting::setzen(Setting::APP_LOCALE, 'en');
+    Setting::write(Setting::APP_LOCALE, 'en');
 
     $this->withHeaders(['Accept-Language' => 'de-DE,de'])->get('/login')->assertOk();
 
@@ -232,9 +232,9 @@ test('der Browser schlägt die Sprache der Installation', function () {
 
 test('eine nicht angebotene Sprache wird verworfen', function () {
     // Der Wert kaeme sonst ungeprueft aus der Datenbank in App::setLocale().
-    Setting::setzen(Setting::APP_LOCALE, 'kl');
+    Setting::write(Setting::APP_LOCALE, 'kl');
 
-    expect(Setting::sprache())->toBe(config('app.locale'));
+    expect(Setting::locale())->toBe(config('app.locale'));
 });
 
 /*
@@ -244,7 +244,7 @@ test('eine nicht angebotene Sprache wird verworfen', function () {
 */
 
 test('der Hinweis steht auf der Anmeldeseite', function () {
-    Setting::setzen(Setting::ANMELDE_HINWEIS, 'Bei Fragen: 0800 123456');
+    Setting::write(Setting::ANMELDE_HINWEIS, 'Bei Fragen: 0800 123456');
 
     $this->get('/login')->assertSee('Bei Fragen: 0800 123456');
 });
@@ -260,7 +260,7 @@ test('der Hinweis kommt escaped heraus', function () {
     // Die Anmeldeseite ist die eine Seite, die jeder erreicht - auch ohne
     // Zugang. Ein Feld, das dort HTML einschleusen kann, waere der schlechteste
     // denkbare Ort dafuer.
-    Setting::setzen(Setting::ANMELDE_HINWEIS, '<script>window.beweis=1</script>');
+    Setting::write(Setting::ANMELDE_HINWEIS, '<script>window.beweis=1</script>');
 
     $antwort = $this->get('/login');
 
@@ -275,7 +275,7 @@ test('der Hinweis kommt escaped heraus', function () {
 */
 
 test('die eingestellte Seitengröße wirkt in den Adminlisten', function () {
-    Setting::setzen(Setting::SEITE_ADMIN, 5);
+    Setting::write(Setting::SEITE_ADMIN, 5);
 
     $rolle = systemRole(Role::IS_ADMIN);
     User::factory()->count(8)->create(['role_id' => $rolle->id]);
@@ -293,7 +293,7 @@ test('die eingestellte Seitengröße wirkt in den Adminlisten', function () {
 });
 
 test('die eingestellte Seitengröße wirkt in den Kundenlisten', function () {
-    Setting::setzen(Setting::SEITE_LISTE, 5);
+    Setting::write(Setting::SEITE_LISTE, 5);
 
     $customer = Customer::factory()->create();
     $nutzer = adminUser();
@@ -327,10 +327,10 @@ test('Sprache, Hinweis und Seitengrößen speichern beim Ändern', function () {
         ->set('seiteAdmin', 10)
         ->assertHasNoErrors();
 
-    expect(Setting::sprache())->toBe('en')
-        ->and(Setting::anmeldeHinweis())->toBe('Support: it@example.test')
-        ->and(Setting::seiteListe())->toBe(50)
-        ->and(Setting::seiteAdmin())->toBe(10);
+    expect(Setting::locale())->toBe('en')
+        ->and(Setting::loginNotice())->toBe('Support: it@example.test')
+        ->and(Setting::listPageSize())->toBe(50)
+        ->and(Setting::adminPageSize())->toBe(10);
 });
 
 test('eine erfundene Sprache wird abgewiesen', function () {
@@ -357,7 +357,7 @@ test('eine Seite mit einer Zeile wird abgewiesen', function () {
         ->set('seiteListe', 1)
         ->assertHasErrors(['seiteListe']);
 
-    expect(Setting::seiteListe())->toBe(config('custom.seiten.liste'));
+    expect(Setting::listPageSize())->toBe(config('custom.seiten.liste'));
 });
 
 /*
@@ -383,7 +383,7 @@ test('ohne Auswahl gilt die ganze Liste aus der Konfiguration', function () {
 });
 
 test('die Liste lässt sich kürzen', function () {
-    Setting::setzen(Setting::DATEI_FORMATE, 'pdf,png');
+    Setting::write(Setting::DATEI_FORMATE, 'pdf,png');
 
     expect(Setting::fileFormats())->toBe(['pdf', 'png']);
 });
@@ -392,13 +392,13 @@ test('die Liste lässt sich nicht erweitern - auch nicht an der Oberfläche vorb
     // Der Kern der Sache. Eine Positivliste, in die jemand "php" eintragen
     // kann, ist keine - und der Weg dorthin muss nicht ueber das Formular
     // gehen. Deshalb wird beim Lesen geschnitten, nicht nur beim Speichern.
-    Setting::setzen(Setting::DATEI_FORMATE, 'pdf,php,exe,phtml');
+    Setting::write(Setting::DATEI_FORMATE, 'pdf,php,exe,phtml');
 
     expect(Setting::fileFormats())->toBe(['pdf']);
 });
 
 test('eine leere Auswahl heißt nicht "nichts erlaubt"', function () {
-    Setting::setzen(Setting::DATEI_FORMATE, '');
+    Setting::write(Setting::DATEI_FORMATE, '');
 
     // Sonst haette ein leergeraeumtes Feld jeden Upload lahmgelegt, ohne dass
     // irgendwo steht, warum.
@@ -407,7 +407,7 @@ test('eine leere Auswahl heißt nicht "nichts erlaubt"', function () {
 
 test('eine abgewählte Endung wird beim Hochladen abgewiesen', function () {
     Storage::fake('local');
-    Setting::setzen(Setting::DATEI_FORMATE, 'pdf');
+    Setting::write(Setting::DATEI_FORMATE, 'pdf');
 
     $customer = Customer::factory()->create();
     $this->actingAs(adminUser());
@@ -424,7 +424,7 @@ test('eine abgewählte Endung wird beim Hochladen abgewiesen', function () {
 
 test('eine erlaubte Endung geht durch', function () {
     Storage::fake('local');
-    Setting::setzen(Setting::DATEI_FORMATE, 'pdf');
+    Setting::write(Setting::DATEI_FORMATE, 'pdf');
 
     $customer = Customer::factory()->create();
     $this->actingAs(adminUser());

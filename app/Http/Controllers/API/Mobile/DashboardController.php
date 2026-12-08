@@ -11,16 +11,16 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 
 /**
- * Das Kunden-Dashboard fuer die App: Fristen, Standorte, Ansprechpartner,
- * Agenten, die letzten Aenderungen.
+ * The customer dashboard for the app: deadlines, sites, contacts, agents,
+ * the latest changes.
  *
- * Gerechnet wird nichts hier - Kundenuebersicht bedient auch die Seite im
- * Browser. Zwei Rechnungen fuer dieselbe Frist waeren zwei Wahrheiten, und
- * der Techniker vor Ort haette die schlechtere.
+ * Nothing is computed here - CustomerDashboard serves the page in the
+ * browser as well. Two computations of the same deadline would be two
+ * truths, and the technician on site would get the worse one.
  *
- * Statt der ?highlight=-Verweise des Browsers steht an jeder Zeile "typ" und
- * "id": damit oeffnet die App das Objekt. "typ" ist null, wo sie es nicht
- * kann - eine Zeile, die ins Leere fuehrt, ist schlimmer als eine ohne Weg.
+ * Instead of the browser's ?highlight= links every row carries "typ" and
+ * "id": with those the app opens the object. "typ" is null where it cannot -
+ * a row that leads nowhere is worse than one without a way.
  */
 class DashboardController extends Controller
 {

@@ -38,9 +38,9 @@ class DeviceModelRequest extends FormRequest
     }
 
     /**
-     * A model may exist only once - compared through the same
-     * normalisierten Schluessel wie beim Nachschlagen, sonst legte man neben
-     * "APC" would take a second "apc " that would never be found.
+     * A model may exist only once - compared through the same normalised key
+     * as the lookup, otherwise next to "APC" one would create a second "apc "
+     * that would never be found.
      */
     public function withValidator($validator): void
     {

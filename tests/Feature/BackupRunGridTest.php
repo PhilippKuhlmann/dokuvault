@@ -92,7 +92,7 @@ test('the admin overview shows the grid, the counts and the period', function ()
         ->assertSee('1 erfolgreich')
         ->assertDontSee('2 / 2');
 
-    Setting::setzen(Setting::BACKUP_VERLAUF, 7);
+    Setting::write(Setting::BACKUP_VERLAUF, 7);
     Livewire::test(AdminBackups::class)->assertSee('Letzte 7 Tage');
 });
 

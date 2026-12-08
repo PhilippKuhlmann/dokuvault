@@ -12,7 +12,7 @@ test('ohne Einstellung gilt die Konfiguration', function () {
 });
 
 test('die eingestellte Zone verschiebt die Anzeige', function () {
-    Setting::setzen(Setting::APP_TIMEZONE, 'Europe/Berlin');
+    Setting::write(Setting::APP_TIMEZONE, 'Europe/Berlin');
 
     // 16:00 UTC ist im Sommer 18:00 in Berlin.
     $zeitpunkt = Carbon::parse('2026-07-01 16:00:00', 'UTC');
@@ -25,7 +25,7 @@ test('gespeichert wird weiter in UTC', function () {
     // Anwendung ab dann lokale Zeiten in dieselben Spalten, in denen bereits
     // UTC steht - zwei Zeitzonen in einer Spalte, ohne Merkmal, welche Zeile
     // welche ist.
-    Setting::setzen(Setting::APP_TIMEZONE, 'Europe/Berlin');
+    Setting::write(Setting::APP_TIMEZONE, 'Europe/Berlin');
 
     $nutzer = userWithPermissions([]);
     $nutzer->forceFill(['last_login_at' => Carbon::parse('2026-07-01 16:00:00', 'UTC')])->save();
@@ -42,7 +42,7 @@ test('ein fehlender Zeitpunkt bekommt einen lesbaren Ersatz', function () {
 });
 
 test('eine unbekannte Zone wird nicht übernommen', function () {
-    Setting::setzen(Setting::APP_TIMEZONE, 'Mars/Olympus');
+    Setting::write(Setting::APP_TIMEZONE, 'Mars/Olympus');
 
     expect(LocalTime::zone())->toBe(config('app.timezone'));
 });
@@ -52,7 +52,7 @@ test('die Auswahl enthält UTC und Berlin', function () {
 });
 
 test('die Benutzerliste zeigt die Zeit in der eingestellten Zone', function () {
-    Setting::setzen(Setting::APP_TIMEZONE, 'Europe/Berlin');
+    Setting::write(Setting::APP_TIMEZONE, 'Europe/Berlin');
 
     $nutzer = userWithPermissions(['admin_user']);
     $nutzer->forceFill(['last_login_at' => Carbon::parse('2026-07-01 16:00:00', 'UTC')])->save();
@@ -69,7 +69,7 @@ test('die Zeitzone lässt sich im Adminbereich umstellen', function () {
         ->set('zeitzone', 'Europe/Berlin')
         ->assertHasNoErrors();
 
-    expect(Setting::wert(Setting::APP_TIMEZONE))->toBe('Europe/Berlin');
+    expect(Setting::read(Setting::APP_TIMEZONE))->toBe('Europe/Berlin');
 });
 
 test('eine erfundene Zone wird abgewiesen', function () {

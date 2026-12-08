@@ -30,7 +30,7 @@ test('the mail page is for the admin role only, admin_setting is not enough', fu
     $this->actingAs(userWithPermissions(['admin_setting']));
     $this->get(route('admin.mail.index'))->assertForbidden();
     $this->patch(route('admin.mail.update'), mailFormular())->assertForbidden();
-    expect(Setting::wert('mail_host'))->toBeNull();
+    expect(Setting::read('mail_host'))->toBeNull();
 
     nutzerWechseln(adminUser());
     $this->get(route('admin.mail.index'))->assertStatus(200);
@@ -42,9 +42,9 @@ test('die Einstellungen werden gespeichert', function () {
     $this->patch(route('admin.mail.update'), mailFormular())
         ->assertRedirect(route('admin.mail.index'));
 
-    expect(Setting::wert(Setting::MAIL_HOST))->toBe('smtp.example.com')
-        ->and(Setting::wert(Setting::MAIL_PORT))->toBe('587')
-        ->and(Setting::wert(Setting::MAIL_FROM_ADDRESS))->toBe('doku@example.com');
+    expect(Setting::read(Setting::MAIL_HOST))->toBe('smtp.example.com')
+        ->and(Setting::read(Setting::MAIL_PORT))->toBe('587')
+        ->and(Setting::read(Setting::MAIL_FROM_ADDRESS))->toBe('doku@example.com');
 });
 
 test('das Kennwort liegt verschlüsselt in der Einstellung', function () {
@@ -72,7 +72,7 @@ test('ein leeres Kennwortfeld lässt das hinterlegte stehen', function () {
     ]))->assertSessionHasNoErrors();
 
     expect(Setting::mailPassword())->toBe('Geheim-2026')
-        ->and(Setting::wert(Setting::MAIL_FROM_NAME))->toBe('Anders');
+        ->and(Setting::read(Setting::MAIL_FROM_NAME))->toBe('Anders');
 });
 
 test('another server needs the password typed again', function () {
@@ -84,12 +84,12 @@ test('another server needs the password typed again', function () {
         $this->patch(route('admin.mail.update'), mailFormular(['mail_password' => ''] + $change))
             ->assertSessionHasErrors('mail_password');
     }
-    expect(Setting::wert(Setting::MAIL_HOST))->toBe('smtp.example.com');
+    expect(Setting::read(Setting::MAIL_HOST))->toBe('smtp.example.com');
 
     $this->patch(route('admin.mail.update'), mailFormular(['mail_password' => 'Neu-2026', 'mail_host' => 'smtp.anders.example']))
         ->assertSessionHasNoErrors();
     expect(Setting::mailPassword())->toBe('Neu-2026')
-        ->and(Setting::wert(Setting::MAIL_HOST))->toBe('smtp.anders.example');
+        ->and(Setting::read(Setting::MAIL_HOST))->toBe('smtp.anders.example');
 });
 
 test('zum Entfernen gibt es einen eigenen Weg', function () {
@@ -124,10 +124,10 @@ test('krumme Eingaben werden abgewiesen', function () {
 });
 
 test('gespeicherte Einstellungen gelten statt der Umgebung', function () {
-    Setting::setzen(Setting::MAIL_HOST, 'smtp.aus-der-datenbank');
-    Setting::setzen(Setting::MAIL_PORT, '2525');
+    Setting::write(Setting::MAIL_HOST, 'smtp.aus-der-datenbank');
+    Setting::write(Setting::MAIL_PORT, '2525');
     Setting::setMailPassword('Geheim-2026');
-    Setting::setzen(Setting::MAIL_FROM_ADDRESS, 'doku@example.com');
+    Setting::write(Setting::MAIL_FROM_ADDRESS, 'doku@example.com');
 
     // Der Provider legt die Werte beim Hochfahren ueber die Konfiguration.
     // refreshApplication() ginge nicht: Die Testdatenbank liegt im
@@ -146,7 +146,7 @@ test('ohne Server bleibt die Umgebung unangetastet', function () {
     // Wer nichts eintraegt, behaelt seine .env - so wie vor dieser Einstellung.
     $ausUmgebung = config('mail.mailers.smtp.host');
 
-    Setting::setzen(Setting::MAIL_HOST, null);
+    Setting::write(Setting::MAIL_HOST, null);
     (new AppServiceProvider($this->app))->boot();
 
     expect(config('mail.mailers.smtp.host'))->toBe($ausUmgebung);
@@ -202,7 +202,7 @@ test('"ohne Verschlüsselung" lässt sich speichern', function () {
     $this->patch(route('admin.mail.update'), mailFormular(['mail_encryption' => '']))
         ->assertSessionHasNoErrors();
 
-    expect(Setting::wert(Setting::MAIL_ENCRYPTION))->toBe('');
+    expect(Setting::read(Setting::MAIL_ENCRYPTION))->toBe('');
 
     (new AppServiceProvider($this->app))->boot();
 

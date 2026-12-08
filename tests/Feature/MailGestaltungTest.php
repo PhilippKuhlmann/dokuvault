@@ -32,7 +32,7 @@ test('ohne eigenes Logo steht der Name der Anwendung im Kopf', function () {
 
 test('mit eigenem Logo steht es im Kopf', function () {
     Setting::updateOrCreate(
-        ['key' => Setting::logoSchluessel('login')],
+        ['key' => Setting::logoKey('login')],
         ['value' => 'branding/eigenes-logo.png']
     );
 

@@ -14,11 +14,11 @@ test('ohne Einstellung gilt die Konfiguration', function () {
     expect(Setting::contractDeadline())->toBe(config('custom.fristen.vertraege_tage'))
         ->and(Setting::warrantyDeadline())->toBe(config('custom.fristen.garantie_tage'))
         ->and(Setting::eolDeadline())->toBe(config('custom.fristen.eol_tage'))
-        ->and(Setting::pdfStunden())->toBe(config('custom.fristen.pdf_stunden'));
+        ->and(Setting::pdfHours())->toBe(config('custom.fristen.pdf_stunden'));
 });
 
 test('eine eigene Frist verdrängt die Konfiguration', function () {
-    Setting::setzen(Setting::FRIST_VERTRAEGE, 120);
+    Setting::write(Setting::FRIST_VERTRAEGE, 120);
 
     expect(Setting::contractDeadline())->toBe(120);
 });
@@ -47,7 +47,7 @@ test('die Vorwarnzeit entscheidet, was auf dem Kundendashboard steht', function 
     $this->get(route('customer.dashboard', $customer))
         ->assertViewHas('expiringCertificates', fn ($l) => ! $l->pluck('name')->contains('wildcard.example.test'));
 
-    Setting::setzen(Setting::FRIST_VERTRAEGE, 120);
+    Setting::write(Setting::FRIST_VERTRAEGE, 120);
 
     $this->get(route('customer.dashboard', $customer))
         ->assertViewHas('expiringCertificates', fn ($l) => $l->pluck('name')->contains('wildcard.example.test'));
@@ -65,7 +65,7 @@ test('die Vorwarnzeit entscheidet, was in der Übersicht über alle Kunden steht
 
     $this->get('/admin')->assertDontSee('global.example.test');
 
-    Setting::setzen(Setting::FRIST_VERTRAEGE, 120);
+    Setting::write(Setting::FRIST_VERTRAEGE, 120);
 
     $this->get('/admin')->assertSee('global.example.test');
 });
@@ -86,7 +86,7 @@ test('die Garantiefrist hat ihre eigene Zahl', function () {
     $this->get(route('customer.dashboard', $customer))
         ->assertViewHas('expiringWarranties', fn ($l) => ! $l->pluck('name')->contains('SRV-GARANTIE'));
 
-    Setting::setzen(Setting::FRIST_GARANTIE, 120);
+    Setting::write(Setting::FRIST_GARANTIE, 120);
 
     $this->get(route('customer.dashboard', $customer))
         ->assertViewHas('expiringWarranties', fn ($l) => $l->pluck('name')->contains('SRV-GARANTIE'));
@@ -100,7 +100,7 @@ test('die EOL-Frist entscheidet über das Abzeichen am Betriebssystem', function
 
     expect($os->laeuftAus())->toBeFalse();
 
-    Setting::setzen(Setting::FRIST_EOL, 365);
+    Setting::write(Setting::FRIST_EOL, 365);
 
     expect($os->laeuftAus())->toBeTrue();
 });
@@ -127,7 +127,7 @@ test('Abzeichen und EOL-Liste folgen derselben Frist', function () {
 
     $this->get(route('admin.eol.index'))->assertDontSee('SRV-BALD-EOL');
 
-    Setting::setzen(Setting::FRIST_EOL, 365);
+    Setting::write(Setting::FRIST_EOL, 365);
 
     $this->get(route('admin.eol.index'))->assertSee('SRV-BALD-EOL');
 });
@@ -147,7 +147,7 @@ test('die PDF-Frist entscheidet, was aufgeräumt wird', function () {
     $this->artisan('pdf:purge');
     expect(PdfExport::find($auftrag->id))->not->toBeNull();
 
-    Setting::setzen(Setting::PDF_STUNDEN, 6);
+    Setting::write(Setting::PDF_STUNDEN, 6);
 
     $this->artisan('pdf:purge');
     expect(PdfExport::find($auftrag->id))->toBeNull();
@@ -172,7 +172,7 @@ test('die Seite speichert beim Ändern, ohne Knopf', function () {
     expect(Setting::contractDeadline())->toBe(90)
         ->and(Setting::warrantyDeadline())->toBe(45)
         ->and(Setting::eolDeadline())->toBe(365)
-        ->and(Setting::pdfStunden())->toBe(4);
+        ->and(Setting::pdfHours())->toBe(4);
 });
 
 test('null Tage wäre keine Frist, sondern eine abgeschaltete Warnung', function () {

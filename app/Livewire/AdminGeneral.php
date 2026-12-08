@@ -91,13 +91,13 @@ class AdminGeneral extends Component
 
     public function mount(): void
     {
-        $this->name = (string) Setting::wert(Setting::APP_NAME);
+        $this->name = (string) Setting::read(Setting::APP_NAME);
         $this->zeitzone = LocalTime::zone();
         $this->uploadMb = (int) round(Setting::uploadMaxKb() / 1024);
-        $this->sprache = Setting::sprache();
-        $this->anmeldeHinweis = Setting::anmeldeHinweis();
-        $this->seiteListe = Setting::seiteListe();
-        $this->seiteAdmin = Setting::seiteAdmin();
+        $this->sprache = Setting::locale();
+        $this->anmeldeHinweis = Setting::loginNotice();
+        $this->seiteListe = Setting::listPageSize();
+        $this->seiteAdmin = Setting::adminPageSize();
         $this->endungen = Setting::fileFormats();
     }
 
@@ -111,7 +111,7 @@ class AdminGeneral extends Component
     {
         $this->validate(['name' => ['nullable', 'string', 'max:60']], [], ['name' => __('Name')]);
 
-        Setting::setzen(Setting::APP_NAME, trim($this->name) ?: null);
+        Setting::write(Setting::APP_NAME, trim($this->name) ?: null);
 
         $this->dispatch('notice', text: __('Name gespeichert.'));
     }
@@ -125,7 +125,7 @@ class AdminGeneral extends Component
      */
     public function updatedUploadMb(): void
     {
-        $hoechstens = (int) floor(Setting::serverGrenzeKb() / 1024);
+        $hoechstens = (int) floor(Setting::serverLimitKb() / 1024);
 
         $this->validate(
             ['uploadMb' => ['required', 'integer', 'min:1', 'max:'.$hoechstens]],
@@ -133,7 +133,7 @@ class AdminGeneral extends Component
             ['uploadMb' => __('Größte Datei')]
         );
 
-        Setting::setzen(Setting::UPLOAD_MAX_KB, $this->uploadMb * 1024);
+        Setting::write(Setting::UPLOAD_MAX_KB, $this->uploadMb * 1024);
 
         $this->dispatch('notice', text: __('Obergrenze gespeichert.'));
     }
@@ -147,7 +147,7 @@ class AdminGeneral extends Component
             ['zeitzone' => __('Zeitzone')]
         );
 
-        Setting::setzen(Setting::APP_TIMEZONE, $this->zeitzone);
+        Setting::write(Setting::APP_TIMEZONE, $this->zeitzone);
 
         $this->dispatch('notice', text: __('Zeitzone gespeichert.'));
     }
@@ -161,7 +161,7 @@ class AdminGeneral extends Component
             ['sprache' => __('Sprache')]
         );
 
-        Setting::setzen(Setting::APP_LOCALE, $this->sprache);
+        Setting::write(Setting::APP_LOCALE, $this->sprache);
 
         $this->dispatch('notice', text: __('Sprache gespeichert.'));
     }
@@ -181,7 +181,7 @@ class AdminGeneral extends Component
             ['anmeldeHinweis' => __('Hinweis auf der Anmeldeseite')]
         );
 
-        Setting::setzen(Setting::ANMELDE_HINWEIS, trim($this->anmeldeHinweis) ?: null);
+        Setting::write(Setting::ANMELDE_HINWEIS, trim($this->anmeldeHinweis) ?: null);
 
         $this->dispatch('notice', text: __('Hinweis gespeichert.'));
     }
@@ -206,7 +206,7 @@ class AdminGeneral extends Component
         // clicking - or the same selection would read differently per path.
         $auswahl = array_values(array_intersect($erlaubt, $this->endungen));
 
-        Setting::setzen(Setting::DATEI_FORMATE, implode(',', $auswahl));
+        Setting::write(Setting::DATEI_FORMATE, implode(',', $auswahl));
 
         $this->dispatch('notice', text: __('Dateiendungen gespeichert.'));
     }
@@ -236,7 +236,7 @@ class AdminGeneral extends Component
             [$feld => $bezeichnung]
         );
 
-        Setting::setzen($schluessel, $this->$feld);
+        Setting::write($schluessel, $this->$feld);
 
         $this->dispatch('notice', text: __('Seitengröße gespeichert.'));
     }
@@ -264,7 +264,7 @@ class AdminGeneral extends Component
         // nobody finds any more.
         $this->deleteOld($stelle);
 
-        Setting::setzen(Setting::logoSchluessel($stelle), $this->{$eigenschaft}->store('branding', 'local'));
+        Setting::write(Setting::logoKey($stelle), $this->{$eigenschaft}->store('branding', 'local'));
 
         // Empty the field: otherwise the preview hangs on the uploaded
         // temporary file instead of on the stored one.
@@ -280,7 +280,7 @@ class AdminGeneral extends Component
         abort_unless(in_array($stelle, Setting::LOGO_STELLEN, true), 404);
 
         $this->deleteOld($stelle);
-        Setting::setzen(Setting::logoSchluessel($stelle), null);
+        Setting::write(Setting::logoKey($stelle), null);
 
         $this->dispatch('notice', text: __('Logo entfernt.'));
         $this->createPage();
@@ -301,7 +301,7 @@ class AdminGeneral extends Component
 
     private function deleteOld(string $stelle): void
     {
-        $alt = Setting::logoPfad($stelle);
+        $alt = Setting::logoPath($stelle);
 
         if ($alt !== null && Storage::disk('local')->exists($alt)) {
             Storage::disk('local')->delete($alt);
@@ -317,14 +317,14 @@ class AdminGeneral extends Component
                     'stelle' => $stelle,
                     'label' => $texte[0],
                     'hinweis' => $texte[1],
-                    'vorhanden' => Setting::logoPfad($stelle) !== null,
+                    'vorhanden' => Setting::logoPath($stelle) !== null,
                 ])->values()->all(),
             'formate' => config('custom.bild_formate'),
             'zonen' => LocalTime::options(),
             // So the page can show what the change brings about.
             'jetzt' => LocalTime::display(now(), 'd.m.Y H:i'),
             // So the page states what the server actually offers.
-            'serverMb' => (int) floor(Setting::serverGrenzeKb() / 1024),
+            'serverMb' => (int) floor(Setting::serverLimitKb() / 1024),
             'phpWerte' => [
                 'upload_max_filesize' => ini_get('upload_max_filesize'),
                 'post_max_size' => ini_get('post_max_size'),

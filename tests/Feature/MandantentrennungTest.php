@@ -260,13 +260,14 @@ test('ein fremdes Objekt lässt sich nicht aus dem Papierkorb zurückholen', fun
 });
 
 test('keine Komponente gibt einem fremden Kundennutzer Inhalte heraus', function () {
-    // Der Kern der Sache, als Inhaltsprüfung statt als Statusprüfung: Ein
-    // 403 ist gut, aber entscheidend ist, dass nichts Fremdes im HTML landet.
+    // The heart of the matter, as a content check instead of a status check:
+    // a 403 is good, but what decides is that nothing foreign lands in the
+    // HTML.
     //
-    // Hier fiel es auf: ObjektListe lieferte die Geräte des fremden Kunden
-    // aus, samt Benutzername, Kennwort und Seriennummer. Die Route war
-    // geschützt - Livewire ruft aber über /livewire/update, und dort läuft
-    // die isCustomer-Middleware nicht.
+    // This is where it showed: ObjectList delivered the other customer's
+    // devices, with user name, password and serial number. The route was
+    // protected - but Livewire calls through /livewire/update, and the
+    // isCustomer middleware does not run there.
     [$meins, $fremd, $meinStandort, $fremderStandort] = fremdeUmgebung();
     $fremderStandort->update(['name' => 'STANDORT-GEHEIM']);
 
@@ -292,9 +293,9 @@ test('keine Komponente gibt einem fremden Kundennutzer Inhalte heraus', function
         }
     };
 
-    $ohneGeheimnis('ObjektListe', fn () => Livewire::test(ObjectList::class, ['typ' => 'networkswitch', 'customer' => $fremd])->html());
-    $ohneGeheimnis('ObjektFormular', fn () => Livewire::test(ObjectModal::class, ['typ' => 'networkswitch', 'customer' => $fremd])->html());
-    $ohneGeheimnis('DateiListe', fn () => Livewire::test(FileList::class, ['customer' => $fremd])->html());
+    $ohneGeheimnis('ObjectList', fn () => Livewire::test(ObjectList::class, ['typ' => 'networkswitch', 'customer' => $fremd])->html());
+    $ohneGeheimnis('ObjectModal', fn () => Livewire::test(ObjectModal::class, ['typ' => 'networkswitch', 'customer' => $fremd])->html());
+    $ohneGeheimnis('FileList', fn () => Livewire::test(FileList::class, ['customer' => $fremd])->html());
     $ohneGeheimnis('NetworkList', fn () => Livewire::test(NetworkList::class, ['customer' => $fremd])->html());
     $ohneGeheimnis('DocumentationWizard', fn () => Livewire::test(DocumentationWizard::class, ['customer' => $fremd])->html());
     $ohneGeheimnis('NetworkQuickCreate', fn () => Livewire::test(NetworkQuickCreate::class, ['customer' => $fremd])->html());

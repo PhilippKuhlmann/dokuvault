@@ -198,7 +198,7 @@ class ObjectModal extends Component
 
     /**
      * The rules of the object kind, prefixed with "form." - the same ones the
-     * App speichert, siehe ObjectForm.
+     * app stores with, see ObjectForm.
      */
     protected function regeln(): array
     {

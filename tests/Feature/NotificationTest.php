@@ -33,7 +33,7 @@ function certificateDue(Customer $customer, int $days, string $name = 'www.examp
 
 beforeEach(function () {
     Notification::fake();
-    Setting::setzen(Setting::FRIST_VERTRAEGE, 30);
+    Setting::write(Setting::FRIST_VERTRAEGE, 30);
 });
 
 test('only users who switched it on get the mail', function () {
@@ -141,7 +141,7 @@ test('the admin chooses what the mail reports', function () {
 
     $user = expiryAdmin(['expiry_mail' => true]);
     certificateDue(Customer::factory()->create(), 5);
-    Setting::setzen(Setting::EXPIRY_MAIL_KINDS, 'domain');
+    Setting::write(Setting::EXPIRY_MAIL_KINDS, 'domain');
 
     $this->artisan('expiry:notify');
     Notification::assertNotSentTo($user, ExpiryNotice::class);
@@ -232,7 +232,7 @@ test('silent agents need the agent permission and can be switched off', function
     $user = expiryAdmin(['expiry_mail' => true]);
     agentLastSeen(Customer::factory()->create(), now()->subDay());
 
-    Setting::setzen(Setting::EXPIRY_MAIL_KINDS, 'certificate');
+    Setting::write(Setting::EXPIRY_MAIL_KINDS, 'certificate');
     $this->artisan('expiry:notify');
     Notification::assertNotSentTo($user, ExpiryNotice::class);
 

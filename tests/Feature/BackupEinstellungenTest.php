@@ -45,7 +45,7 @@ test('an SFTP target becomes a disk, retention and archive password are applied'
         ->and(config('backup.notifications.mail.to'))->toBe('it@firma.de');
 
     // Secrets are stored encrypted.
-    expect(Setting::wert('backup_ziel_geheim_passwort'))->not->toBe('geheim123');
+    expect(Setting::read('backup_ziel_geheim_passwort'))->not->toBe('geheim123');
 });
 
 test('an empty BACKUP_ARCHIVE_PASSWORD is no password', function () {

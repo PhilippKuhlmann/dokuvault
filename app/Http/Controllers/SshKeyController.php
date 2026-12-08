@@ -7,7 +7,7 @@ use App\Models\SshKey;
 
 /**
  * The list only: creating, editing and deleting run through the modal
- * (App\Livewire\ObjektFormular), wie bei den uebrigen umgestellten Typen.
+ * (App\Livewire\ObjectModal), as for the other types in config/forms.php.
  */
 class SshKeyController extends Controller
 {
