@@ -171,6 +171,25 @@ class UserAdministration
             ->log('Zweite Stufe zurückgesetzt');
     }
 
+    /**
+     * Remove all passkeys of a user - a lost or replaced device. Signing in
+     * then needs the password again (and the one-time code, if set up).
+     */
+    public function removePasskeys(User $user): void
+    {
+        $this->authorizeManage($user);
+        $this->notDemo($user);
+
+        $count = $user->passkeys()->delete();
+
+        activity()
+            ->event('passkey')
+            ->performedOn($user)
+            ->causedBy($this->actor)
+            ->withProperties(['objekt' => $user->name, 'anzahl' => $count])
+            ->log('Passkeys entfernt');
+    }
+
     public function delete(User $user): void
     {
         $this->authorizeManage($user);

@@ -40,6 +40,14 @@ class LoginController extends Controller
             ], 403);
         }
 
+        // The passkey is the second factor in the browser; the app has no
+        // passkey sign-in and the password alone does not suffice.
+        if ($nutzer->passwordAloneRefused()) {
+            return response()->json([
+                'message' => __('Ihr Administrator verlangt die zweite Stufe. Für die App richten Sie zusätzlich im Browser in Ihrem Profil einen Einmalcode ein.'),
+            ], 403);
+        }
+
         if ($nutzer->hasTwoFactor()) {
             return response()->json([
                 'two_factor' => true,

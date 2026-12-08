@@ -103,6 +103,12 @@ class LoginRequest extends FormRequest
             $this->failedAttempt();
         }
 
+        // Passkey as the only second factor: the password alone is not enough.
+        // Checked before signing in, for the same reason as the lock above.
+        if ($nutzer?->passwordAloneRefused() && Auth::validate($this->localCredentials())) {
+            $this->refusePasswordAlone();
+        }
+
         if (! Auth::attempt($this->localCredentials(), $this->boolean('remember'))) {
             $this->failedAttempt();
         }
@@ -157,10 +163,28 @@ class LoginRequest extends FormRequest
             ]);
         }
 
+        if ($nutzer->passwordAloneRefused()) {
+            $this->refusePasswordAlone();
+        }
+
         RateLimiter::clear($this->throttleKey());
         RateLimiter::clear($this->herkunftKey());
 
         return $nutzer;
+    }
+
+    /**
+     * The password was right, but the account's second factor is a passkey
+     * (User::passwordAloneRefused). Only said once the password was right,
+     * like the lock: whoever knows it learns nothing new.
+     *
+     * @throws ValidationException
+     */
+    protected function refusePasswordAlone(): never
+    {
+        throw ValidationException::withMessages([
+            'username' => __('Für diesen Zugang verlangt Ihr Administrator die zweite Stufe. Melden Sie sich mit Ihrem Passkey an.'),
+        ]);
     }
 
     /**

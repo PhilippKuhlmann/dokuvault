@@ -191,6 +191,22 @@
                 </x-panel>
             @endif
 
+            {{-- A lost or replaced device. Removing comes without a dialog: it takes ways in away, it adds none. --}}
+            @if (($passkeyCount = $user->passkeys()->count()) > 0)
+                <x-panel class="mt-4">
+                    <div class="flex flex-col gap-3 text-sm sm:flex-row sm:items-center sm:justify-between">
+                        <div>
+                            <p class="font-semibold text-gray-900 dark:text-gray-100">{{ __('Passkeys') }}</p>
+                            <p class="mt-1 text-gray-600 dark:text-gray-400">
+                                {{ trans_choice('{1} Ein Passkey eingerichtet.|[2,*] :count Passkeys eingerichtet.', $passkeyCount) }}
+                                {{ __('Entfernen, wenn ein Gerät weg ist – der Benutzer meldet sich danach wieder mit Kennwort an.') }}
+                            </p>
+                        </div>
+                        <x-input.button type="button" color="gray" wire:click="removePasskeys" :label="__('Alle entfernen')" class="shrink-0" />
+                    </div>
+                </x-panel>
+            @endif
+
             {{-- Users have no trash: deleted is gone. --}}
             @unless ($user->is(auth()->user()))
                 <x-panel class="mt-4">

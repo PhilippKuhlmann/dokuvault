@@ -53,6 +53,8 @@ const REVIEWED_WRITE_ROUTES = [
     'POST forgot-password', 'POST invitation', 'POST locale/{locale}', 'POST login', 'POST logout', 'POST reset-password', 'POST setup',
     'POST two-factor', 'POST two-factor-challenge', 'POST two-factor-challenge/cancel', 'POST two-factor/cancel',
     'POST two-factor/confirm', 'POST two-factor/recovery-codes',
+    'POST passkey/options', 'POST passkey/login',
+    'POST passkeys', 'POST passkeys/code', 'POST passkeys/options', 'DELETE passkeys/{passkey}',
     // Redirects for every method (Route::redirect): / to the login, the old
     // invitation address to the new one - they write nothing.
     'POST /', 'PUT /', 'PATCH /', 'DELETE /',

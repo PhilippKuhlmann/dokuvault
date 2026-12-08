@@ -23,5 +23,7 @@
     ":name (:count System)|:name (:count Systeme)": ":name (:count System)|:name (:count Systeme)",
     ":count Datei|:count Dateien": ":count Datei|:count Dateien",
     ":count Ordner|:count Ordner": ":count Ordner|:count Ordner",
-    "{1} Ein Eintrag verwies auf etwas, das nicht mitkam, und wurde ausgelassen.|[2,*] :count Einträge verwiesen auf etwas, das nicht mitkam, und wurden ausgelassen.": "{1} Ein Eintrag verwies auf etwas, das nicht mitkam, und wurde ausgelassen.|[2,*] :count Einträge verwiesen auf etwas, das nicht mitkam, und wurden ausgelassen."
+    "{1} Ein Eintrag verwies auf etwas, das nicht mitkam, und wurde ausgelassen.|[2,*] :count Einträge verwiesen auf etwas, das nicht mitkam, und wurden ausgelassen.": "{1} Ein Eintrag verwies auf etwas, das nicht mitkam, und wurde ausgelassen.|[2,*] :count Einträge verwiesen auf etwas, das nicht mitkam, und wurden ausgelassen.",
+    "{1} Geschützt mit Einmalcode und einem Passkey|[2,*] Geschützt mit Einmalcode und :count Passkeys": "{1} Geschützt mit Einmalcode und einem Passkey|[2,*] Geschützt mit Einmalcode und :count Passkeys",
+    "{1} Geschützt mit einem Passkey|[2,*] Geschützt mit :count Passkeys": "{1} Geschützt mit einem Passkey|[2,*] Geschützt mit :count Passkeys"
 }

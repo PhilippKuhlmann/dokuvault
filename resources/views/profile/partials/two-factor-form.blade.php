@@ -1,10 +1,7 @@
 <section id="two-factor">
     <header>
-        <h2 class="font-mono text-[11px] uppercase tracking-[0.12em] text-cerulean-600 dark:text-cerulean-400">
-            {{ __('Zweite Stufe der Anmeldung') }}
-        </h2>
 
-        <p class="mt-2 text-sm leading-relaxed text-gray-500 dark:text-gray-400">
+        <p class="text-sm leading-relaxed text-gray-500 dark:text-gray-400">
             {{ __('Zusätzlich zum Kennwort ein Einmalcode aus einer Authentifizierungs-App. Wer nur das Kennwort kennt, kommt damit nicht mehr herein.') }}
         </p>
     </header>
@@ -12,7 +9,7 @@
     @if ($user->mustEnrollTwoFactor())
         <div class="mt-4 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-700/60 dark:bg-amber-900/20 dark:text-amber-200" role="status">
             <span class="font-semibold">{{ __('Ihr Administrator verlangt die zweite Stufe.') }}</span>
-            {{ __('Bis sie eingerichtet ist, kommen Sie nur bis zu dieser Seite.') }}
+            {{ __('Bis sie eingerichtet ist, kommen Sie nur bis zu dieser Seite. Ein Passkey (weiter unten) erfüllt sie ebenso.') }}
         </div>
     @endif
 

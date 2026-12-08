@@ -32,6 +32,10 @@ class RequireTwoFactor
         'two-factor.begin',
         'two-factor.discard',
         'two-factor.confirm',
+        // A passkey satisfies the requirement as well (docs/adr/0016).
+        'passkeys.code',
+        'passkeys.options',
+        'passkeys.store',
         'logout',
         'locale.update',
         'branding.logo',

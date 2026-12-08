@@ -119,6 +119,13 @@ class UserForm extends Component
         $this->dispatch('notice', text: __('Zweite Stufe zurückgesetzt.'));
     }
 
+    public function removePasskeys(): void
+    {
+        $this->admin()->removePasskeys($this->user());
+
+        $this->dispatch('notice', text: __('Passkeys entfernt.'));
+    }
+
     public function delete()
     {
         $this->admin()->delete($this->user());

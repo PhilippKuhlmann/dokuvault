@@ -16,6 +16,39 @@ function bildvorschau(event) {
 }
 
 export function komponentenRegistrieren(Alpine) {
+    // Profile page: a list of rows, each showing its current state; at most
+    // one is open for editing. The address keeps the open row (#kennwort),
+    // and the anchors the controllers redirect to (#two-factor, #passkeys)
+    // open the row holding them. Without such an anchor the server's choice
+    // counts - the row with the error or the message of the last request.
+    Alpine.data('profileSections', (initial) => ({
+        current: initial,
+        init() {
+            this.fromHash();
+            window.addEventListener('hashchange', () => this.fromHash());
+        },
+        fromHash() {
+            const hash = decodeURIComponent(window.location.hash.slice(1));
+            if (! hash) {
+                return;
+            }
+            const row = this.$el.querySelector(`[data-row="${CSS.escape(hash)}"]`)
+                || document.getElementById(hash)?.closest('[data-row]');
+            if (! row) {
+                return;
+            }
+            this.current = row.dataset.row;
+            this.$nextTick(() => row.scrollIntoView({ block: 'nearest' }));
+        },
+        toggle(name) {
+            this.current = this.current === name ? '' : name;
+            history.replaceState(null, '', this.current ? `#${this.current}` : window.location.pathname);
+        },
+        is(name) {
+            return this.current === name;
+        },
+    }));
+
     // Success toast at the bottom right: from session('success') after a
     // normal request, or from the browser event "hinweis" of Livewire.
     Alpine.data('erfolgsmeldung', (show = false, text = '') => ({

@@ -48,6 +48,29 @@
             <x-input.button class="mt-7" size="blatt" :label="__('Anmelden')" />
         </form>
 
+        {{-- Passkey (docs/adr/0016): only where the browser can do it - the
+             button stays hidden until passkeys.js has checked. "Login merken"
+             above counts for this way as well. --}}
+        @php
+            $passkeyUrls = ['options' => route('passkeys.login-options'), 'login' => route('passkeys.login')];
+            $passkeyTexts = [
+                'cancelled' => __('Die Anmeldung mit dem Passkey wurde abgebrochen.'),
+                'failed' => __('Die Anmeldung mit dem Passkey hat nicht geklappt.'),
+            ];
+        @endphp
+        <div x-data="passkeyLogin(@alpineJson($passkeyUrls), @alpineJson($passkeyTexts))" x-show="supported" x-cloak>
+            <div class="my-5 flex items-center gap-3 text-xs uppercase tracking-[0.12em] text-gray-400 dark:text-gray-500">
+                <span class="h-px flex-1 bg-gray-200 dark:bg-gray-700"></span>
+                {{ __('oder') }}
+                <span class="h-px flex-1 bg-gray-200 dark:bg-gray-700"></span>
+            </div>
+
+            <x-input.button type="button" color="gray" size="blatt" :label="__('Mit Passkey anmelden')"
+                x-on:click="signIn" x-bind:disabled="busy" />
+
+            <p x-show="error" x-text="error" role="alert" class="mt-3 text-sm text-red-600 dark:text-red-400"></p>
+        </div>
+
         {{-- Der Hinweis aus den Einstellungen, etwa wer bei Fragen zum Zugang
              hilft. Escaped, kein {!! !!}: Dies ist die eine Seite, die jeder
              erreicht - auch ohne Zugang. --}}

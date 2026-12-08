@@ -41,3 +41,4 @@ Akzeptierte ADRs werden **nicht umgeschrieben**. Ändert sich die Entscheidung, 
 | [0013](0013-kundenexport-mit-pdf-im-hintergrund.md) | Kundenexport mit PDF, im Hintergrund erstellt | Akzeptiert |
 | [0014](0014-kunden-pdf-ohne-kennwoerter-und-kapitel.md) | Kunden-Dokumentation ansehen und drucken – ohne Kennwörter, mit Kapitelauswahl | Akzeptiert |
 | [0015](0015-larastan-mit-baseline.md) | Larastan mit Baseline | Akzeptiert |
+| [0016](0016-passkeys.md) | Anmelden mit Passkey | Akzeptiert |

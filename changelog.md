@@ -2,6 +2,14 @@
 
 ## 26.12.08
 
+### Added
+
+- **Anmelden mit Passkey.** Auf der Anmeldeseite meldet „Mit Passkey anmelden“ ohne Benutzername und Kennwort an – Fingerabdruck, Gesicht oder die PIN des Geräts genügen, ein Einmalcode ist danach nicht nötig. Passkeys legt man im Profil unter *Passkeys* an (mit dem aktuellen Kennwort, bei AD-Konten dem AD-Kennwort) und entfernt sie dort wieder; nach dem Anlegen kommt eine Mail. Ein Passkey funktioniert nur auf dieser Adresse und lässt sich nicht abfangen. Verlangt der Administrator die zweite Stufe, erfüllt ein Passkey sie ebenfalls; ist er die einzige, genügt das Kennwort allein nicht mehr – auch nicht in der App, dort braucht es weiter den Einmalcode. Administratoren können im Benutzerformular alle Passkeys eines Benutzers entfernen, etwa bei einem verlorenen Gerät. Gesperrte und im AD beendete Konten kommen auch mit Passkey nicht herein. Nur über HTTPS.
+
+### Changed
+
+- **Profilseite neu: Ausweis links, Karten rechts.** Links steht, wer man ist – Name, Rolle, Benutzername, E-Mail, Sprache, letzte Anmeldung – und ein Kasten, der zeigt, wie der Zugang geschützt ist (grün mit Einmalcode oder Passkey, gelb wenn die verlangte zweite Stufe fehlt). Rechts je eine Karte für Angaben, Kennwort, Passkeys, Einmalcode und Ablauf-Mails mit ihrem Stand in einer Zeile; das Formular dahinter klappt erst auf Knopfdruck in der Karte auf, immer nur eines. Die Seite passt so ohne Scrollen auf einen Bildschirm. Nach dem Speichern oder bei einem Fehler ist die passende Karte schon offen, und Links wie `/profile#passkeys` öffnen sie direkt.
+
 ### Internal
 
 - **Alle Admin-Seiten prüfen ihre Rechte gleich.** Die 17 älteren Livewire-Seiten im Admin-Bereich (Einstellungen, Statistik, Protokoll, Papierkorb, Backups, API-Token, Betriebssysteme) nutzen jetzt denselben Baustein `AdminArea` wie Kunden, Benutzer, Teams und Rollen: Bei jeder Aktion auf der offenen Seite wird erneut gefragt, ob man in den Admin-Bereich darf und das Recht der Seite hat – nicht nur beim ersten Aufruf. Die verstreuten Einzelprüfungen in den Methoden entfallen. Ein Test stellt sicher, dass jede neue Livewire-Seite unter `/admin` den Baustein nutzt.

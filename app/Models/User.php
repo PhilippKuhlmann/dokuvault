@@ -14,10 +14,13 @@ use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
 use Laravel\Sanctum\HasApiTokens;
+use Spatie\LaravelPasskeys\Models\Concerns\HasPasskeys;
+use Spatie\LaravelPasskeys\Models\Concerns\InteractsWithPasskeys;
 
-class User extends Authenticatable
+class User extends Authenticatable implements HasPasskeys
 {
     use HasApiTokens, HasFactory, Notifiable;
+    use InteractsWithPasskeys;
     use TracksChanges;
 
     protected $fillable = [
@@ -75,7 +78,10 @@ class User extends Authenticatable
 
         static::updated(function (User $user) {
             $twoFactorRemoved = $user->wasChanged('two_factor_confirmed_at') && $user->two_factor_confirmed_at === null;
-            $twoFactorDemanded = $user->wasChanged('two_factor_required') && $user->mustEnrollTwoFactor();
+            // Not mustEnrollTwoFactor(): a passkey satisfies the requirement in
+            // the browser, but the app signs in with the password alone.
+            $twoFactorDemanded = $user->wasChanged('two_factor_required')
+                && $user->two_factor_required && ! $user->hasTwoFactor() && ! $user->isDemoProtected();
 
             if ($user->wasChanged('password') || $twoFactorRemoved || $twoFactorDemanded) {
                 $user->revokeAppTokens();
@@ -234,6 +240,9 @@ class User extends Authenticatable
      * An administrator demands the second factor, but it is not set up yet.
      * Until it is, this account gets no further than its own profile.
      *
+     * A passkey counts: it is something you have (the device) and something
+     * you know or are (unlocking it) in one - see docs/adr/0016.
+     *
      * Demo accounts are exempt: there all visitors share one account - the
      * first to connect an app would lock everyone else out.
      */
@@ -241,7 +250,61 @@ class User extends Authenticatable
     {
         return $this->two_factor_required
             && ! $this->hasTwoFactor()
+            && ! $this->hasPasskey()
             && ! $this->isDemoProtected();
+    }
+
+    /**
+     * Whether the user has at least one passkey. Uses passkeys_count where
+     * the query loaded it (user list), so a page of users costs no extra
+     * query per row.
+     */
+    public function hasPasskey(): bool
+    {
+        if (array_key_exists('passkeys_count', $this->attributes)) {
+            return (int) $this->attributes['passkeys_count'] > 0;
+        }
+
+        return $this->passkeys()->exists();
+    }
+
+    /**
+     * The second factor is required and the passkey is the only one this
+     * account has: then the password alone must not let anyone in - neither
+     * in the browser nor in the app. Otherwise the requirement would be met
+     * by a passkey once and skipped with the password ever after.
+     */
+    public function passwordAloneRefused(): bool
+    {
+        return $this->two_factor_required
+            && ! $this->hasTwoFactor()
+            && ! $this->isDemoProtected()
+            && $this->hasPasskey();
+    }
+
+    /**
+     * Would a new passkey become the required second factor? Then the owner
+     * confirms it with a code from the mail - if there is an address to reach
+     * them at. Otherwise whoever knows only the password could add their own
+     * passkey and lock the owner out (passwordAloneRefused).
+     */
+    public function addingPasskeyNeedsMailCode(): bool
+    {
+        return (bool) $this->email
+            && $this->two_factor_required
+            && ! $this->hasTwoFactor()
+            && ! $this->hasPasskey();
+    }
+
+    /** The name the device shows in its list of passkeys - the user name signs in. */
+    public function getPasskeyName(): string
+    {
+        return (string) $this->username;
+    }
+
+    public function getPasskeyId(): string
+    {
+        return (string) $this->id;
     }
 
     /** An invitation is on its way and has not been redeemed yet. */
@@ -336,6 +399,7 @@ class User extends Authenticatable
         return $this->belongsToMany(Team::class)->withTimestamps()->orderBy('name');
     }
 
+    /** @return BelongsTo<Customer, $this> */
     public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class);

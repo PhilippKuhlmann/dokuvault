@@ -1,6 +1,6 @@
 {
   "node_modules/canvg/lib/index.es.js": {
-    "file": "assets/index.es-DQ6ZqHCl.js",
+    "file": "assets/index.es-DuR6LO63.js",
     "name": "index.es",
     "src": "node_modules/canvg/lib/index.es.js",
     "isDynamicEntry": true,
@@ -15,13 +15,13 @@
     "isDynamicEntry": true
   },
   "node_modules/html-to-image/es/index.js": {
-    "file": "assets/es-1mVSuzou.js",
+    "file": "assets/es-DHfo6igX.js",
     "name": "es",
     "src": "node_modules/html-to-image/es/index.js",
     "isDynamicEntry": true
   },
   "node_modules/html2canvas/dist/html2canvas.js": {
-    "file": "assets/html2canvas-Ze4phdXN.js",
+    "file": "assets/html2canvas-D1C_WXfa.js",
     "name": "html2canvas",
     "src": "node_modules/html2canvas/dist/html2canvas.js",
     "isDynamicEntry": true,
@@ -30,7 +30,7 @@
     ]
   },
   "node_modules/jspdf/dist/jspdf.es.min.js": {
-    "file": "assets/jspdf.es.min-DdmG5-YV.js",
+    "file": "assets/jspdf.es.min-6ZK50f81.js",
     "name": "jspdf.es.min",
     "src": "node_modules/jspdf/dist/jspdf.es.min.js",
     "isDynamicEntry": true,
@@ -84,7 +84,7 @@
     "src": "public/fonts/SpaceGrotesk-Semibold.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-WrYigjSG.css",
+    "file": "assets/app-B-1uY3hf.css",
     "name": "app",
     "names": [
       "app.css"
@@ -105,7 +105,7 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-Bb3azvJq.js",
+    "file": "assets/app-oCr8YpRG.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,

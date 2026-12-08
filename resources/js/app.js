@@ -48,6 +48,7 @@ import { Livewire, Alpine } from '../../vendor/livewire/livewire/dist/livewire.c
 import { hilfenRegistrieren } from './alpine/hilfen';
 import { komponentenRegistrieren, rackRegistrieren, auswahlRegistrieren } from './alpine/komponenten';
 import { planExportRegistrieren } from './alpine/planexport';
+import { passkeysRegistrieren } from './alpine/passkeys';
 import './seitenwechsel';
 
 window.Alpine = Alpine;
@@ -57,6 +58,7 @@ komponentenRegistrieren(Alpine);
 rackRegistrieren(Alpine);
 auswahlRegistrieren(Alpine);
 planExportRegistrieren(Alpine);
+passkeysRegistrieren(Alpine);
 
 // Catch an expired page (HTTP 419). Livewire otherwise shows a blocking
 // confirm() dialog "This page has expired." - a dead end that came up

@@ -72,7 +72,7 @@ class UserList extends Component
     {
         // role.permissions: the ceiling of a delegate compares the rights of
         // every row's role (User::mayAssign).
-        $query = $this->users()->with(['role.permissions', 'customer'])->orderBy('name');
+        $query = $this->users()->with(['role.permissions', 'customer'])->withCount('passkeys')->orderBy('name');
 
         if ($this->search !== '') {
             $query->whereContains(['name', 'username', 'email'], $this->search);

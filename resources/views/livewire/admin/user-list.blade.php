@@ -58,7 +58,7 @@
                             <td class="px-4 py-2.5 text-gray-900 dark:text-gray-100">{{ $user->customer?->name }}</td>
                             <td class="px-4 py-2.5"><x-statusicon :value="! $user->isDisabled()" /></td>
                             {{-- Three states, not two: "required" and "set up" differ, and the user who has done nothing yet sits in between. --}}
-                            <td class="px-4 py-2.5"><x-zweitestufe :zustand="$user->hasTwoFactor() ? 'eingerichtet' : ($user->two_factor_required ? 'offen' : null)" /></td>
+                            <td class="px-4 py-2.5"><x-zweitestufe :zustand="$user->hasTwoFactor() || $user->hasPasskey() ? 'eingerichtet' : ($user->two_factor_required ? 'offen' : null)" /></td>
                             <td class="px-4 py-2.5 text-gray-900 dark:text-gray-100"><x-einladung :user="$user" /></td>
                             <td class="px-4 py-2.5 text-gray-900 dark:text-gray-100">{{ LocalTime::display($user->last_login_at, 'd.m.Y H:i', __('noch nie')) }}</td>
                             <td class="px-4 py-2.5">

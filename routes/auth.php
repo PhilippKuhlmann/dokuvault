@@ -4,9 +4,11 @@ use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\InitialSetupController;
 use App\Http\Controllers\Auth\InvitationController;
 use App\Http\Controllers\Auth\NewPasswordController;
+use App\Http\Controllers\Auth\PasskeyLoginController;
 use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\TwoFactorChallengeController;
+use App\Http\Controllers\PasskeyController;
 use App\Http\Controllers\TwoFactorController;
 use Illuminate\Support\Facades\Route;
 
@@ -65,6 +67,17 @@ Route::middleware('guest')->group(function () {
 
     Route::post('two-factor-challenge/cancel', [TwoFactorChallengeController::class, 'destroy'])
         ->name('two-factor.cancel');
+
+    // Signing in with a passkey (docs/adr/0016). The answer is counted like a
+    // password attempt in the controller; the route brake only keeps the
+    // challenges from being fetched by the thousand.
+    Route::post('passkey/options', [PasskeyLoginController::class, 'options'])
+        ->middleware('throttle:30,1')
+        ->name('passkeys.login-options');
+
+    Route::post('passkey/login', [PasskeyLoginController::class, 'store'])
+        ->middleware('throttle:30,1')
+        ->name('passkeys.login');
 });
 
 Route::middleware('auth')->group(function () {
@@ -92,4 +105,20 @@ Route::middleware('auth')->group(function () {
 
     Route::delete('two-factor', [TwoFactorController::class, 'destroy'])
         ->name('two-factor.destroy');
+
+    // Passkeys in the own profile. Throttled where a password or a mail code
+    // is checked - both can be guessed.
+    Route::post('passkeys/code', [PasskeyController::class, 'code'])
+        ->middleware('throttle:5,15')
+        ->name('passkeys.code');
+
+    Route::post('passkeys/options', [PasskeyController::class, 'options'])
+        ->middleware('throttle:10,15')
+        ->name('passkeys.options');
+
+    Route::post('passkeys', [PasskeyController::class, 'store'])
+        ->name('passkeys.store');
+
+    Route::delete('passkeys/{passkey}', [PasskeyController::class, 'destroy'])
+        ->name('passkeys.destroy');
 });
