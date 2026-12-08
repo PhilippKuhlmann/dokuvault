@@ -2,8 +2,8 @@
 
 namespace App\Livewire;
 
+use App\Livewire\Concerns\AdminArea;
 use App\Models\Setting;
-use Illuminate\Support\Facades\Gate;
 use Livewire\Component;
 
 /**
@@ -18,6 +18,8 @@ use Livewire\Component;
  */
 class AdminRetention extends Component
 {
+    use AdminArea;
+
     public int $vertraege = 0;
 
     public int $garantie = 0;
@@ -30,10 +32,13 @@ class AdminRetention extends Component
 
     public int $statistikMonate = 0;
 
+    protected function adminPermission(): string
+    {
+        return 'admin_setting';
+    }
+
     public function mount(): void
     {
-        Gate::authorize('admin_setting');
-
         $this->vertraege = Setting::contractDeadline();
         $this->garantie = Setting::warrantyDeadline();
         $this->eol = Setting::eolDeadline();
@@ -113,8 +118,6 @@ class AdminRetention extends Component
 
     private function check(string $feld, int $min, int $max, string $bezeichnung): void
     {
-        Gate::authorize('admin_setting');
-
         $this->validate(
             [$feld => ['required', 'integer', 'min:'.$min, 'max:'.$max]],
             [],

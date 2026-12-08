@@ -2,11 +2,11 @@
 
 namespace App\Livewire;
 
+use App\Livewire\Concerns\AdminArea;
 use App\Livewire\Concerns\LockedInDemo;
 use App\Models\Setting;
 use App\Support\BackupSettings;
 use Illuminate\Support\Facades\Artisan;
-use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Component;
 use Spatie\Backup\BackupDestination\BackupDestination;
@@ -21,6 +21,7 @@ use Spatie\Backup\BackupDestination\BackupDestination;
  */
 class AdminBackupSettings extends Component
 {
+    use AdminArea;
     use LockedInDemo;
 
     public array $form = [];
@@ -35,10 +36,13 @@ class AdminBackupSettings extends Component
      */
     public bool $externAbrufen = false;
 
+    protected function adminPermission(): string
+    {
+        return 'isAdmin';
+    }
+
     public function mount(): void
     {
-        Gate::authorize('isAdmin');
-
         $this->form = BackupSettings::werte();
         // Secrets are never sent to the browser - an empty field keeps them.
         foreach (array_keys($this->form) as $schluessel) {
@@ -90,7 +94,6 @@ class AdminBackupSettings extends Component
 
     public function save(): void
     {
-        Gate::authorize('isAdmin');
         $this->validate($this->regeln(), [], ['form.backup_ziel_host' => __('Server'), 'form.backup_ziel_benutzer' => __('Benutzer')]);
 
         BackupSettings::save($this->zuSpeichern());
@@ -111,7 +114,6 @@ class AdminBackupSettings extends Component
     /** Clears a stored secret (password, key, archive password). */
     public function deleteSecret(string $schluessel): void
     {
-        Gate::authorize('isAdmin');
         abort_unless(str_contains($schluessel, '_geheim_') && array_key_exists($schluessel, BackupSettings::STANDARD), 404);
 
         Setting::setzen($schluessel, '');
@@ -126,7 +128,6 @@ class AdminBackupSettings extends Component
      */
     public function verbindungTesten(): void
     {
-        Gate::authorize('isAdmin');
         $this->validate($this->regeln());
 
         $werte = array_merge(BackupSettings::werte(), $this->zuSpeichern());
@@ -156,8 +157,6 @@ class AdminBackupSettings extends Component
     /** Starts a backup in the background (queue, picked up within a minute). */
     public function jetztSichern(): void
     {
-        Gate::authorize('isAdmin');
-
         dispatch(function () {
             Artisan::call('backup:run');
         });
@@ -196,8 +195,6 @@ class AdminBackupSettings extends Component
 
     public function render()
     {
-        Gate::authorize('isAdmin');
-
         return view('livewire.admin-backup-settings', [
             'arten' => BackupSettings::ARTEN,
             'gespeichert' => BackupSettings::werte(),

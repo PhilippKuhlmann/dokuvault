@@ -2,10 +2,10 @@
 
 namespace App\Livewire;
 
+use App\Livewire\Concerns\AdminArea;
 use App\Support\SystemMetrics;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Gate;
 use Livewire\Component;
 
 /**
@@ -15,16 +15,15 @@ use Livewire\Component;
  */
 class AdminSystem extends Component
 {
-    public function mount(): void
+    use AdminArea;
+
+    protected function adminPermission(): string
     {
-        Gate::authorize('admin_stats');
+        return 'admin_stats';
     }
 
     public function render()
     {
-        // Not only in mount(): the component keeps answering updates.
-        Gate::authorize('admin_stats');
-
         $verlauf = DB::table('statistik_werte')
             ->where('customer_id', 0)
             ->whereIn('kennzahl', ['db_bytes', 'dateien_bytes', 'backup_bytes', 'disk_frei_bytes'])

@@ -2,8 +2,8 @@
 
 namespace App\Livewire;
 
+use App\Livewire\Concerns\AdminArea;
 use App\Models\Setting;
-use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 use Livewire\Component;
 
@@ -16,6 +16,8 @@ use Livewire\Component;
  */
 class AdminAgentSettings extends Component
 {
+    use AdminArea;
+
     public int $intervall = 0;
 
     public int $stillStunden = 0;
@@ -26,10 +28,13 @@ class AdminAgentSettings extends Component
 
     public bool $autoCheck = true;
 
+    protected function adminPermission(): string
+    {
+        return 'admin_setting';
+    }
+
     public function mount(): void
     {
-        Gate::authorize('admin_setting');
-
         $this->intervall = Setting::agentIntervall();
         $this->stillStunden = Setting::agentSilentHours();
         $this->tokenTage = Setting::agentTokenDays();
@@ -39,15 +44,12 @@ class AdminAgentSettings extends Component
 
     public function updatedAutoCheck(): void
     {
-        Gate::authorize('admin_setting');
-
         Setting::setzen(Setting::AUTO_CHECK, $this->autoCheck ? '1' : '0');
         $this->dispatch('notice', text: __('Einstellung gespeichert.'));
     }
 
     public function updatedIntervall(): void
     {
-        Gate::authorize('admin_setting');
         $this->validate(
             ['intervall' => ['required', 'integer', Rule::in(array_keys(config('custom.agent_intervalle')))]],
             [],
@@ -82,7 +84,6 @@ class AdminAgentSettings extends Component
 
     private function zahl(string $feld, string $schluessel, string $bezeichnung, ?int $hoechstens = null): void
     {
-        Gate::authorize('admin_setting');
         [, $min, $max] = Setting::ZAHLEN[$schluessel];
 
         $this->validate(

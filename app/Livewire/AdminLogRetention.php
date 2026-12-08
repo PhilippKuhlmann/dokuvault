@@ -2,9 +2,9 @@
 
 namespace App\Livewire;
 
+use App\Livewire\Concerns\AdminArea;
 use App\Models\PasswordHistory;
 use App\Models\Setting;
-use Illuminate\Support\Facades\Gate;
 use Livewire\Component;
 use Spatie\Activitylog\Models\Activity;
 
@@ -17,20 +17,23 @@ use Spatie\Activitylog\Models\Activity;
  */
 class AdminLogRetention extends Component
 {
+    use AdminArea;
+
     /** Aufbewahrungsfrist in Tagen, 0 heisst unbegrenzt. */
     public int $tage = 0;
 
+    protected function adminPermission(): string
+    {
+        return 'admin_activity';
+    }
+
     public function mount(): void
     {
-        Gate::authorize('admin_activity');
-
         $this->tage = Setting::activityDays();
     }
 
     public function save(): void
     {
-        Gate::authorize('admin_activity');
-
         $this->validate(
             ['tage' => ['required', 'integer', 'min:0', 'max:3650']],
             [],

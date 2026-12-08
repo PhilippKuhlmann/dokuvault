@@ -2,11 +2,11 @@
 
 namespace App\Livewire;
 
+use App\Livewire\Concerns\AdminArea;
 use App\Models\Customer;
 use App\Support\CustomerAccess;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Gate;
 use Livewire\Attributes\Url;
 use Livewire\Component;
 
@@ -17,6 +17,8 @@ use Livewire\Component;
  */
 class AdminDataGrowth extends Component
 {
+    use AdminArea;
+
     public const ZEITRAEUME = ['30' => 'Letzte 30 Tage', '90' => 'Letzte 90 Tage', '365' => 'Letztes Jahr'];
 
     #[Url(except: '90')]
@@ -25,9 +27,13 @@ class AdminDataGrowth extends Component
     #[Url(except: 'server')]
     public string $kennzahl = 'server';
 
+    protected function adminPermission(): string
+    {
+        return 'admin_stats';
+    }
+
     public function mount(): void
     {
-        Gate::authorize('admin_stats');
         if (! array_key_exists($this->zeitraum, self::ZEITRAEUME)) {
             $this->zeitraum = '90';
         }
@@ -35,9 +41,6 @@ class AdminDataGrowth extends Component
 
     public function render()
     {
-        // Not only in mount(): the component keeps answering updates.
-        Gate::authorize('admin_stats');
-
         $arten = collect(config('custom.trashables'))->mapWithKeys(fn ($e, $slug) => [$slug => $e[1]]);
         if (! $arten->has($this->kennzahl)) {
             $this->kennzahl = 'server';

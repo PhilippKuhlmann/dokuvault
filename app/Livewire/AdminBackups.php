@@ -2,10 +2,10 @@
 
 namespace App\Livewire;
 
+use App\Livewire\Concerns\AdminArea;
 use App\Models\Backup;
 use App\Models\Customer;
 use App\Models\Setting;
-use Illuminate\Support\Facades\Gate;
 use Livewire\Attributes\Url;
 use Livewire\Component;
 
@@ -20,6 +20,8 @@ use Livewire\Component;
  */
 class AdminBackups extends Component
 {
+    use AdminArea;
+
     /** Only this customer (id). */
     #[Url(except: '')]
     public string $kunde = '';
@@ -34,18 +36,19 @@ class AdminBackups extends Component
     /** Runs kept per backup before the oldest are deleted. */
     public int $aufbewahrung = 100;
 
+    protected function adminPermission(): string
+    {
+        return 'admin_backup';
+    }
+
     public function mount(): void
     {
-        Gate::authorize('admin_backup');
-
         $this->days = Setting::backupDays();
         $this->aufbewahrung = Setting::backupAufbewahrung();
     }
 
     public function updatedDays(): void
     {
-        Gate::authorize('admin_backup');
-
         $this->days = in_array($this->days, Setting::BACKUP_DAY_OPTIONS, true) ? $this->days : 14;
         Setting::setzen(Setting::BACKUP_VERLAUF, $this->days);
     }
@@ -56,8 +59,6 @@ class AdminBackups extends Component
      */
     public function updatedAufbewahrung(): void
     {
-        Gate::authorize('admin_backup');
-
         $this->validate(['aufbewahrung' => ['required', 'integer', 'min:10', 'max:10000']], [], [
             'aufbewahrung' => __('Höchstens speichern'),
         ]);

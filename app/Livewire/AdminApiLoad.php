@@ -2,12 +2,12 @@
 
 namespace App\Livewire;
 
+use App\Livewire\Concerns\AdminArea;
 use App\Models\AgentInstallation;
 use App\Support\LocalTime;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Gate;
 use Livewire\Attributes\Url;
 use Livewire\Component;
 
@@ -20,15 +20,20 @@ use Livewire\Component;
  */
 class AdminApiLoad extends Component
 {
+    use AdminArea;
+
     public const ZEITRAEUME = ['24h' => 'Letzte 24 Stunden', '7d' => 'Letzte 7 Tage', '30d' => 'Letzte 30 Tage'];
 
     #[Url(except: '7d')]
     public string $zeitraum = '7d';
 
+    protected function adminPermission(): string
+    {
+        return 'admin_stats';
+    }
+
     public function mount(): void
     {
-        Gate::authorize('admin_stats');
-
         if (! array_key_exists($this->zeitraum, self::ZEITRAEUME)) {
             $this->zeitraum = '7d';
         }
@@ -36,9 +41,6 @@ class AdminApiLoad extends Component
 
     public function render()
     {
-        // Not only in mount(): the component keeps answering updates.
-        Gate::authorize('admin_stats');
-
         // Hours of the day in the display zone: "most load at 8" means 8
         // o'clock local time, not UTC. Stored is UTC (app.timezone).
         $zone = LocalTime::zone();

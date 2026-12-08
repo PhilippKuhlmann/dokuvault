@@ -2,9 +2,9 @@
 
 namespace App\Livewire;
 
+use App\Livewire\Concerns\AdminArea;
 use App\Livewire\Concerns\ValidatesOnInput;
 use App\Support\LocalTime;
-use Illuminate\Support\Facades\Gate;
 use Livewire\Component;
 
 /**
@@ -20,6 +20,7 @@ use Livewire\Component;
  */
 class AdminApiToken extends Component
 {
+    use AdminArea;
     use ValidatesOnInput;
 
     /** Name of the new token - what it is for. */
@@ -43,6 +44,11 @@ class AdminApiToken extends Component
      */
     public ?string $frischerToken = null;
 
+    protected function adminPermission(): string
+    {
+        return 'admin_apitoken';
+    }
+
     /** One source for creating and for the check while typing. */
     protected function regeln(): array
     {
@@ -60,15 +66,11 @@ class AdminApiToken extends Component
 
     public function mount(): void
     {
-        Gate::authorize('admin_apitoken');
-
         $this->expiresAt = $this->defaultDeadline();
     }
 
     public function anlegen(): void
     {
-        Gate::authorize('admin_apitoken');
-
         $this->enableCheck();
 
         $this->validate($this->regeln(), [], $this->fieldNames());
@@ -91,8 +93,6 @@ class AdminApiToken extends Component
 
     public function widerrufen(int $id): void
     {
-        Gate::authorize('admin_apitoken');
-
         // Through the relation, not through the id alone: otherwise another
         // user's token could be revoked with a foreign id.
         auth()->user()->tokens()->whereKey($id)->delete();

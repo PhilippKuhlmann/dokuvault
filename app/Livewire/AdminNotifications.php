@@ -2,12 +2,12 @@
 
 namespace App\Livewire;
 
+use App\Livewire\Concerns\AdminArea;
 use App\Models\Setting;
 use App\Models\User;
 use App\Notifications\ExpiryNotice;
 use App\Support\CustomerAccess;
 use App\Support\ExpiringItems;
-use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 use Livewire\Component;
 use Livewire\WithPagination;
@@ -24,6 +24,7 @@ use Throwable;
  */
 class AdminNotifications extends Component
 {
+    use AdminArea;
     use WithPagination;
 
     /** @var array<int, string> */
@@ -31,17 +32,18 @@ class AdminNotifications extends Component
 
     public string $search = '';
 
+    protected function adminPermission(): string
+    {
+        return 'admin_setting';
+    }
+
     public function mount(): void
     {
-        Gate::authorize('admin_setting');
-
         $this->kinds = Setting::expiryMailKinds();
     }
 
     public function updatedKinds(): void
     {
-        Gate::authorize('admin_setting');
-
         $this->validate([
             'kinds' => ['required', 'array', 'min:1'],
             'kinds.*' => [Rule::in(Setting::EXPIRY_KINDS)],
@@ -61,8 +63,6 @@ class AdminNotifications extends Component
 
     public function toggle(int $id): void
     {
-        Gate::authorize('admin_setting');
-
         $user = CustomerAccess::exceptHidden(User::query())->findOrFail($id);
         $user->update(['expiry_mail' => ! $user->expiry_mail]);
 
@@ -77,8 +77,6 @@ class AdminNotifications extends Component
      */
     public function sendPreview(): void
     {
-        Gate::authorize('admin_setting');
-
         $items = ExpiringItems::forUser(auth()->user(), $this->kinds);
 
         if ($items->isEmpty()) {

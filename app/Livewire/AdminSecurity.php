@@ -2,9 +2,9 @@
 
 namespace App\Livewire;
 
+use App\Livewire\Concerns\AdminArea;
 use App\Livewire\Concerns\LockedInDemo;
 use App\Models\Setting;
-use Illuminate\Support\Facades\Gate;
 use Livewire\Component;
 
 /**
@@ -21,6 +21,7 @@ use Livewire\Component;
  */
 class AdminSecurity extends Component
 {
+    use AdminArea;
     use LockedInDemo;
 
     /** Minimum length; eight is Laravel's default and applied silently before. */
@@ -50,10 +51,13 @@ class AdminSecurity extends Component
 
     public int $kennwortAbrufe = 0;
 
+    protected function adminPermission(): string
+    {
+        return 'admin_setting';
+    }
+
     public function mount(): void
     {
-        Gate::authorize('admin_setting');
-
         $this->pwMin = Setting::passwordMinLength();
         $this->pwMixed = (bool) Setting::wert(Setting::PW_MIXED, false);
         $this->pwNumbers = (bool) Setting::wert(Setting::PW_NUMBERS, false);
@@ -112,8 +116,6 @@ class AdminSecurity extends Component
     /** Check a number and store it. */
     private function zahl(string $feld, string $schluessel, int $min, int $max, string $bezeichnung): void
     {
-        Gate::authorize('admin_setting');
-
         $this->validate(
             [$feld => ['required', 'integer', 'min:'.$min, 'max:'.$max]],
             [],
@@ -127,8 +129,6 @@ class AdminSecurity extends Component
 
     public function updatedPwMin(): void
     {
-        Gate::authorize('admin_setting');
-
         // Capped at the top because bcrypt truncates at 72 bytes - a minimum
         // length above that would be a number without effect.
         $this->validate(
@@ -165,8 +165,6 @@ class AdminSecurity extends Component
     /** Null instead of false: "not set" and "unticked" are the same thing here. */
     private function haken(string $schluessel, bool $wert): void
     {
-        Gate::authorize('admin_setting');
-
         Setting::setzen($schluessel, $wert ? 1 : null);
 
         $this->dispatch('notice', text: __('Kennwortregel gespeichert.'));

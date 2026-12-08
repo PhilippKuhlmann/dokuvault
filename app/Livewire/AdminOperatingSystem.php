@@ -2,9 +2,9 @@
 
 namespace App\Livewire;
 
+use App\Livewire\Concerns\AdminArea;
 use App\Models\OperatingSystem;
 use App\Models\Setting;
-use Illuminate\Support\Facades\Gate;
 use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithPagination;
@@ -19,14 +19,15 @@ use Livewire\WithPagination;
  */
 class AdminOperatingSystem extends Component
 {
+    use AdminArea;
     use WithPagination;
 
     #[Url(except: '')]
     public string $suche = '';
 
-    public function mount(): void
+    protected function adminPermission(): string
     {
-        Gate::authorize('admin_catalog');
+        return 'admin_catalog';
     }
 
     public function updatedSuche(): void

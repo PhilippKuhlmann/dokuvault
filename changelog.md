@@ -1,5 +1,11 @@
 # Changelog
 
+## 26.12.08
+
+### Internal
+
+- **Alle Admin-Seiten prüfen ihre Rechte gleich.** Die 17 älteren Livewire-Seiten im Admin-Bereich (Einstellungen, Statistik, Protokoll, Papierkorb, Backups, API-Token, Betriebssysteme) nutzen jetzt denselben Baustein `AdminArea` wie Kunden, Benutzer, Teams und Rollen: Bei jeder Aktion auf der offenen Seite wird erneut gefragt, ob man in den Admin-Bereich darf und das Recht der Seite hat – nicht nur beim ersten Aufruf. Die verstreuten Einzelprüfungen in den Methoden entfallen. Ein Test stellt sicher, dass jede neue Livewire-Seite unter `/admin` den Baustein nutzt.
+
 ## 26.12.07
 
 ### Added

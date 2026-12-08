@@ -2,10 +2,10 @@
 
 namespace App\Livewire;
 
+use App\Livewire\Concerns\AdminArea;
 use App\Livewire\Concerns\LockedInDemo;
 use App\Models\Setting;
 use App\Support\LocalTime;
-use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Livewire\Component;
@@ -21,6 +21,7 @@ use Livewire\WithFileUploads;
  */
 class AdminGeneral extends Component
 {
+    use AdminArea;
     use LockedInDemo;
     use WithFileUploads;
 
@@ -83,10 +84,13 @@ class AdminGeneral extends Component
 
     public $logo_favicon;
 
+    protected function adminPermission(): string
+    {
+        return 'admin_setting';
+    }
+
     public function mount(): void
     {
-        Gate::authorize('admin_setting');
-
         $this->name = (string) Setting::wert(Setting::APP_NAME);
         $this->zeitzone = LocalTime::zone();
         $this->uploadMb = (int) round(Setting::uploadMaxKb() / 1024);
@@ -105,8 +109,6 @@ class AdminGeneral extends Component
      */
     public function updatedName(): void
     {
-        Gate::authorize('admin_setting');
-
         $this->validate(['name' => ['nullable', 'string', 'max:60']], [], ['name' => __('Name')]);
 
         Setting::setzen(Setting::APP_NAME, trim($this->name) ?: null);
@@ -123,8 +125,6 @@ class AdminGeneral extends Component
      */
     public function updatedUploadMb(): void
     {
-        Gate::authorize('admin_setting');
-
         $hoechstens = (int) floor(Setting::serverGrenzeKb() / 1024);
 
         $this->validate(
@@ -141,8 +141,6 @@ class AdminGeneral extends Component
     /** The timezone applies at once - like the name. */
     public function updatedZeitzone(): void
     {
-        Gate::authorize('admin_setting');
-
         $this->validate(
             ['zeitzone' => ['required', Rule::in(LocalTime::options())]],
             [],
@@ -157,8 +155,6 @@ class AdminGeneral extends Component
     /** The language of the installation - takes effect where user and browser say nothing. */
     public function updatedSprache(): void
     {
-        Gate::authorize('admin_setting');
-
         $this->validate(
             ['sprache' => ['required', Rule::in(array_keys(config('custom.locales', [])))]],
             [],
@@ -179,8 +175,6 @@ class AdminGeneral extends Component
      */
     public function updatedAnmeldeHinweis(): void
     {
-        Gate::authorize('admin_setting');
-
         $this->validate(
             ['anmeldeHinweis' => ['nullable', 'string', 'max:200']],
             [],
@@ -201,8 +195,6 @@ class AdminGeneral extends Component
      */
     public function updatedEndungen(): void
     {
-        Gate::authorize('admin_setting');
-
         $erlaubt = config('custom.datei_formate', []);
 
         $this->validate([
@@ -238,8 +230,6 @@ class AdminGeneral extends Component
      */
     private function seitengroesse(string $feld, string $schluessel, string $bezeichnung): void
     {
-        Gate::authorize('admin_setting');
-
         $this->validate(
             [$feld => ['required', 'integer', 'min:5', 'max:200']],
             [],
@@ -262,8 +252,6 @@ class AdminGeneral extends Component
         if (! str_starts_with($eigenschaft, 'logo_')) {
             return;
         }
-
-        Gate::authorize('admin_setting');
 
         $stelle = substr($eigenschaft, strlen('logo_'));
         abort_unless(in_array($stelle, Setting::LOGO_STELLEN, true), 404);
@@ -289,7 +277,6 @@ class AdminGeneral extends Component
     /** Remove a logo - one button, not a checkbox with a save afterwards. */
     public function entfernen(string $stelle): void
     {
-        Gate::authorize('admin_setting');
         abort_unless(in_array($stelle, Setting::LOGO_STELLEN, true), 404);
 
         $this->deleteOld($stelle);

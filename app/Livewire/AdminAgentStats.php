@@ -2,9 +2,9 @@
 
 namespace App\Livewire;
 
+use App\Livewire\Concerns\AdminArea;
 use App\Models\AgentInstallation;
 use App\Support\AgentScript;
-use Illuminate\Support\Facades\Gate;
 use Livewire\Component;
 
 /**
@@ -14,16 +14,15 @@ use Livewire\Component;
  */
 class AdminAgentStats extends Component
 {
-    public function mount(): void
+    use AdminArea;
+
+    protected function adminPermission(): string
     {
-        Gate::authorize('admin_stats');
+        return 'admin_stats';
     }
 
     public function render()
     {
-        // Not only in mount(): the component keeps answering updates.
-        Gate::authorize('admin_stats');
-
         // Current version per kind: the Windows exe, for Linux/Proxmox the
         // shared installer (see Agent\InstallationController::update).
         $aktuell = [

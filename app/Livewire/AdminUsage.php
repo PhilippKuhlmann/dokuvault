@@ -2,10 +2,10 @@
 
 namespace App\Livewire;
 
+use App\Livewire\Concerns\AdminArea;
 use App\Models\User;
 use App\Support\CustomerAccess;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\Gate;
 use Livewire\Attributes\Url;
 use Livewire\Component;
 use Spatie\Activitylog\Models\Activity;
@@ -17,6 +17,8 @@ use Spatie\Activitylog\Models\Activity;
  */
 class AdminUsage extends Component
 {
+    use AdminArea;
+
     public const ZEITRAEUME = ['7' => 'Letzte 7 Tage', '30' => 'Letzte 30 Tage', '90' => 'Letzte 90 Tage'];
 
     public const AENDERUNGEN = ['created', 'updated', 'deleted', 'restored'];
@@ -24,9 +26,13 @@ class AdminUsage extends Component
     #[Url(except: '30')]
     public string $zeitraum = '30';
 
+    protected function adminPermission(): string
+    {
+        return 'admin_stats';
+    }
+
     public function mount(): void
     {
-        Gate::authorize('admin_stats');
         if (! array_key_exists($this->zeitraum, self::ZEITRAEUME)) {
             $this->zeitraum = '30';
         }
@@ -34,9 +40,6 @@ class AdminUsage extends Component
 
     public function render()
     {
-        // Not only in mount(): the component keeps answering updates.
-        Gate::authorize('admin_stats');
-
         $tage = (int) $this->zeitraum;
         $von = now()->subDays($tage - 1)->startOfDay();
 

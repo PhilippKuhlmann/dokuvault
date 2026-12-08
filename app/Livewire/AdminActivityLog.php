@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use App\Livewire\Concerns\AdminArea;
 use App\Models\AgentToken;
 use App\Models\Customer;
 use App\Models\User;
@@ -20,12 +21,13 @@ use Spatie\Activitylog\Models\Activity;
  * entries the question "who changed something on the firewall yesterday?" was
  * a paging exercise.
  *
- * Access hangs on the permission admin_activity, set on the route. Revealing
- * a previous password checks the same permission again - the call comes from
- * the browser and must not rely on the route.
+ * Access hangs on the permission admin_activity - on the route and, through
+ * AdminArea, on every Livewire request. Revealing a previous password
+ * (ActivityLogPassword) checks the same permission again.
  */
 class AdminActivityLog extends Component
 {
+    use AdminArea;
     use WithPagination;
 
     /** Free text across the properties of an entry. */
@@ -51,6 +53,11 @@ class AdminActivityLog extends Component
     /** The last X days only. 0 means everything. */
     #[Url(except: 0)]
     public int $tage = 0;
+
+    protected function adminPermission(): string
+    {
+        return 'admin_activity';
+    }
 
     public function updated(string $eigenschaft): void
     {

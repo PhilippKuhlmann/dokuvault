@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use App\Livewire\Concerns\AdminArea;
 use App\Models\Concerns\HasCredentials;
 use App\Models\Concerns\HasIpAddresses;
 use App\Models\Concerns\TracksChanges;
@@ -9,7 +10,6 @@ use App\Models\Customer;
 use App\Support\CustomerAccess;
 use App\Support\StoragePath;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Attributes\Url;
 use Livewire\Component;
@@ -27,6 +27,7 @@ use Livewire\WithPagination;
  */
 class AdminTrash extends Component
 {
+    use AdminArea;
     use WithPagination;
 
     /** Only entries that have lain in the trash longer than this many days. 0 = all. */
@@ -49,9 +50,9 @@ class AdminTrash extends Component
     /** True as soon as one kind has hit the cap. */
     protected bool $gekuerzt = false;
 
-    public function mount(): void
+    protected function adminPermission(): string
     {
-        Gate::authorize('admin_trash');
+        return 'admin_trash';
     }
 
     /**
@@ -140,8 +141,6 @@ class AdminTrash extends Component
      */
     public function delete(string $slug, int $id): void
     {
-        Gate::authorize('admin_trash');
-
         // The class comes from the allowlist, never from the request.
         $eintrag = config("custom.trashables.$slug");
         abort_unless($eintrag, 404);
@@ -159,8 +158,6 @@ class AdminTrash extends Component
      */
     public function deleteAll(): void
     {
-        Gate::authorize('admin_trash');
-
         $anzahl = 0;
 
         foreach ($this->sammeln() as $zeile) {
