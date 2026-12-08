@@ -7,6 +7,8 @@ use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use Ramsey\Uuid\Uuid;
 use Spatie\Activitylog\Models\Activity;
 
 /**
@@ -49,15 +51,30 @@ test('der Job erzeugt die Datei und haelt den Stand fest', function () {
         'customer_id' => $customer->id, 'user_id' => auth()->id(), 'status' => PdfExport::OFFEN,
     ]);
 
-    (new GenerateCustomerPdf($export->id))->handle();
+    // Remember every UUID the job hands out: one of them names its folder for
+    // the rack SVGs. Parallel test processes render PDFs too, so "pdf-svg is
+    // empty" would depend on what the others are doing at that moment.
+    $uuids = [];
+    Str::createUuidsUsing(function () use (&$uuids) {
+        return $uuids[] = Uuid::uuid4();
+    });
+
+    try {
+        (new GenerateCustomerPdf($export->id))->handle();
+    } finally {
+        Str::createUuidsNormally();
+    }
 
     $export->refresh();
 
     expect($export->status)->toBe(PdfExport::FERTIG);
     expect($export->size)->toBeGreaterThan(1000);
     expect(Storage::disk('local')->exists($export->path))->toBeTrue();
-    // Der Zwischenordner fuer die Rack-SVG muss wieder weg sein.
-    expect(Storage::disk('local')->directories('pdf-svg'))->toBe([]);
+    // The job's folder for the rack SVGs must be gone again.
+    expect($uuids)->not->toBeEmpty();
+    foreach ($uuids as $uuid) {
+        expect(storage_path('app/pdf-svg/'.$uuid))->not->toBeDirectory();
+    }
 });
 
 test('nur der Besteller darf das PDF laden', function () {
