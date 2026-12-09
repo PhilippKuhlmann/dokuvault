@@ -49,16 +49,39 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        // A relation loaded per row of a list costs one query per row (N+1).
-        // Outside production that is caught: the tests stop on it, so a new
-        // one turns CI red; local and the Docker trial (APP_ENV=local) only
-        // log a warning - a trial user should not get an error page for a
-        // slow list. Production keeps loading lazily.
-        //
-        // Only this one of the three strict switches (shouldBeStrict): the
-        // code reads columns generically (port_count on any rack device,
-        // customer_id on any model) and expects null where there is none, and
-        // forms send fields that are handled apart (ip).
+        $this->reportLazyLoading();
+        $this->configureFrontend();
+        $this->redirectEndedSessions();
+        $this->configureBackup();
+        $this->tagActivityWithCustomer();
+
+        if ($this->app->environment('production')) {
+            URL::forceScheme('https');
+        }
+
+        $this->registerSearch();
+        $this->applyMailSettings();
+        $this->applyPasswordRule();
+        $this->applyUploadLimit();
+        $this->applySessionSettings();
+        $this->defineGates();
+        $this->shareVersion();
+    }
+
+    /**
+     * A relation loaded per row of a list costs one query per row (N+1).
+     * Outside production that is caught: the tests stop on it, so a new
+     * one turns CI red; local and the Docker trial (APP_ENV=local) only
+     * log a warning - a trial user should not get an error page for a
+     * slow list. Production keeps loading lazily.
+     *
+     * Only this one of the three strict switches (shouldBeStrict): the
+     * code reads columns generically (port_count on any rack device,
+     * customer_id on any model) and expects null where there is none, and
+     * forms send fields that are handled apart (ip).
+     */
+    private function reportLazyLoading(): void
+    {
         Model::preventLazyLoading(! $this->app->isProduction());
 
         if (! $this->app->runningUnitTests()) {
@@ -66,22 +89,33 @@ class AppServiceProvider extends ServiceProvider
                 logger()->warning('N+1: '.$model::class.'::'.$relation.' is lazy loaded per row.');
             });
         }
+    }
 
+    private function configureFrontend(): void
+    {
         // Pages change through Livewire.navigate, which keeps scripts and
         // styles. After a deploy their hashed names change: then the next
         // page change loads the page in full instead of running old code.
         Vite::useScriptTagAttributes(['data-navigate-track' => 'reload']);
         Vite::useStyleTagAttributes(['data-navigate-track' => 'reload']);
 
-        // @alpineJson($wert): an Alpine argument the CSP build can read, see
+        // @alpineJson($value): an Alpine argument the CSP build can read, see
         // AlpineJson. For strings and numbers @js stays fine.
-        Blade::directive('alpineJson', fn (string $ausdruck) => '<?php echo '.AlpineJson::class."::attribut({$ausdruck}); ?>");
+        Blade::directive('alpineJson', fn (string $expression) => '<?php echo '.AlpineJson::class."::attribut({$expression}); ?>");
+    }
 
-        // A session ended by a password change elsewhere goes to the login
-        // again. Since Laravel 13 AuthenticateSession has no target of its
-        // own and answers a bare 401 - a blank page in the browser.
+    /**
+     * A session ended by a password change elsewhere goes to the login
+     * again. Since Laravel 13 AuthenticateSession has no target of its
+     * own and answers a bare 401 - a blank page in the browser.
+     */
+    private function redirectEndedSessions(): void
+    {
         AuthenticateSession::redirectUsing(fn ($request) => $request->expectsJson() ? null : route('login'));
+    }
 
+    private function configureBackup(): void
+    {
         // The DokuVault backup is configured in the admin area; its settings
         // replace config/backup.php at runtime. Never at the price of booting.
         try {
@@ -92,63 +126,72 @@ class AppServiceProvider extends ServiceProvider
         // Outcome of each backup run, for the state on the dashboard.
         Event::listen(BackupWasSuccessful::class, [BackupHealth::class, 'erfolg']);
         Event::listen(BackupHasFailed::class, [BackupHealth::class, 'fehler']);
+    }
 
-        // Every log entry carries its customer: the customer itself, or the
-        // customer of the changed object. The customer dashboard and the
-        // customer filter in the log query this column instead of one
-        // OR EXISTS per object type - see the activity_log migration of
-        // 2026-10-08. The subject is already in memory (performedOn).
-        Activity::creating(function (Activity $eintrag) {
-            if ($eintrag->customer_id !== null) {
+    /**
+     * Every log entry carries its customer: the customer itself, or the
+     * customer of the changed object. The customer dashboard and the
+     * customer filter in the log query this column instead of one
+     * OR EXISTS per object type - see the activity_log migration of
+     * 2026-10-08. The subject is already in memory (performedOn).
+     */
+    private function tagActivityWithCustomer(): void
+    {
+        Activity::creating(function (Activity $entry) {
+            if ($entry->customer_id !== null) {
                 return;
             }
-            $objekt = $eintrag->subject;
+            $subject = $entry->subject;
             // Owned through a parent (a rack item through its rack): the
             // model says whose it is - NULL would show it to every team.
-            $eintrag->customer_id = match (true) {
-                $objekt instanceof Customer => $objekt->getKey(),
-                $objekt !== null && method_exists($objekt, 'customerIdForLog') => $objekt->customerIdForLog(),
-                default => $objekt?->getAttribute('customer_id'),
+            $entry->customer_id = match (true) {
+                $subject instanceof Customer => $subject->getKey(),
+                $subject !== null && method_exists($subject, 'customerIdForLog') => $subject->customerIdForLog(),
+                default => $subject?->getAttribute('customer_id'),
             };
         });
+    }
 
-        if ($this->app->environment('production')) {
-            URL::forceScheme('https');
-        }
-
-        $this->registerSearch();
-        $this->applyMailSettings();
-
-        // What a password has to look like - set in one place, effective in
-        // all four: own profile, creation by an administrator, forgotten
-        // password, redeeming an invitation. Until then nothing stood here and
-        // Laravel's default of eight characters applied silently.
-        //
-        // As a function, not as a value: that way the setting is read when
-        // checking and not at boot - at boot the table does not even exist on
-        // the first "artisan migrate".
+    /**
+     * What a password has to look like - set in one place, effective in
+     * all four: own profile, creation by an administrator, forgotten
+     * password, redeeming an invitation. Until then nothing stood here and
+     * Laravel's default of eight characters applied silently.
+     *
+     * As a function, not as a value: that way the setting is read when
+     * checking and not at boot - at boot the table does not even exist on
+     * the first "artisan migrate".
+     */
+    private function applyPasswordRule(): void
+    {
         Password::defaults(fn () => Setting::passwordRule());
+    }
 
-        // Livewire checks temporary uploads with a rule of its own and lets
-        // through at most 12 MB unless told otherwise. The application allows
-        // more - through an ordinary form that worked, through a modal it did
-        // not. Two limits, and nobody knew the smaller one. Now the same
-        // number applies everywhere, maintained in the admin area.
-        //
-        // try: the number comes from the database, and this line also runs on
-        // the first "artisan migrate", when the table does not exist yet.
+    /**
+     * Livewire checks temporary uploads with a rule of its own and lets
+     * through at most 12 MB unless told otherwise. The application allows
+     * more - through an ordinary form that worked, through a modal it did
+     * not. Two limits, and nobody knew the smaller one. Now the same
+     * number applies everywhere, maintained in the admin area.
+     *
+     * try: the number comes from the database, and this also runs on the
+     * first "artisan migrate", when the table does not exist yet.
+     */
+    private function applyUploadLimit(): void
+    {
         try {
-            $grenze = Setting::uploadMaxKb();
+            $maxKb = Setting::uploadMaxKb();
         } catch (Throwable) {
-            $grenze = (int) config('custom.datei_max_kb');
+            $maxKb = (int) config('custom.datei_max_kb');
         }
 
         config(['livewire.temporary_file_upload.rules' => [
-            'required', 'file', 'max:'.$grenze,
+            'required', 'file', 'max:'.$maxKb,
         ]]);
+    }
 
-        $this->applySessionSettings();
-
+    private function defineGates(): void
+    {
         // role_id, not role->id: a user without a role would throw here.
         Gate::define('isAdmin', function (User $user) {
             return (int) $user->role_id === Role::IS_ADMIN;
@@ -173,11 +216,16 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('isCustomer', function (User $user) {
             return $user->customer_id !== null;
         });
+    }
 
-        // The version number stands in the masthead of the sign-in page and in
-        // the sidebar. The composer stays on '*' because both views need it -
-        // thanks to Changelog::version() reading the file costs one access per
-        // request, not one per rendered view.
+    /**
+     * The version number stands in the masthead of the sign-in page and in
+     * the sidebar. The composer stays on '*' because both views need it -
+     * thanks to Changelog::version() reading the file costs one access per
+     * request, not one per rendered view.
+     */
+    private function shareVersion(): void
+    {
         View::composer('*', function ($view) {
             $view->with('version', Changelog::version());
         });
@@ -223,19 +271,6 @@ class AppServiceProvider extends ServiceProvider
     }
 
     /**
-     * Put the SMTP data maintained in the admin area over the .env.
-     *
-     * Only what is set: whoever enters nothing keeps the values from the
-     * .env - just as before this setting existed. That keeps an installation
-     * running that configures its sending through the environment.
-     *
-     *
-     * The access is wrapped because it runs early: on a fresh installation
-     * the table does not exist yet, and an "artisan migrate" must not fail
-     * over it.
-     */
-
-    /**
      * Session lifetime and "stay signed in" from the settings.
      *
      * The values come from the database, read before the session starts -
@@ -245,13 +280,11 @@ class AppServiceProvider extends ServiceProvider
      * try: these lines also run on the first "composer install" in a fresh
      * checkout - package:discover starts before there is an .env or a table.
      * A CI run has failed over exactly that before.
-     * gescheitert.
      */
     private function applySessionSettings(): void
     {
         // Do not even start without a key: the guard pulls the session, the
         // session is encrypted, and without APP_KEY the encrypter throws.
-        // Verschluessler.
         if (! config('app.key')) {
             return;
         }
@@ -277,6 +310,17 @@ class AppServiceProvider extends ServiceProvider
         Auth::guard('web')->setRememberDuration(60 * 24 * $tage);
     }
 
+    /**
+     * Put the SMTP data maintained in the admin area over the .env.
+     *
+     * Only what is set: whoever enters nothing keeps the values from the
+     * .env - just as before this setting existed. That keeps an installation
+     * running that configures its sending through the environment.
+     *
+     * The access is wrapped because it runs early: on a fresh installation
+     * the table does not exist yet, and an "artisan migrate" must not fail
+     * over it.
+     */
     private function applyMailSettings(): void
     {
         // The public demo sends no mail at all: everyone shares its admin

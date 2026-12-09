@@ -1,5 +1,12 @@
 # Changelog
 
+## 26.12.09
+
+### Internal
+
+- **Drei lange Methoden aufgeteilt.** `AppServiceProvider::boot`, die Annahme der Firewall-Meldung (`NetworkController::firewall`) und das Speichern aus dem Formular (`ObjectForm::save`) bestehen jetzt aus kurzen Methoden mit je einer Aufgabe. Am Verhalten ändert sich nichts.
+- **Kein Fehlalarm bei gleichzeitigen Testläufen.** Zwei Testläufe zur selben Zeit schrieben die Demo-Statistik in denselben Temp-Ordner, und `DemoUsageTest` fiel um. Jeder Testprozess hat jetzt seinen eigenen Ordner.
+
 ## 26.12.08
 
 ### Added

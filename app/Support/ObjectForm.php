@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use App\Models\ADDomainHost;
+use App\Models\Contracts\HasHosts;
 use App\Models\Customer;
 use App\Models\Setting;
 use App\Models\Site;
@@ -10,10 +11,12 @@ use App\Rules\BelongsToCustomer;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
+use LogicException;
 
 /**
  * Creating and editing one type from config/forms.php for one customer.
@@ -207,59 +210,20 @@ class ObjectForm
         // written - this path skips the model events or touches files first.
         CustomerAccess::assertWritable($this->customerId);
 
-        $klasse = $this->settings()['model'];
-
-        // Empty fields as null, not as an empty string: MySQL rejects ''
-        // date-Spalte ab ("Incorrect date value"), waehrend SQLite es
-        // lets it through - so it stays invisible in the tests. And null is
-        // the right thing anyway: no value is not an empty value.
-        //
-        // Unless the column allows no null: height_units for one is NOT
-        // NULL with a default. There the key is left out so the database
-        // sets its default instead of failing on null.
-        $spalten = collect(Schema::getColumns((new $klasse)->getTable()))->keyBy('name');
-
-        foreach ($daten as $feld => $wert) {
-            if ($wert !== '') {
-                continue;
-            }
-
-            $spalte = $spalten[$feld] ?? null;
-
-            if ($spalte && ! $spalte['nullable']) {
-                unset($daten[$feld]);
-            } else {
-                $daten[$feld] = null;
-            }
-        }
-
-        // The stored path is server-owned: only storeFile sets it. Taken from
-        // the form, it pointed a licence at another customer's files.
-        if ($dateiFeld = collect($this->fields())->firstWhere('type', 'datei')) {
-            unset($daten[$dateiFeld['pfad_feld']]);
-        }
-
+        $daten = $this->withoutEmptyStrings($daten);
+        $daten = $this->withoutStoredPath($daten);
         $daten = $this->storeFile($daten, $objekt, $datei);
 
-        // Not a column - written after the object exists, see below.
-        $hostFelder = collect($this->fields())->where('type', 'host')->keyBy('name');
-        $verknuepfungen = collect($this->fields())->where('type', 'verknuepfung')->keyBy('name');
-        $spaltenDaten = array_diff_key($daten, $hostFelder->all(), $verknuepfungen->all());
+        // Hosts and links are no columns - written once the object exists.
+        $columns = array_diff_key($daten, $this->fieldsOfType('host')->all(), $this->fieldsOfType('verknuepfung')->all());
 
         if ($objekt) {
-            $objekt->update($spaltenDaten);
+            $objekt->update($columns);
         } else {
-            $objekt = $this->customer()->{$this->settings()['relation']}()->create($spaltenDaten);
+            $objekt = $this->customer()->{$this->settings()['relation']}()->create($columns);
         }
 
-        // Only what was sent: an update from the app may leave a field out.
-        foreach ($hostFelder->intersectByKeys($daten) as $name => $feld) {
-            $objekt->syncHosts($feld['rolle'], (array) ($daten[$name] ?? []));
-        }
-
-        foreach ($verknuepfungen->intersectByKeys($daten) as $name => $feld) {
-            $objekt->{$feld['relation']}()->sync(array_map('intval', (array) ($daten[$name] ?? [])));
-        }
+        $this->syncRelations($objekt, $daten);
 
         return $objekt;
     }
@@ -467,6 +431,80 @@ class ObjectForm
         return is_string($regel)
             ? implode('|', array_map($einzelne, explode('|', $regel)))
             : $regel;
+    }
+
+    /**
+     * The fields of one type, by their name.
+     *
+     * @return Collection<string, array<string, mixed>>
+     */
+    private function fieldsOfType(string $type): Collection
+    {
+        return collect($this->fields())->where('type', $type)->keyBy('name');
+    }
+
+    /**
+     * Empty fields as null, not as an empty string: MySQL rejects '' in a
+     * date column ("Incorrect date value"), while SQLite lets it through -
+     * so it stays invisible in the tests. And null is the right thing
+     * anyway: no value is not an empty value.
+     *
+     * Unless the column allows no null: height_units for one is NOT NULL
+     * with a default. There the key is left out so the database sets its
+     * default instead of failing on null.
+     */
+    private function withoutEmptyStrings(array $data): array
+    {
+        $model = $this->settings()['model'];
+        $columns = collect(Schema::getColumns((new $model)->getTable()))->keyBy('name');
+
+        foreach ($data as $field => $value) {
+            if ($value !== '') {
+                continue;
+            }
+
+            $column = $columns[$field] ?? null;
+
+            if ($column && ! $column['nullable']) {
+                unset($data[$field]);
+            } else {
+                $data[$field] = null;
+            }
+        }
+
+        return $data;
+    }
+
+    /**
+     * The stored path is server-owned: only storeFile sets it. Taken from
+     * the form, it pointed a licence at another customer's files.
+     */
+    private function withoutStoredPath(array $data): array
+    {
+        if ($fileField = $this->fieldsOfType('datei')->first()) {
+            unset($data[$fileField['pfad_feld']]);
+        }
+
+        return $data;
+    }
+
+    /**
+     * Machines and linked entries of a stored object. Only what was sent:
+     * an update from the app may leave a field out.
+     */
+    private function syncRelations(Model $object, array $data): void
+    {
+        foreach ($this->fieldsOfType('host')->intersectByKeys($data) as $name => $field) {
+            if (! $object instanceof HasHosts) {
+                throw new LogicException($object::class.' has a host field in config/forms.php but does not implement HasHosts.');
+            }
+
+            $object->syncHosts($field['rolle'], (array) ($data[$name] ?? []));
+        }
+
+        foreach ($this->fieldsOfType('verknuepfung')->intersectByKeys($data) as $name => $field) {
+            $object->{$field['relation']}()->sync(array_map('intval', (array) ($data[$name] ?? [])));
+        }
     }
 
     /**

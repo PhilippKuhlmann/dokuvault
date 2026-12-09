@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Models\Concerns\HasCredentials;
 use App\Models\Concerns\OwnedByCustomer;
 use App\Models\Concerns\TracksChanges;
+use App\Models\Contracts\HasHosts;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -13,7 +14,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Crypt;
 
-class ADDomain extends Model
+class ADDomain extends Model implements HasHosts
 {
     use HasCredentials;
     use HasFactory, SoftDeletes;

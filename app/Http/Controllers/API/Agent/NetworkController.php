@@ -153,7 +153,42 @@ class NetworkController extends AgentEndpoint
         $customer = $request->attributes->get('agentCustomer');
         $site = $request->attributes->get('agentSite');
 
-        $data = $request->validate([
+        $data = $request->validate($this->firewallRules());
+
+        $firewall = $this->findFirewall($data, $customer, $site);
+        $created = ! $firewall;
+        $firewall ??= new Firewall([
+            'customer_id' => $customer->id,
+            'site_id' => $site->id,
+            'name' => $data['name'],
+        ]);
+
+        $this->fillFirewall($firewall, $data);
+        $firewall->save();
+
+        $networks = $this->reportInterfaces($firewall, $data, $customer->id);
+
+        return response()->json([
+            'status' => 'ok',
+            'customer' => $customer->name,
+            'site' => $site->name,
+            'firewall' => $firewall->name,
+            'created' => $created,
+            'interfaces_documented' => count($data['interfaces'] ?? []),
+            'networks_documented' => $networks,
+            'vpns_documented' => count($data['vpns'] ?? []),
+            'port_forwards_documented' => count($data['port_forwards'] ?? []),
+        ]);
+    }
+
+    /**
+     * What a firewall agent may send.
+     *
+     * @return array<string, array<int, string>>
+     */
+    private function firewallRules(): array
+    {
+        return [
             'identifier' => ['required', 'string', 'max:255'],
             'name' => ['required', 'string', 'max:255'],
             'manufacturer' => ['nullable', 'string', 'max:255'],
@@ -192,8 +227,12 @@ class NetworkController extends AgentEndpoint
             'gateways' => ['nullable', 'array', 'max:100'],
             'gateways.*.name' => ['required', 'string', 'max:255'],
             'gateways.*.address' => ['nullable', 'string', 'max:255'],
-        ]);
+        ];
+    }
 
+    /** By its identifier, else one entered by hand with the same serial number. */
+    private function findFirewall(array $data, $customer, $site): ?Firewall
+    {
         $firewall = Firewall::where('customer_id', $customer->id)->where('site_id', $site->id)
             ->where('agent_identifier', $data['identifier'])->first();
 
@@ -203,20 +242,19 @@ class NetworkController extends AgentEndpoint
                 ->where('serialNumber', $data['serial'])->first();
         }
 
-        $neu = ! $firewall;
-        $firewall ??= new Firewall([
-            'customer_id' => $customer->id,
-            'site_id' => $site->id,
-            'name' => $data['name'],
-        ]);
+        return $firewall;
+    }
 
+    /** Put the report into the firewall, without saving it. */
+    private function fillFirewall(Firewall $firewall, array $data): void
+    {
         $firewall->agent_identifier = $data['identifier'];
 
         // What the device says about itself replaces what was typed - but
         // "not reported" is not "empty".
-        foreach (['manufacturer' => 'manufacturer', 'model' => 'model', 'serial' => 'serialNumber', 'firmware' => 'firmware', 'subscription_until' => 'subscription_until'] as $feld => $spalte) {
-            if (filled($data[$feld] ?? null)) {
-                $firewall->$spalte = $data[$feld];
+        foreach (['manufacturer' => 'manufacturer', 'model' => 'model', 'serial' => 'serialNumber', 'firmware' => 'firmware', 'subscription_until' => 'subscription_until'] as $field => $column) {
+            if (filled($data[$field] ?? null)) {
+                $firewall->$column = $data[$field];
             }
         }
 
@@ -231,31 +269,30 @@ class NetworkController extends AgentEndpoint
             'gateways' => array_values($data['gateways'] ?? []),
         ];
         $firewall->agent_reported_at = now();
-        $firewall->save();
+    }
+
+    /**
+     * The interfaces as networks and as addresses of the firewall.
+     *
+     * @return int how many networks were documented
+     */
+    private function reportInterfaces(Firewall $firewall, array $data, int $customerId): int
+    {
+        $interfaces = $data['interfaces'] ?? [];
 
         // The internal networks first, so the firewall's own addresses below
         // already find the network they belong to.
-        $netze = 0;
-        foreach ($data['interfaces'] ?? [] as $schnittstelle) {
-            $netze += $this->reportNetwork($schnittstelle, $data['dhcp_ranges'] ?? [], $customer->id, $firewall->site_id) ? 1 : 0;
+        $networks = 0;
+        foreach ($interfaces as $interface) {
+            $networks += $this->reportNetwork($interface, $data['dhcp_ranges'] ?? [], $customerId, $firewall->site_id) ? 1 : 0;
         }
 
         // Interface addresses into the IPAM, without the prefix length.
-        foreach ($data['interfaces'] ?? [] as $schnittstelle) {
-            $this->reportUrl($firewall, $customer->id, $firewall->site_id, strtok((string) ($schnittstelle['ip'] ?? ''), '/') ?: null, false);
+        foreach ($interfaces as $interface) {
+            $this->reportUrl($firewall, $customerId, $firewall->site_id, strtok((string) ($interface['ip'] ?? ''), '/') ?: null, false);
         }
 
-        return response()->json([
-            'status' => 'ok',
-            'customer' => $customer->name,
-            'site' => $site->name,
-            'firewall' => $firewall->name,
-            'created' => $neu,
-            'interfaces_documented' => count($data['interfaces'] ?? []),
-            'networks_documented' => $netze,
-            'vpns_documented' => count($data['vpns'] ?? []),
-            'port_forwards_documented' => count($data['port_forwards'] ?? []),
-        ]);
+        return $networks;
     }
 
     /**

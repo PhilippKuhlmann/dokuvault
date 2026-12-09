@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Models\Concerns\OwnedByCustomer;
 use App\Models\Concerns\TracksChanges;
+use App\Models\Contracts\HasHosts;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -17,7 +18,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * the drives switched on with in_onboarding_form (set in the checklist
  * settings); the checklist then names the group to assign.
  */
-class NetworkShare extends Model
+class NetworkShare extends Model implements HasHosts
 {
     use HasFactory, SoftDeletes;
     use OwnedByCustomer;
