@@ -86,7 +86,7 @@ class PdfController extends Controller
             404,
         );
 
-        abort_unless(Storage::disk('local')->exists($pdfExport->path), 410);
+        abort_if($pdfExport->isExpired() || ! Storage::disk('local')->exists($pdfExport->path), 410);
 
         activity()
             ->event('pdf_heruntergeladen')
@@ -104,7 +104,7 @@ class PdfController extends Controller
     /** Der letzte Auftrag dieses Nutzers zu diesem Kunden. */
     private function auftrag(Request $request, Customer $customer): ?PdfExport
     {
-        return PdfExport::documents()->where('customer_id', $customer->id)
+        return PdfExport::documents()->current()->where('customer_id', $customer->id)
             ->where('user_id', $request->user()->id)
             ->latest('id')
             ->first();

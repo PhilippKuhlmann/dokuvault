@@ -4,6 +4,7 @@ namespace Tests;
 
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
+use Illuminate\Support\Facades\Storage;
 
 abstract class TestCase extends BaseTestCase
 {
@@ -19,9 +20,13 @@ abstract class TestCase extends BaseTestCase
     protected $defaultHeaders = ['Accept-Language' => 'de-DE,de'];
 
     /**
-     * Tests with the demo mode on are recorded like visitors. One folder per
-     * test process, outside the project: they wrote into the real
-     * storage/app/demo-usage, and parallel processes into the same file.
+     * One folder per test process, outside the project, for whatever a test
+     * stores without Storage::fake(): uploads, PDFs, exports. They landed in
+     * the real storage/app, and a test of pdf:purge deleted the developer's
+     * own exports there.
+     *
+     * The demo usage too: tests with the demo mode on are recorded like
+     * visitors, and parallel processes wrote into the same file.
      *
      * By process id, not by the parallel token: the token starts at 1 in
      * every run, so two runs at the same time shared their folders.
@@ -30,18 +35,22 @@ abstract class TestCase extends BaseTestCase
     {
         parent::setUp();
 
-        config(['app.demo_usage_path' => $this->demoUsagePath()]);
+        config([
+            'app.demo_usage_path' => $this->processPath('demo-usage'),
+            'filesystems.disks.local.root' => $this->processPath('storage'),
+        ]);
+        Storage::forgetDisk('local');
     }
 
     protected function tearDown(): void
     {
-        (new Filesystem)->deleteDirectory($this->demoUsagePath());
+        (new Filesystem)->deleteDirectory($this->processPath());
 
         parent::tearDown();
     }
 
-    private function demoUsagePath(): string
+    private function processPath(string $folder = ''): string
     {
-        return sys_get_temp_dir().'/dokuvault-demo-usage-'.getmypid();
+        return rtrim(sys_get_temp_dir().'/dokuvault-tests-'.getmypid().'/'.$folder, '/');
     }
 }

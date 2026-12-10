@@ -3,7 +3,6 @@
 namespace App\Console\Commands;
 
 use App\Models\PdfExport;
-use App\Models\Setting;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Storage;
 
@@ -22,7 +21,7 @@ class PurgePdfExports extends Command
 
     public function handle(): int
     {
-        $cutoff = now()->subHours(Setting::pdfHours());
+        $cutoff = PdfExport::cutoff();
         $count = 0;
 
         // Deleting the row deletes the file as well, see PdfExport::booted().

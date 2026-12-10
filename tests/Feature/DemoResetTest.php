@@ -29,8 +29,11 @@ test('bricht der Neuaufbau ab, bleibt die Demo nicht im Wartungsmodus', function
     // darum der Fall, fuer den das finally im Befehl da ist - der Neuaufbau
     // scheitert (hier an einer Verbindung, die es nicht gibt), und die Demo
     // darf trotzdem nicht auf 503 stehenbleiben.
+    //
+    // Maintenance mode in memory: as a file in storage/ it applied to every
+    // test process at once, and now and then some other test got a 503 page.
     $echte = config('database.default');
-    config(['app.demo' => true, 'database.default' => 'gibt-es-nicht']);
+    config(['app.demo' => true, 'database.default' => 'gibt-es-nicht', 'app.maintenance.driver' => 'array']);
 
     try {
         expect(fn () => $this->artisan('demo:reset')->run())

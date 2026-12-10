@@ -49,7 +49,7 @@ class CustomerTransferController extends Controller
 
         // Not while one for the same customer still runs - a second click
         // would set the same mountain of work going twice.
-        $running = PdfExport::withoutGlobalScopes()->archives()
+        $running = PdfExport::withoutGlobalScopes()->archives()->current()
             ->where('customer_id', $model->id)->where('user_id', $request->user()->id)
             ->whereIn('status', [PdfExport::OFFEN, PdfExport::LAEUFT])->exists();
 
@@ -91,7 +91,7 @@ class CustomerTransferController extends Controller
         // Written by the job only, under the folder of its customer - checked
         // all the same, like the PDF download.
         abort_unless(str_starts_with($job->path, 'pdf-exports/'.$job->customer_id.'/'), 404);
-        abort_unless(Storage::disk('local')->exists($job->path), 410);
+        abort_if($job->isExpired() || ! Storage::disk('local')->exists($job->path), 410);
 
         $customer = Customer::withoutGlobalScopes()->withTrashed()->find($job->customer_id);
 

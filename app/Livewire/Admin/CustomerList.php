@@ -173,7 +173,7 @@ class CustomerList extends Component
             return collect();
         }
 
-        $exporte = PdfExport::withoutGlobalScopes()->archives()
+        $exporte = PdfExport::withoutGlobalScopes()->archives()->current()
             ->where('user_id', auth()->id())
             ->latest('id')->limit(5)->get();
 

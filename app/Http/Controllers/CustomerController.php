@@ -136,7 +136,7 @@ class CustomerController extends Controller
 
         // Kein zweiter Auftrag, solange einer laeuft: Wer zweimal klickt, soll
         // nicht zweimal 370 MB anfordern. Die Seite zeigt dann den laufenden.
-        $export = PdfExport::documents()->where('customer_id', $customer->id)
+        $export = PdfExport::documents()->current()->where('customer_id', $customer->id)
             ->where('user_id', auth()->id())
             ->whereIn('status', [PdfExport::OFFEN, PdfExport::LAEUFT])
             ->latest('id')
@@ -177,7 +177,7 @@ class CustomerController extends Controller
 
         // The job the page waits for: only one of this user and customer.
         $pdf = $request->filled('pdf')
-            ? PdfExport::documents()->where('customer_id', $customer->id)->where('user_id', auth()->id())->find($request->integer('pdf'))
+            ? PdfExport::documents()->current()->where('customer_id', $customer->id)->where('user_id', auth()->id())->find($request->integer('pdf'))
             : null;
 
         activity()
@@ -263,7 +263,7 @@ class CustomerController extends Controller
         abort_if($pdfExport->customer_id !== $customer->id || $pdfExport->isArchive(), 404);
         abort_if($pdfExport->user_id !== auth()->id(), 403);
         abort_unless($pdfExport->istFertig() && $pdfExport->path, 404);
-        abort_unless(Storage::disk('local')->exists($pdfExport->path), 410);
+        abort_if($pdfExport->isExpired() || ! Storage::disk('local')->exists($pdfExport->path), 410);
 
         // Opened in the browser's own viewer by default, as a file only with
         // ?download=1 - look first, then keep it.

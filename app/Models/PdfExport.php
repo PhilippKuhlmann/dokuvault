@@ -5,14 +5,15 @@ namespace App\Models;
 use App\Models\Concerns\OwnedByCustomer;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 /**
  * A job for a customer's PDF export.
  *
- * Not an inventory object, hence no soft delete and no trash: a
- * abgeholtes oder abgelaufenes PDF verschwindet einfach.
+ * Not an inventory object, hence no soft delete and no trash: an expired
+ * PDF simply disappears.
  */
 class PdfExport extends Model
 {
@@ -57,6 +58,27 @@ class PdfExport extends Model
                 Storage::disk('local')->delete($export->path);
             }
         });
+    }
+
+    /** Whatever was ordered before this moment is past the retention. */
+    public static function cutoff(): Carbon
+    {
+        return now()->subHours(Setting::pdfHours());
+    }
+
+    /**
+     * Still within the retention. pdf:purge deletes once an hour, and not at
+     * all where the cron line is missing - nobody gets to see or collect an
+     * expired one either way.
+     */
+    public function scopeCurrent($query)
+    {
+        return $query->where('created_at', '>=', self::cutoff());
+    }
+
+    public function isExpired(): bool
+    {
+        return (bool) $this->created_at?->lt(self::cutoff());
     }
 
     public function customer(): BelongsTo
