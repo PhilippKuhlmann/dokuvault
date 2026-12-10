@@ -1,10 +1,10 @@
 <nav class="fixed top-0 z-50 w-full bg-white border-b border-gray-200 dark:bg-gray-900 dark:border-gray-700">
     <div class="px-3 py-3 lg:px-5 lg:pl-3">
         <div class="flex items-center justify-between">
-            <div class="flex items-center justify-start">
+            <div class="flex min-w-0 items-center justify-start">
                 <button data-drawer-target="logo-sidebar" data-drawer-toggle="logo-sidebar"
                     aria-controls="logo-sidebar" type="button"
-                    class="inline-flex items-center p-2 text-sm text-gray-500 rounded-lg lg:hidden hover:bg-gray-100 focus:outline-hidden focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600">
+                    class="inline-flex shrink-0 items-center p-2 text-sm text-gray-500 rounded-lg lg:hidden hover:bg-gray-100 focus:outline-hidden focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600">
                     <span class="sr-only">{{ __('Seitenleiste öffnen') }}</span>
                     <svg class="w-6 h-6" aria-hidden="true" fill="currentColor" viewBox="0 0 20 20"
                         xmlns="http://www.w3.org/2000/svg">
@@ -13,12 +13,12 @@
                         </path>
                     </svg>
                 </button>
-                <a href="/" class="flex ml-2 md:mr-24">
-                    <x-brand suffix=" · Admin" />
+                <a href="/" class="flex min-w-0 ml-2 md:mr-24">
+                    <x-brand area="Admin" />
                 </a>
             </div>
 
-            <div class="flex items-center">
+            <div class="flex shrink-0 items-center">
                 <div class="flex items-center ml-3">
                     {{-- Both switches side by side; the fixed w-14 held only one
                          and wrapped the second onto the next line. --}}

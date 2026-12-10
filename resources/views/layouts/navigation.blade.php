@@ -1,10 +1,10 @@
 <nav class="fixed top-0 z-50 w-full bg-white border-b border-gray-200 dark:bg-gray-900 dark:border-gray-700">
     <div class="px-3 py-3 lg:px-5 lg:pl-3">
         <div class="flex items-center justify-between">
-            <div class="flex items-center justify-start">
+            <div class="flex min-w-0 items-center justify-start">
                 <button data-drawer-target="logo-sidebar" data-drawer-toggle="logo-sidebar"
                     aria-controls="logo-sidebar" type="button"
-                    class="inline-flex items-center p-2 text-sm text-gray-500 rounded-lg lg:hidden hover:bg-gray-100 focus:outline-hidden focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600">
+                    class="inline-flex shrink-0 items-center p-2 text-sm text-gray-500 rounded-lg lg:hidden hover:bg-gray-100 focus:outline-hidden focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600">
                     <span class="sr-only">{{ __('Seitenleiste öffnen') }}</span>
                     <svg class="w-6 h-6" aria-hidden="true" fill="currentColor" viewBox="0 0 20 20"
                         xmlns="http://www.w3.org/2000/svg">
@@ -18,7 +18,7 @@
                 <button type="button" x-on:click="menuUmschalten()"
                     :aria-expanded="(! menuEin).toString()"
                     :title="menuEin ? '{{ __('Menü ausklappen') }}' : '{{ __('Menü einklappen') }}'"
-                    class="hidden lg:inline-flex items-center p-2 text-sm text-gray-500 rounded-lg hover:bg-gray-100 focus:outline-hidden focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600">
+                    class="hidden lg:inline-flex shrink-0 items-center p-2 text-sm text-gray-500 rounded-lg hover:bg-gray-100 focus:outline-hidden focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600">
                     <span class="sr-only">{{ __('Menü ein- oder ausklappen') }}</span>
                     <svg class="w-6 h-6" aria-hidden="true" fill="currentColor" viewBox="0 0 20 20"
                         xmlns="http://www.w3.org/2000/svg">
@@ -27,7 +27,7 @@
                         </path>
                     </svg>
                 </button>
-                <a href="{{ route('customer.dashboard', $customer) }}" class="flex ml-2 md:mr-24">
+                <a href="{{ route('customer.dashboard', $customer) }}" class="flex min-w-0 ml-2 md:mr-24">
                     <x-brand />
                 </a>
             </div>
@@ -35,7 +35,7 @@
             {{-- A customer account gets the same row, without the customer
                  search: it only has its own customer. The global and the
                  Rustdesk search stay within that customer. --}}
-            <div class="hidden md:flex gap-1 dark:text-gray-100">
+            <div class="hidden md:flex shrink-0 gap-1 dark:text-gray-100">
 
                     <x-nav.link url="{{ route('customer.dashboard', $customer) }}" :name="__('Dashboard')"><x-svg.home class="h-6 w-6" /> </x-nav.link>
                     @cannot('isCustomer')
@@ -54,7 +54,7 @@
 
 
 
-            <div class="flex items-center">
+            <div class="flex shrink-0 items-center">
                 <div class="flex items-center ml-3">
                     {{-- Both switches side by side; the fixed w-14 held only one
                          and wrapped the second onto the next line. --}}

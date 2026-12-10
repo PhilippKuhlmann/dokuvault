@@ -57,35 +57,37 @@
             <x-input.field type="search" wire:model.live.debounce.300ms="search" :placeholder="__('Benutzer suchen')" :aria-label="__('Benutzer suchen')" class="w-56" />
         </div>
 
-        <table class="w-full text-left text-sm text-gray-500 dark:text-gray-400">
-            <thead class="border-y border-gray-200 bg-gray-50 text-xs uppercase tracking-wide text-gray-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300">
-                <tr>
-                    <th class="px-4 py-2.5 font-semibold">{{ __('Benutzer') }}</th>
-                    <th class="px-4 py-2.5 font-semibold">{{ __('Kunden') }}</th>
-                    <th class="px-4 py-2.5 font-semibold text-right">{{ __('Per Mail') }}</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach ($users as $user)
-                    <tr wire:key="user-{{ $user->id }}" class="border-b border-gray-100 last:border-0 dark:border-gray-700">
-                        <td class="px-4 py-2.5">
-                            <div class="text-gray-900 dark:text-gray-100">{{ $user->name }}</div>
-                            <div class="text-xs">{{ $user->email ?: __('keine Mailadresse') }}</div>
-                        </td>
-                        <td class="px-4 py-2.5">{{ $user->customer?->name ?? __('Alle Kunden') }}</td>
-                        <td class="px-4 py-2.5 text-right">
-                            @if ($user->isDisabled() || ! $user->email)
-                                <span class="text-xs">{{ $user->isDisabled() ? __('deaktiviert') : '—' }}</span>
-                            @else
-                                <input type="checkbox" @checked($user->expiry_mail) wire:click="toggle({{ $user->id }})"
-                                    aria-label="{{ __('Mail zu ablaufenden Einträgen für :name', ['name' => $user->name]) }}"
-                                    class="h-4 w-4 cursor-pointer rounded border-gray-300 text-cerulean-600 focus:ring-cerulean-500 dark:border-gray-600 dark:bg-gray-700">
-                            @endif
-                        </td>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm text-gray-500 dark:text-gray-400">
+                <thead class="border-y border-gray-200 bg-gray-50 text-xs uppercase tracking-wide text-gray-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300">
+                    <tr>
+                        <th class="px-4 py-2.5 font-semibold">{{ __('Benutzer') }}</th>
+                        <th class="px-4 py-2.5 font-semibold">{{ __('Kunden') }}</th>
+                        <th class="px-4 py-2.5 font-semibold text-right">{{ __('Per Mail') }}</th>
                     </tr>
-                @endforeach
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                    @foreach ($users as $user)
+                        <tr wire:key="user-{{ $user->id }}" class="border-b border-gray-100 last:border-0 dark:border-gray-700">
+                            <td class="px-4 py-2.5">
+                                <div class="text-gray-900 dark:text-gray-100">{{ $user->name }}</div>
+                                <div class="text-xs">{{ $user->email ?: __('keine Mailadresse') }}</div>
+                            </td>
+                            <td class="px-4 py-2.5">{{ $user->customer?->name ?? __('Alle Kunden') }}</td>
+                            <td class="px-4 py-2.5 text-right">
+                                @if ($user->isDisabled() || ! $user->email)
+                                    <span class="text-xs">{{ $user->isDisabled() ? __('deaktiviert') : '—' }}</span>
+                                @else
+                                    <input type="checkbox" @checked($user->expiry_mail) wire:click="toggle({{ $user->id }})"
+                                        aria-label="{{ __('Mail zu ablaufenden Einträgen für :name', ['name' => $user->name]) }}"
+                                        class="h-4 w-4 cursor-pointer rounded border-gray-300 text-cerulean-600 focus:ring-cerulean-500 dark:border-gray-600 dark:bg-gray-700">
+                                @endif
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
 
         @if ($users->hasPages())
             <div class="px-4 py-3">{{ $users->links() }}</div>

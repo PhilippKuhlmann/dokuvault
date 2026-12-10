@@ -6,7 +6,7 @@
 
     <x-input.fehler feld="demo" art="banner" class="mb-3" />
 
-    <form wire:submit="save" class="grid gap-4 lg:grid-cols-3">
+    <form wire:submit="save" class="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <x-panel class="space-y-4 self-start">
             <div>
                 <x-input.label for="name" :value="__('Name')" />

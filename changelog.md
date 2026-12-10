@@ -9,6 +9,7 @@
 
 ### Fixed
 
+- **Das Benutzermenü ist am Handy wieder überall erreichbar.** Im Admin-Bereich war „DokuVault · Admin“ zu breit, auf mehreren Listen und Formularen die ganze Seite. Auch ein langer eigener Programmname verdrängt die Knöpfe nicht mehr.
 - **Abgelaufene Exporte und PDFs verschwinden pünktlich.** Nach Ablauf der Frist sind sie weder zu sehen noch herunterzuladen, auch in der App und auch dann, wenn die geplante Aufgabe auf dem Server nicht läuft.
 - **Englische Texte auf der deutschen Oberfläche.** Bei den Checklisten stand zum Beispiel „2 approvals pending“ statt „2 Freigaben offen“. Acht Texte waren betroffen.
 - **Beschriftungen gehören jetzt zu ihrem Feld.** Ein Klick auf „Name“, „Standort“ oder „IP-Adresse“ setzt den Cursor ins Feld bzw. öffnet die Auswahl, und Vorleseprogramme sagen, wofür das Feld da ist. Das fehlte bei rund 50 Feldern, darunter im Formularfenster aller Objektarten, in der Erstaufnahme und in den Filterleisten. Auswahlfelder hatten für Vorleseprogramme bisher nirgends einen Namen, auch dort, wo die Beschriftung schon verknüpft war.
@@ -20,6 +21,10 @@
 
 - **Sporadisch rote Tests behoben.** Der Test zum Demo-Reset schaltete den Wartungsmodus für alle gleichzeitig laufenden Tests ein; hin und wieder bekam ein anderer dadurch eine 503-Seite.
 - **Tests legen Dateien in einem eigenen Ordner ab**, nicht mehr in `storage/app`. Dort löschten sie auch echte Exporte.
+
+### Security
+
+- **Laravel 13.46.0 und phpseclib 3.0.59** schließen gemeldete Sicherheitslücken, darunter eine mit der Einstufung „hoch“ in phpseclib (SFTP-Verbindungen).
 
 ## 26.12.09
 

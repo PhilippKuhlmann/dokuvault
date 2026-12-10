@@ -40,7 +40,7 @@
         @endisset
     </div>
     @isset($kernwerte)
-        <div class="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1.5 lg:flex-nowrap">
+        <div class="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1.5 lg:shrink-0 lg:flex-nowrap">
             {{ $kernwerte }}
         </div>
     @endisset

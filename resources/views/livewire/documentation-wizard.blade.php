@@ -301,7 +301,7 @@
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <x-input.button type="button" wire:click="save" wire:loading.attr="disabled" wire:target="save" :label="__('Hinzufügen')" />
 
-                <div class="flex items-center gap-4">
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
                     <button type="button" wire:click="previousStep" class="text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200">
                         {{ __('Zurück') }}
                     </button>

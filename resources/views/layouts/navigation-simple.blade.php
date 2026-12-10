@@ -1,18 +1,18 @@
 <nav class="fixed top-0 z-50 w-full bg-white dark:bg-gray-900 ">
     <div class="px-3 py-3 lg:px-5 lg:pl-3">
         <div class="flex items-center justify-between">
-            <div class="flex items-center justify-start">
+            <div class="flex min-w-0 items-center justify-start">
                 {{-- No sidebar button here: layouts/empty has no sidebar, and a
                      button pointing at "logo-sidebar" made Flowbite log
                      "Drawer with id logo-sidebar not found" on every page. --}}
-                <a href="/" class="flex md:mr-24">
+                <a href="/" class="flex min-w-0 md:mr-24">
                     <x-brand />
                 </a>
             </div>
 
             {{-- Customer accounts: home to their dashboard instead of the
                  customer search. --}}
-            <div class="hidden md:flex gap-1 dark:text-gray-100">
+            <div class="hidden md:flex shrink-0 gap-1 dark:text-gray-100">
 
                     @can('isCustomer')
                         <x-nav.link url="{{ route('customer.dashboard', auth()->user()->customer) }}" :name="__('Dashboard')"><x-svg.home class="h-6 w-6" /> </x-nav.link>
@@ -28,7 +28,7 @@
 
             </div>
 
-            <div class="flex items-center">
+            <div class="flex shrink-0 items-center">
                 <div class="flex items-center ml-3">
                     {{-- Both switches side by side; the fixed w-14 held only one
                          and wrapped the second onto the next line. --}}

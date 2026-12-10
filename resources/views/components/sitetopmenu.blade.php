@@ -31,7 +31,9 @@
         @endunless
     </x-page.title>
 
-    <div class="flex items-center gap-3">
+    {{-- Wraps: a row wider than a phone widens the whole page, and the user
+         menu in the header moves out of the picture with it. --}}
+    <div class="flex min-w-0 flex-wrap items-center gap-3">
         {{-- Ob jemand anlegen darf, sagt die Rechtematrix. Hier stand
              zusaetzlich @cannot('isCustomerR') - ein Gate, das an einer festen
              Rollen-Id hing und deshalb nie zutraf. --}}
