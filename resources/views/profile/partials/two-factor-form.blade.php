@@ -13,8 +13,8 @@
         </div>
     @endif
 
-    <x-input.fehler :messages="$errors->zweiteStufe->get('demo')" class="mt-4" />
-    <x-input.fehler :messages="$errors->zweiteStufe->get('einrichtung')" class="mt-4" />
+    <x-input.fehler feld="demo" bag="zweiteStufe" class="mt-4" />
+    <x-input.fehler feld="einrichtung" bag="zweiteStufe" class="mt-4" />
 
     {{-- Frisch erzeugte Wiederherstellungscodes. Sie stehen genau einmal hier
          und danach nie wieder - sie liegen verschlüsselt, und sie noch einmal
@@ -50,8 +50,8 @@
                 @csrf
                 <p class="text-sm text-gray-700 dark:text-gray-300">{{ __('Neue Wiederherstellungscodes') }}</p>
                 <x-input.feldname for="codes_password" :value="__('Kennwort')" />
-                <x-input.text id="codes_password" name="password" type="password" class="mt-1.5 block w-full" autocomplete="current-password" />
-                <x-input.fehler :messages="$errors->zweiteStufe->get('password')" />
+                <x-input.text id="codes_password" feld="password" bag="zweiteStufe" name="password" type="password" class="mt-1.5 block w-full" autocomplete="current-password" />
+                <x-input.fehler feld="password" bag="zweiteStufe" />
                 <x-input.button color="gray" :label="__('Neu erzeugen')" />
             </form>
 
@@ -66,8 +66,8 @@
                     @method('delete')
                     <p class="text-sm text-gray-700 dark:text-gray-300">{{ __('Zweite Stufe abschalten') }}</p>
                     <x-input.feldname for="aus_password" :value="__('Kennwort')" />
-                    <x-input.text id="aus_password" name="password" type="password" class="mt-1.5 block w-full" autocomplete="current-password" />
-                    <x-input.fehler :messages="$errors->disableTwoFactor->get('password')" />
+                    <x-input.text id="aus_password" feld="password" bag="disableTwoFactor" name="password" type="password" class="mt-1.5 block w-full" autocomplete="current-password" />
+                    <x-input.fehler feld="password" bag="disableTwoFactor" />
                     <x-input.button color="red" :label="__('Abschalten')" />
                 </form>
             @endif
@@ -92,16 +92,16 @@
                 <form method="post" action="{{ route('two-factor.confirm') }}" class="space-y-3">
                     @csrf
                     <x-input.feldname for="code" :value="__('Code aus der App')" />
-                    <x-input.text id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code"
+                    <x-input.text id="code" feld="code" bag="zweiteStufe" name="code" type="text" inputmode="numeric" autocomplete="one-time-code"
                         autofocus class="mt-1.5 block w-full font-mono tracking-widest" />
-                    <x-input.fehler :messages="$errors->zweiteStufe->get('code')" />
+                    <x-input.fehler feld="code" bag="zweiteStufe" />
 
                     @if ($user->email)
                         <x-input.feldname for="mail_code" :value="__('Code aus der Mail')" />
                         <p class="text-xs text-gray-500 dark:text-gray-400">{{ __('Wir haben ihn an Ihre hinterlegte E-Mail-Adresse geschickt. Er gilt 15 Minuten.') }}</p>
-                        <x-input.text id="mail_code" name="mail_code" type="text" inputmode="numeric" autocomplete="off"
+                        <x-input.text id="mail_code" feld="mail_code" bag="zweiteStufe" name="mail_code" type="text" inputmode="numeric" autocomplete="off"
                             class="mt-1.5 block w-full font-mono tracking-widest" />
-                        <x-input.fehler :messages="$errors->zweiteStufe->get('mail_code')" />
+                        <x-input.fehler feld="mail_code" bag="zweiteStufe" />
                     @endif
 
                     <div class="flex items-center gap-3">

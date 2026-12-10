@@ -1,13 +1,10 @@
 {{-- Admin -> Teams: create or edit one (App\Livewire\Admin\TeamForm). --}}
 <div class="mx-auto max-w-3xl px-3 py-3">
-    <div class="mb-3 flex items-center justify-between gap-3">
-        <h1 class="text-2xl font-CoconPro text-gray-900 dark:text-gray-100">{{ $team ? __('Team bearbeiten') : __('Neues Team') }}</h1>
+    <x-page.head :title="$team ? __('Team bearbeiten') : __('Neues Team')" class="mb-3">
         <a href="{{ route('admin.team.index') }}" class="text-sm text-cerulean-600 hover:underline dark:text-cerulean-400">{{ __('Zurück zur Liste') }}</a>
-    </div>
+    </x-page.head>
 
-    @error('team')
-        <p class="mb-3 rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-800 dark:border-red-800 dark:bg-red-900/25 dark:text-red-300">{{ $message }}</p>
-    @enderror
+    <x-input.fehler feld="team" art="banner" class="mb-3" />
 
     <x-panel>
         <form wire:submit="save" class="space-y-4">
@@ -28,7 +25,7 @@
             @php
                 $withSearch = $staff->count() > 8;
             @endphp
-            <fieldset class="rounded-lg border border-gray-200 p-4 dark:border-gray-700">
+            <fieldset {{ \App\Support\FieldError::attributes($errors, 'members')->only('aria-describedby') }} class="rounded-lg border border-gray-200 p-4 dark:border-gray-700">
                 <legend class="flex items-center gap-1.5 px-1 text-sm font-medium text-gray-700 dark:text-gray-300">
                     <x-svg.group class="h-4 w-4" />
                     {{ __('Mitglieder') }}

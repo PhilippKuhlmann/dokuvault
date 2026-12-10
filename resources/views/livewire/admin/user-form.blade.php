@@ -1,19 +1,15 @@
 @use('App\Support\LocalTime')
 {{-- Admin -> Benutzer: create or edit one (App\Livewire\Admin\UserForm). --}}
 <div class="mx-auto max-w-3xl px-3 py-3">
-    <div class="mb-3 flex items-center justify-between gap-3">
-        <h1 class="text-2xl font-CoconPro text-gray-900 dark:text-gray-100">{{ $user ? __('Benutzer bearbeiten') : __('Neuer Benutzer') }}</h1>
+    <x-page.head :title="$user ? __('Benutzer bearbeiten') : __('Neuer Benutzer')" class="mb-3">
         <a href="{{ route('admin.user.index') }}" class="text-sm text-cerulean-600 hover:underline dark:text-cerulean-400">{{ __('Zurück zur Liste') }}</a>
-    </div>
+    </x-page.head>
 
     @if (session('invitation'))
-        <p class="mb-3 rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-800 dark:border-red-800 dark:bg-red-900/25 dark:text-red-300">{{ session('invitation') }}</p>
+        <x-banner class="mb-3">{{ session('invitation') }}</x-banner>
     @endif
-    @foreach (['demo', 'invitation'] as $key)
-        @error($key)
-            <p class="mb-3 rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-800 dark:border-red-800 dark:bg-red-900/25 dark:text-red-300">{{ $message }}</p>
-        @enderror
-    @endforeach
+    <x-input.fehler feld="demo" art="banner" class="mb-3" />
+    <x-input.fehler feld="invitation" art="banner" class="mb-3" />
 
     {{-- Protected demo accounts get no form at all: a field one can fill in
          whose content is never saved would be the worse answer. --}}
@@ -122,7 +118,7 @@
                 {{-- Editing only: an account created locked would make no sense. Locked, not deleted: the log keeps its name. --}}
                 @if ($user)
                     <label class="flex cursor-pointer select-none items-start gap-3">
-                        <input type="checkbox" wire:model="deactivated" class="mt-0.5 h-4 w-4 rounded border-gray-300 text-red-600 focus:ring-red-500 dark:border-gray-600 dark:bg-gray-700">
+                        <input type="checkbox" wire:model="deactivated" {{ \App\Support\FieldError::attributes($errors, 'deactivated') }} class="mt-0.5 h-4 w-4 rounded border-gray-300 text-red-600 focus:ring-red-500 dark:border-gray-600 dark:bg-gray-700">
                         <span class="text-sm">
                             <span class="font-medium text-gray-900 dark:text-gray-100">{{ __('Zugang sperren') }}</span>
                             <span class="mt-0.5 block text-gray-600 dark:text-gray-400">

@@ -15,19 +15,22 @@
 
 @php
     $modell = $attributes->wire('model')->value();
-    $fehler = $feld && ($errors->has($feld) || $errors->has($feld.'.*'));
+    $error = \App\Support\FieldError::attributes($errors, $feld ?? $modell);
+    $fehler = $error->isNotEmpty();
     $mitSuche = count($optionen) > 12;
     $liste = collect($optionen)->map(fn ($text, $wert) => ['wert' => (string) $wert, 'text' => $text])->values();
 @endphp
 
-<div {{ $attributes->whereDoesntStartWith('wire:model')->merge(['class' => 'relative']) }}
+<div {{ $attributes->whereDoesntStartWith('wire:model')->except('id')->merge(['class' => 'relative']) }}
     x-data="mehrfachauswahl(@alpineJson($liste), @js($mitSuche), @js($modell))"
     x-on:keydown.escape="escapeTaste($event)"
     x-on:click.outside="offen = false"
     x-on:scroll.window.capture="neuPlatzieren()"
     x-on:resize.window="neuPlatzieren()">
 
+    {{-- The id here and not on the frame: a label[for] has to name the trigger. --}}
     <button type="button"
+        @if ($attributes->has('id')) id="{{ $attributes->get('id') }}" @endif
         x-ref="ausloeser"
         x-on:click="offen ? schliessen() : oeffnen()"
         x-on:keydown.down.prevent="offen ? bewegen(1) : oeffnen()"
@@ -36,7 +39,7 @@
         role="combobox"
         aria-haspopup="listbox"
         x-bind:aria-expanded="offen"
-        @if ($fehler) aria-invalid="true" @endif
+        {{ $error }}
         @class([
             'flex w-full items-center justify-between gap-2 rounded-lg border bg-white px-3 py-2 text-left text-base shadow-xs dark:bg-gray-800',
             'border-red-500 dark:border-red-500 focus:border-red-500 dark:focus:border-red-500 focus:ring-red-500' => $fehler,
@@ -67,7 +70,7 @@
             x-on:keydown.up.prevent="bewegen(-1)"
             x-on:keydown.enter.prevent="enterImSuchfeld()"
             x-on:keydown.tab="offen = false"
-            placeholder="{{ __('Suchen') }}"
+            placeholder="{{ __('Suchen') }}" aria-label="{{ __('Suchen') }}"
             class="w-full rounded-t-lg border-0 border-b border-gray-200 bg-transparent px-3 py-2 text-sm text-gray-900 focus:ring-0 dark:border-gray-600 dark:text-gray-300" />
         @endif
 

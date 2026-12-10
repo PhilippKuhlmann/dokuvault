@@ -73,9 +73,9 @@
                     {{ __('Zurück') }}
                 </a>
 
-                <div class="text-2xl font-CoconPro">
-                    {{ $header }}
-                </div>
+                <x-page.title>{{ $header }}</x-page.title>
+
+                <x-input.fehlerliste list class="mt-4" />
 
                 {{ $slot }}
 
@@ -93,15 +93,6 @@
             <a href="{{ $abbrechen }}"
                 class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-sm font-DINPro-bold text-gray-700 bg-white border border-gray-300 shadow-xs hover:bg-gray-50 focus:outline-hidden focus:ring-2 focus:ring-cerulean-500 focus:ring-offset-2 transition-colors dark:bg-gray-700 dark:text-gray-200 dark:border-gray-600 dark:hover:bg-gray-600">{{ __('Abbrechen') }}</a>
             <x-input.button label="{{ $labelsubmit }}" />
-        </div>
-
-        <div class="flex flex-col mt-10 w-full max-w-md:w-96">
-            @foreach ($errors->all() as $error)
-                <div class="p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400"
-                    role="alert">
-                    {{ $error }}
-                </div>
-            @endforeach
         </div>
     </form>
 

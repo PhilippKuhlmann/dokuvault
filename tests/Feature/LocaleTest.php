@@ -10,6 +10,7 @@ use App\Models\Role;
 use App\Models\ScanTarget;
 use App\Models\User;
 use App\Support\BackupSettings;
+use Illuminate\Support\Facades\File;
 
 /**
  * Keys of __('…') and trans_choice('…') in views, app and config, with the
@@ -355,4 +356,24 @@ test('every text the code translates has an English version', function () {
         ->map(fn ($file, $key) => "$key ($file)")->values()->all();
 
     expect($missing)->toBe([], 'Without English: '.implode(' | ', $missing));
+});
+
+test('every text with a plural has a German entry of its own', function () {
+    // Unlike __(), trans_choice() does not fall back to its key: without an
+    // entry in de.json the German page shows the English text.
+    $german = json_decode(file_get_contents(base_path('lang/de.json')), true);
+
+    $missing = [];
+    foreach (['resources/views', 'app'] as $folder) {
+        foreach (File::allFiles(base_path($folder)) as $file) {
+            preg_match_all("/trans_choice\(\s*'((?:[^'\\\\]|\\\\.)+)'/", $file->getContents(), $calls);
+            foreach ($calls[1] as $key) {
+                if (! array_key_exists(stripslashes($key), $german)) {
+                    $missing[] = "$key ({$file->getFilename()})";
+                }
+            }
+        }
+    }
+
+    expect($missing)->toBe([]);
 });

@@ -1,5 +1,5 @@
 <div class="p-3 sm:p-5 space-y-4">
-    <div class="text-3xl font-CoconPro text-gray-900 dark:text-gray-100">{{ __('Backups') }}</div>
+    <x-page.title>{{ __('Backups') }}</x-page.title>
 
     {{-- How the last run of each backup ended - before "only problems"
          filters, so the counts stay put when it is ticked. --}}
@@ -12,8 +12,8 @@
     <x-panel polster="eng">
         <div class="flex flex-wrap items-start gap-4">
             <div>
-                <x-input.label :value="__('Kunde')" />
-                <x-input.select name="kunde" wire:model.live="kunde" class="mt-1">
+                <x-input.label for="backup-customer" :value="__('Kunde')" />
+                <x-input.select id="backup-customer" name="kunde" wire:model.live="kunde" class="mt-1">
                     <option value="">{{ __('Alle Kunden') }}</option>
                     @foreach ($kunden as $id => $name)
                         <option value="{{ $id }}">{{ $name }}</option>

@@ -17,7 +17,7 @@
     @if ($user->isDemoProtected())
         <p class="text-sm text-gray-500 dark:text-gray-400">{{ __('Dieser Demo-Zugang ist gesperrt und lässt sich nicht ändern.') }}</p>
     @else
-        <x-input.fehler :messages="$errors->passkeys->get('mail_code')" class="mb-4" />
+        <x-input.fehler feld="mail_code" bag="passkeys" class="mb-4" />
 
         {{-- The device's own check (passkeys.js); without WebAuthn only the note shows. --}}
         <div x-data="passkeyRegister(@alpineJson($passkeyUrls), @alpineJson($passkeyTexts))">
@@ -49,7 +49,7 @@
                                 ? __('Wir haben ihn an Ihre hinterlegte E-Mail-Adresse geschickt. Er gilt 15 Minuten.')
                                 : __('Der Passkey wird Ihre zweite Stufe. Bestätigen Sie das mit einem Code, den wir Ihnen schicken.') }}
                         </p>
-                        <x-input.text id="passkey_mail_code" type="text" inputmode="numeric" autocomplete="off"
+                        <x-input.text id="passkey_mail_code" feld="mail_code" bag="passkeys" type="text" inputmode="numeric" autocomplete="off"
                             class="mt-1.5 block w-full font-mono tracking-widest" x-model="mailCode" />
                     </div>
                 @endif

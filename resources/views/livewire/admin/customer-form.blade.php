@@ -1,9 +1,8 @@
 {{-- Admin -> Kunden: create or edit one (App\Livewire\Admin\CustomerForm). --}}
 <div class="mx-auto max-w-3xl px-3 py-3">
-    <div class="mb-3 flex items-center justify-between gap-3">
-        <h1 class="text-2xl font-CoconPro text-gray-900 dark:text-gray-100">{{ $customerId ? __('Kunde bearbeiten') : __('Neuer Kunde') }}</h1>
+    <x-page.head :title="$customerId ? __('Kunde bearbeiten') : __('Neuer Kunde')" class="mb-3">
         <a href="{{ route('admin.customer.index') }}" class="text-sm text-cerulean-600 hover:underline dark:text-cerulean-400">{{ __('Zurück zur Liste') }}</a>
-    </div>
+    </x-page.head>
 
     <x-panel>
         <form wire:submit="save" class="space-y-4">

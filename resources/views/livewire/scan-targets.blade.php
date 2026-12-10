@@ -75,8 +75,8 @@
             <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 @if (! $neu)
                     <div class="flex min-w-0 flex-col sm:col-span-2">
-                        <x-input.label :value="__('Scan-Ziel')" />
-                        <x-input.select name="zielId" wire:model.live="zielId" class="mt-1 w-full">
+                        <x-input.label for="scan-existing" :value="__('Scan-Ziel')" />
+                        <x-input.select id="scan-existing" name="zielId" wire:model.live="zielId" class="mt-1 w-full">
                             <option value="">{{ $vorhandene->isEmpty() ? __('— keine weiteren vorhanden —') : __('— auswählen —') }}</option>
                             @foreach ($vorhandene as $ziel)
                                 <option value="{{ $ziel->id }}">{{ $ziel->name ? $ziel->name.' – ' : '' }}{{ $ziel->target }}</option>
@@ -86,13 +86,13 @@
                     </div>
                 @else
                     <div class="flex min-w-0 flex-col">
-                        <x-input.label :value="__('Bezeichnung (optional)')" />
-                        <x-input.text wire:model.live.blur="name" type="text" class="mt-1 w-full" :placeholder="__('z. B. Buchhaltung')" />
+                        <x-input.label for="scan-name" :value="__('Bezeichnung (optional)')" />
+                        <x-input.text id="scan-name" wire:model.live.blur="name" type="text" class="mt-1 w-full" :placeholder="__('z. B. Buchhaltung')" />
                     </div>
 
                     <div class="flex min-w-0 flex-col">
-                        <x-input.label :value="__('Art')" />
-                        <x-input.select name="kind" wire:model.live="kind" class="mt-1 w-full">
+                        <x-input.label for="scan-kind" :value="__('Art')" />
+                        <x-input.select id="scan-kind" name="kind" wire:model.live="kind" class="mt-1 w-full">
                             @foreach ($arten as $schluessel => $artName)
                                 <option value="{{ $schluessel }}">{{ __($artName) }}</option>
                             @endforeach
@@ -100,8 +100,8 @@
                     </div>
 
                     <div class="flex min-w-0 flex-col sm:col-span-2">
-                        <x-input.label :value="__('Ziel')" />
-                        <x-input.text feld="target" wire:model.live.blur="target" type="text" class="mt-1 w-full font-mono text-sm"
+                        <x-input.label for="scan-target" :value="__('Ziel')" />
+                        <x-input.text id="scan-target" feld="target" wire:model.live.blur="target" type="text" class="mt-1 w-full font-mono text-sm"
                             :placeholder="match ($kind) {
                                 'email' => 'scan@firma.de',
                                 'ftp' => 'sftp://srv-file01/scans',
@@ -115,8 +115,8 @@
                          steht bei den Zugangsdaten und wird hier nur verknuepft. --}}
                     @if ($logins->isNotEmpty())
                         <div class="flex min-w-0 flex-col">
-                            <x-input.label :value="__('Zugangsdaten (optional)')" />
-                            <x-input.select name="login_general_id" wire:model.live="login_general_id" class="mt-1 w-full">
+                            <x-input.label for="scan-login" :value="__('Zugangsdaten (optional)')" />
+                            <x-input.select id="scan-login" name="login_general_id" wire:model.live="login_general_id" class="mt-1 w-full">
                                 <option value="">{{ __('— keine —') }}</option>
                                 @foreach ($logins as $login)
                                     <option value="{{ $login->id }}">{{ $login->name }}{{ $login->username ? ' ('.$login->username.')' : '' }}</option>

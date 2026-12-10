@@ -3,7 +3,7 @@
     {{-- Errors of an earlier attempt stand here and not only in the dialog:
          after sending, the dialog is closed again, and a message nobody sees
          is none. --}}
-    <x-input.fehler :messages="$errors->userDeletion->get('password')" class="mb-2" />
+    <x-input.fehler feld="password" bag="userDeletion" class="mb-2" />
 
     {{-- The same confirmation as everywhere else (x-loeschdialog). --}}
     <x-loeschdialog :url="route('profile.destroy')"
@@ -23,7 +23,7 @@
 
         <x-slot:felder>
             <x-input.feldname for="konto_loeschen_kennwort" :value="__('Kennwort')" />
-            <x-input.text id="konto_loeschen_kennwort" name="password" type="password"
+            <x-input.text id="konto_loeschen_kennwort" feld="password" bag="userDeletion" name="password" type="password"
                 autocomplete="current-password" class="mt-1.5 block w-full" />
         </x-slot:felder>
     </x-loeschdialog>

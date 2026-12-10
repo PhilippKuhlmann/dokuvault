@@ -1,11 +1,7 @@
 <x-app-layout :$customer>
     <div class="p-3 sm:p-5 space-y-4">
-        <div>
-            <div class="text-3xl font-CoconPro text-gray-900 dark:text-gray-100">{{ __('In VM umwandeln') }}</div>
-            <div class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                {{ __(':server ist in Wahrheit eine virtuelle Maschine? Dann wird daraus eine VM – neu angelegt oder mit einer schon dokumentierten VM zusammengeführt.', ['server' => $server->name]) }}
-            </div>
-        </div>
+        <x-page.head :title="__('In VM umwandeln')"
+        :description="__(':server ist in Wahrheit eine virtuelle Maschine? Dann wird daraus eine VM – neu angelegt oder mit einer schon dokumentierten VM zusammengeführt.', ['server' => $server->name])" />
 
         <x-panel>
             {{-- What moves, said before anyone clicks - the server goes to

@@ -124,7 +124,7 @@
     </div>
 
     <div class="mt-4">
-        <x-input.label :value="__('Vorschau im Schrank')" />
+        <x-input.label tag="div" :value="__('Vorschau im Schrank')" />
         <p class="mb-1 mt-1 text-xs text-gray-400 dark:text-gray-500">
             {{ __('Ohne Bild zeichnet die Frontansicht die Blende des Gerätetyps.') }}
         </p>

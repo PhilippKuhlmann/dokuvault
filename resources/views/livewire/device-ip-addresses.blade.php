@@ -98,14 +98,14 @@
                  Option ("Beschreibung (10.10.30.0/24)") und schiebt die Seite auf Mobil seitlich raus --}}
             <div class="flex min-w-0 flex-col">
                 <div class="flex items-baseline gap-2">
-                    <x-input.label :value="$dhcp ? __('VLAN') : __('VLAN (optional)')" />
+                    <x-input.label for="ip-network" :value="$dhcp ? __('VLAN') : __('VLAN (optional)')" />
 
                     {{-- Fehlt das Netz, soll man es hier anlegen koennen: Sonst ist
                          die halb ausgefuellte Zeile beim Zurueckkommen weg. Dieselbe
                          Komponente steht ueber der VLAN-Liste. --}}
                     <livewire:network-quick-create :customer="$kunde" :site-id="$geraeteStandort" />
                 </div>
-                <x-input.select name="network_id" wire:model.live="network_id" class="mt-1 w-full">
+                <x-input.select id="ip-network" name="network_id" wire:model.live="network_id" class="mt-1 w-full">
                     <option value="">— {{ __('kein VLAN') }} —</option>
                     @foreach ($networks as $network)
                         <option value="{{ $network->id }}">{{ $network->label() }} ({{ $network->network }}/{{ $network->cidr }})</option>
@@ -116,15 +116,15 @@
 
             @unless ($dhcp)
                 <div class="flex min-w-0 flex-col">
-                    <x-input.label :value="__('IP-Adresse')" />
-                    <x-input.text feld="address" wire:model.live.blur="address" type="text" class="mt-1 w-full font-mono" placeholder="10.10.30.1" />
+                    <x-input.label for="ip-address" :value="__('IP-Adresse')" />
+                    <x-input.text id="ip-address" feld="address" wire:model.live.blur="address" type="text" class="mt-1 w-full font-mono" placeholder="10.10.30.1" />
                     <x-input.fehler feld="address" />
                 </div>
             @endunless
 
             <div class="flex min-w-0 flex-col">
-                <x-input.label :value="__('Bezeichnung (optional)')" />
-                <x-input.text wire:model.live.blur="label" type="text" class="mt-1 w-full" :placeholder="__('z. B. Gateway')" />
+                <x-input.label for="ip-label" :value="__('Bezeichnung (optional)')" />
+                <x-input.text id="ip-label" wire:model.live.blur="label" type="text" class="mt-1 w-full" :placeholder="__('z. B. Gateway')" />
             </div>
 
             {{-- Ohne Adressfeld (DHCP) steht die Bezeichnung neben dem VLAN,

@@ -88,7 +88,7 @@
                         <x-input.fehler feld="passwordSpecials" />
                     </div>
                     <div>
-                        <x-input.label :value="__('Beispiel')" />
+                        <x-input.label tag="div" :value="__('Beispiel')" />
                         <div class="mt-1 flex h-[42px] items-center font-mono text-lg text-gray-900 dark:text-gray-100">{{ $passwordExample ?? '–' }}</div>
                     </div>
                 </div>
@@ -251,7 +251,7 @@
             <form wire:submit="addStep('{{ $type }}')" class="grid grid-cols-1 gap-3 border-t border-gray-100 bg-gray-50 px-5 py-4 md:grid-cols-[10rem_minmax(0,1fr)_7rem_auto] dark:border-gray-700 dark:bg-gray-700/30">
                 <div>
                     <x-input.label for="step-{{ $type }}-section" :value="__('Abschnitt')" />
-                    <x-input.text id="step-{{ $type }}-section" list="sections-{{ $type }}" class="mt-1 block w-full" wire:model="steps.{{ $type }}.section" />
+                    <x-input.text id="step-{{ $type }}-section" feld="steps.{{ $type }}.section" list="sections-{{ $type }}" class="mt-1 block w-full" wire:model="steps.{{ $type }}.section" />
                     <datalist id="sections-{{ $type }}">
                         @foreach ($entry['items']->pluck('section')->unique() as $section)
                             <option value="{{ $section }}"></option>
@@ -261,7 +261,7 @@
                 </div>
                 <div>
                     <x-input.label for="step-{{ $type }}-title" :value="__('Schritt')" />
-                    <x-input.text id="step-{{ $type }}-title" class="mt-1 block w-full" wire:model="steps.{{ $type }}.title" :placeholder="__('z. B. DATEV-Zugang beantragen')" />
+                    <x-input.text id="step-{{ $type }}-title" feld="steps.{{ $type }}.title" class="mt-1 block w-full" wire:model="steps.{{ $type }}.title" :placeholder="__('z. B. DATEV-Zugang beantragen')" />
                     <x-input.fehler feld="steps.{{ $type }}.title" />
                 </div>
                 <div>

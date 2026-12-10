@@ -1,9 +1,10 @@
 <x-app-layout :$customer>
     <div class="p-3 sm:p-5">
-        <div class="text-3xl font-CoconPro text-gray-900 dark:text-gray-100 mb-1">IPAM</div>
-        <div class="text-sm text-gray-500 dark:text-gray-400 mb-5 font-mono tabular-nums">
-            {{ $plans->count() }} {{ Str::plural('VLAN', $plans->count()) }} · {{ number_format($totalUsed, 0, ',', '.') }} von {{ number_format($totalAddresses, 0, ',', '.') }} Adressen belegt
-        </div>
+        <x-page.head title="IPAM" class="mb-5">
+            <x-slot:description>
+                <span class="font-mono tabular-nums">{{ $plans->count() }} {{ Str::plural('VLAN', $plans->count()) }} · {{ number_format($totalUsed, 0, ',', '.') }} von {{ number_format($totalAddresses, 0, ',', '.') }} Adressen belegt</span>
+            </x-slot>
+        </x-page.head>
 
         @forelse ($plans as $entry)
             @php

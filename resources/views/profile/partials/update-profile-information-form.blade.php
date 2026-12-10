@@ -6,22 +6,22 @@
 
         <div>
             <x-input.feldname for="name" :value="__('Name')" />
-            <x-input.text id="name" name="name" type="text" class="mt-1.5 block w-full" :value="old('name', $user->name)" required autofocus autocomplete="name" />
-            <x-input.fehler class="mt-2" :messages="$errors->get('name')" />
+            <x-input.text id="name" feld="name" name="name" type="text" class="mt-1.5 block w-full" :value="old('name', $user->name)" required autofocus autocomplete="name" />
+            <x-input.fehler class="mt-2" feld="name" />
         </div>
 
         <div>
             <x-input.feldname for="email" :value="__('E-Mail')" />
-            <x-input.text id="email" name="email" type="email" class="mt-1.5 block w-full" :value="old('email', $user->email)" required autocomplete="username" />
-            <x-input.fehler class="mt-2" :messages="$errors->get('email')" />
+            <x-input.text id="email" feld="email" name="email" type="email" class="mt-1.5 block w-full" :value="old('email', $user->email)" required autocomplete="username" />
+            <x-input.fehler class="mt-2" feld="email" />
         </div>
 
         {{-- The email is where password resets go - changing it needs the current password. --}}
         <div>
             <x-input.feldname for="profile_current_password" :value="__('Aktuelles Passwort')" />
-            <x-input.text id="profile_current_password" name="current_password" type="password" class="mt-1.5 block w-full" autocomplete="current-password" />
+            <x-input.text id="profile_current_password" feld="current_password" name="current_password" type="password" class="mt-1.5 block w-full" autocomplete="current-password" />
             <p class="mt-1.5 text-xs text-gray-500 dark:text-gray-400">{{ __('Nur nötig, wenn Sie die E-Mail-Adresse ändern.') }}</p>
-            <x-input.fehler class="mt-2" :messages="$errors->get('current_password')" />
+            <x-input.fehler class="mt-2" feld="current_password" />
         </div>
 
         <div>
@@ -32,7 +32,7 @@
                     <option value="{{ $code }}" @selected(old('locale', $user->locale) === $code)>{{ $bezeichnung }}</option>
                 @endforeach
             </x-input.select>
-            <x-input.fehler class="mt-2" :messages="$errors->get('locale')" />
+            <x-input.fehler class="mt-2" feld="locale" />
         </div>
 
         <div class="flex items-center gap-4">

@@ -2,7 +2,7 @@
 
     <div class="mx-auto mb-6 max-w-2xl text-center">
         <div class="text-[11px] font-DINPro-bold uppercase tracking-[0.25em] text-cerulean-600 dark:text-cerulean-400">{{ __('Erstaufnahme') }}</div>
-        <h1 class="mt-1.5 text-3xl font-CoconPro text-gray-900 dark:text-gray-100">{{ __('Dokumentations-Assistent') }}</h1>
+        <x-page.title class="mt-1.5">{{ __('Dokumentations-Assistent') }}</x-page.title>
         <a href="{{ route('customer.dashboard', $customer) }}" class="mt-1 inline-block text-sm text-gray-500 transition-colors hover:text-cerulean-600 dark:text-gray-400 dark:hover:text-cerulean-400">
             {{ $customer->name }} · {{ __('Zum Dashboard') }}
         </a>
@@ -262,10 +262,10 @@
                 @wizard-step.window="$schrittZeigen()">
                 @foreach ($step['fields'] as $field)
                     <div class="flex flex-col" wire:key="{{ $step['key'] }}-{{ $field['name'] }}">
-                        <x-input.label :value="__($field['label'])" />
+                        <x-input.label for="wizard-{{ $field['name'] }}" :value="__($field['label'])" />
 
                         @if (($field['type'] ?? 'text') === 'select')
-                            <x-input.select :name="$field['name']" wire:model.live="form.{{ $field['name'] }}" class="mt-1">
+                            <x-input.select id="wizard-{{ $field['name'] }}" :name="$field['name']" wire:model.live="form.{{ $field['name'] }}" class="mt-1">
                                 <option value="">— {{ __('bitte wählen') }} —</option>
                                 @if (is_array($field['options'] ?? null))
                                     @foreach ($field['options'] as $value => $optionLabel)
@@ -288,7 +288,7 @@
                                  Blur fires before the click, so nothing trails it.
                                  Mask and CIDR ('sofort' in the config) fill each
                                  other when the field is left. --}}
-                            <x-input.field :name="$field['name']" wire:model.live.blur="form.{{ $field['name'] }}"
+                            <x-input.field id="wizard-{{ $field['name'] }}" :name="$field['name']" wire:model.live.blur="form.{{ $field['name'] }}"
                                 type="{{ $field['type'] ?? 'text' }}" class="mt-1"
                                 placeholder="{{ $field['placeholder'] ?? '' }}" />
                         @endif

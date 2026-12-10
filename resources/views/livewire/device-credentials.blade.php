@@ -78,7 +78,7 @@
                         <td class="py-2 pr-4">
                             @if ($entry->login->password)
                                 <div class="flex items-center gap-2" x-data="{ show: false, copied: false }">
-                                    <input x-ref="pw{{ $entry->id }}" :type="show ? 'text' : 'password'" disabled
+                                    <input x-ref="pw{{ $entry->id }}" aria-label="{{ __('Passwort') }}" :type="show ? 'text' : 'password'" disabled
                                         value="{{ $entry->login->password }}"
                                         class="w-28 p-0 text-sm font-mono bg-transparent border-0 text-gray-900 dark:text-gray-100">
                                     <button type="button" tabindex="-1" x-on:click="show = !show"
@@ -167,8 +167,8 @@
             {{-- Vorhandenes Login anhaengen. Der haeufige Fall: das root-Passwort gibt es schon. --}}
             <div class="grid grid-cols-1 gap-3 sm:grid-cols-2" wire:key="anhaengen">
                 <div class="flex min-w-0 flex-col">
-                    <x-input.label :value="__('Vorhandenes Login')" />
-                    <x-input.select name="login_id" wire:model.live="login_id" class="mt-1 w-full">
+                    <x-input.label for="credential-login" :value="__('Vorhandenes Login')" />
+                    <x-input.select id="credential-login" name="login_id" wire:model.live="login_id" class="mt-1 w-full">
                         <option value="">{{ __('— bitte wählen —') }}</option>
                         {{-- Benutzername nur anhaengen, wenn der Name ihn nicht schon nennt:
                              umgezogene Geraete-Logins heissen bereits "NAS-01 (admin)". --}}
@@ -185,8 +185,8 @@
                     <x-input.fehler feld="login_id" />
                 </div>
                 <div class="flex min-w-0 flex-col">
-                    <x-input.label :value="__('Abweichende Verwendung (optional)')" />
-                    <x-input.text wire:model.live.blur="note" type="text" class="mt-1 w-full" :placeholder="__('z. B. Serielle Konsole')" />
+                    <x-input.label for="credential-note" :value="__('Abweichende Verwendung (optional)')" />
+                    <x-input.text id="credential-note" wire:model.live.blur="note" type="text" class="mt-1 w-full" :placeholder="__('z. B. Serielle Konsole')" />
                 </div>
                 <div class="flex justify-end sm:col-span-2">
                     <x-input.button type="button" size="feld" wire:click="attach" :label="__('Verknüpfen')" />
@@ -197,21 +197,21 @@
                  ersten Eintrag nicht die Seite verlassen muss. --}}
             <div class="grid grid-cols-1 gap-3 sm:grid-cols-2" wire:key="neu-anlegen">
                 <div class="flex min-w-0 flex-col">
-                    <x-input.label :value="__('Name')" />
-                    <x-input.text feld="name" wire:model.live.blur="name" type="text" class="mt-1 w-full" :placeholder="__('z. B. Linux root')" />
+                    <x-input.label for="credential-name" :value="__('Name')" />
+                    <x-input.text id="credential-name" feld="name" wire:model.live.blur="name" type="text" class="mt-1 w-full" :placeholder="__('z. B. Linux root')" />
                     <x-input.fehler feld="name" />
                 </div>
                 <div class="flex min-w-0 flex-col">
-                    <x-input.label :value="__('Abweichende Verwendung (optional)')" />
-                    <x-input.text wire:model.live.blur="note" type="text" class="mt-1 w-full" :placeholder="__('z. B. Serielle Konsole')" />
+                    <x-input.label for="credential-new-note" :value="__('Abweichende Verwendung (optional)')" />
+                    <x-input.text id="credential-new-note" wire:model.live.blur="note" type="text" class="mt-1 w-full" :placeholder="__('z. B. Serielle Konsole')" />
                 </div>
                 <div class="flex min-w-0 flex-col">
-                    <x-input.label :value="__('Benutzername')" />
-                    <x-input.text wire:model.live.blur="username" type="text" class="mt-1 w-full" placeholder="root" />
+                    <x-input.label for="credential-username" :value="__('Benutzername')" />
+                    <x-input.text id="credential-username" wire:model.live.blur="username" type="text" class="mt-1 w-full" placeholder="root" />
                 </div>
                 <div class="flex min-w-0 flex-col">
-                    <x-input.label :value="__('Passwort')" />
-                    <x-input.text wire:model.live.blur="password" type="text" class="mt-1 w-full font-mono" />
+                    <x-input.label for="credential-password" :value="__('Passwort')" />
+                    <x-input.text id="credential-password" wire:model.live.blur="password" type="text" class="mt-1 w-full font-mono" />
                 </div>
                 <div class="flex justify-end sm:col-span-2">
                     <x-input.button type="button" size="feld" wire:click="create" :label="__('Anlegen und verknüpfen')" />

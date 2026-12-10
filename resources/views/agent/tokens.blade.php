@@ -38,7 +38,7 @@
                 </p>
 
                 <div class="mt-3">
-                    <label class="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ __('Agent-Token') }}</label>
+                    <span class="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ __('Agent-Token') }}</span>
                     <div class="mt-1 flex items-center gap-2">
                         <code class="flex-1 break-all rounded-lg bg-white px-3 py-2 text-sm border border-gray-200 dark:bg-gray-900 dark:border-gray-700 dark:text-gray-100">{{ session('newToken') }}</code>
                     </div>
@@ -316,8 +316,8 @@
                         <x-input.field id="token-name" name="name" class="mt-1 w-full" :value="old('name')" :placeholder="__('z. B. Proxmox Rechenzentrum')" />
                     </div>
                     <div class="min-w-0">
-                        <x-input.label :value="__('Standort')" />
-                        <x-input.select name="site_id" class="mt-1 w-full">
+                        <x-input.label for="token-site" :value="__('Standort')" />
+                        <x-input.select id="token-site" name="site_id" class="mt-1 w-full">
                             @foreach ($sites as $site)
                                 <option value="{{ $site->id }}">{{ $site->name }}</option>
                             @endforeach
@@ -332,6 +332,8 @@
                             :value="old('expires_at', now()->addDays(\App\Models\Setting::agentTokenDays())->format('Y-m-d'))" />
                     </div>
                     <x-input.button size="feld" class="w-full justify-center" :label="__('Token erzeugen')" />
+                    <x-input.fehler feld="name" class="sm:col-span-2 lg:col-span-4" />
+                    <x-input.fehler feld="site_id" class="sm:col-span-2 lg:col-span-4" />
                     <x-input.fehler feld="expires_at" class="sm:col-span-2 lg:col-span-4" />
                 </form>
             @endif

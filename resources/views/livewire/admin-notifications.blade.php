@@ -1,14 +1,14 @@
 <div class="p-3 sm:p-5 space-y-6">
-    <div class="text-3xl font-CoconPro text-gray-900 dark:text-gray-100">{{ __('Benachrichtigungen') }}</div>
+    <x-page.title>{{ __('Benachrichtigungen') }}</x-page.title>
 
     <x-panel class="max-w-3xl">
-        <div class="text-xl font-CoconPro text-gray-900 dark:text-gray-100 mb-1">{{ __('Ablaufende Einträge') }}</div>
+        <div id="kinds-label" class="text-xl font-CoconPro text-gray-900 dark:text-gray-100 mb-1">{{ __('Ablaufende Einträge') }}</div>
         <p class="mb-4 text-sm text-gray-500 dark:text-gray-400">
             {{ __('Per Mail, täglich am Morgen.') }}
             {{ __('Gilt für alle Empfänger. Jeder Eintrag kommt einmal, wenn er in die Vorwarnzeit fällt, und noch einmal, wenn er abgelaufen ist.') }}
         </p>
 
-        <div class="grid gap-2 sm:grid-cols-2">
+        <div class="grid gap-2 sm:grid-cols-2" role="group" aria-labelledby="kinds-label" {{ \App\Support\FieldError::attributes($errors, 'kinds')->only('aria-describedby') }}>
             @foreach ([
                 'certificate' => __('Zertifikate'),
                 'domain' => __('Domains'),
@@ -54,7 +54,7 @@
                     {{ __('Benutzer mit nur einem Kunden sehen nur dessen Einträge.') }}
                 </p>
             </div>
-            <x-input.field type="search" wire:model.live.debounce.300ms="search" :placeholder="__('Benutzer suchen')" class="w-56" />
+            <x-input.field type="search" wire:model.live.debounce.300ms="search" :placeholder="__('Benutzer suchen')" :aria-label="__('Benutzer suchen')" class="w-56" />
         </div>
 
         <table class="w-full text-left text-sm text-gray-500 dark:text-gray-400">

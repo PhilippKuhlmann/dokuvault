@@ -78,10 +78,9 @@
                  vor einer leeren Maske und wusste nicht, ob sein Kennwort
                  angekommen ist. --}}
             @if (session('status'))
-                <div class="mb-6 rounded-lg border border-green-300 bg-green-50 p-3 text-sm text-green-800
-                            dark:border-green-800 dark:bg-green-900/25 dark:text-green-300" role="status">
+                <x-banner tone="success" class="mb-6">
                     {{ session('status') }}
-                </div>
+                </x-banner>
             @endif
 
             {{ $slot }}

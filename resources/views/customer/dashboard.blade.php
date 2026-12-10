@@ -6,10 +6,10 @@
              link ran out of the screen. Now the PDF block moves below the
              name when the row is too narrow. --}}
         <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mb-5">
-            <div class="min-w-0 text-3xl font-CoconPro text-gray-900 break-words dark:text-gray-100">
+            <x-page.title>
                 {{ $customer->name }}
                 <x-access-level-badge class="ml-2" />
-            </div>
+            </x-page.title>
             @can('create_pdf')
                 {{-- Knopf und Stand in einer Komponente: Das PDF entsteht im
                      Hintergrund, ohne Anzeige waere nach dem Klick nichts zu

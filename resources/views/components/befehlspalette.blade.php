@@ -158,7 +158,7 @@
                     x-on:keydown.arrow-down.prevent="runter()"
                     x-on:keydown.arrow-up.prevent="hoch()"
                     x-on:keydown.enter.prevent="waehlen()"
-                    placeholder="{{ __('Seite suchen … (z. B. „Server“)') }}"
+                    placeholder="{{ __('Seite suchen … (z. B. „Server“)') }}" aria-label="{{ __('Seite suchen') }}"
                     class="w-full border-0 border-b border-gray-200 bg-transparent px-4 py-3 text-sm text-gray-900 focus:ring-0 dark:border-gray-700 dark:text-gray-100">
 
                 <ul class="max-h-80 overflow-y-auto py-1">

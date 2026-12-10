@@ -13,11 +13,7 @@
         {{ __('Geräte aus der Palette auf eine freie Höheneinheit ziehen – die Vorschau zeigt, welche Einheiten belegt würden. Oder per Knopf auf den untersten freien Platz einbauen. Eingebautes lässt sich ebenfalls per Ziehen verschieben.') }}
     </p>
 
-    @error('rack')
-        <div class="p-3 mb-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-900/40 dark:text-red-400" role="alert">
-            {{ $message }}
-        </div>
-    @enderror
+    <x-input.fehler feld="rack" art="banner" class="mb-4" />
 
     {{-- Seitenwahl. Statt vier Spalten nebeneinander (Palette, Schema vorn,
          Schema hinten, Zeichnung) zeigt der Editor eine Seite und schaltet um -

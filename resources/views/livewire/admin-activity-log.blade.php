@@ -1,8 +1,7 @@
 @use('App\Support\LocalTime')
 <div class="p-3 sm:p-5 space-y-4">
 
-    <div class="flex flex-wrap items-baseline justify-between gap-3">
-        <div class="text-3xl font-CoconPro text-gray-900 dark:text-gray-100">{{ __('Aktivitäten') }}</div>
+    <x-page.head :title="__('Aktivitäten')">
         <span class="text-sm text-gray-500 dark:text-gray-400">
             @if ($gefiltert)
                 {{-- Im gefilterten Fall der Dativ: "1 von 863 Eintrag" waere
@@ -13,22 +12,22 @@
                 {{ $gesamt }} {{ $gesamt === 1 ? __('Eintrag') : __('Einträge') }}
             @endif
         </span>
-    </div>
+    </x-page.head>
 
     <x-panel polster="eng">
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
             <div class="sm:col-span-2 lg:col-span-1">
-                <x-input.label :value="__('Suche')" />
+                <x-input.label for="log-search" :value="__('Suche')" />
                 {{-- Volltext ueber die Eigenschaften: In einem Protokoll sucht man
                      nicht nach einem Feld, sondern nach dem, woran man sich
                      erinnert - einem Namen, einer IP, einer Seriennummer. --}}
-                <x-input.field wire:model.live.debounce.400ms="suche" class="mt-1 w-full"
+                <x-input.field id="log-search" wire:model.live.debounce.400ms="suche" class="mt-1 w-full"
                     placeholder="{{ __('Name, IP, Benutzer …') }}" />
             </div>
 
             <div>
-                <x-input.label :value="__('Ereignis')" />
-                <x-input.select name="ereignis" wire:model.live="ereignis" class="mt-1">
+                <x-input.label for="log-event" :value="__('Ereignis')" />
+                <x-input.select id="log-event" name="ereignis" wire:model.live="ereignis" class="mt-1">
                     <option value="">{{ __('Alle Ereignisse') }}</option>
                     @foreach ($ereignisse as $schluessel => $ereignisDaten)
                         <option value="{{ $schluessel }}">{{ __($ereignisDaten[0]) }}</option>
@@ -37,8 +36,8 @@
             </div>
 
             <div>
-                <x-input.label :value="__('Objektart')" />
-                <x-input.select name="art" wire:model.live="art" class="mt-1">
+                <x-input.label for="log-type" :value="__('Objektart')" />
+                <x-input.select id="log-type" name="art" wire:model.live="art" class="mt-1">
                     <option value="">{{ __('Alle Arten') }}</option>
                     @foreach ($arten as $klasse => $bezeichnung)
                         <option value="{{ $klasse }}">{{ $bezeichnung }}</option>
@@ -47,8 +46,8 @@
             </div>
 
             <div>
-                <x-input.label :value="__('Kunde')" />
-                <x-input.select name="kunde" wire:model.live="kunde" class="mt-1">
+                <x-input.label for="log-customer" :value="__('Kunde')" />
+                <x-input.select id="log-customer" name="kunde" wire:model.live="kunde" class="mt-1">
                     <option value="">{{ __('Alle Kunden') }}</option>
                     @foreach ($kunden as $id => $name)
                         <option value="{{ $id }}">{{ $name }}</option>
@@ -57,8 +56,8 @@
             </div>
 
             <div>
-                <x-input.label :value="__('Benutzer')" />
-                <x-input.select name="benutzer" wire:model.live="benutzer" class="mt-1">
+                <x-input.label for="log-user" :value="__('Benutzer')" />
+                <x-input.select id="log-user" name="benutzer" wire:model.live="benutzer" class="mt-1">
                     <option value="">{{ __('Alle Benutzer') }}</option>
                     {{-- Nach Herkunft gruppiert: Mitarbeiter oben, darunter je
                          Kunde dessen Zugaenge. Ein Kundenzugang mit

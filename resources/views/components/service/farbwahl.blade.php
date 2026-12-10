@@ -14,12 +14,13 @@
         <input type="color" x-model="hex" aria-label="{{ __('Farbe wählen') }}"
             class="h-10 w-14 cursor-pointer rounded-lg border border-gray-300 bg-white p-1 dark:border-gray-600 dark:bg-gray-700">
 
-        <input type="text" name="color" x-model="hex" maxlength="7" placeholder="#3391f0" spellcheck="false"
-            class="w-32 rounded-lg border-gray-300 font-mono text-sm shadow-xs focus:border-cerulean-500 focus:ring-cerulean-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100">
+        <input type="text" id="color" name="color" {{ \App\Support\FieldError::attributes($errors, 'color') }} x-model="hex" maxlength="7" placeholder="#3391f0" spellcheck="false"
+            class="aria-invalid:border-red-500 dark:aria-invalid:border-red-500 w-32 rounded-lg border-gray-300 font-mono text-sm shadow-xs focus:border-cerulean-500 focus:ring-cerulean-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100">
 
         <span class="px-3 py-1 text-sm rounded"
             x-bind:style="$kachelStil(hex)">{{ $name ?: __('Vorschau') }}</span>
     </div>
 
-    <x-input.fehler feld="color" />
+    {{-- Own id: x-create.main lists the message as well, with the usual one. --}}
+    <x-input.fehler feld="color" id="color-error" />
 </div>

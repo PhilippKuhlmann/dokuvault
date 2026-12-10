@@ -25,8 +25,6 @@
 @props(['name', 'feld' => null])
 
 @php
-    $fehler = ($feld ?? $name) && $errors->has($feld ?? $name);
-
     // Der gebundene Eigenschaftsname, etwa 'form.operating_system_id' - leer
     // bei den klassischen Formularen (Adminbereich, Profil, Seitenleiste).
     // Danach richtet sich, woher der angezeigte Wert kommt: bei Livewire aus
@@ -36,6 +34,10 @@
     // zweites Mal, und der Ausloeser zeigte "bitte waehlen", waehrend laengst
     // ein Wert geladen war.
     $modell = $attributes->wire('model')->value();
+
+    // Finds its error like x-input.field: by the bound property, else by name.
+    $error = \App\Support\FieldError::attributes($errors, $feld ?? ($modell ?: $name));
+    $fehler = $error->isNotEmpty();
 
     // Die Klassen der Aufrufstelle mussten bisher nur an eine Stelle, das
     // <select>. Jetzt gibt es zwei, und sie wollen Verschiedenes: Abstand und
@@ -49,7 +51,10 @@
         fn ($k) => (bool) preg_match('/^(sm:|md:|lg:)?(m[trblxy]?-|w-|col-span-|self-|grow|shrink|order-)/', $k)
     );
 
-    $durchgereicht = $attributes->except('class');
+    // What names the field goes to the trigger: it is what people see and
+    // operate, and the <select> is aria-hidden - a label[for], an aria-label
+    // or an error there reaches nobody.
+    $durchgereicht = $attributes->except(['class', 'id', 'aria-label']);
 
     // Ohne eigene Masse die bisherigen des <select>.
     $eigeneMasse = $ausloeserklassen->contains(fn ($k) => (bool) preg_match('/^(sm:|md:|lg:)?(p[trblxy]?-|text-(xs|sm|base|lg))/', $k));
@@ -79,23 +84,23 @@
     x-on:scroll.window.capture="neuPlatzieren()"
     x-on:resize.window="neuPlatzieren()">
 
-    {{-- aria-hidden und tabindex=-1: Bedient wird der Ausloeser. Der Fokus
-         kann hier trotzdem landen, wenn jemand die Beschriftung anklickt -
-         label[for] trifft das <select>, ganz gleich welchen tabindex es hat.
-         Dann oeffnet sich die Liste, statt dass der Fokus ins Nichts faellt. --}}
+    {{-- aria-hidden and tabindex=-1: the trigger is what people operate. The
+         focus can still land here - the browser puts it on a required field
+         that is empty. Then the list opens instead of the focus going nowhere. --}}
     <select
         x-ref="select"
         name="{{ $name }}"
         aria-hidden="true"
         tabindex="-1"
         x-on:focus="oeffnen()"
-        @if ($fehler) aria-invalid="true" @endif
         {{ $durchgereicht->merge(['class' => 'sr-only']) }}
     >
         {{ $slot }}
     </select>
 
     <button type="button"
+        {{ $attributes->only(['id', 'aria-label']) }}
+        {{ $error }}
         x-ref="ausloeser"
         x-on:click="offen ? schliessen() : oeffnen()"
         x-on:keydown.down.prevent="offen ? bewegen(1) : oeffnen()"
@@ -138,7 +143,7 @@
             x-on:keydown.up.prevent="bewegen(-1)"
             x-on:keydown.enter.prevent="enterImSuchfeld()"
             x-on:keydown.tab="offen = false"
-            placeholder="{{ __('Suchen') }}"
+            placeholder="{{ __('Suchen') }}" aria-label="{{ __('Suchen') }}"
             class="w-full rounded-t-lg border-0 border-b border-gray-200 bg-transparent px-3 py-2 text-sm text-gray-900 focus:ring-0 dark:border-gray-600 dark:text-gray-300" />
         @endif
 

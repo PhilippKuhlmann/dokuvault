@@ -1,5 +1,5 @@
 <div class="p-3 sm:p-5 space-y-6">
-    <div class="text-3xl font-CoconPro text-gray-900 dark:text-gray-100">{{ __('Allgemein') }}</div>
+    <x-page.title>{{ __('Allgemein') }}</x-page.title>
 <x-demo-locked class="space-y-6">
 
     <x-panel class="max-w-3xl">
@@ -152,12 +152,12 @@
         </div>
 
         <div class="mt-6 border-t border-gray-100 pt-5 dark:border-gray-700">
-            <x-input.label :value="__('Erlaubte Dateiendungen')" />
+            <x-input.label tag="div" id="file-types-label" :value="__('Erlaubte Dateiendungen')" />
             <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
                 {{ __('Eine Positivliste: Was hier nicht angehakt ist, kommt nicht herein. Abwählen geht, hinzufügen nicht — die Auswahl stammt aus der Konfiguration.') }}
             </p>
 
-            <div class="mt-3 grid grid-cols-3 gap-x-4 gap-y-2 sm:grid-cols-4">
+            <div class="mt-3 grid grid-cols-3 gap-x-4 gap-y-2 sm:grid-cols-4" role="group" aria-labelledby="file-types-label" {{ \App\Support\FieldError::attributes($errors, 'endungen')->only('aria-describedby') }}>
                 @foreach (config('custom.datei_formate') as $endung)
                     <label class="flex cursor-pointer select-none items-center gap-2" wire:key="format-{{ $endung }}">
                         <input type="checkbox" value="{{ $endung }}" wire:model.live="endungen"
@@ -186,9 +186,9 @@
 
         <div>
             <x-input.label for="anmeldeHinweis" :value="__('Hinweis')" />
-            <textarea id="anmeldeHinweis" rows="2" maxlength="200"
+            <textarea id="anmeldeHinweis" {{ \App\Support\FieldError::attributes($errors, 'anmeldeHinweis') }} rows="2" maxlength="200"
                 wire:model.live.debounce.600ms="anmeldeHinweis"
-                class="mt-1 w-full rounded-lg border-gray-300 text-sm shadow-xs focus:border-cerulean-500 focus:ring-cerulean-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100"></textarea>
+                class="aria-invalid:border-red-500 dark:aria-invalid:border-red-500 mt-1 w-full rounded-lg border-gray-300 text-sm shadow-xs focus:border-cerulean-500 focus:ring-cerulean-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100"></textarea>
 
             <div class="mt-1 flex flex-wrap items-center gap-2">
                 {{-- Ausgegeben wird der Text escaped. Die Anmeldeseite ist die

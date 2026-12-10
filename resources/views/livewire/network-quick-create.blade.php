@@ -44,8 +44,8 @@
                     {{-- Nur ohne vorgegebenen Standort: Am Geraet erbt das Netz dessen Standort. --}}
                     @if ($sites->isNotEmpty())
                         <div class="flex flex-col">
-                            <x-input.label :value="__('Standort')" />
-                            <x-input.select name="site_id" feld="site_id" wire:model.live="site_id" class="mt-1">
+                            <x-input.label for="network-site" :value="__('Standort')" />
+                            <x-input.select id="network-site" name="site_id" feld="site_id" wire:model.live="site_id" class="mt-1">
                                 <option value="">— {{ __('bitte wählen') }} —</option>
                                 @foreach ($sites as $site)
                                     <option value="{{ $site->id }}">{{ $site->name }}</option>
@@ -56,47 +56,47 @@
                     @endif
 
                     <div class="flex flex-col">
-                        <x-input.label :value="__('Bezeichnung')" />
-                        <x-input.text feld="description" wire:model.live.blur="description" type="text" class="mt-1" :placeholder="__('z. B. Clients')" />
+                        <x-input.label for="network-description" :value="__('Bezeichnung')" />
+                        <x-input.text id="network-description" feld="description" wire:model.live.blur="description" type="text" class="mt-1" :placeholder="__('z. B. Clients')" />
                         <x-input.fehler feld="description" />
                     </div>
 
                     <div class="flex gap-3">
                         <div class="flex w-1/3 flex-col">
-                            <x-input.label :value="__('VLAN-ID')" />
-                            <x-input.text feld="vlanId" wire:model.live.blur="vlanId" type="number" class="mt-1" placeholder="20" />
+                            <x-input.label for="network-vlan" :value="__('VLAN-ID')" />
+                            <x-input.text id="network-vlan" feld="vlanId" wire:model.live.blur="vlanId" type="number" class="mt-1" placeholder="20" />
                             <x-input.fehler feld="vlanId" />
                         </div>
 
                         <div class="flex min-w-0 flex-1 flex-col">
-                            <x-input.label :value="__('Netz')" />
-                            <x-input.text feld="network" wire:model.live.blur="network" type="text" class="mt-1" placeholder="10.10.20.0" />
+                            <x-input.label for="network-address" :value="__('Netz')" />
+                            <x-input.text id="network-address" feld="network" wire:model.live.blur="network" type="text" class="mt-1" placeholder="10.10.20.0" />
                             <x-input.fehler feld="network" />
                         </div>
                     </div>
 
                     <div class="flex gap-3">
                         <div class="flex min-w-0 flex-1 flex-col">
-                            <x-input.label :value="__('Subnetzmaske')" />
+                            <x-input.label for="network-mask" :value="__('Subnetzmaske')" />
                             {{-- .live.blur, nicht nur .blur: .blur allein schreibt
                                  den Wert nur in den Browser, der Hook auf dem
                                  Server feuert dann nie. Und kein .debounce: Ein
                                  noch ausstehender Abgleich ging nach dem
                                  Anlegen raus und schrieb den alten Wert zurueck. --}}
-                            <x-input.text feld="subnetmask" wire:model.live.blur="subnetmask" type="text" class="mt-1" />
+                            <x-input.text id="network-mask" feld="subnetmask" wire:model.live.blur="subnetmask" type="text" class="mt-1" />
                             <x-input.fehler feld="subnetmask" />
                         </div>
 
                         <div class="flex w-1/3 flex-col">
-                            <x-input.label :value="__('CIDR')" />
-                            <x-input.text feld="cidr" wire:model.live.blur="cidr" type="number" class="mt-1" placeholder="24" />
+                            <x-input.label for="network-cidr" :value="__('CIDR')" />
+                            <x-input.text id="network-cidr" feld="cidr" wire:model.live.blur="cidr" type="number" class="mt-1" placeholder="24" />
                             <x-input.fehler feld="cidr" />
                         </div>
                     </div>
 
                     <div class="flex flex-col">
-                        <x-input.label :value="__('Gateway')" />
-                        <x-input.text feld="gateway" wire:model.live.blur="gateway" type="text" class="mt-1" placeholder="10.10.20.1" />
+                        <x-input.label for="network-gateway" :value="__('Gateway')" />
+                        <x-input.text id="network-gateway" feld="gateway" wire:model.live.blur="gateway" type="text" class="mt-1" placeholder="10.10.20.1" />
                         <x-input.fehler feld="gateway" />
                     </div>
 
@@ -108,28 +108,28 @@
                          Spalten mit fester Breite (w-1/3) trifft es nicht. --}}
                     <div class="flex gap-3">
                         <div class="flex min-w-0 flex-1 flex-col">
-                            <x-input.label :value="__('DNS 1')" />
-                            <x-input.text feld="dns1" wire:model.live.blur="dns1" type="text" class="mt-1" />
+                            <x-input.label for="network-dns1" :value="__('DNS 1')" />
+                            <x-input.text id="network-dns1" feld="dns1" wire:model.live.blur="dns1" type="text" class="mt-1" />
                             <x-input.fehler feld="dns1" />
                         </div>
 
                         <div class="flex min-w-0 flex-1 flex-col">
-                            <x-input.label :value="__('DNS 2')" />
-                            <x-input.text feld="dns2" wire:model.live.blur="dns2" type="text" class="mt-1" />
+                            <x-input.label for="network-dns2" :value="__('DNS 2')" />
+                            <x-input.text id="network-dns2" feld="dns2" wire:model.live.blur="dns2" type="text" class="mt-1" />
                             <x-input.fehler feld="dns2" />
                         </div>
                     </div>
 
                     <div class="flex gap-3">
                         <div class="flex min-w-0 flex-1 flex-col">
-                            <x-input.label :value="__('DHCP-Start')" />
-                            <x-input.text feld="dhcpStart" wire:model.live.blur="dhcpStart" type="text" class="mt-1" />
+                            <x-input.label for="network-dhcp-start" :value="__('DHCP-Start')" />
+                            <x-input.text id="network-dhcp-start" feld="dhcpStart" wire:model.live.blur="dhcpStart" type="text" class="mt-1" />
                             <x-input.fehler feld="dhcpStart" />
                         </div>
 
                         <div class="flex min-w-0 flex-1 flex-col">
-                            <x-input.label :value="__('DHCP-Ende')" />
-                            <x-input.text feld="dhcpEnd" wire:model.live.blur="dhcpEnd" type="text" class="mt-1" />
+                            <x-input.label for="network-dhcp-end" :value="__('DHCP-Ende')" />
+                            <x-input.text id="network-dhcp-end" feld="dhcpEnd" wire:model.live.blur="dhcpEnd" type="text" class="mt-1" />
                             <x-input.fehler feld="dhcpEnd" />
                         </div>
                     </div>

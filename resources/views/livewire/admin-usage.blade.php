@@ -1,12 +1,9 @@
 @use('App\Support\LocalTime')
 <div class="p-3 sm:p-5 space-y-4">
-    <div class="flex flex-wrap items-end justify-between gap-3">
-        <div>
-            <div class="text-3xl font-CoconPro text-gray-900 dark:text-gray-100">{{ __('Nutzung') }}</div>
-            <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ __('Anmeldungen und Änderungen aus dem Protokoll – so weit zurück, wie das Protokoll Einträge aufbewahrt.') }}</p>
-        </div>
+    <x-page.head :title="__('Nutzung')"
+        :description="__('Anmeldungen und Änderungen aus dem Protokoll – so weit zurück, wie das Protokoll Einträge aufbewahrt.')">
         <x-statistik.zeitraum :zeitraeume="$zeitraeume" :aktiv="$zeitraum" />
-    </div>
+    </x-page.head>
 
     <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <x-statistik.kennzahl :titel="__('Anmeldungen')" :wert="number_format($summe['anmeldungen'], 0, ',', '.')" :zusatz="__(':n verschiedene Benutzer', ['n' => $summe['benutzer']])" />

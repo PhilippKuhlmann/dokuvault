@@ -124,12 +124,15 @@
                     x-show="{!! $ausdruck !!}"
                                     x-cloak
                                 @endif>
+                                {{-- The prefix keeps them apart from the ids of the
+                                     components embedded in this window. --}}
+                                @php ($inputId = 'form-'.$feld['name'])
                                 @unless (in_array($feld['type'], ['dienste', 'einheit']))
-                                    <x-input.label :value="__($feld['label'])" />
+                                    <x-input.label :for="$inputId" :value="__($feld['label'])" />
                                 @endunless
 
                                 @if ($feld['type'] === 'standort')
-                                    <x-input.select :name="$feld['name']" :feld="'form.'.$feld['name']" wire:model.live="form.{{ $feld['name'] }}" class="mt-1">
+                                    <x-input.select :id="$inputId" :name="$feld['name']" :feld="'form.'.$feld['name']" wire:model.live="form.{{ $feld['name'] }}" class="mt-1">
                                         <option value="">— {{ __('bitte wählen') }} —</option>
                                         @foreach ($sites as $site)
                                             <option value="{{ $site->id }}">{{ $site->name }}</option>
@@ -157,7 +160,7 @@
                                         array_map('strval', array_keys($auswahlwerte)),
                                         true
                                     ))
-                                    <x-input.select :name="$feld['name']" :feld="'form.'.$feld['name']" wire:model.live="form.{{ $feld['name'] }}" class="mt-1">
+                                    <x-input.select :id="$inputId" :name="$feld['name']" :feld="'form.'.$feld['name']" wire:model.live="form.{{ $feld['name'] }}" class="mt-1">
                                         @unless ($wertBekannt)
                                             <option value="">— {{ __('unbekannt') }} —</option>
                                         @endunless
@@ -172,7 +175,7 @@
                                     <x-create.einheit :label="__($feld['label'])" :name="$feld['name']"
                                         :einheit="$feld['einheit']" wire-model="form.{{ $feld['name'] }}" />
                                 @elseif ($feld['type'] === 'datei')
-                                    <x-input.file wire:model="datei" />
+                                    <x-input.file :id="$inputId" wire:model="datei" />
 
                                     {{-- Was schon hinterlegt ist: Ohne diesen
                                          Hinweis weiss man beim Bearbeiten nicht,
@@ -193,28 +196,28 @@
                                     <x-input.fehler feld="datei" />
                                 @elseif ($feld['type'] === 'schalter')
                                     <label class="mt-1 inline-flex items-center gap-2">
-                                        <input type="checkbox" wire:model.live="form.{{ $feld['name'] }}"
+                                        <input type="checkbox" id="{{ $inputId }}" {{ \App\Support\FieldError::attributes($errors, 'form.'.$feld['name']) }} wire:model.live="form.{{ $feld['name'] }}"
                                             class="rounded border-gray-300 text-cerulean-600 focus:ring-cerulean-500 dark:border-gray-600 dark:bg-gray-700" />
                                         <span class="text-sm text-gray-700 dark:text-gray-300">{{ __('Ja') }}</span>
                                     </label>
                                 @elseif ($feld['type'] === 'host' && ($feld['mehrfach'] ?? false))
                                     {{-- Several machines, e.g. the domain controllers:
                                          looks like the single select below, but ticks. --}}
-                                    <x-input.mehrfachauswahl :optionen="$hosts" :feld="'form.'.$feld['name']"
+                                    <x-input.mehrfachauswahl :id="$inputId" :optionen="$hosts" :feld="'form.'.$feld['name']"
                                         wire:model="form.{{ $feld['name'] }}" class="mt-1 w-full" />
                                 @elseif ($feld['type'] === 'verknuepfung')
                                     {{-- Many-to-many, e.g. the groups of an AD user. --}}
-                                    <x-input.mehrfachauswahl :optionen="$verknuepfungen[$feld['name']] ?? []" :feld="'form.'.$feld['name']"
+                                    <x-input.mehrfachauswahl :id="$inputId" :optionen="$verknuepfungen[$feld['name']] ?? []" :feld="'form.'.$feld['name']"
                                         wire:model="form.{{ $feld['name'] }}" class="mt-1 w-full" />
                                 @elseif ($feld['type'] === 'host')
-                                    <x-input.select :name="$feld['name']" :feld="'form.'.$feld['name']" wire:model.live="form.{{ $feld['name'] }}" class="mt-1 w-full">
+                                    <x-input.select :id="$inputId" :name="$feld['name']" :feld="'form.'.$feld['name']" wire:model.live="form.{{ $feld['name'] }}" class="mt-1 w-full">
                                         <option value="">— {{ __('keiner') }} —</option>
                                         @foreach ($hosts as $schluessel => $beschriftung)
                                             <option value="{{ $schluessel }}">{{ $beschriftung }}</option>
                                         @endforeach
                                     </x-input.select>
                                 @elseif ($feld['type'] === 'auswahl')
-                                    <x-input.select :name="$feld['name']" :feld="'form.'.$feld['name']" wire:model.live="form.{{ $feld['name'] }}" class="mt-1 w-full">
+                                    <x-input.select :id="$inputId" :name="$feld['name']" :feld="'form.'.$feld['name']" wire:model.live="form.{{ $feld['name'] }}" class="mt-1 w-full">
                                         <option value="">— {{ __('bitte wählen') }} —</option>
                                         @foreach (($auswahlen[$feld['name']] ?? []) as $id => $beschriftung)
                                             <option value="{{ $id }}">{{ $beschriftung }}</option>
@@ -223,7 +226,7 @@
                                 @elseif ($feld['type'] === 'mehrzeilig')
                                     {{-- Werte, die keine Zeile sind, etwa ein
                                          SSH-Schluessel. --}}
-                                    <x-input.textarea wire:model.live.blur="form.{{ $feld['name'] }}"
+                                    <x-input.textarea :id="$inputId" wire:model.live.blur="form.{{ $feld['name'] }}"
                                         :rows="$feld['zeilen'] ?? 3"
                                         :placeholder="$feld['platzhalter'] ?? ''" class="mt-1" />
                                 @else
@@ -237,10 +240,10 @@
                                          ging nach dem Speichern raus und
                                          schrieb den alten Wert zurueck. --}}
                                     @if ($mitModellbild && in_array($feld['name'], ['manufacturer', 'model'], true))
-                                        <x-input.text :feld="'form.'.$feld['name']" wire:model.live.blur="form.{{ $feld['name'] }}"
+                                        <x-input.text :id="$inputId" :feld="'form.'.$feld['name']" wire:model.live.blur="form.{{ $feld['name'] }}"
                                             type="{{ $feld['type'] }}" class="mt-1" />
                                     @else
-                                        <x-input.text :feld="'form.'.$feld['name']" wire:model.live.blur="form.{{ $feld['name'] }}"
+                                        <x-input.text :id="$inputId" :feld="'form.'.$feld['name']" wire:model.live.blur="form.{{ $feld['name'] }}"
                                             type="{{ $feld['type'] }}" :placeholder="$feld['platzhalter'] ?? ''" class="mt-1" />
                                     @endif
                                 @endif

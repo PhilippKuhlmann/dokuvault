@@ -73,12 +73,13 @@
                         <span x-text="fertig"></span> {{ __('von') }} <span x-text="dateien.length"></span> {{ __('hochgeladen') }} …
                     </p>
 
-                    <ul x-show="fehler.length" x-cloak role="alert"
-                        class="mt-3 space-y-0.5 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-300">
+                    <x-banner x-show="fehler.length" x-cloak class="mt-3">
+                        <ul class="space-y-0.5">
                         <template x-for="meldung in fehler">
                             <li x-text="meldung"></li>
                         </template>
                     </ul>
+                    </x-banner>
                 </form>
             </x-panel>
         </div>
@@ -88,14 +89,14 @@
     <x-panel polster="eng" class="m-3">
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div class="sm:col-span-2 lg:col-span-1">
-                <x-input.label :value="__('Suche')" />
-                <x-input.field wire:model.live.debounce.400ms="suche" type="search" class="mt-1 w-full"
+                <x-input.label for="file-search" :value="__('Suche')" />
+                <x-input.field id="file-search" wire:model.live.debounce.400ms="suche" type="search" class="mt-1 w-full"
                     :placeholder="__('Bezeichnung oder Endung …')" />
             </div>
 
             <div class="min-w-0">
-                <x-input.label :value="__('Art')" />
-                <x-input.select name="art" wire:model.live="art" class="mt-1 w-full">
+                <x-input.label for="file-kind" :value="__('Art')" />
+                <x-input.select id="file-kind" name="art" wire:model.live="art" class="mt-1 w-full">
                     <option value="">{{ __('Alle Arten') }}</option>
                     @foreach ($arten as $schluessel => $beschriftung)
                         <option value="{{ $schluessel }}">{{ __($beschriftung) }}</option>
@@ -105,8 +106,8 @@
             </div>
 
             <div class="min-w-0">
-                <x-input.label :value="__('Sortierung')" />
-                <x-input.select name="sortierung" wire:model.live="sortierung" class="mt-1 w-full">
+                <x-input.label for="file-sort" :value="__('Sortierung')" />
+                <x-input.select id="file-sort" name="sortierung" wire:model.live="sortierung" class="mt-1 w-full">
                     <option value="neueste">{{ __('Neueste zuerst') }}</option>
                     <option value="aelteste">{{ __('Älteste zuerst') }}</option>
                     <option value="name">{{ __('Bezeichnung') }}</option>

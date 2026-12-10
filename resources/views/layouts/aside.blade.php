@@ -24,12 +24,12 @@
             <form method="post" action="{{ route('filter.site', $customer) }}" class="pb-3 mb-2 border-b border-gray-200 dark:border-gray-700">
                 @csrf
                 <div class="flex flex-col">
-                    <x-input.label :value="__('Standort')" />
+                    <x-input.label for="aside-site" :value="__('Standort')" />
                     {{-- Kein eigenes x-data: x-input.select bringt seine eigene
                          Alpine-Instanz mit (liest darin die Optionen). Ein
                          zweites x-data hier stahl deren x-ref und brach lesen().
                          x-on:change läuft ohnehin in deren Scope. --}}
-                    <x-input.select name="site" class="w-full mt-1" x-on:change="$el.form.submit()">
+                    <x-input.select id="aside-site" name="site" class="w-full mt-1" x-on:change="$el.form.submit()">
                         <option value="all">{{ __('Alle') }}</option>
                         @foreach ($customer->sites as $site)
                             <option value="{{ $site->id }}"

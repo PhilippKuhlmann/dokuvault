@@ -112,7 +112,7 @@
          ist zu sehen, wie viel Platz es einnimmt - eine Blende allein sieht
          bei einer und bei drei Hoeheneinheiten gleich aus. --}}
     <div class="mt-4">
-        <x-input.label :value="__('Vorschau im Schrank')" />
+        <x-input.label tag="div" :value="__('Vorschau im Schrank')" />
         <p class="mb-1 mt-1 text-xs text-gray-400 dark:text-gray-500">
             {{ __('Ein Schrank mit :max HE – so viel darf ein Katalogelement höchstens hoch sein.', ['max' => $maxHe]) }}
         </p>

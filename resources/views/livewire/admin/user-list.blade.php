@@ -36,9 +36,7 @@
             @endforeach
         </div>
 
-        @error('delete')
-            <p class="mb-3 rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-800 dark:border-red-800 dark:bg-red-900/25 dark:text-red-300">{{ $message }}</p>
-        @enderror
+        <x-input.fehler feld="delete" art="banner" class="mb-3" />
 
         @if ($users->isEmpty())
             <x-emptystate :message="$search !== '' || $filter !== '' ? __('Kein Benutzer passt dazu.') : null" />

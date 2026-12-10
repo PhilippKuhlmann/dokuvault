@@ -23,7 +23,8 @@
     $stile = collect($katalog)->mapWithKeys(fn ($d) => [mb_strtolower($d['name']) => $d['stil']])->all();
 @endphp
 
-<div class="mt-2 sm:col-span-2"
+<div class="mt-2 sm:col-span-2" role="group" aria-labelledby="services-label"
+    {{ \App\Support\FieldError::attributes($errors, $wireModel ?? 'services')->only('aria-describedby') }}
     x-data="dienstauswahl(@alpineJson($gewaehlt->all()), @alpineJson((object) $stile), @js($wireModel))">
 
     @if ($wireModel)
@@ -35,9 +36,9 @@
         <input type="hidden" name="services" x-bind:value="gewaehlt.join(',')" />
     @endif
 
-    <x-input.label :value="__('Dienste')" />
+    <x-input.label tag="div" id="services-label" :value="__('Dienste')" />
 
-    <div class="mt-1 flex min-h-[42px] flex-wrap items-center gap-2 rounded-sm border border-gray-300 bg-white p-2 dark:border-gray-700 dark:bg-gray-800">
+    <div class="mt-1 flex min-h-[42px] flex-wrap items-center gap-2 rounded-lg border border-gray-300 bg-white p-2 dark:border-gray-700 dark:bg-gray-800">
         <template x-for="dienst in gewaehlt" x-bind:key="dienst">
             <span class="inline-flex items-center gap-1.5 rounded px-3 py-1 text-sm"
                 x-bind:style="stil(dienst)"
@@ -85,8 +86,8 @@
     {{-- Freier Dienst. Enter fuegt hinzu, ohne das Formular abzuschicken. --}}
     <div class="mt-3 flex flex-wrap items-end gap-2">
         <div class="flex flex-col">
-            <x-input.label :value="__('Nicht im Katalog?')" />
-            <x-input.text x-model="neu" type="text" class="mt-1 w-56"
+            <x-input.label for="service-new" :value="__('Nicht im Katalog?')" />
+            <x-input.text id="service-new" x-model="neu" type="text" class="mt-1 w-56"
                 x-on:keydown.enter.prevent="dazu(neu)"
                 :placeholder="__('z. B. Nextcloud')" />
         </div>

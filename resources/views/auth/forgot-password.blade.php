@@ -14,7 +14,7 @@
                 {{ __('Benutzernamen eintragen. An die hinterlegte Adresse geht ein Link, hinter dem sich ein neues Kennwort vergeben lässt.') }}
             </p>
 
-            <x-input.fehler :messages="$errors->get('username')" art="banner" />
+            <x-input.fehler feld="username" art="banner" />
 
             <div>
                 <x-input.feldname for="username" :value="__('Benutzername')" />

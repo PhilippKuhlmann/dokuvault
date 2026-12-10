@@ -20,28 +20,28 @@
                         {{ __('Steht in der Ausgabe der Installation bzw. im Container-Log. Neu erzeugen mit „php artisan setup:code“.') }}
                     @endif
                 </p>
-                <x-input.fehler :messages="$errors->get('setup_code')" class="mt-2" />
+                <x-input.fehler feld="setup_code" class="mt-2" />
             </div>
 
             <div class="mt-5">
                 <x-input.feldname for="name" :value="__('Name')" />
                 <x-input.text id="name" feld="name" name="name" type="text" required
                     :value="old('name')" class="mt-1.5 block w-full" />
-                <x-input.fehler :messages="$errors->get('name')" class="mt-2" />
+                <x-input.fehler feld="name" class="mt-2" />
             </div>
 
             <div class="mt-5">
                 <x-input.feldname for="username" :value="__('Benutzername')" />
                 <x-input.text id="username" feld="username" name="username" type="text" required
                     autocomplete="username" :value="old('username')" class="mt-1.5 block w-full" />
-                <x-input.fehler :messages="$errors->get('username')" class="mt-2" />
+                <x-input.fehler feld="username" class="mt-2" />
             </div>
 
             <div class="mt-5">
                 <x-input.feldname for="email" :value="__('E-Mail')" />
                 <x-input.text id="email" feld="email" name="email" type="email" required
                     :value="old('email')" class="mt-1.5 block w-full" />
-                <x-input.fehler :messages="$errors->get('email')" class="mt-2" />
+                <x-input.fehler feld="email" class="mt-2" />
             </div>
 
             <div class="mt-5">
@@ -49,7 +49,7 @@
                 <x-input.text id="password" feld="password" name="password" type="password" required
                     autocomplete="new-password" class="mt-1.5 block w-full" />
                 <x-kennwortregel />
-                <x-input.fehler :messages="$errors->get('password')" class="mt-2" />
+                <x-input.fehler feld="password" class="mt-2" />
             </div>
 
             <div class="mt-5">

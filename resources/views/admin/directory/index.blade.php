@@ -1,42 +1,30 @@
 <x-admin-layout>
     <div class="p-3 sm:p-5 space-y-6">
-        <div>
-            <div class="text-3xl font-CoconPro text-gray-900 dark:text-gray-100">{{ __('Anmeldung über Active Directory') }}</div>
-            <p class="mt-1 max-w-3xl text-sm text-gray-500 dark:text-gray-400">
-                {{ __('Techniker melden sich mit ihrem AD-Konto an, eingeladene Kunden und der lokale Admin weiter mit ihrem DokuVault-Kennwort. Welche Rolle jemand bekommt, entscheidet seine AD-Gruppe – bei jeder Anmeldung neu.') }}
-            </p>
-        </div>
+        <x-page.head :title="__('Anmeldung über Active Directory')"
+        :description="__('Techniker melden sich mit ihrem AD-Konto an, eingeladene Kunden und der lokale Admin weiter mit ihrem DokuVault-Kennwort. Welche Rolle jemand bekommt, entscheidet seine AD-Gruppe – bei jeder Anmeldung neu.')" />
 
 <x-demo-locked class="space-y-6">
         @if (session('success'))
-            <div class="max-w-3xl rounded-lg border border-green-300 bg-green-50 p-3 text-sm text-green-800 dark:border-green-800 dark:bg-green-900/25 dark:text-green-300" role="status">
+            <x-banner tone="success" class="max-w-3xl">
                 {{ session('success') }}
-            </div>
+            </x-banner>
         @endif
 
-        @if ($errors->any())
-            <div class="max-w-3xl rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-800 dark:border-red-800 dark:bg-red-900/25 dark:text-red-300" role="alert">
-                <ul class="list-disc space-y-1 pl-5">
-                    @foreach ($errors->all() as $fehler)
-                        <li>{{ $fehler }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
+        <x-input.fehlerliste list class="max-w-3xl" />
 
         @unless ($extension)
             {{-- Without it nothing below works - said before anyone fills in the form. --}}
-            <div class="max-w-3xl rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-800 dark:border-amber-800 dark:bg-amber-900/25 dark:text-amber-200">
+            <x-banner tone="warning" class="max-w-3xl">
                 {{ __('Auf diesem Server fehlt die PHP-Erweiterung „ldap“. Ohne sie ist keine Anmeldung über das AD möglich. Unter Debian/Ubuntu: apt install php-ldap, danach PHP-FPM neu starten.') }}
-            </div>
+            </x-banner>
         @endunless
 
         @if ($unverschluesselt)
             {{-- Stays as long as the setting does - not a one-time notice. --}}
-            <div class="max-w-3xl rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-800 dark:border-red-800 dark:bg-red-900/25 dark:text-red-300" role="alert">
+            <x-banner class="max-w-3xl">
                 <div class="font-semibold">{{ __('Die AD-Anmeldung läuft ohne Verschlüsselung.') }}</div>
                 <p class="mt-1">{{ __('Bei jeder Anmeldung gehen das Kennwort des Technikers und das des Dienstkontos lesbar durchs Netz – wer mitschneidet, hat echte Domänenkonten. Viele Domänencontroller lehnen das ohnehin ab (LDAP-Signierung). Nur in einem abgeschotteten Netz nutzen; besser STARTTLS oder LDAPS.') }}</p>
-            </div>
+            </x-banner>
         @endif
 
         {{-- Connection --}}
@@ -220,7 +208,7 @@
                     {{-- The rare case: a group outside the base DN, say. --}}
                     <details class="text-xs text-gray-500 dark:text-gray-400">
                         <summary class="cursor-pointer select-none">{{ __('Gruppe nicht in der Liste? Von Hand eingeben') }}</summary>
-                        <x-input.field name="group_manual" class="mt-2 w-full" value="{{ old('group_manual') }}" placeholder="CN=…,OU=…,DC=…" />
+                        <x-input.field name="group_manual" :aria-label="__('AD-Gruppe')" class="mt-2 w-full" value="{{ old('group_manual') }}" placeholder="CN=…,OU=…,DC=…" />
                     </details>
                 @else
                     <p class="text-xs text-gray-500 dark:text-gray-400">{{ __('Gruppenname (sAMAccountName), allgemeiner Name oder vollständiger DN.') }}</p>

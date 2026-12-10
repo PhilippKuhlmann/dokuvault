@@ -1,9 +1,7 @@
 @use('App\Support\LocalTime')
 <div class="p-3 sm:p-5 space-y-4">
-    <div>
-        <div class="text-3xl font-CoconPro text-gray-900 dark:text-gray-100">{{ __('Agenten') }}</div>
-        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ __('Alle installierten Agenten aller Kunden: wer meldet, wer schweigt, wessen Läufe scheitern und wer noch eine alte Version hat.') }}</p>
-    </div>
+    <x-page.head :title="__('Agenten')"
+        :description="__('Alle installierten Agenten aller Kunden: wer meldet, wer schweigt, wessen Läufe scheitern und wer noch eine alte Version hat.')" />
 
     <div class="grid grid-cols-2 gap-3 lg:grid-cols-5">
         <x-statistik.kennzahl :titel="__('Installiert')" :wert="$summe['gesamt']" :zusatz="$jeArt->map(fn ($n, $art) => $n.' '.__(config('custom.dienste.'.$art.'.name', $art)))->implode(' · ')" />

@@ -1,8 +1,7 @@
 @use('App\Support\LocalTime')
 <div class="p-3 sm:p-5 space-y-4">
 
-    <div class="flex flex-wrap items-baseline justify-between gap-3">
-        <div class="text-3xl font-CoconPro text-gray-900 dark:text-gray-100">{{ __('Papierkorb') }}</div>
+    <x-page.head :title="__('Papierkorb')">
         <span class="text-sm text-gray-500 dark:text-gray-400">
             {{ $gesamt }} {{ $gesamt === 1 ? __('Eintrag') : __('Einträge') }}
             @if ($gekuerzt)
@@ -11,7 +10,7 @@
                     title="{{ __('Je Art werden höchstens :anzahl Einträge geladen.', ['anzahl' => $hoechstens]) }}">{{ __('(gekürzt)') }}</span>
             @endif
         </span>
-    </div>
+    </x-page.head>
 
     {{-- Filter. Die Tage sind frei eingebbar: 21, 90 und 365 decken das
          Uebliche ab, aber nicht jede Aufbewahrungsregel haelt sich daran. --}}
@@ -21,9 +20,9 @@
              und "365" lagen unter der Art-Auswahl. --}}
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <div class="flex flex-col">
-                <x-input.label :value="__('Älter als (Tage)')" />
+                <x-input.label for="trash-age" :value="__('Älter als (Tage)')" />
                 <div class="mt-1 flex flex-wrap items-center gap-2">
-                    <x-input.field type="number" min="0" max="3650" wire:model.live.debounce.500ms="aelterAls" class="w-20" />
+                    <x-input.field id="trash-age" type="number" min="0" max="3650" wire:model.live.debounce.500ms="aelterAls" class="w-20" />
                     <div class="flex gap-1">
                         @foreach ([0 => __('alle'), 21, 90, 365] as $wert)
                             <button type="button" wire:click="$set('aelterAls', {{ is_int($wert) ? $wert : 0 }})"
@@ -40,8 +39,8 @@
             </div>
 
             <div class="flex flex-col">
-                <x-input.label :value="__('Art')" />
-                <x-input.select name="art" wire:model.live="art" class="mt-1">
+                <x-input.label for="trash-type" :value="__('Art')" />
+                <x-input.select id="trash-type" name="art" wire:model.live="art" class="mt-1">
                     <option value="">{{ __('Alle Arten') }}</option>
                     @foreach ($arten as $slug => $bezeichnung)
                         <option value="{{ $slug }}">{{ __($bezeichnung) }}</option>
@@ -50,8 +49,8 @@
             </div>
 
             <div class="flex flex-col">
-                <x-input.label :value="__('Kunde')" />
-                <x-input.select name="kunde" wire:model.live="kunde" class="mt-1">
+                <x-input.label for="trash-customer" :value="__('Kunde')" />
+                <x-input.select id="trash-customer" name="kunde" wire:model.live="kunde" class="mt-1">
                     <option value="">{{ __('Alle Kunden') }}</option>
                     @foreach ($kunden as $id => $name)
                         <option value="{{ $id }}">{{ $name }}</option>

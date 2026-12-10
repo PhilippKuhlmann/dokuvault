@@ -4,6 +4,7 @@ use App\Livewire\NetworkQuickCreate;
 use App\Livewire\ObjectModal;
 use App\Models\Customer;
 use App\Models\Site;
+use Illuminate\Support\Facades\Blade;
 use Livewire\Livewire;
 
 /**
@@ -33,6 +34,19 @@ test('das fehlerhafte Feld markiert sich selbst', function () {
         // Fuer alle, die Rot und Grau schlecht unterscheiden - und fuer
         // Vorleseprogramme.
         ->toContain('aria-invalid="true"');
+});
+
+test('x-input.field finds its error by the bound property, else by its name', function () {
+    $this->withViewErrors(['form.name' => 'Fehlt.', 'host' => 'Fehlt.']);
+
+    $marked = fn (string $blade) => str_contains($html = Blade::render($blade), 'aria-invalid="true"') && str_contains($html, 'border-red-500');
+
+    expect($marked('<x-input.field name="name" wire:model.live.blur="form.name" />'))->toBeTrue()
+        ->and($marked('<x-input.field name="host" />'))->toBeTrue()
+        ->and($marked('<x-input.field feld="host" name="other" />'))->toBeTrue()
+        ->and($marked('<x-input.field name="port" />'))->toBeFalse()
+        // One form per row: the error of one must not mark them all.
+        ->and($marked('<x-input.field name="host" :feld="false" />'))->toBeFalse();
 });
 
 test('die Meldung trägt eine Farbe für den Dunkelmodus', function () {

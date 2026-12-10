@@ -1,16 +1,12 @@
 @use('App\Support\LocalTime')
 <div class="p-3 sm:p-5 space-y-4">
 
-    <div class="flex flex-wrap items-baseline justify-between gap-3">
-        <div class="text-3xl font-CoconPro text-gray-900 dark:text-gray-100">{{ __('API-Token') }}</div>
+    <x-page.head :title="__('API-Token')"
+        :description="__('Ein Token spricht mit deinen Rechten. Er ersetzt Benutzername und Kennwort für Skripte und den Agenten — gib ihn entsprechend sparsam heraus und widerrufe ihn, sobald er nicht mehr gebraucht wird.')">
         <span class="text-sm text-gray-500 dark:text-gray-400">
             {{ __(':n Token', ['n' => $tokens->count()]) }}
         </span>
-    </div>
-
-    <p class="max-w-3xl text-sm text-gray-500 dark:text-gray-400">
-        {{ __('Ein Token spricht mit deinen Rechten. Er ersetzt Benutzername und Kennwort für Skripte und den Agenten — gib ihn entsprechend sparsam heraus und widerrufe ihn, sobald er nicht mehr gebraucht wird.') }}
-    </p>
+    </x-page.head>
 
     {{-- Der Klartext steht nur dieses eine Mal da. Gespeichert wird ein Hash;
          wer ihn jetzt nicht mitnimmt, legt einen neuen an. Deshalb gross auf
@@ -46,16 +42,16 @@
     <x-panel class="max-w-3xl">
         <div class="flex flex-wrap items-end gap-3">
             <div class="min-w-0 flex-1">
-                <x-input.label :value="__('Bezeichnung')" />
+                <x-input.label for="token-name" :value="__('Bezeichnung')" />
                 {{-- Ein Name, der sagt, wofür er da ist: Beim Widerrufen ist er
                      das Einzige, woran sich ein Token erkennen lässt. --}}
-                <x-input.field wire:model.live.debounce.400ms="name" class="mt-1 w-full"
+                <x-input.field id="token-name" wire:model.live.debounce.400ms="name" class="mt-1 w-full"
                     placeholder="{{ __('z. B. Agent Standort Hamburg') }}" />
             </div>
             {{-- Pflicht und vorbelegt: kein unbegrenzter Token. --}}
             <div>
-                <x-input.label :value="__('Läuft ab am')" />
-                <x-input.text type="date" wire:model="expiresAt" feld="expiresAt" class="mt-1"
+                <x-input.label for="token-expires" :value="__('Läuft ab am')" />
+                <x-input.text id="token-expires" type="date" wire:model="expiresAt" feld="expiresAt" class="mt-1"
                     min="{{ now()->addDay()->format('Y-m-d') }}" />
             </div>
             <x-input.button type="button" size="feld" wire:click="anlegen" :label="__('Token anlegen')" />

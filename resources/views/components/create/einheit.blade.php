@@ -27,7 +27,7 @@
                 class="-mr-px w-full rounded-r-none" value="{{ old($name) ?? $default }}" />
         @endif
 
-        <span class="inline-flex shrink-0 items-center rounded-r-sm border border-gray-300 bg-gray-50 px-3 text-sm text-gray-500 dark:border-gray-700 dark:bg-gray-700 dark:text-gray-300">
+        <span class="inline-flex shrink-0 items-center rounded-r-lg border border-gray-300 bg-gray-50 px-3 text-sm text-gray-500 dark:border-gray-700 dark:bg-gray-700 dark:text-gray-300">
             {{ $einheit }}
         </span>
     </div>

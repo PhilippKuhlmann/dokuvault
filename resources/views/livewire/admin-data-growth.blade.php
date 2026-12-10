@@ -1,11 +1,8 @@
 <div class="p-3 sm:p-5 space-y-4">
-    <div class="flex flex-wrap items-end justify-between gap-3">
-        <div>
-            <div class="text-3xl font-CoconPro text-gray-900 dark:text-gray-100">{{ __('Datenwachstum') }}</div>
-            <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ __('Wie viel die Doku enthält und wie es wächst – insgesamt und je Kunde. Ein Wert pro Tag, aufgenommen jede Nacht.') }}</p>
-        </div>
+    <x-page.head :title="__('Datenwachstum')"
+        :description="__('Wie viel die Doku enthält und wie es wächst – insgesamt und je Kunde. Ein Wert pro Tag, aufgenommen jede Nacht.')">
         <x-statistik.zeitraum :zeitraeume="$zeitraeume" :aktiv="$zeitraum" />
-    </div>
+    </x-page.head>
 
     @if (! $erster)
         <x-panel><p class="text-sm text-gray-500 dark:text-gray-400">{{ __('Noch keine Werte – der erste kommt in der nächsten Nacht.') }}</p></x-panel>

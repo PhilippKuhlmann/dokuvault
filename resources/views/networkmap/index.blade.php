@@ -1,6 +1,6 @@
 <x-app-layout :$customer>
     <div class="p-3 sm:p-5" data-plan>
-        <div class="text-3xl font-CoconPro text-gray-900 dark:text-gray-100 mb-1">{{ __('Netzplan') }}</div>
+        <x-page.title class="mb-1">{{ __('Netzplan') }}</x-page.title>
         <div class="mb-5 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between" data-export-ignore>
             <div class="text-sm text-gray-500 dark:text-gray-400">
                 {{ __('Internet, Gateway, VLANs und Geräte – zusammengesetzt aus IP-Adressen und Gateways der VLANs.') }}

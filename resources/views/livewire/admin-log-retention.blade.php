@@ -1,16 +1,13 @@
 <div class="p-3 sm:p-5 space-y-4">
 
-    <div class="text-3xl font-CoconPro text-gray-900 dark:text-gray-100">{{ __('Protokoll-Historie') }}</div>
-
-    <p class="max-w-3xl text-sm text-gray-500 dark:text-gray-400">
-        {{ __('Wie lange Einträge im Protokoll stehen bleiben. Die bisherigen Kennwörter hängen daran und gehen mit — danach zeigt das Protokoll die Änderung weiter an, den alten Wert aber nicht mehr.') }}
-    </p>
+    <x-page.head :title="__('Protokoll-Historie')"
+        :description="__('Wie lange Einträge im Protokoll stehen bleiben. Die bisherigen Kennwörter hängen daran und gehen mit — danach zeigt das Protokoll die Änderung weiter an, den alten Wert aber nicht mehr.')" />
 
     <x-panel class="max-w-3xl">
         <div class="flex flex-wrap items-end gap-3">
             <div>
-                <x-input.label :value="__('Aufbewahren (Tage)')" />
-                <x-input.field type="number" min="0" max="3650" wire:model.live.debounce.500ms="tage" class="mt-1 w-24" />
+                <x-input.label for="retention-days" :value="__('Aufbewahren (Tage)')" />
+                <x-input.field id="retention-days" type="number" min="0" max="3650" wire:model.live.debounce.500ms="tage" class="mt-1 w-24" />
             </div>
             <x-input.button type="button" size="feld" wire:click="save" :label="__('Speichern')" />
         </div>

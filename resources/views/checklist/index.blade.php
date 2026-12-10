@@ -1,10 +1,6 @@
 <x-app-layout :$customer>
     <div class="p-3 sm:p-5 space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-                <div class="text-3xl font-CoconPro text-gray-900 dark:text-gray-100">{{ __('Checklisten') }}</div>
-                <div class="text-sm text-gray-500 dark:text-gray-400">{{ __('On- und Offboarding von Mitarbeitern.') }}</div>
-            </div>
+        <x-page.head :title="__('Checklisten')" :description="__('On- und Offboarding von Mitarbeitern.')">
             <div class="flex flex-wrap gap-2">
                 @can('checklist_manage')
                     <a href="{{ route('checklist.settings', $customer) }}" class="inline-flex items-center rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-DINPro-bold text-gray-700 shadow-xs hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600">{{ __('Einstellungen') }}</a>
@@ -14,7 +10,7 @@
                     <x-input.linkbutton color="knopf" :link="route('checklist.onboarding.create', $customer)" :label="__('+ Neuer Mitarbeiter')" />
                 @endcanany
             </div>
-        </div>
+        </x-page.head>
 
         <x-panel polster="keins">
             <div class="border-b border-gray-100 px-5 py-3 text-lg font-CoconPro text-chathams-blue-800 dark:border-gray-700 dark:text-gray-100">{{ __('Offen') }}</div>

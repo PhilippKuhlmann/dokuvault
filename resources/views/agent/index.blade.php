@@ -202,6 +202,7 @@
                                             <div>
                                                 <x-input.label for="scan-communities-{{ $installation->id }}" :value="__('SNMP-Communities')" />
                                                 <x-input.field id="scan-communities-{{ $installation->id }}" name="scan_communities" form="agent-{{ $installation->id }}"
+                                                    :feld="$offen ? 'scan_communities' : false"
                                                     :value="implode(', ', $installation->scan_communities ?? [])" class="mt-1 w-full max-w-md h-9 text-sm"
                                                     :placeholder="AgentInstallation::SCAN_DEFAULT_COMMUNITY" autocomplete="off" />
                                                 <div class="mt-1 text-xs text-gray-400 dark:text-gray-500">{{ __('Mit Komma getrennt, höchstens :anzahl. Leer: public.', ['anzahl' => AgentInstallation::SCAN_MAX_COMMUNITIES]) }}</div>
@@ -215,7 +216,7 @@
                             @endif
 
                             <div class="flex flex-wrap items-center gap-3 border-t border-gray-200 pt-3 dark:border-gray-700">
-                                <x-input.select name="interval_minutes" form="agent-{{ $installation->id }}" class="w-48 h-9 px-3 py-1 text-sm" :aria-label="__('Intervall')">
+                                <x-input.select name="interval_minutes" :feld="false" form="agent-{{ $installation->id }}" class="w-48 h-9 px-3 py-1 text-sm" :aria-label="__('Intervall')">
                                     @foreach (config('custom.agent_intervalle') as $minuten => $bezeichnung)
                                         <option value="{{ $minuten }}" @selected($minuten === $installation->intervalMinutes())>{{ __($bezeichnung) }}</option>
                                     @endforeach

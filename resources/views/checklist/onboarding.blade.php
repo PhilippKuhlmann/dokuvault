@@ -1,9 +1,6 @@
 <x-app-layout :$customer>
     <div class="p-3 sm:p-5 space-y-5">
-        <div>
-            <a href="{{ route('checklist.index', $customer) }}" class="text-sm text-cerulean-600 hover:underline dark:text-cerulean-400">← {{ __('Checklisten') }}</a>
-            <div class="mt-1 text-3xl font-CoconPro text-gray-900 dark:text-gray-100">{{ __('Neuen Mitarbeiter melden') }}</div>
-        </div>
+        <x-page.head :back="route('checklist.index', $customer)" :back-label="__('Checklisten')" :title="__('Neuen Mitarbeiter melden')" />
 
         <livewire:onboarding-form :customer="$customer" />
     </div>

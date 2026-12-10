@@ -7,7 +7,7 @@
     @endphp
 
     <div class="p-3 sm:p-5 space-y-6">
-        <div class="text-3xl font-CoconPro text-gray-900 dark:text-gray-100">{{ __('Administration') }}</div>
+        <x-page.title>{{ __('Administration') }}</x-page.title>
 
         {{-- Own backup: runs, is recent, reaches the external target. On
              top, not between the tiles - it is a warning, not a figure. --}}

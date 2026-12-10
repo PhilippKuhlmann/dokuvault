@@ -1,26 +1,15 @@
 <x-admin-layout>
     <div class="p-3 sm:p-5 space-y-6">
-        <div class="text-3xl font-CoconPro text-gray-900 dark:text-gray-100">{{ __('Einstellungen') }}</div>
+        <x-page.title>{{ __('Mail') }}</x-page.title>
 
 <x-demo-locked class="space-y-6">
         @if (session('success'))
-            <div class="max-w-3xl rounded-lg border border-green-300 bg-green-50 p-3 text-sm text-green-800 dark:border-green-800 dark:bg-green-900/25 dark:text-green-300" role="status">
+            <x-banner tone="success" class="max-w-3xl">
                 {{ session('success') }}
-            </div>
+            </x-banner>
         @endif
 
-        {{-- Eine Sammelanzeige oben: Ein Fehler an einem Feld ohne eigene
-             Meldung - etwa die Auswahl - blieb sonst unsichtbar, und die Seite
-             sah aus, als waere nichts passiert. --}}
-        @if ($errors->any())
-            <div class="max-w-3xl rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-800 dark:border-red-800 dark:bg-red-900/25 dark:text-red-300" role="alert">
-                <ul class="list-disc space-y-1 pl-5">
-                    @foreach ($errors->all() as $fehler)
-                        <li>{{ $fehler }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
+        <x-input.fehlerliste class="max-w-3xl" />
 
         <x-panel class="max-w-3xl">
         <form method="POST" action="{{ route('admin.mail.update') }}">
@@ -37,7 +26,7 @@
                     <x-input.label for="mail_host" :value="__('Server')" />
                     <x-input.field id="mail_host" name="mail_host" class="mt-1 w-full"
                         value="{{ old('mail_host', $host) }}" placeholder="smtp.example.com" />
-                    <x-input.fehler :messages="$errors->get('mail_host')" class="mt-1" />
+                    <x-input.fehler feld="mail_host" class="mt-1" />
                     @unless ($host)
                         <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
                             {{ __('Zurzeit aus der Umgebung:') }} {{ $ausUmgebung['host'] ?: '—' }}:{{ $ausUmgebung['port'] ?: '—' }}
@@ -49,7 +38,7 @@
                     <x-input.label for="mail_port" :value="__('Port')" />
                     <x-input.field id="mail_port" name="mail_port" type="number" class="mt-1 w-full"
                         value="{{ old('mail_port', $port) }}" placeholder="587" />
-                    <x-input.fehler :messages="$errors->get('mail_port')" class="mt-1" />
+                    <x-input.fehler feld="mail_port" class="mt-1" />
                 </div>
 
                 <div>
@@ -62,12 +51,14 @@
                             <option value="{{ $wert }}" @selected(old('mail_encryption', $encryption) === $wert)>{{ $beschriftung }}</option>
                         @endforeach
                     </x-input.select>
+                    <x-input.fehler feld="mail_encryption" class="mt-1" />
                 </div>
 
                 <div class="sm:col-span-2">
                     <x-input.label for="mail_username" :value="__('Benutzername')" />
                     <x-input.field id="mail_username" name="mail_username" class="mt-1 w-full"
                         value="{{ old('mail_username', $username) }}" autocomplete="off" />
+                    <x-input.fehler feld="mail_username" class="mt-1" />
                 </div>
 
                 <div class="sm:col-span-3">
@@ -75,6 +66,7 @@
                     <x-input.field id="mail_password" name="mail_password" type="password" class="mt-1 w-full"
                         autocomplete="new-password"
                         placeholder="{{ $hatKennwort ? __('unverändert lassen') : '' }}" />
+                    <x-input.fehler feld="mail_password" class="mt-1" />
                     <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
                         @if ($hatKennwort)
                             {{-- Es geht nie wieder hinaus - nur die Auskunft, dass eines da ist. --}}
@@ -89,13 +81,14 @@
                     <x-input.label for="mail_from_address" :value="__('Absenderadresse')" />
                     <x-input.field id="mail_from_address" name="mail_from_address" type="email" class="mt-1 w-full"
                         value="{{ old('mail_from_address', $from_address) }}" placeholder="{{ $ausUmgebung['from'] }}" />
-                    <x-input.fehler :messages="$errors->get('mail_from_address')" class="mt-1" />
+                    <x-input.fehler feld="mail_from_address" class="mt-1" />
                 </div>
 
                 <div>
                     <x-input.label for="mail_from_name" :value="__('Absendername')" />
                     <x-input.field id="mail_from_name" name="mail_from_name" class="mt-1 w-full"
                         value="{{ old('mail_from_name', $from_name) }}" placeholder="{{ \App\Models\Setting::appName() }}" />
+                    <x-input.fehler feld="mail_from_name" class="mt-1" />
                 </div>
             </div>
 
@@ -136,7 +129,7 @@
                 <x-input.button size="feld" color="gray" :label="__('Testmail senden')" />
             </div>
 
-            <x-input.fehler :messages="$errors->get('test_an')" class="mt-2" />
+            <x-input.fehler feld="test_an" class="mt-2" />
         </form>
         </x-panel>
 </x-demo-locked>

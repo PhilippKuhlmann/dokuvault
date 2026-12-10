@@ -1,5 +1,26 @@
 # Changelog
 
+## 26.12.10
+
+### Changed
+
+- **Seitentitel sehen überall gleich aus.** Bisher gab es sie in zwei Größen und mehreren Farben. Auf dem Handy sind sie etwas kleiner. Die Seiten „Mail“ und „Fernwartung“ heißen jetzt auch oben so wie im Menü, statt beide „Einstellungen“.
+- **Fehlermeldungen oben auf der Seite haben ein gemeinsames Aussehen** mit Symbol. In Formularen wie „Neuer Dienst“ stehen sie jetzt unter dem Titel statt ganz unten hinter den Knöpfen.
+
+### Fixed
+
+- **Abgelaufene Exporte und PDFs verschwinden pünktlich.** Nach Ablauf der Frist sind sie weder zu sehen noch herunterzuladen, auch in der App und auch dann, wenn die geplante Aufgabe auf dem Server nicht läuft.
+- **Englische Texte auf der deutschen Oberfläche.** Bei den Checklisten stand zum Beispiel „2 approvals pending“ statt „2 Freigaben offen“. Acht Texte waren betroffen.
+- **Beschriftungen gehören jetzt zu ihrem Feld.** Ein Klick auf „Name“, „Standort“ oder „IP-Adresse“ setzt den Cursor ins Feld bzw. öffnet die Auswahl, und Vorleseprogramme sagen, wofür das Feld da ist. Das fehlte bei rund 50 Feldern, darunter im Formularfenster aller Objektarten, in der Erstaufnahme und in den Filterleisten. Auswahlfelder hatten für Vorleseprogramme bisher nirgends einen Namen, auch dort, wo die Beschriftung schon verknüpft war.
+- **Fehlerhafte Felder sind jetzt überall rot umrandet.** In den Admin-Formularen, den Einstellungen und der Erstaufnahme stand bisher nur ein Text dabei, das Feld selbst blieb grau. Die Ecken dieser Felder sind jetzt so rund wie die der Auswahlfelder daneben.
+- **Vorleseprogramme lesen die Fehlermeldung zusammen mit dem Feld vor.** Bisher stand sie nur daneben und wurde höchstens einmal angesagt. Im Profil werden fehlerhafte Felder jetzt auch rot umrandet.
+- **Felder ohne Namen haben jetzt einen**, darunter die Suche in den Benachrichtigungen, die Seitensuche und die Tabelle der Patchfeld-Ports.
+
+### Internal
+
+- **Sporadisch rote Tests behoben.** Der Test zum Demo-Reset schaltete den Wartungsmodus für alle gleichzeitig laufenden Tests ein; hin und wieder bekam ein anderer dadurch eine 503-Seite.
+- **Tests legen Dateien in einem eigenen Ordner ab**, nicht mehr in `storage/app`. Dort löschten sie auch echte Exporte.
+
 ## 26.12.09
 
 ### Internal

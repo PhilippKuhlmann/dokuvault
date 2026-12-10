@@ -4,12 +4,8 @@
     $cb = 'h-4 w-4 rounded border-gray-300 text-cerulean-600 focus:ring-cerulean-500 dark:border-gray-600 dark:bg-gray-700';
 @endphp
 <div class="p-3 sm:p-5 space-y-4">
-    <div>
-        <div class="text-3xl font-CoconPro text-gray-900 dark:text-gray-100">{{ __('Backup') }}</div>
-        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-            {{ __('Die Sicherung von DokuVault selbst: Datenbank und hochgeladene Dateien. Liegt sie nur auf diesem Server, ist sie mit ihm weg – deshalb zusätzlich ein externes Ziel.') }}
-        </p>
-    </div>
+    <x-page.head :title="__('Backup')"
+        :description="__('Die Sicherung von DokuVault selbst: Datenbank und hochgeladene Dateien. Liegt sie nur auf diesem Server, ist sie mit ihm weg – deshalb zusätzlich ein externes Ziel.')" />
 
 <x-demo-locked class="space-y-4">
     <x-backup-zustand />
@@ -36,12 +32,13 @@
             <div class="mb-3 text-lg font-CoconPro text-gray-900 dark:text-gray-100">{{ __('Externes Ziel') }}</div>
             <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <div>
-                    <x-input.label :value="__('Art')" />
-                    <x-input.select name="backup_ziel_art" wire:model.live="form.backup_ziel_art" class="mt-1 w-full">
+                    <x-input.label for="backup-target" :value="__('Art')" />
+                    <x-input.select id="backup-target" name="backup_ziel_art" wire:model.live="form.backup_ziel_art" class="mt-1 w-full">
                         @foreach ($arten as $wert => $name)
                             <option value="{{ $wert }}">{{ __($name) }}</option>
                         @endforeach
                     </x-input.select>
+                    <x-input.fehler feld="form.backup_ziel_art" />
                 </div>
                 @if ($form['backup_ziel_art'] !== 'keins')
                     <div>
@@ -57,6 +54,7 @@
                     <div>
                         <x-input.label for="pfad" :value="__('Ordner')" />
                         <x-input.field id="pfad" wire:model="form.backup_ziel_pfad" class="mt-1 w-full" placeholder="/dokuvault-backup" />
+                        <x-input.fehler feld="form.backup_ziel_pfad" />
                     </div>
                     <div>
                         <x-input.label for="benutzer" :value="__('Benutzer')" />
@@ -67,6 +65,7 @@
                         <x-input.label for="passwort" :value="__('Passwort')" />
                         <x-input.field id="passwort" type="password" wire:model="form.backup_ziel_geheim_passwort" class="mt-1 w-full" autocomplete="new-password"
                             :placeholder="filled($gespeichert['backup_ziel_geheim_passwort']) ? __('gespeichert – leer lassen zum Behalten') : ''" />
+                        <x-input.fehler feld="form.backup_ziel_geheim_passwort" />
                         @if (filled($gespeichert['backup_ziel_geheim_passwort']))
                             <button type="button" wire:click="deleteSecret('backup_ziel_geheim_passwort')" class="mt-1 text-xs text-red-600 hover:underline dark:text-red-400">{{ __('Gespeichertes Passwort löschen') }}</button>
                         @endif
@@ -74,9 +73,10 @@
                     @if ($form['backup_ziel_art'] === 'sftp')
                         <div class="sm:col-span-2">
                             <x-input.label for="schluessel" :value="__('Privater SSH-Schlüssel (statt Passwort)')" />
-                            <textarea id="schluessel" wire:model="form.backup_ziel_geheim_schluessel" rows="3"
-                                class="mt-1 w-full rounded-sm border-gray-300 bg-white font-mono text-xs text-gray-900 focus:border-cerulean-500 focus:ring-cerulean-500 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300"
+                            <textarea id="schluessel" {{ \App\Support\FieldError::attributes($errors, 'form.backup_ziel_geheim_schluessel') }} wire:model="form.backup_ziel_geheim_schluessel" rows="3"
+                                class="aria-invalid:border-red-500 dark:aria-invalid:border-red-500 mt-1 w-full rounded-lg border-gray-300 bg-white font-mono text-xs text-gray-900 focus:border-cerulean-500 focus:ring-cerulean-500 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300"
                                 placeholder="{{ filled($gespeichert['backup_ziel_geheim_schluessel']) ? __('gespeichert – leer lassen zum Behalten') : '-----BEGIN OPENSSH PRIVATE KEY-----' }}"></textarea>
+                            <x-input.fehler feld="form.backup_ziel_geheim_schluessel" />
                             @if (filled($gespeichert['backup_ziel_geheim_schluessel']))
                                 <button type="button" wire:click="deleteSecret('backup_ziel_geheim_schluessel')" class="text-xs text-red-600 hover:underline dark:text-red-400">{{ __('Gespeicherten Schlüssel löschen') }}</button>
                             @endif

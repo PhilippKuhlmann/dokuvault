@@ -58,7 +58,7 @@
                             <div class="" x-data="{ show: true, copied: false }">
 
                                 <div class="relative">
-                                    <input x-ref="pw" placeholder="" :type="show ? 'password' : 'text'"
+                                    <input x-ref="pw" aria-label="{{ __($key) }}" placeholder="" :type="show ? 'password' : 'text'"
                                         class="text-sm w-full p-0 pr-16 text-gray-900 bg-transparent dark:text-gray-100 border-0"
                                         value="{{ $value }}" disabled>
                                     <div class="absolute inset-y-0 right-0 pr-3 flex items-center gap-2 text-sm leading-5">

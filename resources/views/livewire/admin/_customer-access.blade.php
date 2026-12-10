@@ -5,7 +5,7 @@
     included, each team with its level. CustomerTeams refuses a choice that
     would lock the editor out.
 --}}
-<fieldset class="mt-6 rounded-lg border border-gray-200 p-4 dark:border-gray-700">
+<fieldset {{ \App\Support\FieldError::attributes($errors, 'teams')->only('aria-describedby') }} class="mt-6 rounded-lg border border-gray-200 p-4 dark:border-gray-700">
     <legend class="flex items-center gap-1.5 px-1 text-sm font-medium text-gray-700 dark:text-gray-300">
         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M5 13a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z" />

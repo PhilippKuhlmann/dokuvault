@@ -21,16 +21,16 @@
     </p>
 
     @if ($saved)
-        <div class="p-3 mb-4 text-sm text-green-800 rounded-lg bg-green-50 dark:bg-gray-900/40 dark:text-green-400" role="status">
+        <x-banner tone="success" class="mb-4">
             {{ __('Gespeichert.') }}
-        </div>
+        </x-banner>
     @endif
 
-    @error('switchId.*')
-        <div class="p-3 mb-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-900/40 dark:text-red-400" role="alert">
-            {{ $message }}
-        </div>
-    @enderror
+    @foreach ($errors->get('switchId.*') as $key => $messages)
+        <x-banner id="{{ \App\Support\FieldError::id($key) }}" class="mb-4">
+            {{ implode(' ', $messages) }}
+        </x-banner>
+    @endforeach
 
     {{-- overflow-x-auto: bei vier Spalten wird es auf dem Smartphone sonst zu schmal --}}
     <div class="overflow-x-auto">
@@ -52,15 +52,15 @@
                         <td class="py-1 pr-2 font-mono text-gray-500 dark:text-gray-400">{{ $port->number }}</td>
                         <td class="py-1 pr-2">
                             <x-input.text type="text" class="w-full text-sm py-1 font-mono"
-                                wire:model.live.blur="outlet.{{ $port->id }}" :placeholder="__('EG 1.01')" />
+                                wire:model.live.blur="outlet.{{ $port->id }}" :aria-label="__('Dose').', '.__('Port').' '.$port->number" :placeholder="__('EG 1.01')" />
                         </td>
                         <td class="py-1 pr-2">
                             <x-input.text type="text" class="w-full text-sm py-1"
-                                wire:model.live.blur="label.{{ $port->id }}" :placeholder="__('z. B. Besprechung')" />
+                                wire:model.live.blur="label.{{ $port->id }}" :aria-label="__('Raum / Bezeichnung').', '.__('Port').' '.$port->number" :placeholder="__('z. B. Besprechung')" />
                         </td>
                         <td class="py-1 pr-2">
                             <x-input.select name="switch-{{ $port->id }}" class="w-full text-sm py-1"
-                                wire:model.live="switchId.{{ $port->id }}">
+                                wire:model.live="switchId.{{ $port->id }}" :aria-label="__('Switch').', '.__('Port').' '.$port->number">
                                 <option value="">—</option>
                                 @foreach ($switches as $switch)
                                     <option value="{{ $switch->id }}">{{ $switch->name }}</option>
@@ -69,11 +69,11 @@
                         </td>
                         <td class="py-1 pr-2">
                             <x-input.text type="text" class="w-full text-sm py-1"
-                                wire:model.live.blur="switchPort.{{ $port->id }}" placeholder="12" />
+                                wire:model.live.blur="switchPort.{{ $port->id }}" :aria-label="__('Switch-Port').', '.__('Port').' '.$port->number" placeholder="12" />
                         </td>
                         <td class="py-1 pr-2">
                             <x-input.text type="text" class="w-full text-sm py-1"
-                                wire:model.live.blur="note.{{ $port->id }}" />
+                                wire:model.live.blur="note.{{ $port->id }}" :aria-label="__('Notiz').', '.__('Port').' '.$port->number" />
                         </td>
                         <td class="py-1 text-right">
                             <button type="button" wire:click="clearPort({{ $port->id }})"

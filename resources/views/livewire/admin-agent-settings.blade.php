@@ -1,11 +1,7 @@
 @use('App\Models\Setting')
 <div class="p-3 sm:p-5 space-y-6">
-    <div>
-        <div class="text-3xl font-CoconPro text-gray-900 dark:text-gray-100">{{ __('Agenten') }}</div>
-        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-            {{ __('Vorgaben für die Agenten aller Kunden. Einzelne Agenten stellst du beim Kunden unter „Agent“ ein.') }}
-        </p>
-    </div>
+    <x-page.head :title="__('Agenten')"
+        :description="__('Vorgaben für die Agenten aller Kunden. Einzelne Agenten stellst du beim Kunden unter „Agent“ ein.')" />
 
     <x-panel class="max-w-3xl">
         <div class="text-xl font-CoconPro text-gray-900 dark:text-gray-100 mb-1">{{ __('Melden') }}</div>

@@ -56,8 +56,8 @@
                         <div class="space-y-3 border-t border-gray-200 pt-3 dark:border-gray-700">
                             <form method="POST" action="{{ route('agent.finding.accept', [$customer, $fund]) }}" class="flex flex-wrap items-center gap-2">
                                 @csrf
-                                <x-input.field name="name" :value="$fund->suggestedName()" class="w-56 h-9 text-sm" :aria-label="__('Name')" required />
-                                <x-input.select name="site_id" class="w-48 h-9 px-3 py-1 text-sm" :aria-label="__('Standort')">
+                                <x-input.field name="name" :feld="false" :value="$fund->suggestedName()" class="w-56 h-9 text-sm" :aria-label="__('Name')" required />
+                                <x-input.select name="site_id" :feld="false" class="w-48 h-9 px-3 py-1 text-sm" :aria-label="__('Standort')">
                                     @foreach ($sites as $site)
                                         <option value="{{ $site->id }}" @selected($site->id === $fund->suggestedSiteId())>{{ $site->name }}</option>
                                     @endforeach
@@ -69,7 +69,7 @@
                                 @if ($auswahl->isNotEmpty())
                                     <form method="POST" action="{{ route('agent.finding.link', [$customer, $fund]) }}" class="flex flex-wrap items-center gap-2">
                                         @csrf
-                                        <x-input.select name="device_id" class="w-56 h-9 px-3 py-1 text-sm" :aria-label="__('Vorhandenes Gerät')">
+                                        <x-input.select name="device_id" :feld="false" class="w-56 h-9 px-3 py-1 text-sm" :aria-label="__('Vorhandenes Gerät')">
                                             @foreach ($auswahl as $geraet)
                                                 <option value="{{ $geraet->id }}">{{ $geraet->name ?: '#'.$geraet->id }}{{ $kandidaten->contains('id', $geraet->id) ? ' ★' : '' }}</option>
                                             @endforeach

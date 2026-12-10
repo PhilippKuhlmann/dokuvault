@@ -1,13 +1,12 @@
 <x-app-layout :$customer>
     <div class="p-3 sm:p-5 space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-                <a href="{{ route('checklist.index', $customer) }}" class="text-sm text-cerulean-600 hover:underline dark:text-cerulean-400">← {{ __('Checklisten') }}</a>
-                <div class="mt-1 flex items-center gap-3 text-3xl font-CoconPro text-gray-900 dark:text-gray-100">
+        <x-page.head :back="route('checklist.index', $customer)" :back-label="__('Checklisten')">
+            <x-slot:title>
+                <span class="flex items-center gap-3">
                     @include('checklist._type', ['type' => $checklist->type])
                     {{ $checklist->fullName() }}
-                </div>
-            </div>
+                </span>
+            </x-slot>
             @can('checklist_manage')
                 <x-loeschdialog :url="route('checklist.destroy', [$customer, $checklist])"
                     :frage="__('Checkliste in den Papierkorb verschieben?')"
@@ -17,7 +16,7 @@
                     </x-slot:ausloeser>
                 </x-loeschdialog>
             @endcan
-        </div>
+        </x-page.head>
 
         <livewire:checklist-progress :customer="$customer" :checklist="$checklist" />
     </div>

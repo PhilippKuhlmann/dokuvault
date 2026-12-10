@@ -60,8 +60,8 @@
         <x-panel polster="eng" class="m-3">
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <div class="min-w-0">
-                    <x-input.label :value="__('Suche')" />
-                    <x-input.field wire:model.live.debounce.300ms="search" type="search"
+                    <x-input.label for="list-search" :value="__('Suche')" />
+                    <x-input.field id="list-search" wire:model.live.debounce.300ms="search" type="search"
                         :placeholder="__('Suche')" class="mt-1 w-full" />
                 </div>
 
@@ -72,8 +72,8 @@
                      Karte, das Feld sah aus wie ein Textfeld. --}}
                 @foreach ($filterDefinition as $def)
                     <div class="min-w-0" wire:key="filter-{{ $def['name'] }}">
-                        <x-input.label :value="__($def['label'])" />
-                        <x-input.select :name="'filter.'.$def['name']" wire:model.live="filter.{{ $def['name'] }}" class="mt-1 w-full">
+                        <x-input.label for="list-filter-{{ $def['name'] }}" :value="__($def['label'])" />
+                        <x-input.select id="list-filter-{{ $def['name'] }}" :name="'filter.'.$def['name']" wire:model.live="filter.{{ $def['name'] }}" class="mt-1 w-full">
                             <option value="">{{ __($def['alle'] ?? 'Alle') }}</option>
                             @foreach ($def['optionen'] as $wert => $beschriftung)
                                 <option value="{{ $wert }}">{{ __($beschriftung) }}</option>
@@ -84,8 +84,8 @@
 
                 @if ($sortierungen)
                     <div class="min-w-0">
-                        <x-input.label :value="__('Sortierung')" />
-                        <x-input.select name="sortierung" wire:model.live="sortierung" class="mt-1 w-full">
+                        <x-input.label for="list-sort" :value="__('Sortierung')" />
+                        <x-input.select id="list-sort" name="sortierung" wire:model.live="sortierung" class="mt-1 w-full">
                             {{-- The first one carries the empty value: "no choice" is
                                  the first sort order. Without an option for '' the
                                  field showed nothing and collapsed lower than the

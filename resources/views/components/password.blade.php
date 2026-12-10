@@ -4,7 +4,7 @@
      Ausgelagert, weil es an mehreren Stellen gebraucht wird - in der Geräteliste
      und im Zugangsdaten-Block am Gerät. --}}
 <div class="flex items-center gap-2" x-data="{ show: false, copied: false }">
-    <input x-ref="pw" :type="show ? 'text' : 'password'" disabled value="{{ $value }}"
+    <input x-ref="pw" aria-label="{{ __('Passwort') }}" :type="show ? 'text' : 'password'" disabled value="{{ $value }}"
         class="{{ $width }} p-0 text-sm font-mono bg-transparent border-0 text-gray-900 dark:text-gray-100">
 
     <button type="button" tabindex="-1" x-on:click="show = !show" title="{{ __('Passwort anzeigen') }}"

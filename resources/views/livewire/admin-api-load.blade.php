@@ -1,11 +1,6 @@
 <div class="p-3 sm:p-5 space-y-4">
-    <div class="flex flex-wrap items-end justify-between gap-3">
-        <div>
-            <div class="text-3xl font-CoconPro text-gray-900 dark:text-gray-100">{{ __('API-Auslastung') }}</div>
-            <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                {{ __('Anfragen an die Schnittstelle – von Agenten und API-Token. Steigt die Zahl oder werden die Antworten langsamer, braucht der Server mehr Leistung.') }}
-            </p>
-        </div>
+    <x-page.head :title="__('API-Auslastung')"
+        :description="__('Anfragen an die Schnittstelle – von Agenten und API-Token. Steigt die Zahl oder werden die Antworten langsamer, braucht der Server mehr Leistung.')">
         <div class="flex gap-1">
             @foreach ($zeitraeume as $wert => $beschriftung)
                 <button type="button" wire:click="$set('zeitraum', '{{ $wert }}')" @class([
@@ -15,7 +10,7 @@
                 ])>{{ __($beschriftung) }}</button>
             @endforeach
         </div>
-    </div>
+    </x-page.head>
 
     {{-- Key figures. --}}
     <div class="grid grid-cols-2 gap-3 lg:grid-cols-5">

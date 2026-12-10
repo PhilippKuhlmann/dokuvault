@@ -8,7 +8,7 @@
                 {{ __('Kennwort stimmt. Jetzt noch der Einmalcode aus der Authentifizierungs-App.') }}
             </p>
 
-            <x-input.fehler :messages="$errors->get('code')" art="banner" />
+            <x-input.fehler feld="code" art="banner" />
 
             <div>
                 <x-input.feldname for="code" :value="__('Einmalcode')" />

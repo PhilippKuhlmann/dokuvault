@@ -1,11 +1,7 @@
 @use('App\Support\SystemMetrics')
 <div class="p-3 sm:p-5 space-y-4">
-    <div>
-        <div class="text-3xl font-CoconPro text-gray-900 dark:text-gray-100">{{ __('System') }}</div>
-        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-            {{ __('Was die Installation gerade belegt und wie es sich entwickelt. Wird der Plattenplatz knapp oder der Arbeitsspeicher dauerhaft voll, braucht der Server mehr Ressourcen.') }}
-        </p>
-    </div>
+    <x-page.head :title="__('System')"
+        :description="__('Was die Installation gerade belegt und wie es sich entwickelt. Wird der Plattenplatz knapp oder der Arbeitsspeicher dauerhaft voll, braucht der Server mehr Ressourcen.')" />
 
     <x-backup-zustand />
 

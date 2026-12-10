@@ -11,7 +11,7 @@
                 {{ __('Willkommen. Legen Sie hier Ihr Kennwort fest, dann können Sie sich anmelden.') }}
             </p>
 
-            <x-input.fehler :messages="$errors->get('username')" art="banner" />
+            <x-input.fehler feld="username" art="banner" />
 
             <div>
                 <x-input.feldname for="username" :value="__('Benutzername')" />
@@ -24,7 +24,7 @@
                 <x-input.text id="password" feld="password" name="password" type="password" required autofocus
                     autocomplete="new-password" class="mt-1.5 block w-full" />
                 <x-kennwortregel />
-                <x-input.fehler :messages="$errors->get('password')" class="mt-2" />
+                <x-input.fehler feld="password" class="mt-2" />
             </div>
 
             <div class="mt-5">
