@@ -8,6 +8,7 @@
 //   DOKUVAULT_USER=admin DOKUVAULT_PASSWORD=password node docs/screenshot-tool/capture.mjs
 //
 // Optional: SPRACHEN=de oder SPRACHEN=en, um nur eine Sprache zu erzeugen.
+// Optional: THEMA=dunkel oder THEMA=hell, ZIEL=ordner (siehe unten).
 //
 // Das Skript raeumt seine eigenen Anmeldungen selbst weg - siehe
 // anmeldungenWegraeumen() weiter unten. Es meldet sich je Sprache einmal an,
@@ -39,6 +40,20 @@ const SPRACHEN = (process.env.SPRACHEN || 'de,en').split(',').map((s) => s.trim(
 // ("vor 1 Stunde") mitwandern.
 const NUR = process.env.NUR ? process.env.NUR.split(',').map((s) => s.trim()) : null;
 const gewuenscht = (datei) => !NUR || NUR.includes(datei);
+
+// THEMA=dunkel oder THEMA=hell legt das Erscheinungsbild fest. Ohne die Angabe
+// folgt die Anwendung der Systemeinstellung des Rechners, auf dem das Skript
+// laeuft - die Bilder wurden dann dunkel, weil der Mac im Dark Mode war, und
+// auf einem hellen System waeren sie hell geworden.
+const THEMA = process.env.THEMA || null;
+if (THEMA && !['dunkel', 'hell'].includes(THEMA)) {
+  console.error('THEMA muss "dunkel" oder "hell" sein.');
+  process.exit(1);
+}
+
+// ZIEL=pfad schreibt die Bilder woandershin als nach docs/screenshots, z. B.
+// fuer die Website, ohne die eingecheckten README-Bilder anzufassen.
+const ZIEL = process.env.ZIEL || 'docs/screenshots';
 
 if (!NUTZER || !PASSWORT) {
   console.error('DOKUVAULT_USER und DOKUVAULT_PASSWORD muessen gesetzt sein.');
@@ -91,9 +106,9 @@ const SEITEN = [
   { datei: 'adgruppen', pfad: `/${KUNDE}/adgroup` },
   { datei: 'backups', pfad: '/admin/backups' },
   { datei: 'backup-einstellungen', pfad: '/admin/backup' },
-  { datei: 'statistik-auslastung', pfad: '/admin/auslastung' },
-  { datei: 'statistik-agenten', pfad: '/admin/statistik/agenten' },
-  { datei: 'statistik-wachstum', pfad: '/admin/statistik/datenwachstum' },
+  { datei: 'statistik-auslastung', pfad: '/admin/api-load' },
+  { datei: 'statistik-agenten', pfad: '/admin/stats/agents' },
+  { datei: 'statistik-wachstum', pfad: '/admin/stats/data-growth' },
 ];
 
 async function anmelden(page) {
@@ -223,7 +238,13 @@ async function autodocScreenshot(page, zielOrdner) {
 }
 
 async function screenshot(page, ziel, dateipfad) {
-  await page.goto(`${BASIS}${ziel.pfad}`, { waitUntil: 'networkidle0', timeout: 30000 });
+  const antwort = await page.goto(`${BASIS}${ziel.pfad}`, { waitUntil: 'networkidle0', timeout: 30000 });
+  // Eine umbenannte Route liefert die 404-Seite der Anwendung - als Bild sah das
+  // aus wie ein gelungener Screenshot und landete so auf der Website.
+  if (antwort && antwort.status() >= 400) {
+    console.error(`  FEHLER bei ${ziel.datei}: ${ziel.pfad} antwortet mit ${antwort.status()} - kein Bild geschrieben.`);
+    return;
+  }
   // Kurze Ruhe fuer Livewire/Alpine-Animationen (Dropdowns, Fade-ins).
   await new Promise((r) => setTimeout(r, 400));
 
@@ -252,8 +273,8 @@ const browser = await puppeteer.launch({ headless: 'new' });
 try {
   for (const sprache of SPRACHEN) {
     const zielOrdner = sprache === 'de'
-      ? 'docs/screenshots'
-      : `docs/screenshots/${sprache}`;
+      ? ZIEL
+      : path.join(ZIEL, sprache);
     await mkdir(zielOrdner, { recursive: true });
 
     console.log(`\n=== ${sprache} ===`);
@@ -267,6 +288,16 @@ try {
     const context = await browser.createBrowserContext();
     const page = await context.newPage();
     await page.setViewport(VIEWPORT);
+
+    // Die Layouts lesen localStorage('color-theme') vor der Systemeinstellung
+    // (siehe layouts/app.blade.php). Beides setzen: localStorage vor jedem
+    // Seitenaufbau, damit es kein Aufblitzen des anderen Themes gibt, und die
+    // Media-Query fuer alles, was prefers-color-scheme direkt abfragt.
+    if (THEMA) {
+      const wert = THEMA === 'dunkel' ? 'dark' : 'light';
+      await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: wert }]);
+      await page.evaluateOnNewDocument((w) => localStorage.setItem('color-theme', w), wert);
+    }
 
     // Die Login-Seite zuerst laden: Nur dort steht das Formular, ueber das
     // sich die Sprache umschalten laesst (POST mit CSRF, siehe
