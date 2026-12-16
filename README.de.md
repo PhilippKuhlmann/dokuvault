@@ -16,7 +16,7 @@ PDF-Export, globaler Suche über alle Kunden und Geräten, die sich per Agent
 ![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white)
 ![Livewire](https://img.shields.io/badge/Livewire-4-FB70A9)
 ![Tests](https://img.shields.io/badge/Tests-1900%2B%20grün-3fb950)
-![License](https://img.shields.io/badge/License-MIT-blue)
+![License](https://img.shields.io/badge/License-AGPL--3.0-blue)
 
 **[▶ Live-Demo ausprobieren](https://doku.dokuvault.de)**
 
@@ -606,4 +606,8 @@ Beiträge sind willkommen – siehe [CONTRIBUTING.de.md](CONTRIBUTING.de.md) und
 [CODE_OF_CONDUCT.de.md](CODE_OF_CONDUCT.de.md). Sicherheitslücken bitte gemäß [SECURITY.de.md](SECURITY.de.md)
 melden (nicht als öffentliches Issue).
 
-Veröffentlicht unter der [MIT-Lizenz](LICENSE).
+Copyright © 2024–2026 Philipp Kuhlmann. Veröffentlicht unter der
+[GNU Affero General Public License 3.0](LICENSE) (AGPL-3.0). Die Nutzung ist frei, auch gewerblich.
+Wer DokuVault ändert und weitergibt oder andere übers Netz damit arbeiten lässt, muss ihnen den
+geänderten Quellcode unter derselben Lizenz anbieten. Alles, was vor der Umstellung am 16.12.2026
+veröffentlicht wurde, erschien unter der MIT-Lizenz und bleibt darunter verfügbar.

@@ -16,7 +16,7 @@ PDF export, global search across every customer, and devices that
 ![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white)
 ![Livewire](https://img.shields.io/badge/Livewire-4-FB70A9)
 ![Tests](https://img.shields.io/badge/Tests-1900%2B%20passing-3fb950)
-![License](https://img.shields.io/badge/License-MIT-blue)
+![License](https://img.shields.io/badge/License-AGPL--3.0-blue)
 
 **[▶ Try the live demo](https://doku.dokuvault.de)**
 
@@ -589,4 +589,8 @@ Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) and
 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Please report security issues as described in
 [SECURITY.md](SECURITY.md), not as a public issue.
 
-Released under the [MIT licence](LICENSE).
+Copyright © 2024–2026 Philipp Kuhlmann. Released under the
+[GNU Affero General Public License 3.0](LICENSE) (AGPL-3.0). Using DokuVault is free, commercially
+too. Whoever changes it and passes it on, or lets others use it over a network, has to offer them the
+changed source code under the same licence. Everything published before the change on 16 December
+2026 was released under the MIT licence and stays available under it.

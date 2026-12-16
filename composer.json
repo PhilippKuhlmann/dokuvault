@@ -3,7 +3,7 @@
     "type": "project",
     "description": "DokuVault – Open-Source-IT-Dokumentation & Asset-Management für Managed Service Provider (Laravel).",
     "keywords": ["laravel", "documentation", "msp", "it-documentation", "asset-management"],
-    "license": "MIT",
+    "license": "AGPL-3.0-only",
     "require": {
         "php": "^8.3",
         "bacon/bacon-qr-code": "^3.1",

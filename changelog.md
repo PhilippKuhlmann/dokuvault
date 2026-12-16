@@ -2,6 +2,10 @@
 
 ## 26.12.16
 
+### Changed
+
+- **DokuVault steht jetzt unter der AGPL-3.0 statt der MIT-Lizenz.** Die Nutzung bleibt frei, auch gewerblich. Wer DokuVault ändert und weitergibt oder als Dienst anbietet, muss den geänderten Quellcode offenlegen. Was vorher veröffentlicht wurde, bleibt unter MIT.
+
 ### Fixed
 
 - **Die IPAM-Seite ist auf Englisch vollständig übersetzt.** „von … Adressen belegt“, „belegt“, „frei“ und „DHCP-Bereich“ standen dort auch auf der englischen Oberfläche auf Deutsch.

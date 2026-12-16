@@ -27,7 +27,7 @@
     "asset-management"
   ],
   "author": "Philipp Kuhlmann",
-  "license": "MIT",
+  "license": "AGPL-3.0-only",
   "dependencies": {
     "puppeteer": "^25.17.0"
   }
