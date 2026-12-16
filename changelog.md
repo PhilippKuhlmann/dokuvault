@@ -15,6 +15,10 @@
 
 - **Das Screenshot-Werkzeug nimmt den Netzplan mit auf.**
 
+### Security
+
+- **Symfony 7.4.27** schließt 32 gemeldete Sicherheitslücken in 7 Paketen, einige davon mit der Einstufung „hoch“.
+
 ## 26.12.10
 
 ### Changed

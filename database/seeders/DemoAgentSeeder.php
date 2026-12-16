@@ -223,7 +223,7 @@ class DemoAgentSeeder extends Seeder
             $backup->forceFill([
                 'last_status' => $letzter[0],
                 'last_run_at' => $letzter[1],
-                'last_success' => $letzterErfolg?->toDateString(),
+                'last_success' => $letzterErfolg->toDateString(),
                 'agent_identifier' => $veeam ? 'veeam:VMs-taeglich' : $backup->agent_identifier,
             ])->save();
         }
