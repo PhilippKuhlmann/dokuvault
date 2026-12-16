@@ -29,6 +29,6 @@
   "author": "Philipp Kuhlmann",
   "license": "AGPL-3.0-only",
   "dependencies": {
-    "puppeteer": "^25.17.0"
+    "puppeteer": "^26.1.0"
   }
 }
