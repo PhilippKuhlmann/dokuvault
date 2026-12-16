@@ -142,3 +142,25 @@ test('a device with an address inside the DHCP range does not split the range', 
         ->and(collect($pool->first()['geraete'])->pluck('name')->all())->toBe(['test (10.10.250.166)'])
         ->and($zeilen->where('kind', 'device')->pluck('from')->all())->toBe(['10.10.250.254']);
 });
+
+test('the IP plan is fully translated on the English interface', function () {
+    $user = userWithPermissions(['network_viewAny']);
+    $user->update(['locale' => 'en']);
+    $this->actingAs($user);
+
+    $customer = Customer::factory()->create();
+    $site = Site::factory()->create(['customer_id' => $customer->id]);
+    Network::factory()->create([
+        'customer_id' => $customer->id, 'site_id' => $site->id, 'description' => 'Office',
+        'network' => '192.168.1.0', 'cidr' => '24', 'subnetmask' => '255.255.255.0',
+        'gateway' => '192.168.1.1', 'dhcpStart' => '100', 'dhcpEnd' => '200',
+    ]);
+
+    $this->get("/{$customer->slug}/ip-plan")->assertOk()
+        ->assertSee('254 addresses in use')
+        ->assertSee('DHCP range')
+        ->assertSeeInOrder(['192.168.1.2', '192.168.1.99', 'free'])
+        ->assertDontSee('belegt')
+        ->assertDontSee('DHCP-Bereich')
+        ->assertDontSee('>frei<', false);
+});

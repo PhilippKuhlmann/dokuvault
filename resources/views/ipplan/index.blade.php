@@ -2,7 +2,7 @@
     <div class="p-3 sm:p-5">
         <x-page.head title="IPAM" class="mb-5">
             <x-slot:description>
-                <span class="font-mono tabular-nums">{{ $plans->count() }} {{ Str::plural('VLAN', $plans->count()) }} · {{ number_format($totalUsed, 0, ',', '.') }} von {{ number_format($totalAddresses, 0, ',', '.') }} Adressen belegt</span>
+                <span class="font-mono tabular-nums">{{ $plans->count() }} {{ Str::plural('VLAN', $plans->count()) }} · {{ __(':used von :total Adressen belegt', ['used' => number_format($totalUsed, 0, ',', '.'), 'total' => number_format($totalAddresses, 0, ',', '.')]) }}</span>
             </x-slot>
         </x-page.head>
 
@@ -29,7 +29,7 @@
                         <div class="text-sm text-gray-500 dark:text-gray-400 font-mono tabular-nums">
                             {{ $network->network }}/{{ $network->cidr ?: '?' }}
                             @if (! ($plan['error'] ?? null))
-                                · {{ $plan['usedCount'] }} belegt
+                                · {{ $plan['usedCount'] }} {{ __('belegt') }}
                             @endif
                         </div>
                     </div>
@@ -96,7 +96,7 @@
                                             <span class="inline-flex items-center rounded px-1.5 py-0.5 text-[10px] font-DINPro-bold {{ $row['farbe']['marke'] ?? '' }}">{{ __('reserviert') }}</span>
                                             <span class="ml-1.5 align-middle {{ $row['farbe']['text'] ?? '' }}">{{ $row['label'] }}</span>
                                         @elseif ($row['kind'] === 'dhcp')
-                                            <span class="inline-flex items-center rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-DINPro-bold text-slate-600 dark:bg-slate-700/40 dark:text-slate-300">{{ $row['label'] }}</span>
+                                            <span class="inline-flex items-center rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-DINPro-bold text-slate-600 dark:bg-slate-700/40 dark:text-slate-300">{{ __('DHCP-Bereich') }}</span>
                                             {{-- Welche Geraete aus dem Pool bedient werden, steht am
                                                  Pool und nicht an einer Adresse: welche sie gerade
                                                  haben, ist morgen eine andere. --}}
@@ -104,7 +104,7 @@
                                                 <span class="ml-1.5 align-middle text-gray-500 dark:text-gray-400">@include('ipplan._geraete', ['geraete' => $row['geraete'], 'trenner' => ', '])</span>
                                             @endif
                                         @else
-                                            <span class="text-gray-400 dark:text-gray-500 italic">{{ $row['label'] }}</span>
+                                            <span class="text-gray-400 dark:text-gray-500 italic">{{ __('frei') }}</span>
                                         @endif
                                     </td>
                                 </tr>

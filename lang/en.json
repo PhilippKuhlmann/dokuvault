@@ -2245,5 +2245,7 @@
     "Angelegt :zeit, noch nie benutzt": "Added :zeit, never used",
     "Passkey „:name“ entfernen": "Remove passkey “:name”",
     "Löschen …": "Delete …",
-    "Entfernt diesen Zugang endgültig": "Removes this account permanently"
+    "Entfernt diesen Zugang endgültig": "Removes this account permanently",
+    ":used von :total Adressen belegt": ":used of :total addresses in use",
+    "DHCP-Bereich": "DHCP range"
 }

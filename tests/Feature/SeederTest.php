@@ -1,6 +1,8 @@
 <?php
 
 use App\Models\AgentInstallation;
+use App\Models\Backup;
+use App\Models\BackupRun;
 use App\Models\Cluster;
 use App\Models\Customer;
 use App\Models\Permission;
@@ -12,6 +14,7 @@ use App\Models\VM;
 use App\Support\CustomerAccess;
 use Database\Seeders\LocalDatabaseSeeder;
 use Database\Seeders\PermissionRoleSeeder;
+use Illuminate\Support\Carbon;
 
 test('nach dem Seeder gibt es jedes Admin-Recht genau einmal', function () {
     $this->seed(PermissionRoleSeeder::class);
@@ -88,5 +91,18 @@ test('demo agents only carry roles their kind can run', function () {
 
         expect(array_diff($agent->roles ?? [], $available))->toBe([], $agent->hostname)
             ->and(array_diff(array_keys($agent->last_results ?? []), $available))->toBe([], $agent->hostname);
+    }
+});
+
+test('demo backups name the day of their last successful run', function () {
+    $this->seed(LocalDatabaseSeeder::class);
+
+    $backups = Backup::has('runs')->get();
+    expect($backups)->not->toBeEmpty();
+
+    foreach ($backups as $backup) {
+        $lastOk = BackupRun::where('backup_id', $backup->id)->where('status', 'ok')->max('finished_at');
+        expect(Carbon::parse($backup->last_success)->toDateString())
+            ->toBe(Carbon::parse($lastOk)->toDateString(), $backup->name);
     }
 });

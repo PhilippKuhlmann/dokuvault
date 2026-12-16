@@ -79,6 +79,7 @@ const SEITEN = [
   { datei: 'search', pfad: '/search?search=10.' },
   { datei: 'computers', pfad: `/${KUNDE}/computer` },
   { datei: 'ipam', pfad: `/${KUNDE}/ip-plan` },
+  { datei: 'netzplan', pfad: `/${KUNDE}/network-map` },
   { datei: 'certificates', pfad: `/${KUNDE}/certificate` },
   { datei: 'wizard', pfad: `/${KUNDE}/assistent` },
   // scrollZu: Der Schrank-Editor beginnt mit dem Formular (Name, Ort, Notiz).

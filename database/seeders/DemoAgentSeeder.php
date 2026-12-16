@@ -204,6 +204,7 @@ class DemoAgentSeeder extends Seeder
             $veeam = str_contains((string) $backup->software, 'Veeam');
             $vzdump = str_contains((string) $backup->software, 'vzdump');
             $letzter = null;
+            $letzterErfolg = null;
 
             for ($tag = 14; $tag >= 1; $tag--) {
                 $status = match (true) {
@@ -216,11 +217,13 @@ class DemoAgentSeeder extends Seeder
 
                 BackupRun::create(['backup_id' => $backup->id, 'status' => $status, 'finished_at' => $ende]);
                 $letzter = [$status, $ende];
+                $letzterErfolg = $status === 'ok' ? $ende : $letzterErfolg;
             }
 
             $backup->forceFill([
                 'last_status' => $letzter[0],
                 'last_run_at' => $letzter[1],
+                'last_success' => $letzterErfolg?->toDateString(),
                 'agent_identifier' => $veeam ? 'veeam:VMs-taeglich' : $backup->agent_identifier,
             ])->save();
         }

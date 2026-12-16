@@ -1,5 +1,16 @@
 # Changelog
 
+## 26.12.16
+
+### Fixed
+
+- **Die IPAM-Seite ist auf Englisch vollständig übersetzt.** „von … Adressen belegt“, „belegt“, „frei“ und „DHCP-Bereich“ standen dort auch auf der englischen Oberfläche auf Deutsch.
+- **Demodaten: „Letzter Erfolg“ ist bei den Backups gefüllt.** Die Spalte blieb bei Veeam und vzdump leer, obwohl es erfolgreiche Läufe gab.
+
+### Internal
+
+- **Das Screenshot-Werkzeug nimmt den Netzplan mit auf.**
+
 ## 26.12.10
 
 ### Changed
