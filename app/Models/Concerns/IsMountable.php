@@ -18,6 +18,14 @@ trait IsMountable
         return $this->morphOne(RackItem::class, 'device');
     }
 
+    /** The rack this device is mounted in. */
+    public function mountedRack(): ?Rack
+    {
+        $rack = $this->getRelationValue('rackItem')?->rack;
+
+        return $rack instanceof Rack ? $rack : null;
+    }
+
     /**
      * Short form of the mounting place for lists and PDF, e.g.
      * "Rack HH-01 · HE 4-5 · front". Null when not mounted.

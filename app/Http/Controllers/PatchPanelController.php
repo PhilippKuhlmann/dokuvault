@@ -14,7 +14,7 @@ class PatchPanelController extends Controller
         $this->authorize('viewAny', PatchPanel::class);
 
         $patchpanels = $this->getFilteredQuery(PatchPanel::class, $customer)
-            ->with(['ports.networkSwitch', 'rackItem.rack'])
+            ->with(['ports.networkSwitch', 'rackItem.rack.room'])
             ->latest()->paginate(Setting::listPageSize());
 
         return view('patchpanel.index', compact('customer', 'patchpanels'));
@@ -25,8 +25,9 @@ class PatchPanelController extends Controller
         $this->authorize('create', PatchPanel::class);
 
         $sites = $this->getSitesForCustomer($customer);
+        $rooms = $this->getRoomsForCustomer($customer);
 
-        return view('patchpanel.create', compact('customer', 'sites'));
+        return view('patchpanel.create', compact('customer', 'sites', 'rooms'));
     }
 
     public function store(Customer $customer, PatchPanelRequest $request)
@@ -45,8 +46,9 @@ class PatchPanelController extends Controller
         $this->authorize('update', PatchPanel::class);
 
         $sites = $this->getSitesForCustomer($customer);
+        $rooms = $this->getRoomsForCustomer($customer);
 
-        return view('patchpanel.edit', compact('customer', 'patchpanel', 'sites'));
+        return view('patchpanel.edit', compact('customer', 'patchpanel', 'sites', 'rooms'));
     }
 
     public function update(Customer $customer, PatchPanel $patchpanel, PatchPanelRequest $request)

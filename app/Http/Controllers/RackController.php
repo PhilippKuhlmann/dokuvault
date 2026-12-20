@@ -14,7 +14,7 @@ class RackController extends Controller
         $this->authorize('viewAny', Rack::class);
 
         $racks = $this->getFilteredQuery(Rack::class, $customer)
-            ->with('items.device', 'items.catalogItem')
+            ->with('items.device', 'items.catalogItem', 'room')
             ->latest()->paginate(Setting::listPageSize());
 
         return view('rack.index', compact('customer', 'racks'));
@@ -25,8 +25,9 @@ class RackController extends Controller
         $this->authorize('create', Rack::class);
 
         $sites = $this->getSitesForCustomer($customer);
+        $rooms = $this->getRoomsForCustomer($customer);
 
-        return view('rack.create', compact('customer', 'sites'));
+        return view('rack.create', compact('customer', 'sites', 'rooms'));
     }
 
     public function store(Customer $customer, RackRequest $request)
@@ -44,8 +45,9 @@ class RackController extends Controller
         $this->authorize('update', Rack::class);
 
         $sites = $this->getSitesForCustomer($customer);
+        $rooms = $this->getRoomsForCustomer($customer);
 
-        return view('rack.edit', compact('customer', 'rack', 'sites'));
+        return view('rack.edit', compact('customer', 'rack', 'sites', 'rooms'));
     }
 
     public function update(Customer $customer, Rack $rack, RackRequest $request)

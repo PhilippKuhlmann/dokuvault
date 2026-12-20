@@ -9,10 +9,12 @@
 
         <x-edit.select name="site_id" :value="__('Standort')" selector="{{ $rack->site_id }}" :array="$sites" />
 
+        <x-input.room-select :rooms="$rooms" :selected="$rack->room?->id" />
+
         <x-create.singlerow :label="__('Name')" name="name" :default="$rack->name" />
 
         <x-create.doublerow :label1="__('Höheneinheiten (HE)')" name1="height_units" type1="number" :default1="$rack->height_units"
-            :label2="__('Ort (z. B. Serverraum EG)')" name2="location" :default2="$rack->location" />
+            :label2="__('Ort (z. B. links neben der Tür)')" name2="location" :default2="$rack->location" />
 
         <x-create.singlerow :label="__('Notiz')" name="note" :default="$rack->note" />
 

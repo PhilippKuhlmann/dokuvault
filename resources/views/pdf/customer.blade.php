@@ -320,6 +320,14 @@
         'Adresse' => ['Straße' => fn($s) => trim(($s->street ?? '').' '.($s->house_number ?? '')), 'PLZ / Ort' => fn($s) => trim(($s->zip ?? '').' '.($s->city ?? ''))],
     ]" />
 
+    {{-- Only where rooms are used: they are optional throughout. --}}
+    @php $rooms = $customer->rooms()->with('site')->orderBy('name')->get(); @endphp
+    @if ($rooms->isNotEmpty())
+        <x-pdf.section :title="__('Räume')" :items="$rooms" :groups="[
+            'Allgemein' => ['Standort' => fn($r) => $r->site?->name, 'Etage' => 'floor', 'Notiz' => 'note'],
+        ]" />
+    @endif
+
     <x-pdf.section :title="__('Ansprechpartner')" :items="$customer->contactpersons" :titleField="fn($c) => trim(($c->first_name ?? '').' '.($c->last_name ?? ''))" :groups="[
         'Kontakt' => ['Funktion' => 'role', 'Telefon' => 'phone', 'E-Mail' => 'mail'],
     ]" />

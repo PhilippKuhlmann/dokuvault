@@ -151,7 +151,7 @@ class RackController extends Controller
 
     private function rack(Rack $rack, Request $request): array
     {
-        $rack->load('site', 'customer', 'items.device');
+        $rack->load('site', 'room', 'customer', 'items.device');
 
         return [
             'id' => $rack->id,
@@ -160,6 +160,7 @@ class RackController extends Controller
             'location' => $rack->location,
             'note' => $rack->note,
             'site' => $rack->site ? ['id' => $rack->site->id, 'name' => $rack->site->name] : null,
+            'room' => $rack->room ? ['id' => $rack->room->id, 'name' => $rack->room->label()] : null,
             'customer' => $this->objekte->kunde($rack->customer),
             'may_update' => Gate::forUser($request->user())->allows('rack_update'),
             'may_delete' => Gate::forUser($request->user())->allows('rack_delete'),

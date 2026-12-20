@@ -40,11 +40,14 @@
                 </div>
             </form>
 
-            @canany(['site_viewAny', 'contactperson_viewAny', 'checklist_manage', 'checklist_request', 'checklist_approve'])
+            @canany(['site_viewAny', 'room_viewAny', 'contactperson_viewAny', 'checklist_manage', 'checklist_request', 'checklist_approve'])
                 <x-aside.dropdown :label="__('Kunde')" svg="svg.office">
                     <x-slot:links>
                         @can('site_viewAny')
                             <x-aside.dropdownlink :label="__('Standort')" href="{{ route('site.index', $customer) }}" />
+                        @endcan
+                        @can('room_viewAny')
+                            <x-aside.dropdownlink :label="__('Räume')" href="{{ route('room.index', $customer) }}" />
                         @endcan
                         @can('contactperson_viewAny')
                             <x-aside.dropdownlink :label="__('Ansprechpartner')" href="{{ route('contactperson.index', $customer) }}" />

@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use App\Http\Requests\Concerns\ValidatesProcurement;
 use App\Rules\BelongsToCustomer;
+use App\Rules\RoomAtSite;
 use Illuminate\Foundation\Http\FormRequest;
 
 class PhoneSystemRequest extends FormRequest
@@ -29,6 +30,7 @@ class PhoneSystemRequest extends FormRequest
     {
         return [
             'site_id' => ['required', new BelongsToCustomer('sites')],
+            'room_id' => RoomAtSite::rules($this->input('site_id')),
             'name' => 'nullable|max:255',
             'manufacturer' => 'max:255',
             'type' => 'max:255',
@@ -43,6 +45,7 @@ class PhoneSystemRequest extends FormRequest
     {
         return [
             'site_id' => 'Standort',
+            'room_id' => 'Raum',
             'name' => 'Name',
             'manufacturer' => 'Hersteller',
             'type' => 'Typ',

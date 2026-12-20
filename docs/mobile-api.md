@@ -556,9 +556,9 @@ Die Liste kommt über `customers/{slug}/rack`.
 | DELETE | `/{rack}/items/{item}` | – | 204 |
 
 ```
-RackKoerper = { site_id, name, height_units (1–60), location|null, note|null }
+RackKoerper = { site_id, room_id?|null, name, height_units (1–60), location|null, note|null }
 
-Schrank = { id, name, height, location|null, note|null, site: {id,name}|null, customer,
+Schrank = { id, name, height, location|null, note|null, site: {id,name}|null, room: {id,name}|null, customer,
             may_update, may_delete, sides: [{side, title}], mounts: [Einbau] }
 Einbau  = { id, name, side, position, height, top_unit, full_depth, appearance|null,
             device: { type|null, id } | null }
@@ -583,11 +583,11 @@ Die Liste kommt über `customers/{slug}/patchpanel`, die Ports entstehen mit dem
 | PUT | `/{patchpanel}/ports` | `{ ports: [{ id, outlet?, label?, network_switch_id?, switch_port?, note? }] }` | `Patchfeld` |
 
 ```
-PatchfeldKoerper = { site_id, name, port_count (1–96), height_units (1–10),
+PatchfeldKoerper = { site_id, room_id?|null, name, port_count (1–96), height_units (1–10),
                      manufacturer|null, model|null, note|null }
 
 Patchfeld = { id, name, port_count, height, manufacturer|null, model|null, note|null,
-              site: {id,name}|null, customer, mounting: string|null,
+              site: {id,name}|null, room: {id,name}|null, customer, mounting: string|null,
               may_update, may_delete,
               ports: [{ id, number, outlet|null, room|null, switch: {id,name}|null,
                         switch_port|null, note|null }],
@@ -752,3 +752,4 @@ Regeln:
 | 2026-10-22 | Feld `dienste`: neues `tiles` mit `color`/`text_color` je Dienst (additiv, neben `list`) | Backend |
 | 2026-10-31 | Neu: Dashboard, Papierkorb, Netzplan, Checklisten, Auto-Dokumentation, PDF-Export, Profil/Sprache/Changelog, Erstaufnahme-Assistent | Backend |
 | 2026-11-01 | **Alle Schlüssel englisch**: Antworten, Anfragen und Enum-Werte von `/api/mobile` tragen jetzt englische `snake_case`-Namen (`typ→type`, `titel→title`, `darf_*→may_*`, `art→kind`, `wert→value`, …). Deutsch bleiben nur die Feldarten aus `config/forms.php` und die Schlüssel in der verschlüsselten `challenge`. **Bricht alte App-Versionen** | beide |
+| 2026-12-20 | Neu: Räume. Typ `room` (Liste, Formular, Detail wie jeder andere Typ); optionales Feld `room_id` (`kind: "auswahl"`) in den Geräteformularen; `room` an Rack und Patchfeld (additiv). Ein Raum muss zum Standort passen (sonst 422 `room_id`); wechselt nur der Standort, leert der Server den Raum | Backend |

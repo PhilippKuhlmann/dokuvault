@@ -27,6 +27,7 @@ use App\Models\PhoneSystem;
 use App\Models\Printer;
 use App\Models\Rack;
 use App\Models\Recorder;
+use App\Models\Room;
 use App\Models\Router;
 use App\Models\Scanner;
 use App\Models\ScanTarget;
@@ -84,6 +85,7 @@ class Search
         'certificate' => [Certificate::class, 'Zertifikate', 'certificate', ['name', 'common_name', 'issuer']],
         'patchpanel' => [PatchPanel::class, 'Patchfelder', 'patchpanel', ['name', 'manufacturer', 'model']],
         'patchport' => [PatchPort::class, 'Netzwerkdosen', 'patchpanel', ['outlet', 'label', 'switch_port'], 'patchpanel'],
+        'room' => [Room::class, 'Räume', 'room', ['name', 'floor', 'note']],
         'rack' => [Rack::class, 'Serverschränke', 'rack', ['name', 'location']],
     ];
 

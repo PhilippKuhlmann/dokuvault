@@ -8,6 +8,8 @@
 
         <x-edit.select name="site_id" :value="__('Standort')" selector="{{ $patchpanel->site_id }}" :array="$sites" />
 
+        <x-input.room-select :rooms="$rooms" :selected="$patchpanel->room?->id" />
+
         <x-create.singlerow :label="__('Name')" name="name" :default="$patchpanel->name" />
 
         <x-create.doublerow :label1="__('Portanzahl')" name1="port_count" type1="number" :default1="$patchpanel->port_count"

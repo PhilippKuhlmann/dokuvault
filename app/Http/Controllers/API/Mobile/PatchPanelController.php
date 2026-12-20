@@ -92,7 +92,7 @@ class PatchPanelController extends Controller
 
     private function patchPanel(PatchPanel $panel, Request $request): array
     {
-        $panel->load('site', 'customer', 'ports.networkSwitch', 'rackItem.rack');
+        $panel->load('site', 'room', 'customer', 'ports.networkSwitch', 'rackItem.rack.room');
         $nutzer = $request->user();
 
         return [
@@ -104,6 +104,7 @@ class PatchPanelController extends Controller
             'model' => $panel->model,
             'note' => $panel->note,
             'site' => $panel->site ? ['id' => $panel->site->id, 'name' => $panel->site->name] : null,
+            'room' => $panel->currentRoom() ? ['id' => $panel->currentRoom()->id, 'name' => $panel->roomName()] : null,
             'customer' => $this->objekte->kunde($panel->customer),
             'mounting' => $panel->mountLocation(),
             'may_update' => Gate::forUser($nutzer)->allows('patchpanel_update'),

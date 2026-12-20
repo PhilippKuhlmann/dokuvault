@@ -1,5 +1,19 @@
 # Changelog
 
+## 26.12.20
+
+### Added
+
+- **Räume beim Kunden.** Unter Kunde › Räume lassen sich je Standort Räume anlegen, mit Etage und Notiz. An Servern, Access Points, Computern und allen anderen Geräten, an Serverschränken und Patchfeldern gibt es dafür das Feld „Raum“. Es ist überall freiwillig.
+- **Der Raum zeigt, was in ihm steht.** Aufgeklappt listet er seine Geräte auf, jedes mit Link.
+- **Eingebaute Geräte stehen im Raum ihres Schranks.** Am Gerät muss dafür nichts eingetragen werden.
+- **Ein fehlender Raum lässt sich direkt im Geräteformular anlegen.**
+- **Räume stehen auch in der Suche, im PDF, im Kundenexport und in der App-Schnittstelle.** Wer bisher Standorte bearbeiten durfte, darf nach dem Update auch Räume bearbeiten.
+
+### Changed
+
+- **Wechselt ein Gerät den Standort, wird sein Raum geleert.** Ein Raum gehört immer zu genau einem Standort.
+
 ## 26.12.16
 
 ### Changed

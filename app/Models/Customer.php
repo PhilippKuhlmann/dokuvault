@@ -124,6 +124,12 @@ class Customer extends Model
         return $this->hasMany(Site::class);
     }
 
+    /** @return HasMany<Room, $this> */
+    public function rooms(): HasMany
+    {
+        return $this->hasMany(Room::class);
+    }
+
     public function racks(): HasMany
     {
         return $this->hasMany(Rack::class);

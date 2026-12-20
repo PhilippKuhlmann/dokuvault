@@ -31,6 +31,7 @@
                 <x-minitablecard :title="__('Allgemein')" :array="[
                     'Rack' => $patchpanel->mountLocation(),
                     'Standort' => $customer->sites->firstWhere('id', $patchpanel->site_id)?->name,
+                    'Raum' => $patchpanel->roomName(),
                     'Hersteller' => $patchpanel->manufacturer,
                     'Modell' => $patchpanel->model,
                     'Höheneinheiten' => $patchpanel->height_units . ' HE',

@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use App\Http\Requests\Concerns\ValidatesProcurement;
 use App\Rules\BelongsToCustomer;
+use App\Rules\RoomAtSite;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -24,6 +25,7 @@ class FirewallRequest extends FormRequest
     {
         return [
             'site_id' => ['required', new BelongsToCustomer('sites')],
+            'room_id' => RoomAtSite::rules($this->input('site_id')),
             'name' => 'required|max:255',
             'manufacturer' => 'nullable|max:255',
             'model' => 'nullable|max:255',
@@ -50,6 +52,7 @@ class FirewallRequest extends FormRequest
     {
         return [
             'site_id' => 'Standort',
+            'room_id' => 'Raum',
             'name' => 'Name',
             'manufacturer' => 'Hersteller',
             'model' => 'Modell',

@@ -3,6 +3,8 @@
 
         <x-create.select name="site_id" :value="__('Standort')" :array="$sites" />
 
+        <x-input.room-select :rooms="$rooms" />
+
         <x-create.singlerow :label="__('Name')" name="name" />
 
         <x-create.doublerow :label1="__('Portanzahl')" name1="port_count" type1="number" :default1="24"

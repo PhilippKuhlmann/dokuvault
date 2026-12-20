@@ -19,6 +19,8 @@
 
                         @if ($eintrag->mountLocation())
                             <x-kernwert :label="__('Rack')">{{ $eintrag->mountLocation() }}</x-kernwert>
+                        @elseif ($eintrag->roomName())
+                            <x-kernwert :label="__('Raum')">{{ $eintrag->roomName() }}</x-kernwert>
                         @endif
                     </x-slot>
                 </x-show.header>
@@ -29,6 +31,7 @@
                 <x-ipcard :device="$eintrag" />
 
                 <x-minitablecard :title="__('Hardware')" :array="[
+                    'Raum' => $eintrag->roomName(),
                     'Hersteller' => $eintrag->manufacturer,
                     'Modell' => $eintrag->model,
                     'Seriennummer' => $eintrag->serialNumber,

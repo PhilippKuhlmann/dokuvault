@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\Concerns\HasCredentials;
 use App\Models\Concerns\HasIpAddresses;
+use App\Models\Customer;
 use App\Models\Network;
 use App\Models\Site;
+use App\Support\ObjectForm;
 use App\Support\SiteFilter;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Foundation\Bus\DispatchesJobs;
@@ -62,7 +64,7 @@ class Controller extends BaseController
         // nachlud. Mit diesen drei Relationen sind es 54. Lokal faellt der
         // Unterschied kaum auf - mit Netzwerk zwischen Anwendung und Datenbank
         // sind es Sekunden.
-        foreach (['rackItem.rack', 'operatingSystem', 'site'] as $relation) {
+        foreach (['rackItem.rack.room', 'operatingSystem', 'site', 'room'] as $relation) {
             $erste = explode('.', $relation)[0];
 
             if (self::$hatRelation[$model.'::'.$erste] ??= method_exists($model, $erste)) {
@@ -85,6 +87,12 @@ class Controller extends BaseController
     protected function getSitesForCustomer($customer)
     {
         return Site::forCustomer($customer)->get();
+    }
+
+    /** @return array<int, string> room id => label, see ObjectForm::roomOptions() */
+    protected function getRoomsForCustomer(Customer $customer): array
+    {
+        return (new ObjectForm('room', $customer->id))->roomOptions();
     }
 
     protected function getNetworksForCustomer($customer)

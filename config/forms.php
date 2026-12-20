@@ -32,6 +32,7 @@ use App\Http\Requests\PhoneRequest;
 use App\Http\Requests\PhoneSystemRequest;
 use App\Http\Requests\PrinterRequest;
 use App\Http\Requests\RecorderRequest;
+use App\Http\Requests\RoomRequest;
 use App\Http\Requests\RouterRequest;
 use App\Http\Requests\ScannerRequest;
 use App\Http\Requests\ScanTargetRequest;
@@ -78,6 +79,7 @@ use App\Models\Phone;
 use App\Models\PhoneSystem;
 use App\Models\Printer;
 use App\Models\Recorder;
+use App\Models\Room;
 use App\Models\Router;
 use App\Models\Scanner;
 use App\Models\ScanTarget;
@@ -210,6 +212,7 @@ return [
         'spalten' => 2,
         'felder' => [
             ['name' => 'site_id', 'label' => 'Standort', 'type' => 'standort'],
+            ['name' => 'room_id', 'label' => 'Raum', 'type' => 'raum'],
             ['name' => 'name', 'label' => 'Name', 'type' => 'text'],
             ['name' => 'manufacturer', 'label' => 'Hersteller', 'type' => 'text'],
             ['name' => 'model', 'label' => 'Modell', 'type' => 'text'],
@@ -521,6 +524,20 @@ return [
             ['name' => 'city', 'label' => 'Stadt', 'type' => 'text'],
         ],
     ],
+    'room' => [
+        'model' => Room::class, 'request' => RoomRequest::class,
+        'relation' => 'rooms', 'einzahl' => 'Raum',
+        'suchfelder' => ['name', 'floor', 'note'],
+        // The card lists what stands in the room.
+        'mitladen' => ['customer', 'latestActivity.causer', ...Room::contentRelations()],
+        'verweise' => [['route' => 'site.index', 'label' => 'Standorte', 'recht' => 'site_viewAny']],
+        'felder' => [
+            ['name' => 'site_id', 'label' => 'Standort', 'type' => 'standort'],
+            ['name' => 'name', 'label' => 'Name', 'type' => 'text', 'platzhalter' => 'z. B. Serverraum'],
+            ['name' => 'floor', 'label' => 'Etage', 'type' => 'text', 'platzhalter' => 'z. B. EG'],
+            ['name' => 'note', 'label' => 'Notiz', 'type' => 'text'],
+        ],
+    ],
     'cluster' => [
         'model' => Cluster::class, 'request' => ClusterRequest::class,
         'relation' => 'clusters', 'einzahl' => 'Cluster', 'suchfelder' => ['name', 'note'],
@@ -552,6 +569,7 @@ return [
         // alike.
         'felder' => [
             ['name' => 'site_id', 'label' => 'Standort', 'type' => 'standort', 'gruppe' => 'Grunddaten'],
+            ['name' => 'room_id', 'label' => 'Raum', 'type' => 'raum', 'gruppe' => 'Grunddaten'],
             ['name' => 'name', 'label' => 'Name', 'type' => 'text', 'gruppe' => 'Grunddaten'],
             ['name' => 'manufacturer', 'label' => 'Hersteller', 'type' => 'text', 'gruppe' => 'Grunddaten'],
             ['name' => 'model', 'label' => 'Modell', 'type' => 'text', 'gruppe' => 'Grunddaten'],
@@ -654,6 +672,7 @@ return [
         'bloecke' => true,
         'felder' => [
             ['name' => 'site_id', 'label' => 'Standort', 'type' => 'standort'],
+            ['name' => 'room_id', 'label' => 'Raum', 'type' => 'raum'],
             ['name' => 'name', 'label' => 'Name', 'type' => 'text'],
         ],
     ],
@@ -663,6 +682,7 @@ return [
         'bloecke' => true,
         'felder' => [
             ['name' => 'site_id', 'label' => 'Standort', 'type' => 'standort'],
+            ['name' => 'room_id', 'label' => 'Raum', 'type' => 'raum'],
             ['name' => 'location', 'label' => 'Montageort', 'type' => 'text', 'platzhalter' => 'z. B. Halle 1, über der Tür'],
             ['name' => 'name', 'label' => 'Name', 'type' => 'text'],
             ['name' => 'manufacturer', 'label' => 'Hersteller', 'type' => 'text'],
@@ -682,6 +702,7 @@ return [
         'bloecke' => true,
         'felder' => [
             ['name' => 'site_id', 'label' => 'Standort', 'type' => 'standort'],
+            ['name' => 'room_id', 'label' => 'Raum', 'type' => 'raum'],
             ['name' => 'location', 'label' => 'Montageort', 'type' => 'text', 'platzhalter' => 'z. B. Halle 1, über der Tür'],
             ['name' => 'name', 'label' => 'Name', 'type' => 'text'],
             ['name' => 'manufacturer', 'label' => 'Hersteller', 'type' => 'text'],
@@ -701,6 +722,7 @@ return [
         'bloecke' => true,
         'felder' => [
             ['name' => 'site_id', 'label' => 'Standort', 'type' => 'standort'],
+            ['name' => 'room_id', 'label' => 'Raum', 'type' => 'raum'],
             ['name' => 'name', 'label' => 'Name', 'type' => 'text'],
             ['name' => 'manufacturer', 'label' => 'Hersteller', 'type' => 'text'],
             ['name' => 'model', 'label' => 'Modell', 'type' => 'text'],
@@ -721,6 +743,7 @@ return [
         'bloecke' => true,
         'felder' => [
             ['name' => 'site_id', 'label' => 'Standort', 'type' => 'standort'],
+            ['name' => 'room_id', 'label' => 'Raum', 'type' => 'raum'],
             ['name' => 'location', 'label' => 'Montageort', 'type' => 'text', 'platzhalter' => 'z. B. Halle 1, über der Tür'],
             ['name' => 'role', 'label' => 'Rolle', 'type' => 'text'],
             ['name' => 'manufacturer', 'label' => 'Hersteller', 'type' => 'text'],
@@ -740,6 +763,7 @@ return [
         'bloecke' => true,
         'felder' => [
             ['name' => 'site_id', 'label' => 'Standort', 'type' => 'standort'],
+            ['name' => 'room_id', 'label' => 'Raum', 'type' => 'raum'],
             ['name' => 'location', 'label' => 'Montageort', 'type' => 'text', 'platzhalter' => 'z. B. Halle 1, über der Tür'],
             ['name' => 'name', 'label' => 'Name', 'type' => 'text'],
             ['name' => 'manufacturer', 'label' => 'Hersteller', 'type' => 'text'],
@@ -788,6 +812,7 @@ return [
         'bloecke' => true,
         'felder' => [
             ['name' => 'site_id', 'label' => 'Standort', 'type' => 'standort'],
+            ['name' => 'room_id', 'label' => 'Raum', 'type' => 'raum'],
             ['name' => 'name', 'label' => 'Name', 'type' => 'text'],
             ['name' => 'manufacturer', 'label' => 'Hersteller', 'type' => 'text'],
             ['name' => 'model', 'label' => 'Modell', 'type' => 'text'],
@@ -806,6 +831,7 @@ return [
         'bloecke' => true,
         'felder' => [
             ['name' => 'site_id', 'label' => 'Standort', 'type' => 'standort'],
+            ['name' => 'room_id', 'label' => 'Raum', 'type' => 'raum'],
             ['name' => 'location', 'label' => 'Montageort', 'type' => 'text', 'platzhalter' => 'z. B. Halle 1, über der Tür'],
             ['name' => 'name', 'label' => 'Name', 'type' => 'text'],
             ['name' => 'manufacturer', 'label' => 'Hersteller', 'type' => 'text'],
@@ -825,6 +851,7 @@ return [
         'bloecke' => true,
         'felder' => [
             ['name' => 'site_id', 'label' => 'Standort', 'type' => 'standort'],
+            ['name' => 'room_id', 'label' => 'Raum', 'type' => 'raum'],
             ['name' => 'name', 'label' => 'Name', 'type' => 'text'],
             ['name' => 'manufacturer', 'label' => 'Hersteller', 'type' => 'text'],
             ['name' => 'model', 'label' => 'Modell', 'type' => 'text'],
@@ -842,6 +869,7 @@ return [
         'bloecke' => true,
         'felder' => [
             ['name' => 'site_id', 'label' => 'Standort', 'type' => 'standort'],
+            ['name' => 'room_id', 'label' => 'Raum', 'type' => 'raum'],
             ['name' => 'extension', 'label' => 'Nebenstelle', 'type' => 'text'],
             ['name' => 'manufacturer', 'label' => 'Hersteller', 'type' => 'text'],
             ['name' => 'model', 'label' => 'Modell', 'type' => 'text'],
@@ -862,6 +890,7 @@ return [
         'bloecke' => true,
         'felder' => [
             ['name' => 'site_id', 'label' => 'Standort', 'type' => 'standort'],
+            ['name' => 'room_id', 'label' => 'Raum', 'type' => 'raum'],
             ['name' => 'name', 'label' => 'Name', 'type' => 'text'],
             ['name' => 'manufacturer', 'label' => 'Hersteller', 'type' => 'text'],
             ['name' => 'type', 'label' => 'Typ', 'type' => 'text'],
@@ -921,6 +950,7 @@ return [
         'bloecke' => true,
         'felder' => [
             ['name' => 'site_id', 'label' => 'Standort', 'type' => 'standort'],
+            ['name' => 'room_id', 'label' => 'Raum', 'type' => 'raum'],
             ['name' => 'name', 'label' => 'Name', 'type' => 'text'],
             ['name' => 'manufacturer', 'label' => 'Hersteller', 'type' => 'text'],
             ['name' => 'model', 'label' => 'Modell', 'type' => 'text'],
@@ -954,6 +984,7 @@ return [
         'bloecke' => true,
         'felder' => [
             ['name' => 'site_id', 'label' => 'Standort', 'type' => 'standort'],
+            ['name' => 'room_id', 'label' => 'Raum', 'type' => 'raum'],
             ['name' => 'name', 'label' => 'Name', 'type' => 'text'],
             ['name' => 'manufacturer', 'label' => 'Hersteller', 'type' => 'text'],
             ['name' => 'model', 'label' => 'Modell', 'type' => 'text'],
@@ -974,6 +1005,7 @@ return [
         'bloecke' => true,
         'felder' => [
             ['name' => 'site_id', 'label' => 'Standort', 'type' => 'standort'],
+            ['name' => 'room_id', 'label' => 'Raum', 'type' => 'raum'],
             ['name' => 'name', 'label' => 'Name', 'type' => 'text'],
             ['name' => 'manufacturer', 'label' => 'Hersteller', 'type' => 'text'],
             ['name' => 'model', 'label' => 'Modell', 'type' => 'text'],
@@ -993,6 +1025,7 @@ return [
         'bloecke' => true,
         'felder' => [
             ['name' => 'site_id', 'label' => 'Standort', 'type' => 'standort'],
+            ['name' => 'room_id', 'label' => 'Raum', 'type' => 'raum'],
             ['name' => 'name', 'label' => 'Name', 'type' => 'text'],
             ['name' => 'manufacturer', 'label' => 'Hersteller', 'type' => 'text'],
             ['name' => 'model', 'label' => 'Modell', 'type' => 'text'],
@@ -1012,6 +1045,7 @@ return [
         'bloecke' => true,
         'felder' => [
             ['name' => 'site_id', 'label' => 'Standort', 'type' => 'standort'],
+            ['name' => 'room_id', 'label' => 'Raum', 'type' => 'raum'],
             ['name' => 'name', 'label' => 'Name', 'type' => 'text'],
             ['name' => 'manufacturer', 'label' => 'Hersteller', 'type' => 'text'],
             ['name' => 'model', 'label' => 'Modell', 'type' => 'text'],

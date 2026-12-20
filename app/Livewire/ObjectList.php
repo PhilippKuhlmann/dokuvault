@@ -245,7 +245,7 @@ class ObjectList extends Component
             $abfrage->with('ipAddresses.network');
         }
 
-        foreach (['rackItem.rack', 'operatingSystem', 'site'] as $relation) {
+        foreach (['rackItem.rack.room', 'operatingSystem', 'site', 'room'] as $relation) {
             if (method_exists($klasse, explode('.', $relation)[0])) {
                 $abfrage->with($relation);
             }

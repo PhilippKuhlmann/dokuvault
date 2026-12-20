@@ -43,3 +43,4 @@ Akzeptierte ADRs werden **nicht umgeschrieben**. Ändert sich die Entscheidung, 
 | [0015](0015-larastan-mit-baseline.md) | Larastan mit Baseline | Akzeptiert |
 | [0016](0016-passkeys.md) | Anmelden mit Passkey | Akzeptiert |
 | [0017](0017-lizenz-agpl.md) | Lizenz AGPL-3.0 statt MIT | Akzeptiert |
+| [0018](0018-raeume-je-standort.md) | Räume je Standort, optional am Gerät | Akzeptiert |

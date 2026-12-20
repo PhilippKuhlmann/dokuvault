@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasRoom;
 use App\Models\Concerns\IsMountable;
 use App\Models\Concerns\OwnedByCustomer;
 use App\Models\Concerns\TracksChanges;
@@ -19,6 +20,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class PatchPanel extends Model
 {
     use HasFactory, SoftDeletes;
+    use HasRoom;
     use IsMountable;
     use OwnedByCustomer;
     use TracksChanges;

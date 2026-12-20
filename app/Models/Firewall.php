@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Models\Concerns\HasCredentials;
 use App\Models\Concerns\HasIpAddresses;
 use App\Models\Concerns\HasProcurement;
+use App\Models\Concerns\HasRoom;
 use App\Models\Concerns\IsMountable;
 use App\Models\Concerns\OwnedByCustomer;
 use App\Models\Concerns\TracksChanges;
@@ -28,6 +29,7 @@ class Firewall extends Model
     use HasFactory, SoftDeletes;
     use HasIpAddresses;
     use HasProcurement;
+    use HasRoom;
     use IsMountable;
     use OwnedByCustomer;
     use TracksChanges;

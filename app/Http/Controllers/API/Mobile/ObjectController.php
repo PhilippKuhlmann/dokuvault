@@ -75,7 +75,15 @@ class ObjectController extends Controller
         Gate::authorize($typ.'_update');
 
         $eingabe = $this->eingabe($request, $form);
-        $geprueft = $form->validate([...$form->values($objekt), ...$eingabe]);
+        $werte = [...$form->values($objekt), ...$eingabe];
+
+        // A new site without a word about the room: the old room stays
+        // behind (HasRoom), so it must not fail the check here.
+        if (isset($eingabe['site_id']) && ! isset($eingabe['room_id']) && (int) $eingabe['site_id'] !== (int) $objekt->site_id) {
+            $werte['room_id'] = '';
+        }
+
+        $geprueft = $form->validate($werte);
 
         $form->save(array_intersect_key($geprueft, $eingabe), $objekt, $request->file('datei'));
 
@@ -143,7 +151,8 @@ class ObjectController extends Controller
             ->map(fn ($feld) => array_filter([
                 'name' => $feld['name'],
                 'label' => __($feld['label']),
-                'kind' => $feld['type'],
+                // A room is a plain choice for the app: the options name the site.
+                'kind' => $feld['type'] === 'raum' ? 'auswahl' : $feld['type'],
                 'group' => __($feld['gruppe'] ?? 'Allgemein'),
                 'required' => $this->pflicht($regeln[$feld['name']] ?? null),
                 'secret' => in_array($feld['name'], $geheim, true),

@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use App\Http\Requests\Concerns\ValidatesProcurement;
 use App\Rules\BelongsToCustomer;
+use App\Rules\RoomAtSite;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -28,6 +29,7 @@ class NetworkSwitchRequest extends FormRequest
     {
         return [
             'site_id' => ['required', new BelongsToCustomer('sites')],
+            'room_id' => RoomAtSite::rules($this->input('site_id')),
             'location' => 'max:255',
             'name' => 'required|max:255',
             'manufacturer' => 'nullable',
@@ -43,6 +45,7 @@ class NetworkSwitchRequest extends FormRequest
     {
         return [
             'site_id' => 'Standort',
+            'room_id' => 'Raum',
             'location' => 'Montageort',
             'name' => 'Name',
             'manufacturer' => 'Hersteller',

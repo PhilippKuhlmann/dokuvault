@@ -10,11 +10,14 @@ use App\Models\Concerns\HasCredentials;
 use App\Models\Concerns\HasIpAddresses;
 use App\Models\Customer;
 use App\Models\DeviceModel;
+use App\Models\Room;
 use App\Models\Site;
 use App\Support\LocalTime;
 use App\Support\ObjectForm;
 use App\Support\PasswordReveal;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Locked;
@@ -69,6 +72,13 @@ class ObjectModal extends Component
      * every edit form, even when nobody asked for it.
      */
     public array $gezeigterVerlauf = [];
+
+    /**
+     * Name of a room being added right beside the room field; null while the
+     * field shows its list. Adding one must not mean leaving a half-filled
+     * device form.
+     */
+    public ?string $newRoom = null;
 
     /** The form values, by field name. */
     public array $form = [];
@@ -125,6 +135,7 @@ class ObjectModal extends Component
         $this->modellbild = null;
         $this->bearbeiteId = null;
         $this->loeschenGefragt = false;
+        $this->newRoom = null;
         $this->resetValidation();
     }
 
@@ -154,6 +165,7 @@ class ObjectModal extends Component
         $this->bearbeiteId = $objekt->id;
         $this->loeschenGefragt = false;
         $this->gezeigterVerlauf = [];
+        $this->newRoom = null;
         $this->resetValidation();
         $this->offen = true;
     }
@@ -213,6 +225,11 @@ class ObjectModal extends Component
     public function save(): void
     {
         Gate::authorize($this->bearbeiteId ? $this->typ.'_update' : $this->typ.'_create');
+
+        // Typed but not added yet: meant all the same.
+        if (filled($this->newRoom)) {
+            $this->addRoom();
+        }
 
         $this->checkModelImage();
 
@@ -274,6 +291,55 @@ class ObjectModal extends Component
                 $this->form[$ziel] = $neuPrefix.substr($aktuell, strlen($altPrefix));
             }
         }
+    }
+
+    /** Another site has other rooms: the chosen one goes with the old site. */
+    public function updatedForm(mixed $value, string $key): void
+    {
+        if ($key !== 'site_id' || ! array_key_exists('room_id', $this->form)) {
+            return;
+        }
+
+        $this->newRoom = null;
+        $this->resetValidation('newRoom');
+
+        if (! $this->rooms()->contains('id', (int) $this->form['room_id'])) {
+            $this->form['room_id'] = '';
+        }
+    }
+
+    /**
+     * The rooms of the chosen site, only this customer's.
+     *
+     * @return Collection<int, Room>
+     */
+    protected function rooms(): Collection
+    {
+        return Room::forCustomer($this->customerId)
+            ->where('site_id', (int) ($this->form['site_id'] ?? 0))
+            ->orderBy('name')
+            ->get();
+    }
+
+    /**
+     * Add a room to the chosen site and select it. One of the same name is
+     * taken instead of being added twice. The device itself is not saved.
+     */
+    public function addRoom(): void
+    {
+        Gate::authorize('room_create');
+
+        $siteId = Site::forCustomer($this->customerId)->whereKey((int) ($this->form['site_id'] ?? 0))->value('id');
+        abort_unless($siteId !== null && array_key_exists('room_id', $this->form), 404);
+
+        $this->newRoom = trim((string) $this->newRoom);
+        $this->validate(['newRoom' => 'required|max:255'], [], ['newRoom' => __('Raum')]);
+
+        $room = $this->rooms()->first(fn (Room $room) => mb_strtolower($room->name) === mb_strtolower($this->newRoom))
+            ?? $this->kunde()->rooms()->create(['site_id' => $siteId, 'name' => $this->newRoom]);
+
+        $this->form['room_id'] = (string) $room->id;
+        $this->newRoom = null;
     }
 
     /** The 'host' field with this name, if it prefills other fields. */
@@ -535,6 +601,9 @@ class ObjectModal extends Component
             'sites' => collect($einstellung['felder'])->contains('type', 'standort')
                 ? Site::where('customer_id', $this->customerId)->orderBy('name')->get()
                 : collect(),
+            'rooms' => array_key_exists('room_id', $this->form) ? $this->rooms() : collect(),
+            // What an empty room field means for a device in a rack.
+            'rackRoom' => $objekt instanceof Model && method_exists($objekt, 'mountedRack') ? $objekt->mountedRack()?->room?->label() : null,
             // Select lists from a table, see ObjectForm::selectOptions().
             'auswahlen' => collect($einstellung['felder'])
                 ->where('type', 'auswahl')

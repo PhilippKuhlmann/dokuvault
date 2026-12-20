@@ -27,6 +27,20 @@
         $items->loadMissing('ipAddresses.network');
     }
 
+    // The room the same way: one place for every kind that can stand in one.
+    // It leads the first group ("Allgemein", "Hardware").
+    $withRoom = $first !== null
+        && in_array(\App\Models\Concerns\HasRoom::class, class_uses_recursive($first), true);
+
+    if ($withRoom) {
+        if ($items instanceof \Illuminate\Database\Eloquent\Collection) {
+            $items->loadMissing(method_exists($first, 'rackItem') ? ['room', 'rackItem.rack.room'] : ['room']);
+        }
+
+        $firstGroup = array_key_first($groups);
+        $groups[$firstGroup] = ['Raum' => fn ($item) => $item->roomName()] + $groups[$firstGroup];
+    }
+
     // Role => address, as on the device card (x-ipcard): "LAN", "WAN" or
     // "Weitere", the network after it ("DMZ · VLAN 20"). Two with the same
     // role keep both rows.

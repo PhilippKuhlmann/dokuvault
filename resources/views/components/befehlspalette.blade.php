@@ -34,6 +34,7 @@
         $sammeln([
             [null, __('Dashboard'), 'customer.dashboard'],
             ['site_viewAny', __('Standort'), 'site.index'],
+            ['room_viewAny', __('Räume'), 'room.index'],
             ['contactperson_viewAny', __('Ansprechpartner'), 'contactperson.index'],
             ['checklist_viewAny', __('Checklisten'), 'checklist.index'],
             ['checklist_manage', __('Checklisten').' · '.__('Einstellungen'), 'checklist.settings'],

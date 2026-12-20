@@ -127,7 +127,7 @@
                                 {{-- The prefix keeps them apart from the ids of the
                                      components embedded in this window. --}}
                                 @php ($inputId = 'form-'.$feld['name'])
-                                @unless (in_array($feld['type'], ['dienste', 'einheit']))
+                                @unless (in_array($feld['type'], ['dienste', 'einheit', 'raum']))
                                     <x-input.label :for="$inputId" :value="__($feld['label'])" />
                                 @endunless
 
@@ -138,6 +138,49 @@
                                             <option value="{{ $site->id }}">{{ $site->name }}</option>
                                         @endforeach
                                     </x-input.select>
+                                @elseif ($feld['type'] === 'raum')
+                                    {{-- Optional. The list follows the chosen site; a missing
+                                         room is added right here, without leaving the form. --}}
+                                    <div class="flex items-baseline justify-between gap-2">
+                                        @if ($newRoom === null)
+                                            <x-input.label :for="$inputId" :value="__($feld['label'])" />
+                                        @else
+                                            <x-input.label for="new-room" :value="__('Neuer Raum')" />
+                                        @endif
+                                        @can('room_create')
+                                            @if ($newRoom !== null)
+                                                <button type="button" wire:click="$set('newRoom', null)"
+                                                    class="text-xs text-cerulean-600 hover:text-cerulean-700 dark:text-cerulean-400">{{ __('Abbrechen') }}</button>
+                                            @elseif (filled($form['site_id'] ?? null))
+                                                <button type="button" wire:click="$set('newRoom', '')"
+                                                    class="text-xs text-cerulean-600 hover:text-cerulean-700 dark:text-cerulean-400">{{ __('Neuer Raum') }}</button>
+                                            @endif
+                                        @endcan
+                                    </div>
+                                    @if ($newRoom !== null)
+                                        <div class="mt-1 flex gap-2" wire:key="new-room">
+                                            <x-input.text id="new-room" feld="newRoom" wire:model="newRoom" wire:keydown.enter.prevent="addRoom"
+                                                type="text" :placeholder="__('z. B. Serverraum')" class="min-w-0 flex-1" x-init="$el.focus()" />
+                                            <button type="button" wire:click="addRoom"
+                                                class="shrink-0 rounded-lg border border-cerulean-600 px-3 text-sm text-cerulean-600 transition-colors hover:bg-cerulean-50 focus:outline-hidden focus:ring-2 focus:ring-cerulean-500 dark:border-cerulean-400 dark:text-cerulean-400 dark:hover:bg-gray-700">{{ __('Anlegen') }}</button>
+                                        </div>
+                                        <x-input.fehler feld="newRoom" />
+                                    @else
+                                        {{-- The key follows the site: the select decides once, when
+                                             it is built, whether its list gets a search field. --}}
+                                        <div wire:key="rooms-{{ $form['site_id'] ?? '' }}-{{ $rooms->count() }}">
+                                            <x-input.select :id="$inputId" :name="$feld['name']" :feld="'form.'.$feld['name']" wire:model.live="form.{{ $feld['name'] }}" class="mt-1">
+                                                <option value="">— {{ match (true) {
+                                                    blank($form['site_id'] ?? null) => __('erst Standort wählen'),
+                                                    $rackRoom !== null => __('wie der Schrank: :raum', ['raum' => $rackRoom]),
+                                                    default => __('kein Raum'),
+                                                } }} —</option>
+                                                @foreach ($rooms as $room)
+                                                    <option value="{{ $room->id }}">{{ $room->label() }}</option>
+                                                @endforeach
+                                            </x-input.select>
+                                        </div>
+                                    @endif
                                 @elseif ($feld['type'] === 'dienste')
                                     {{-- Dieselbe Auswahl wie auf der Seite: Kacheln,
                                          Katalog aus der Administration, Freitext.

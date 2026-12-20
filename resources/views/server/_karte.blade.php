@@ -37,7 +37,7 @@
                             @endif
                         </x-kernwert>
 
-                        <x-kernwert :label="__('Ort')" width="w-36" :title="$eintrag->mountLocation() ?? $eintrag->site?->name">{{ $eintrag->mountLocationShort() ?? $eintrag->site?->name }}</x-kernwert>
+                        <x-kernwert :label="__('Ort')" width="w-36" :title="$eintrag->placeTitle() ?? $eintrag->site?->name">{{ $eintrag->mountLocationShort() ?? $eintrag->roomName() ?? $eintrag->site?->name }}</x-kernwert>
 
                         {{-- What runs there, in the head line: in a folded card
                              it is what tells one server from the next. --}}
@@ -83,6 +83,7 @@
 
                 <x-card-column :title="__('Gerät')" icon="svg.server">
                     <x-minitablecard :title="__('Hardware')" :array="[
+                    'Raum' => $eintrag->roomName(),
                     'Hersteller' => $eintrag->manufacturer,
                     'Modell' => $eintrag->model,
                     'Seriennummer' => $eintrag->serialNumber,

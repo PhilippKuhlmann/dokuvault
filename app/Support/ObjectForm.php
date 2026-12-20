@@ -5,6 +5,7 @@ namespace App\Support;
 use App\Models\ADDomainHost;
 use App\Models\Contracts\HasHosts;
 use App\Models\Customer;
+use App\Models\Room;
 use App\Models\Setting;
 use App\Models\Site;
 use App\Rules\BelongsToCustomer;
@@ -120,6 +121,14 @@ class ObjectForm
             // entries, as strings like the options of the select.
             if ($feld['type'] === 'verknuepfung') {
                 $werte[$feld['name']] = array_map('strval', $objekt->{$feld['relation']}->modelKeys());
+
+                continue;
+            }
+
+            // Through the relation: a room in the trash is none, and its id
+            // would fail the check on a field that shows nothing.
+            if ($feld['type'] === 'raum') {
+                $werte[$feld['name']] = (string) $objekt->getRelationValue('room')?->getKey();
 
                 continue;
             }
@@ -241,6 +250,7 @@ class ObjectForm
         foreach ($this->fields() as $feld) {
             $liste = match ($feld['type']) {
                 'standort' => Site::forCustomer($this->customerId)->orderBy('name')->pluck('name', 'id')->all(),
+                'raum' => $this->roomOptions(),
                 'optionen' => array_map(fn ($text) => __((string) $text), $feld['werte'] ?? config($feld['quelle'], [])),
                 'auswahl' => $this->selectOptions($feld),
                 'host' => ADDomainHost::options($this->customerId, $this->hostTypes()),
@@ -254,6 +264,23 @@ class ObjectForm
         }
 
         return $optionen;
+    }
+
+    /**
+     * All rooms of the customer, with their site where there is more than
+     * one. The app gets the whole list; the modal narrows it down to the
+     * chosen site (ObjectModal::rooms).
+     *
+     * @return array<int, string>
+     */
+    public function roomOptions(): array
+    {
+        $rooms = Room::forCustomer($this->customerId)->whereHas('site')->with('site')->orderBy('name')->get();
+        $severalSites = $rooms->pluck('site_id')->unique()->count() > 1;
+
+        return $rooms
+            ->mapWithKeys(fn (Room $room) => [$room->id => $room->label().($severalSites ? ' · '.$room->site->name : '')])
+            ->all();
     }
 
     /** Options of a many-to-many field, only this customer's entries. */

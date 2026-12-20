@@ -14,6 +14,7 @@
                     <x-table.datarow
                         :values="[
                             $eintrag->name,
+                            $eintrag->roomName() ?? '—',
                             $primaer,
                             'credentials' => $eintrag,
                         ]"

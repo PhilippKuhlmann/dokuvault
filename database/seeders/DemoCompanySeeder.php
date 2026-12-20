@@ -47,6 +47,7 @@ use App\Models\Rack;
 use App\Models\RackCatalogItem;
 use App\Models\Recorder;
 use App\Models\Role;
+use App\Models\Room;
 use App\Models\Router;
 use App\Models\Scanner;
 use App\Models\ScanTarget;
@@ -131,6 +132,7 @@ class DemoCompanySeeder extends Seeder
         $this->security();
         $this->production();
         $this->racks();
+        $this->rooms();
         $this->logins();
         $this->licences();
         $this->mail();
@@ -626,11 +628,11 @@ class DemoCompanySeeder extends Seeder
     private function switchesAndWifi(): void
     {
         foreach ([
-            ['SW-Core', 'USW-Pro-24-PoE', '10.10.30.2', 'hh', 'Serverraum EG, Rack HH-01'],
-            ['SW-EG-01', 'USW-Pro-48-PoE', '10.10.30.3', 'hh', 'Serverraum EG, Rack HH-01'],
-            ['SW-OG-01', 'USW-Pro-48-PoE', '10.10.30.4', 'hh', 'Etagenverteiler 1. OG'],
-            ['SW-Halle', 'USW-Pro-24-PoE', '10.10.30.5', 'hh', 'Halle 1, Wandschrank'],
-            ['SW-MUC-01', 'USW-Pro-24-PoE', '10.20.20.2', 'muc', 'Technikraum Filiale'],
+            ['SW-Core', 'USW-Pro-24-PoE', '10.10.30.2', 'hh', null],
+            ['SW-EG-01', 'USW-Pro-48-PoE', '10.10.30.3', 'hh', null],
+            ['SW-OG-01', 'USW-Pro-48-PoE', '10.10.30.4', 'hh', null],
+            ['SW-Halle', 'USW-Pro-24-PoE', '10.10.30.5', 'hh', 'Wandschrank am Tor'],
+            ['SW-MUC-01', 'USW-Pro-24-PoE', '10.20.20.2', 'muc', null],
         ] as [$name, $model, $address, $site, $location]) {
             $switch = $this->make(NetworkSwitch::class, [
                 'site_id' => $this->site($site), 'name' => $name,
@@ -642,12 +644,12 @@ class DemoCompanySeeder extends Seeder
         }
 
         foreach ([
-            ['AP-EG-Empfang', 'U6-Pro', '10.10.30.6', 'hh', 'Empfang, Decke', true],
-            ['AP-EG-Büro', 'U6-Pro', '10.10.30.7', 'hh', 'Büro Buchhaltung', true],
-            ['AP-OG-Büro', 'U6-Pro', '10.10.30.8', 'hh', 'Großraum 1. OG', true],
-            ['AP-Halle-01', 'U6-Enterprise', '10.10.30.9', 'hh', 'Halle 1, Hallenmitte', true],
-            ['AP-Lager', 'U6-Lite', null, 'hh', 'Lager, Rampe - neu, noch nicht im Controller', false],
-            ['AP-MUC-01', 'U6-Lite', '10.20.20.3', 'muc', 'Büro Filiale', true],
+            ['AP-EG-Empfang', 'U6-Pro', '10.10.30.6', 'hh', 'Decke', true],
+            ['AP-EG-Büro', 'U6-Pro', '10.10.30.7', 'hh', 'über der Tür', true],
+            ['AP-OG-Büro', 'U6-Pro', '10.10.30.8', 'hh', 'Decke, Raummitte', true],
+            ['AP-Halle-01', 'U6-Enterprise', '10.10.30.9', 'hh', 'Hallenmitte, 6 m Höhe', true],
+            ['AP-Lager', 'U6-Lite', null, 'hh', 'An der Rampe - neu, noch nicht im Controller', false],
+            ['AP-MUC-01', 'U6-Lite', '10.20.20.3', 'muc', 'Decke', true],
         ] as [$name, $model, $address, $site, $location, $adopted]) {
             $ap = $this->make(Accesspoint::class, [
                 'site_id' => $this->site($site), 'name' => $name,
@@ -813,11 +815,11 @@ class DemoCompanySeeder extends Seeder
                 : $this->ip($phone, '10.10.40.'.(20 + $i++), 'voip');
         }
 
-        foreach ([['Master', 'Halle 1', '10.10.40.40'], ['Slave', 'Lager', '10.10.40.41']] as [$role, $location, $address]) {
+        foreach ([['Master', '10.10.40.40'], ['Slave', '10.10.40.41']] as [$role, $address]) {
             $dect = $this->make(DECT::class, [
                 'site_id' => $this->hamburg->id, 'manufacturer' => 'Yealink', 'model' => 'W80B', 'role' => $role,
                 'serialNumber' => '8025'.$this->serial('dect-'.$role, 12), 'mac' => $this->mac('80:5E:C0', 'dect'.$role),
-                'location' => $location, 'port' => 443, 'purchase_date' => '2024-10-01', 'supplier' => 'Bechtle AG',
+                'port' => 443, 'purchase_date' => '2024-10-01', 'supplier' => 'Bechtle AG',
             ]);
             $this->ip($dect, $address, 'voip');
         }
@@ -841,9 +843,9 @@ class DemoCompanySeeder extends Seeder
             ['CAM-Einfahrt', 'G5 Bullet', 'hh', 'Tor zur Werkstraße'],
             ['CAM-Hof', 'G5 Pro', 'hh', 'Hof, Blick auf Halle 1'],
             ['CAM-Parkplatz', 'G5 Bullet', 'hh', 'Mitarbeiterparkplatz'],
-            ['CAM-Halle-1', 'G5 Dome', 'hh', 'Halle 1, Laser'],
-            ['CAM-Halle-2', 'G5 Dome', 'hh', 'Halle 2, Abkantpressen'],
-            ['CAM-Lager', 'G5 Dome', 'hh', 'Lager, Hochregal'],
+            ['CAM-Halle-1', 'G5 Dome', 'hh', 'Blick auf den Laser'],
+            ['CAM-Halle-2', 'G5 Dome', 'hh', 'Blick auf die Abkantpressen'],
+            ['CAM-Lager', 'G5 Dome', 'hh', 'Blick auf das Hochregal'],
             ['CAM-Versand', 'G5 Bullet', 'hh', 'Rampe Versand'],
             ['CAM-Empfang', 'G5 Flex', 'hh', 'Eingang Empfang'],
             ['CAM-MUC-Eingang', 'G5 Flex', 'muc', 'Eingang Filiale'],
@@ -871,9 +873,9 @@ class DemoCompanySeeder extends Seeder
     private function production(): void
     {
         foreach ([
-            ['Laserschneidanlage TruLaser 3030 (Halle 1)', '10.10.90.20'],
-            ['CNC-Fräse DMG MORI CMX 600 V (Halle 1)', '10.10.90.21'],
-            ['Abkantpresse TruBend 5130 (Halle 2)', '10.10.90.22'],
+            ['Laserschneidanlage TruLaser 3030', '10.10.90.20'],
+            ['CNC-Fräse DMG MORI CMX 600 V', '10.10.90.21'],
+            ['Abkantpresse TruBend 5130', '10.10.90.22'],
             ['Etikettendrucker Versand Zebra ZT411', '10.10.90.23'],
         ] as [$name, $address]) {
             $machine = $this->make(Machine::class, ['site_id' => $this->hamburg->id, 'name' => $name]);
@@ -881,10 +883,10 @@ class DemoCompanySeeder extends Seeder
         }
 
         foreach ([
-            ['Zeiterfassung Halle', 'Reiner SCT', 'timeCard 6 Terminal', '10.10.90.40', 'production', 'Halle 1, Eingang'],
+            ['Zeiterfassung Halle', 'Reiner SCT', 'timeCard 6 Terminal', '10.10.90.40', 'production', 'Am Eingang'],
             ['Zutrittskontrolle', 'PCS Systemtechnik', 'INTUS 5540', '10.10.100.20', 'building', 'Haupteingang'],
             ['Türsprechanlage', 'DoorBird', 'D1101V', '10.10.100.21', 'building', 'Tor Werkstraße'],
-            ['Hallenlüftung', 'Siemens', 'LOGO! 8.4', '10.10.100.22', 'building', 'Halle 1, Schaltschrank'],
+            ['Hallenlüftung', 'Siemens', 'LOGO! 8.4', '10.10.100.22', 'building', 'Im Schaltschrank'],
         ] as [$name, $maker, $model, $address, $vlan, $location]) {
             $iot = $this->make(IoTDevice::class, [
                 'site_id' => $this->hamburg->id, 'name' => $name, 'manufacturer' => $maker, 'model' => $model,
@@ -971,7 +973,7 @@ class DemoCompanySeeder extends Seeder
 
         $keep = fn ($item) => $item !== null && ($item['device_id'] ?? true) !== null;
 
-        $rack = $this->make(Rack::class, ['site_id' => $this->hamburg->id, 'name' => 'Rack HH-01', 'height_units' => 42, 'location' => 'Serverraum EG', 'note' => 'Klimatisiert, Schlüssel beim Empfang.']);
+        $rack = $this->make(Rack::class, ['site_id' => $this->hamburg->id, 'name' => 'Rack HH-01', 'height_units' => 42]);
         $rack->items()->createMany(array_values(array_filter([
             $device(1, Ups::class, 'USV-02', 2),
             $device(3, Ups::class, 'USV-01', 2),
@@ -996,7 +998,7 @@ class DemoCompanySeeder extends Seeder
             $catalogue(41, 'Kabeldurchführung', 'rear'),
         ], $keep)));
 
-        $rackOg = $this->make(Rack::class, ['site_id' => $this->hamburg->id, 'name' => 'Rack HH-02', 'height_units' => 12, 'location' => 'Etagenverteiler 1. OG']);
+        $rackOg = $this->make(Rack::class, ['site_id' => $this->hamburg->id, 'name' => 'Rack HH-02', 'height_units' => 12]);
         $rackOg->items()->createMany(array_values(array_filter([
             $device(8, NetworkSwitch::class, 'SW-OG-01'),
             $catalogue(9, 'Rangierfeld'),
@@ -1005,7 +1007,7 @@ class DemoCompanySeeder extends Seeder
             $catalogue(1, 'Steckdosenleiste (PDU)', 'rear'),
         ], $keep)));
 
-        $rackMuc = $this->make(Rack::class, ['site_id' => $this->munich->id, 'name' => 'Rack MUC-01', 'height_units' => 12, 'location' => 'Technikraum Filiale']);
+        $rackMuc = $this->make(Rack::class, ['site_id' => $this->munich->id, 'name' => 'Rack MUC-01', 'height_units' => 12]);
         $rackMuc->items()->createMany(array_values(array_filter([
             $device(1, Ups::class, 'USV-MUC', 2),
             $device(6, Router::class, 'RTR-MUC'),
@@ -1014,6 +1016,53 @@ class DemoCompanySeeder extends Seeder
             $panelItem(11, $pfMuc),
             $catalogue(1, 'Steckdosenleiste (PDU)', 'rear'),
         ], $keep)));
+    }
+
+    /**
+     * The rooms, and what stands in them. What is mounted in a rack needs no
+     * entry of its own, it stands where the rack stands. Cameras outside and
+     * the notebooks of the sales team have no room - it is optional.
+     */
+    private function rooms(): void
+    {
+        foreach ([
+            [$this->hamburg, 'Serverraum', 'EG', 'Klimatisiert, Schlüssel beim Empfang.', [Rack::class => ['Rack HH-01']]],
+            [$this->hamburg, 'Etagenverteiler', '1. OG', null, [Rack::class => ['Rack HH-02']]],
+            [$this->hamburg, 'Empfang', 'EG', null, [
+                Accesspoint::class => ['AP-EG-Empfang'], Computer::class => ['PC-EMPFANG'], OtherClient::class => ['Info-Display Empfang'],
+                Printer::class => ['PRN-Empfang'], Scanner::class => ['SCN-Empfang'], Camera::class => ['CAM-Empfang'],
+            ]],
+            [$this->hamburg, 'Buchhaltung', 'EG', null, [
+                Accesspoint::class => ['AP-EG-Büro'], Computer::class => ['PC-BUHA-01', 'PC-BUHA-02'], Scanner::class => ['SCN-Buchhaltung'],
+            ]],
+            [$this->hamburg, 'Großraumbüro', '1. OG', null, [Accesspoint::class => ['AP-OG-Büro'], Printer::class => ['PRN-OG-Büro']]],
+            [$this->hamburg, 'Konstruktion', '1. OG', null, [
+                Computer::class => ['WS-KONSTR-01', 'WS-KONSTR-02'], Printer::class => ['PLT-Konstruktion'],
+            ]],
+            [$this->hamburg, 'Halle 1', 'EG', 'Zutritt nur mit Sicherheitsschuhen.', [
+                NetworkSwitch::class => ['SW-Halle'], Accesspoint::class => ['AP-Halle-01'], Computer::class => ['PC-FERTIGUNG'],
+                OtherClient::class => ['TC-HALLE-01'], Camera::class => ['CAM-Halle-1'],
+                Machine::class => ['Laserschneidanlage TruLaser 3030', 'CNC-Fräse DMG MORI CMX 600 V'],
+                IoTDevice::class => ['Zeiterfassung Halle', 'Hallenlüftung'], DECT::class => ['Master'],
+            ]],
+            [$this->hamburg, 'Halle 2', 'EG', null, [
+                OtherClient::class => ['TC-HALLE-02'], Camera::class => ['CAM-Halle-2'], Machine::class => ['Abkantpresse TruBend 5130'],
+            ]],
+            [$this->hamburg, 'Lager', 'EG', null, [
+                Accesspoint::class => ['AP-Lager'], DECT::class => ['Slave'], Computer::class => ['PC-LAGER'], Printer::class => ['PRN-Lager'], Camera::class => ['CAM-Lager'],
+            ]],
+            [$this->munich, 'Technikraum', null, null, [Rack::class => ['Rack MUC-01'], Recorder::class => ['NVR-MUC']]],
+            [$this->munich, 'Büro', null, null, [
+                Accesspoint::class => ['AP-MUC-01'], Computer::class => ['PC-MUC-01'], Printer::class => ['PRN-MUC'],
+            ]],
+        ] as [$site, $name, $floor, $note, $contents]) {
+            $room = $this->make(Room::class, ['site_id' => $site->id, 'name' => $name, 'floor' => $floor, 'note' => $note]);
+
+            foreach ($contents as $class => $names) {
+                // A DECT base has no name, its role tells the two apart.
+                $class::where('customer_id', $this->customer->id)->whereIn($class === DECT::class ? 'role' : 'name', $names)->get()->each->update(['room_id' => $room->getKey()]);
+            }
+        }
     }
 
     /**

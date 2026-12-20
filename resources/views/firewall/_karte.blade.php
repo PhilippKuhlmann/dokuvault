@@ -28,7 +28,7 @@
 
                         <x-kernwert :label="__('Firmware')" width="w-36" :title="$eintrag->firmware">{{ $eintrag->firmware }}</x-kernwert>
 
-                        <x-kernwert :label="__('Ort')" width="w-36" :title="$eintrag->mountLocation() ?? $eintrag->site?->name">{{ $eintrag->mountLocationShort() ?? $eintrag->site?->name }}</x-kernwert>
+                        <x-kernwert :label="__('Ort')" width="w-36" :title="$eintrag->placeTitle() ?? $eintrag->site?->name">{{ $eintrag->mountLocationShort() ?? $eintrag->roomName() ?? $eintrag->site?->name }}</x-kernwert>
                     </x-slot>
 
                     <x-slot:actions>
@@ -70,6 +70,7 @@
 
                 <x-card-column :title="__('Gerät')" icon="svg.server">
                     <x-minitablecard :title="__('Hardware')" :array="[
+                        'Raum' => $eintrag->roomName(),
                         'Hersteller' => $eintrag->manufacturer,
                         'Modell' => $eintrag->model,
                         'Seriennummer' => $eintrag->serialNumber,

@@ -350,6 +350,13 @@ class MobileObjects
                 : null;
         }
 
+        // Also the room a device has through its rack - the column is empty then.
+        if ($feld['type'] === 'raum') {
+            $room = method_exists($objekt, 'roomName') ? $objekt->roomName() : null;
+
+            return $room ? ['name' => $name, 'label' => $label, 'kind' => 'text', 'value' => $room] : null;
+        }
+
         $roh = $objekt->getAttribute($name);
 
         if ($roh === null || $roh === '') {
@@ -421,7 +428,7 @@ class MobileObjects
     /** Fuer Objekte ohne Formular (Schrank, Patchfeld, Dose): die Spalten selbst. */
     private function groupsWithoutForm(Model $objekt): array
     {
-        $versteckt = ['id', 'customer_id', 'site_id', 'created_at', 'updated_at', 'deleted_at'];
+        $versteckt = ['id', 'customer_id', 'site_id', 'room_id', 'created_at', 'updated_at', 'deleted_at'];
 
         $felder = collect($objekt->attributesToArray())
             ->except($versteckt)

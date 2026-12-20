@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Models\Concerns\HasCredentials;
 use App\Models\Concerns\HasIpAddresses;
+use App\Models\Concerns\HasRoom;
 use App\Models\Concerns\HasSite;
 use App\Models\Concerns\OwnedByCustomer;
 use App\Models\Concerns\TracksChanges;
@@ -17,6 +18,7 @@ class Machine extends Model
     use HasCredentials;
     use HasFactory, SoftDeletes;
     use HasIpAddresses;
+    use HasRoom;
     use HasSite;
     use OwnedByCustomer;
     use TracksChanges;

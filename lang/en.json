@@ -663,7 +663,7 @@
     "Ohne Schrank": "No cabinet",
     "Ohne Support": "Out of support",
     "Ort": "City",
-    "Ort (z. B. Serverraum EG)": "Location (e.g. server room, ground floor)",
+    "Ort (z. B. links neben der Tür)": "Location (e.g. left of the door)",
     "PDF wird erstellt …": "Creating PDF …",
     "PDF-Ausgaben aufbewahren": "Keeping PDF exports",
     "PLZ": "Postcode",
@@ -2247,5 +2247,16 @@
     "Löschen …": "Delete …",
     "Entfernt diesen Zugang endgültig": "Removes this account permanently",
     ":used von :total Adressen belegt": ":used of :total addresses in use",
-    "DHCP-Bereich": "DHCP range"
+    "DHCP-Bereich": "DHCP range",
+    "Räume": "Rooms",
+    "Neuer Raum": "New room",
+    "Etage": "Floor",
+    "z. B. Serverraum": "e.g. server room",
+    "z. B. EG": "e.g. ground floor",
+    "Der Raum gehört nicht zum gewählten Standort.": "The room does not belong to the chosen site.",
+    "erst Standort wählen": "choose a site first",
+    "kein Raum": "no room",
+    "wie der Schrank: :raum": "same as the rack: :raum",
+    "Steht in diesem Raum": "In this room",
+    "Noch nichts zugeordnet. Der Raum lässt sich am Gerät auswählen.": "Nothing assigned yet. The room can be chosen on the device."
 }

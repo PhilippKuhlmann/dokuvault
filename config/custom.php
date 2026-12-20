@@ -55,6 +55,7 @@ use App\Models\PhoneSystem;
 use App\Models\Printer;
 use App\Models\Rack;
 use App\Models\Recorder;
+use App\Models\Room;
 use App\Models\Router;
 use App\Models\Scanner;
 use App\Models\ScanTarget;
@@ -99,6 +100,7 @@ return [
 
     'permissions' => [
         'Site',
+        'Room',
         'ContactPerson',
         'Server',
         'VM',
@@ -154,7 +156,7 @@ return [
      * last under "Weitere".
      */
     'rechte_menue' => [
-        'Kunde' => ['site', 'contactperson'],
+        'Kunde' => ['site', 'room', 'contactperson'],
         'Netzwerk' => ['internetconnection', 'firewall', 'router', 'network', 'wifi', 'networkswitch', 'accesspoint', 'rack', 'patchpanel'],
         'Server' => ['server', 'cluster', 'vm', 'nas', 'ups', 'networkshare'],
         'Clients' => ['computer', 'printer', 'scanner', 'scantarget', 'iotdevice', 'machine', 'otherclient'],
@@ -174,6 +176,7 @@ return [
      */
     'trashables' => [
         'site' => [Site::class, 'Standort'],
+        'room' => [Room::class, 'Raum'],
         'contactperson' => [ContactPerson::class, 'Ansprechpartner'],
         'server' => [Server::class, 'Server'],
         'cluster' => [Cluster::class, 'Cluster'],
@@ -232,6 +235,7 @@ return [
      */
     'list_titles' => [
         'site' => 'Standorte',
+        'room' => 'Räume',
         'file' => 'Dateien',
         'checklist' => 'Checklisten',
         'vm' => 'VMs',

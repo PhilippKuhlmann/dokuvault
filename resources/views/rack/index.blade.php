@@ -18,6 +18,7 @@
                 <dl class="w-full flex flex-wrap gap-x-10 gap-y-3 text-sm">
                     @foreach ([
                         'Standort' => $customer->sites->firstWhere('id', $rack->site_id)?->name,
+                        'Raum' => $rack->roomName(),
                         'Ort' => $rack->location,
                         'Höheneinheiten' => $rack->height_units.' HE',
                         'Einbauten' => $rack->items->where('side', 'front')->count()

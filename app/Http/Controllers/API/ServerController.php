@@ -72,6 +72,8 @@ class ServerController extends Controller
     private function validated(Request $request, int $customerId): array
     {
         $form = new ServerRequest;
+        // The room is checked against the site sent along (RoomAtSite).
+        $form->merge($request->only('site_id'));
 
         if ($request->input('form_factor') !== 'rack') {
             $request->merge(['full_depth' => true, 'height_units' => 1]);

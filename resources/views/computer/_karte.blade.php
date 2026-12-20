@@ -19,6 +19,9 @@
                                 <x-ip-anzeige :adresse="$adressen->first()" />
                             </x-kernwert>
                         @endif
+                        @if ($eintrag->roomName())
+                            <x-kernwert :label="__('Raum')">{{ $eintrag->roomName() }}</x-kernwert>
+                        @endif
                     </x-slot>
                 </x-show.header>
         </x-slot>
@@ -29,6 +32,7 @@
             <x-ipcard :device="$eintrag" />
 
             <x-minitablecard :title="__('Allgemein')" :array="[
+                'Raum' => $eintrag->roomName(),
                 'Hersteller' => $eintrag->manufacturer,
                 'Modell' => $eintrag->model,
                 'Seriennummer' => $eintrag->serialNumber,

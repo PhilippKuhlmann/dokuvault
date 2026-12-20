@@ -5,6 +5,7 @@ namespace App\Http\Requests;
 use App\Http\Requests\Concerns\ValidatesProcurement;
 use App\Models\Setting;
 use App\Rules\BelongsToCustomer;
+use App\Rules\RoomAtSite;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -39,6 +40,7 @@ class ServerRequest extends FormRequest
     {
         return [
             'site_id' => ['required', new BelongsToCustomer('sites')],
+            'room_id' => RoomAtSite::rules($this->input('site_id')),
             // Nullable: the vast majority of servers stand alone.
             'cluster_id' => ['nullable', new BelongsToCustomer('clusters')],
             'name' => 'required|max:255',
@@ -66,6 +68,7 @@ class ServerRequest extends FormRequest
     {
         return [
             'site_id' => 'Standort',
+            'room_id' => 'Raum',
             'cluster_id' => 'Cluster',
             'name' => 'Name',
             'manufacturer' => 'Hersteller',
