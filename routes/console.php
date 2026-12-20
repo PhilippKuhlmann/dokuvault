@@ -94,3 +94,7 @@ Schedule::command('expiry:notify')->dailyAt('05:30');
 // The day's figures for Admin -> Statistik (System, Datenwachstum). At night,
 // after the backup at 01:30 - its size should already count.
 Schedule::command('stats:snapshot')->dailyAt('02:30');
+
+// A newer release of DokuVault on GitHub (Admin -> Einstellungen ->
+// Aktualisierung). Only looks and tells; installing is the job of update.sh.
+Schedule::command('update:check')->hourlyAt(25);

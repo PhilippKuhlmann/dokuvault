@@ -237,12 +237,19 @@ jobs:
         if: steps.zugang.outputs.vorhanden == 'ja'
         id: version
         run: |
-          # With the letter of a second release on the same day (26.11.14b) -
-          # without it that build overwrote the image tag of the first one.
-          version=$(grep -m1 -oE '^## [0-9]{2}\.[0-9]{2}\.[0-9]{2}[a-z]?' changelog.md | cut -d' ' -f2)
+          version=$(grep -m1 -oE '^## [0-9]+\.[0-9]+\.[0-9]+' changelog.md | cut -d' ' -f2)
           [ -n "$version" ] || { echo 'Keine Version im Changelog gefunden.'; exit 1; }
+
+          # The image of a version is built once, from the commit that
+          # introduced it. Later commits on main carry the same number until
+          # the next release - they only move "latest".
+          first=$(grep -m1 '^## ' changelog.md)
+          tagged=$(git ls-remote origin "refs/tags/v$version^{}" "refs/tags/v$version" | tail -1 | cut -f1)
+          if [[ "$first" != "## $version"* ]] || { [ -n "$tagged" ] && [ "$tagged" != "$GITHUB_SHA" ]; }; then
+            echo "Version $version ist schon veroeffentlicht - nur latest."
+            version=
+          fi
           echo "wert=$version" >> "$GITHUB_OUTPUT"
-          echo "Version: $version"
 
       - name: Digests einsammeln
         if: steps.zugang.outputs.vorhanden == 'ja'
@@ -278,7 +285,7 @@ jobs:
 
           docker buildx imagetools create \
             --tag "$BILD:latest" \
-            --tag "$BILD:$VERSION" \
+            ${VERSION:+--tag "$BILD:$VERSION"} \
             $(printf "$BILD@sha256:%s " *)
 
       - name: Nachsehen, was in der Registry steht

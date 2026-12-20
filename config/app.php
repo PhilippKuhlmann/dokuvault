@@ -70,6 +70,21 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | New versions (App\Support\Updates)
+    |--------------------------------------------------------------------------
+    |
+    | The GitHub repository whose releases are offered - a fork names its own.
+    | self_update: whether update.sh can install them here. Without a value it
+    | is found out by itself: yes in a Git clone, no in the Docker image.
+    |
+    */
+
+    'update_repository' => env('UPDATE_REPOSITORY', 'PhilippKuhlmann/dokuvault'),
+
+    'self_update' => env('SELF_UPDATE'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Application Debug Mode
     |--------------------------------------------------------------------------
     |

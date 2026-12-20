@@ -1,0 +1,59 @@
+name: release
+
+# A new version in changelog.md ("## 1.2.0 (20.12.2026)" on top) becomes a
+# release once the tests are green - installations that update themselves
+# (update.sh, ADR-0020) only ever get what is released here. A push without a
+# new version, or with "## In Arbeit" on top, releases nothing.
+on:
+  workflow_run:
+    workflows: ['tests']
+    types: [completed]
+    branches: [main]
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    # The same condition as in deploy.yml, for the same reason: a fork whose
+    # branch is called main must not release anything.
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SHA: ${{ github.event.workflow_run.head_sha }}
+
+    steps:
+      # The commit that was tested, not the latest one.
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - name: Neue Version veröffentlichen
+        run: |
+          set -euo pipefail
+
+          # The date in brackets tells a version from the dates used as
+          # versions until December 2026 (26.12.20).
+          first=$(grep -m1 '^## ' changelog.md)
+          if ! [[ "$first" =~ ^##\ ([0-9]+\.[0-9]+\.[0-9]+)\ \([0-9]{2}\.[0-9]{2}\.[0-9]{4}\)$ ]]; then
+            echo "Keine neue Version: $first"
+            exit 0
+          fi
+          version="${BASH_REMATCH[1]}"
+
+          if [ -n "$(git ls-remote origin "refs/tags/v$version")" ]; then
+            echo "Version $version gibt es schon."
+            exit 0
+          fi
+
+          awk '/^## /{ if (seen++) exit; next } seen' changelog.md > /tmp/notes.md
+          gh release create "v$version" --target "$SHA" --title "$version" --notes-file /tmp/notes.md --latest

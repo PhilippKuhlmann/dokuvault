@@ -6,7 +6,7 @@ namespace App\Support;
  * The changelog as the source of the version number.
  *
  * The number in the masthead of the sign-in page and in the sidebar is the
- * topmost heading of changelog.md. That is deliberate: a version that had to
+ * topmost version in changelog.md. That is deliberate: a version that had to
  * be kept in a second place drifts against the changelog sooner or later,
  * and then one of the two is wrong.
  *
@@ -33,7 +33,9 @@ class Changelog
     }
 
     /**
-     * The topmost heading, for example "26.09.19" or "26.11.14b".
+     * The topmost version, for example "1.2.0" - what stands above it under
+     * "In Arbeit" is not released yet. Up to December 2026 versions were
+     * dates ("26.09.19", with a letter for the second one of a day).
      *
      * If none is found it stays "Unbekannt" - a guessed number would be
      * worse than none.
@@ -44,9 +46,7 @@ class Changelog
             return static::$version;
         }
 
-        // With the letter of a second release on the same day (26.11.14b):
-        // without it the page and the Docker tag still said 26.11.14.
-        preg_match('/## (\d{2}\.\d{2}\.\d{2}[a-z]?)/', static::roh(), $treffer);
+        preg_match('/^## (\d+\.\d+\.\d+[a-z]?)\b/m', static::roh(), $treffer);
 
         return static::$version = $treffer[1] ?? 'Unbekannt';
     }

@@ -341,6 +341,8 @@ it is exactly what people look up. `--ohne-kennwoerter` turns that off.
 - **Statistics** — system (database, files, disk, memory, load, queue), API load per hour and
   endpoint, data growth per area and customer, agent health, sign-ins and changes; a nightly
   snapshot keeps the history
+- **Updates itself** — new versions are only announced, or installed at the chosen time with a backup
+  first ([set-up](DEPLOYMENT.md#updating))
 - **DokuVault's own backup** — configured in the admin area: schedule, SFTP or FTP/FTPS target with
   connection test, retention, archive password (then the `.env` with the `APP_KEY` goes in too),
   notification address, download of existing backups and restore instructions; a status line on the
@@ -511,7 +513,7 @@ a restore. The page lists existing backups for download and explains the restore
 
 Bringing an existing installation up to date — backup, `git pull`, dependencies, migrations — is
 described step by step in **[DEPLOYMENT.md → Updating](DEPLOYMENT.md#updating)**. To pin a
-version instead of following `main`, use a tag in the format `vYY.MM.DD`.
+version instead of following `main`, use a tag such as `v1.0.0`.
 
 ### Deploying automatically
 

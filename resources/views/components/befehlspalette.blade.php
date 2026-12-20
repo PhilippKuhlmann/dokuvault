@@ -127,6 +127,7 @@
             ['admin_setting', $adminPraefix.__('Benachrichtigungen'), 'admin.notifications'],
             ['admin_setting', $adminPraefix.__('Agenten-Vorgaben'), 'admin.agents.settings'],
             ['isAdmin', $adminPraefix.__('Backup'), 'admin.backup.settings'],
+            ['isAdmin', $adminPraefix.__('Aktualisierung'), 'admin.updates'],
             ['admin_activity', $adminPraefix.__('Protokoll-Historie'), 'admin.logretention'],
             ['admin_apitoken', $adminPraefix.__('API-Token'), 'admin.apitoken'],
             ['admin_trash', $adminPraefix.__('Alle Kunden'), 'admin.trash'],

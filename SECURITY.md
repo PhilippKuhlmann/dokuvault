@@ -4,7 +4,7 @@
 
 ## Supported versions
 
-The project uses date-based versioning (`YY.MM.DD`, see [changelog.md](changelog.md)). Security
+Versions are numbered `1.0.0` (dates until December 2026, see [changelog.md](changelog.md)). Security
 fixes go into the current version — please keep your installation up to date.
 
 ## Reporting a vulnerability

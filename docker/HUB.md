@@ -103,6 +103,6 @@ aber nicht lauffähig, und genau das soll es sein: `docker run`, und es steht.
 ## Markierungen
 
 - `latest` — der jeweils letzte Stand von `main`
-- `YY.MM.DD` — ein fester Stand, passend zum Changelog
+- `1.0.0` — ein fester Stand, passend zum Changelog
 
 Gebaut für `amd64` und `arm64`.

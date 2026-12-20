@@ -45,3 +45,4 @@ Akzeptierte ADRs werden **nicht umgeschrieben**. Ändert sich die Entscheidung, 
 | [0017](0017-lizenz-agpl.md) | Lizenz AGPL-3.0 statt MIT | Akzeptiert |
 | [0018](0018-raeume-je-standort.md) | Räume je Standort, optional am Gerät | Akzeptiert |
 | [0019](0019-gebuchte-leistungen.md) | Gebuchte Leistungen beim Kunden anhaken | Akzeptiert |
+| [0020](0020-versionen-und-selbstaktualisierung.md) | Versionsnummern ab 1.0.0 und Aktualisierung durch einen Cronjob | Akzeptiert |

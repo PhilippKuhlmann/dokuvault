@@ -63,6 +63,7 @@ use App\Livewire\AdminRetention;
 use App\Livewire\AdminSecurity;
 use App\Livewire\AdminSystem;
 use App\Livewire\AdminTrash;
+use App\Livewire\AdminUpdates;
 use App\Livewire\AdminUsage;
 use App\Livewire\GlobalSearch;
 use App\Livewire\RemoteSearch;
@@ -149,6 +150,7 @@ Route::middleware(['auth', 'isAdmin'])->group(function () {
             // the archive password can take every customer's data with them.
             Route::middleware('can:isAdmin')->group(function () {
                 Route::get('/backup', AdminBackupSettings::class)->name('admin.backup.settings');
+                Route::get('/updates', AdminUpdates::class)->name('admin.updates');
                 Route::get('/backup/download', BackupDownloadController::class)->middleware('demo.blocked')->name('admin.backup.download');
             });
 

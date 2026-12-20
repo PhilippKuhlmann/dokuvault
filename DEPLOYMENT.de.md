@@ -87,6 +87,33 @@ so beschädigter Wert fällt erst beim Deploy auf.
 
 ## Aktualisieren
 
+### Von selbst
+
+Unter **Admin › Einstellungen › Aktualisierung** steht, was bei einer neuen Version passiert:
+nichts, nur Bescheid geben (Voreinstellung) oder zur gewählten Uhrzeit installieren. Das
+Installieren übernimmt [`update.sh`](update.sh), ein Cronjob von **root** – die Webseite selbst darf
+ihren Programmcode nicht ändern. Einmalig einrichten:
+
+```bash
+echo '* * * * * root cd /var/www/dokuvault && ./update.sh >> /var/log/dokuvault-update.log 2>&1' > /etc/cron.d/dokuvault-update
+```
+
+Der Programmcode muss dafür **root** gehören, nur `storage/` und `bootstrap/cache/` dem
+Webserver-Benutzer. Sonst könnte die Webseite das Skript ändern, das root ausführt.
+
+Installiert werden nur veröffentlichte Versionen, nie ein älterer Stand und nichts, was Änderungen
+auf dem Server verwerfen würde, die dort eingecheckt sind. Davor läuft `backup:run`; schlägt die
+Sicherung fehl, gibt es kein Update. Bricht der Einbau vor den Migrationen ab, kommt die vorherige
+Version zurück. Eine fehlgeschlagene Version wird nicht jede Nacht neu versucht, nur noch auf
+Knopfdruck.
+
+Für die Nachfrage ruft DokuVault stündlich `api.github.com` auf und schickt dabei nichts über die
+Installation mit. „Aus“ schaltet das ab. Ein Fork trägt sein Repository in der `.env` als
+`UPDATE_REPOSITORY=name/repo` ein; `SELF_UPDATE=false` sperrt das Installieren. Eine Installation in
+Docker gibt nur Bescheid.
+
+### Von Hand
+
 Wer den Deploy aus dem vorigen Abschnitt eingerichtet hat, braucht hier nichts: Ein Push
 auf `main` erledigt das. Für eine Installation ohne GitHub-Anbindung ist es dieselbe
 Reihenfolge von Hand.

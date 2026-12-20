@@ -74,6 +74,7 @@
                         @can('isAdmin')
                             <x-aside.dropdownlink :label="__('Mail')" href="{{ route('admin.mail.index') }}" />
                             <x-aside.dropdownlink :label="__('Backup')" href="{{ route('admin.backup.settings') }}" />
+                            <x-aside.dropdownlink :label="__('Aktualisierung')" href="{{ route('admin.updates') }}" />
                         @endcan
                         {{-- Die Aufbewahrungsfrist gehoert zum Protokoll, nicht zu
                              den uebrigen Einstellungen. --}}

@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.0.0 (20.12.2026)
+
+Versionen zählen ab jetzt als 1.0.0 statt als Datum: die letzte Stelle für behobene Fehler, die mittlere für Neues, die erste für große Umbauten.
+
+### Added
+
+- **DokuVault kann sich selbst aktualisieren.** Unter Admin › Einstellungen › Aktualisierung: aus, nur Bescheid geben oder zur gewählten Uhrzeit installieren, dazu ein Knopf „Jetzt aktualisieren“. Vor jedem Update wird gesichert, bei einem Fehler kommt eine Mail.
+- **Das Installieren braucht einmalig einen Cronjob auf dem Server.** Den fertigen Befehl zeigt die Seite. Voreingestellt ist „Nur Bescheid geben“; dafür fragt DokuVault stündlich bei GitHub nach.
+
+### Changed
+
+- **Neue Versionen erscheinen auf GitHub von selbst,** sobald eine neue Nummer im Changelog steht und die Tests grün sind.
+
+### Security
+
+- **`deploy.sh` führt Laravel nicht mehr als root aus.** Es lud dabei Dateien, die auch die Webseite schreiben darf.
+
 ## 26.12.20
 
 ### Added

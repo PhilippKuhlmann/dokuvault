@@ -10,6 +10,7 @@ use App\Models\Role;
 use App\Models\ScanTarget;
 use App\Models\User;
 use App\Support\BackupSettings;
+use App\Support\Updates;
 use Illuminate\Support\Facades\File;
 
 /**
@@ -289,6 +290,8 @@ test('jede Zeichenkette in lang/en.json wird auch verwendet', function () {
         // Laufzeit durch __() - etwa die Rackseiten.
         ->merge(array_values(Rack::SEITEN))
         ->merge(array_values(ScanTarget::ARTEN))
+        ->merge(array_values(Updates::MODES))
+        ->merge(array_values(Updates::RESULTS))
         ->filter()->all();
 
     $verwendet = array_unique(array_merge($verwendet, $ausConfig));

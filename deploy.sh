@@ -18,6 +18,9 @@ cd "$(dirname "$0")"
 # Beide fassen die Datenbank an; ueberlappen sie, laeuft migrate gegen eine
 # Datenbank, die gerade geleert wird.
 LOCK="$(pwd)/storage/deploy.lock"
+# The web application may write in storage/: a link there would have root
+# create a file wherever it points.
+[ ! -L "$LOCK" ] || rm -f "$LOCK"
 if [ -z "${DEPLOY_LOCKED:-}" ]; then
     if command -v flock >/dev/null 2>&1; then
         export DEPLOY_LOCKED=1
@@ -36,17 +39,75 @@ else
     IS_DEMO=0
 fi
 
-echo "==> Stand von origin/${BRANCH} holen"
-git fetch --prune origin
-git reset --hard "origin/${BRANCH}"
+# Everything of Laravel runs as the web user, never as root: artisan loads
+# bootstrap/cache/*.php, and those files the web application may write - as
+# root, whoever breaks into the website would have the server with the next
+# deploy. Also nothing in storage/ ends up belonging to root: the rate
+# limiter of the API once found such a cache directory, and every agent
+# request from the IPs hashed into it ended in a 500.
+WEB_USER="${WEB_USER:-www-data}"
+if [ "$(id -u)" -eq 0 ] && id "$WEB_USER" >/dev/null 2>&1; then
+    AS_WEB=1
+else
+    AS_WEB=0
+fi
+
+as_web() {
+    if [ "$AS_WEB" -eq 1 ]; then
+        runuser -u "$WEB_USER" -- env HOME=/tmp "$@"
+    else
+        "$@"
+    fi
+}
+
+artisan() {
+    as_web php artisan "$@"
+}
+
+# How far it got, for update.sh: up to "build" only files have changed and
+# the previous version can be put back; from "database" on it cannot.
+stage() {
+    if [ -n "${DEPLOY_STAGE_FILE:-}" ]; then
+        echo "$1" > "$DEPLOY_STAGE_FILE"
+    fi
+}
+
+stage build
+
+# DEPLOY_REF: a certain commit (update.sh), already fetched and checked.
+if [ -n "${DEPLOY_REF:-}" ]; then
+    echo "==> Stand ${DEPLOY_REF}"
+    git reset --hard "$DEPLOY_REF"
+else
+    echo "==> Stand von origin/${BRANCH} holen"
+    git fetch --prune origin
+    git reset --hard "origin/${BRANCH}"
+fi
+
+if [ "$AS_WEB" -eq 1 ]; then
+    chown -R "$WEB_USER:$WEB_USER" storage bootstrap/cache
+
+    # artisan needs the .env, and with an archive password the backup puts it
+    # in (APP_KEY). As root:root 640 the scheduler (www-data) could not read
+    # it, and every nightly backup failed with "ZipArchive::close():
+    # Permission denied".
+    if [ -f .env ]; then
+        chgrp "$WEB_USER" .env
+        chmod 640 .env
+    fi
+fi
 
 echo "==> PHP-Abhaengigkeiten"
 if [ "$IS_DEMO" -eq 1 ]; then
     # ohne --no-dev: die Demo-Daten brauchen fakerphp/faker
-    composer install --no-interaction --prefer-dist --optimize-autoloader
+    composer install --no-interaction --prefer-dist --no-scripts --optimize-autoloader
 else
-    composer install --no-interaction --prefer-dist --no-dev --optimize-autoloader
+    composer install --no-interaction --prefer-dist --no-scripts --no-dev --optimize-autoloader
 fi
+# What Composer's scripts would have done - as the web user. The old caches
+# first: they name packages that may be gone.
+rm -f bootstrap/cache/config.php bootstrap/cache/packages.php bootstrap/cache/services.php
+artisan package:discover
 
 echo "==> Frontend bauen"
 npm ci
@@ -69,44 +130,26 @@ fi
 # Sekunden: Migrationen und das Zuruecksetzen fassen die Datenbank an, und
 # waehrend die Caches neu geschrieben werden, sind sie kurz unvollstaendig.
 echo "==> Wartungsmodus an"
-php artisan down --retry=15 || true
+artisan down --retry=15 || true
 # Auch bei einem Fehler zwischendurch die Seite wieder freigeben.
-trap 'php artisan up || true' EXIT
+trap 'artisan up || true' EXIT
 
 echo "==> Migrationen"
 # DomPDF legt seine Schriftenliste hier ab und braucht Schreibrechte -
 # fehlte der Ordner, endete "PDF erstellen" in einer Fehlerseite.
-mkdir -p storage/fonts storage/app/pdf-exports
+as_web mkdir -p storage/fonts storage/app/pdf-exports
 
-php artisan migrate --force
+stage database
+artisan migrate --force
 
 echo "==> Caches neu aufbauen"
-php artisan config:cache
-php artisan route:cache
-php artisan view:cache
+artisan config:cache
+artisan route:cache
+artisan view:cache
 
 if [ "$IS_DEMO" -eq 1 ]; then
     echo "==> Demo-Datenbank zuruecksetzen"
-    php artisan demo:reset
-fi
-
-# As root, every artisan call above can leave files in storage/ that belong
-# to root - cache directories, compiled views, logs. The web server
-# (www-data) then cannot write there: the rate limiter of the API found
-# such a cache directory and every agent request from the IPs hashed into
-# it ended in a 500. Give them back after each deploy.
-WEB_USER="${WEB_USER:-www-data}"
-if [ "$(id -u)" -eq 0 ] && id "$WEB_USER" >/dev/null 2>&1; then
-    echo "==> Rechte von storage/ und bootstrap/cache/ an $WEB_USER"
-    chown -R "$WEB_USER:$WEB_USER" storage bootstrap/cache
-
-    # With an archive password the backup puts the .env in (APP_KEY). As
-    # root:root 640 the scheduler (www-data) could not read it, and every
-    # nightly backup failed with "ZipArchive::close(): Permission denied".
-    if [ -f .env ]; then
-        chgrp "$WEB_USER" .env
-        chmod 640 .env
-    fi
+    artisan demo:reset
 fi
 
 echo "==> Fertig"

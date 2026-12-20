@@ -107,6 +107,31 @@ base64 wraps easily when copied, and a value damaged that way only shows up duri
 
 ## Updating
 
+### By itself
+
+**Admin › Settings › Updates** says what happens when there is a new version: nothing, only tell me
+(the default), or install it at the chosen time. Installing is done by [`update.sh`](update.sh), a
+cron job of **root** — the website itself may not change its own code. Set it up once:
+
+```bash
+echo '* * * * * root cd /var/www/dokuvault && ./update.sh >> /var/log/dokuvault-update.log 2>&1' > /etc/cron.d/dokuvault-update
+```
+
+The code has to belong to **root** for this, only `storage/` and `bootstrap/cache/` to the web user.
+Otherwise the website could change the script that root runs.
+
+Only released versions are installed, never an older state, and nothing that would drop commits made
+on the server. `backup:run` runs first; if the backup fails, there is no update. If installing stops
+before the migrations, the previous version comes back. A version that failed is not tried again
+every night, only at the press of the button.
+
+To look for a new version DokuVault calls `api.github.com` once an hour and sends nothing about the
+installation. “Off” stops that. A fork names its repository in `.env` as
+`UPDATE_REPOSITORY=name/repo`; `SELF_UPDATE=false` blocks installing. An installation in Docker only
+tells you.
+
+### By hand
+
 If you set up the deploy from the previous section, there is nothing to do here: a push to `main`
 handles it. For an installation without the GitHub connection, it is the same order by hand.
 

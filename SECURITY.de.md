@@ -4,7 +4,7 @@
 
 ## Unterstützte Versionen
 
-Das Projekt nutzt eine datumsbasierte Versionierung (`JJ.MM.TT`, siehe [changelog.md](changelog.md)).
+Versionen zählen als `1.0.0` (bis Dezember 2026 als Datum, siehe [changelog.md](changelog.md)).
 Sicherheitsrelevante Fixes fließen in die jeweils aktuelle Version ein — bitte halte deine
 Installation aktuell.
 

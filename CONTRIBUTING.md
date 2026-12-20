@@ -66,21 +66,18 @@ A test makes sure no entry in `lang/en.json` is orphaned. A new language needs a
 
 ## Changelog & versioning
 
-The version is date-based (`YY.MM.DD`). Every change adds an entry `## YY.MM.DD` (today's date) at
-the top of `changelog.md`, or extends today's entry — with the sections `### Added` / `### Changed` /
-`### Fixed` / `### Internal`. Keep entries short: one or two sentences per point; the long reasoning
-belongs in the commit message. The version shown in the footer is read from the topmost entry.
+Versions are numbered `MAJOR.MINOR.PATCH`: PATCH for fixes, MINOR for something new, MAJOR for a
+large rebuild or anything that needs manual work when updating. Up to December 2026 they were dates
+(`26.12.20`); those entries stay as they are.
 
-A release is a Git tag on the state that introduces the version, in the format `vYY.MM.DD` — so
-`v26.08.02` for the changelog entry `## 26.08.02`. Older tags use other spellings; the format named
-here is the one that counts.
+Every change adds its point under `## In Arbeit` at the top of `changelog.md` — with the sections
+`### Added` / `### Changed` / `### Fixed` / `### Security` / `### Internal`. Keep entries short: one
+or two sentences per point; the long reasoning belongs in the commit message.
 
-```bash
-git tag -a v26.08.02 -m "26.08.02" && git push github v26.08.02
-```
-
-What gets tagged is what someone should be able to install — not every changelog entry. Anyone
-running DokuVault themselves can then pin a state instead of following `main`.
+**Releasing** means renaming that heading to `## 1.2.0 (20.12.2026)` and pushing to `main`. Once the
+tests are green, [`release.yml`](.github/workflows/release.yml) creates the tag `v1.2.0` and the
+GitHub release from it. Installations that update themselves get exactly that state; what stands
+under `## In Arbeit` never reaches them. The version shown in the footer is the topmost number.
 
 ## Pull requests
 

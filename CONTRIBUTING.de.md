@@ -61,23 +61,19 @@ Eintrag in `config/custom.php` unter `locales` und eine Datei `lang/<code>.json`
 
 ## Changelog & Versionierung
 
-Die Version ist datumsbasiert (`JJ.MM.TT`). Bei jeder Änderung wird oben in `changelog.md`
-ein Eintrag `## JJ.MM.TT` (heutiges Datum) ergänzt bzw. der heutige Eintrag erweitert —
-mit Abschnitten `### Added` / `### Changed` / `### Fixed` / `### Internal`. Einträge kurz halten:
+Versionen zählen als `HAUPT.NEBEN.FEHLER`: die letzte Stelle für behobene Fehler, die mittlere für
+Neues, die erste für große Umbauten oder alles, was beim Update Handarbeit verlangt. Bis Dezember
+2026 waren es Datumsangaben (`26.12.20`); diese Einträge bleiben, wie sie sind.
+
+Jede Änderung ergänzt ihren Punkt unter `## In Arbeit` oben in `changelog.md` – mit den Abschnitten
+`### Added` / `### Changed` / `### Fixed` / `### Security` / `### Internal`. Einträge kurz halten:
 ein bis zwei Sätze je Punkt, die ausführliche Begründung gehört in die Commit-Nachricht.
-Die im Footer angezeigte Version wird automatisch aus dem obersten Eintrag gelesen.
 
-Ein Release ist ein Git-Tag auf dem Stand, der die Version einführt, im Format
-`vJJ.MM.TT` – also `v26.08.02` zum Changelog-Eintrag `## 26.08.02`. Ältere Tags folgen
-noch anderen Schreibweisen; maßgeblich ist die hier genannte.
-
-```bash
-git tag -a v26.08.02 -m "26.08.02" && git push github v26.08.02
-```
-
-Getaggt wird, was jemand installieren können soll – nicht jeder Changelog-Eintrag. Wer
-DokuVault selbst betreibt, kann sich damit auf einen Stand festlegen, statt `main` zu
-folgen.
+**Veröffentlichen** heißt: diese Überschrift in `## 1.2.0 (20.12.2026)` umbenennen und auf `main`
+pushen. Sind die Tests grün, legt [`release.yml`](.github/workflows/release.yml) daraus den Tag
+`v1.2.0` und das Release auf GitHub an. Installationen, die sich selbst aktualisieren, bekommen
+genau diesen Stand; was unter `## In Arbeit` steht, erreicht sie nicht. Die im Footer angezeigte
+Version ist die oberste Nummer.
 
 ## Pull Requests
 

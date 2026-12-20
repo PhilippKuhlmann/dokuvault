@@ -345,6 +345,8 @@ Dokumentation ist es genau das, was man nachschlägt. `--ohne-kennwoerter` schal
 - **Statistik** – System (Datenbank, Dateien, Platte, Arbeitsspeicher, Last, Warteschlange),
   API-Auslastung je Stunde und Endpunkt, Datenwachstum je Bereich und Kunde, Zustand der Agenten,
   Anmeldungen und Änderungen; ein nächtlicher Schnappschuss hält den Verlauf
+- **Selbst aktualisieren** – neue Versionen nur melden oder zur gewählten Uhrzeit installieren, mit
+  Sicherung davor ([Einrichtung](DEPLOYMENT.de.md#aktualisieren))
 - **Eigene Sicherung** – im Adminbereich eingestellt: Zeitplan, SFTP- oder FTP/FTPS-Ziel mit
   Verbindungstest, Aufbewahrung, Archivpasswort (dann kommt auch die `.env` mit dem `APP_KEY` mit),
   Benachrichtigungsadresse, Download vorhandener Sicherungen und Anleitung zum Wiederherstellen; eine
@@ -523,7 +525,7 @@ Wiederherstellung Schritt für Schritt.
 Eine bestehende Installation auf einen neueren Stand bringen – Backup, `git pull`,
 Abhängigkeiten, Migrationen – steht Schritt für Schritt in
 **[DEPLOYMENT.de.md → Aktualisieren](DEPLOYMENT.de.md#aktualisieren)**. Wer sich auf eine
-Version festlegen will statt `main` zu folgen, nimmt einen Tag im Format `vJJ.MM.TT`.
+Version festlegen will statt `main` zu folgen, nimmt einen Tag wie `v1.0.0`.
 
 ### Automatisch deployen
 

@@ -13,5 +13,5 @@ idealerweise ein Test dazu, der ohne die Änderung fehlschlägt.
 
 - [ ] `php artisan test` läuft durch
 - [ ] `./vendor/bin/pint` über die geänderten Dateien gelaufen
-- [ ] Eintrag in `changelog.md` unter dem heutigen Datum
+- [ ] Eintrag in `changelog.md` unter `## In Arbeit`
 - [ ] Betrifft es bestehende Installationen (Migration, `.env`, Berechtigung)? Dann steht das im Changelog-Eintrag.
