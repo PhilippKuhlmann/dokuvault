@@ -14,6 +14,10 @@
 
 - **Wechselt ein Gerät den Standort, wird sein Raum geleert.** Ein Raum gehört immer zu genau einem Standort.
 
+### Security
+
+- **Guzzle 8.8.1 schließt eine gemeldete Sicherheitslücke.** Guzzle ist die Bibliothek, über die DokuVault andere Server abruft.
+
 ## 26.12.16
 
 ### Changed
