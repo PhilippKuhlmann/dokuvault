@@ -5,6 +5,7 @@ namespace App\Support;
 use App\Models\AgentInstallation;
 use App\Models\AgentToken;
 use App\Models\Backup;
+use App\Models\BookedService;
 use App\Models\Certificate;
 use App\Models\Computer;
 use App\Models\Concerns\HasProcurement;
@@ -75,6 +76,21 @@ class CustomerDashboard
                 'licensesoftware',
                 $lizenz->id,
             ))
+            ->values();
+    }
+
+    /** Names of the booked services, or null without the right. */
+    public function services(): ?Collection
+    {
+        if (! Gate::forUser($this->nutzer)->allows('bookedservice_view')) {
+            return null;
+        }
+
+        return BookedService::with('managedService')
+            ->where('customer_id', $this->kunde->id)
+            ->get()
+            ->pluck('managedService.name')
+            ->sort(SORT_NATURAL | SORT_FLAG_CASE)
             ->values();
     }
 

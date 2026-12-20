@@ -83,6 +83,7 @@ class CustomerController extends Controller
 
         $expiringLicenses = $uebersicht->lizenzen();
         $expiringCertificates = $uebersicht->zertifikate();
+        $services = $uebersicht->services();
         $expiringWarranties = $uebersicht->garantien();
         $endOfSupport = $uebersicht->supportEnde();
         $recentChanges = $uebersicht->letzteAenderungen();
@@ -107,7 +108,7 @@ class CustomerController extends Controller
             + $customer->adusers_count;
 
         return view('customer.dashboard', compact(
-            'customer', 'sites', 'contactpersons', 'tiles', 'expiringLicenses', 'expiringCertificates',
+            'customer', 'sites', 'contactpersons', 'tiles', 'expiringLicenses', 'expiringCertificates', 'services',
             'expiringWarranties', 'endOfSupport', 'recentChanges', 'agentWarnings',
             'openWizardRun', 'wizardCompleted', 'inventoryCount'
         ));

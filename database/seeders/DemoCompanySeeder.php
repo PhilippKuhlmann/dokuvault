@@ -8,6 +8,7 @@ use App\Models\ADDomainHost;
 use App\Models\ADGroup;
 use App\Models\ADUser;
 use App\Models\Backup;
+use App\Models\BookedService;
 use App\Models\Camera;
 use App\Models\Certificate;
 use App\Models\ChecklistOption;
@@ -33,6 +34,7 @@ use App\Models\LoginWebsite;
 use App\Models\Machine;
 use App\Models\Mailbox;
 use App\Models\MailboxProvider;
+use App\Models\ManagedService;
 use App\Models\NAS;
 use App\Models\Network;
 use App\Models\NetworkShare;
@@ -119,6 +121,7 @@ class DemoCompanySeeder extends Seeder
 
         $this->customerLogins();
         $this->contacts();
+        $this->bookedServices();
         $this->networks();
         $this->internet();
         $people = $this->activeDirectory();
@@ -1186,6 +1189,14 @@ class DemoCompanySeeder extends Seeder
                 'name' => $name, 'username' => $user, 'key' => implode('-', str_split($this->serial('sw-'.$name, 20), 5)),
                 'start_date' => $from->toDateString(), 'end_date' => $to->toDateString(), 'abo' => $abo, 'agent_identifier' => $agentId,
             ]);
+        }
+    }
+
+    /** What the customer has booked; monitoring is left open on purpose. */
+    private function bookedServices(): void
+    {
+        foreach (['Patch-Management', 'Backup-Prüfung'] as $name) {
+            $this->make(BookedService::class, ['managed_service_id' => ManagedService::firstOrCreate(['name' => $name])->id]);
         }
     }
 

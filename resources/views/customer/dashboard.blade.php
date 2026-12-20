@@ -18,6 +18,16 @@
             @endcan
         </div>
 
+        {{-- What the customer has booked, at a glance - the same for every
+             technician who opens the page. --}}
+        @if ($services?->isNotEmpty())
+            <a href="{{ route('bookedservice.index', $customer) }}" class="mb-5 -mt-2 flex flex-wrap items-center gap-2" aria-label="{{ __('Gebuchte Leistungen') }}">
+                @foreach ($services as $service)
+                    <span class="rounded-md bg-cerulean-50 px-2 py-1 text-xs font-medium text-cerulean-700 dark:bg-cerulean-900/30 dark:text-cerulean-300">{{ $service }}</span>
+                @endforeach
+            </a>
+        @endif
+
         @php $wizardPermissions = collect(config('custom.wizard_steps'))->pluck('permission')->all(); @endphp
         @canany($wizardPermissions)
             @if ($openWizardRun || ($inventoryCount <= 2 && ! $wizardCompleted))

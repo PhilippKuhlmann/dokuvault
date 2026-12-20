@@ -424,6 +424,12 @@ class Customer extends Model
         return $this->belongsToMany(ChecklistTemplateItem::class, 'checklist_template_item_hidden');
     }
 
+    /** @return HasMany<BookedService, $this> */
+    public function bookedServices(): HasMany
+    {
+        return $this->hasMany(BookedService::class);
+    }
+
     public function certificates(): HasMany
     {
         return $this->hasMany(Certificate::class);

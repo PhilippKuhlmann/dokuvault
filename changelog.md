@@ -4,6 +4,8 @@
 
 ### Added
 
+- **Gebuchte Leistungen beim Kunden.** Unter Kunde › Leistungen lässt sich anhaken, was ein Kunde gebucht hat. Die gebuchten Leistungen stehen auch oben auf der Kundenseite.
+- **Welche Leistungen es gibt, ist frei wählbar.** Der Katalog steht unter Admin › Auswahlmenüs › Leistungen; vorbelegt sind Patch-Management, Monitoring und Backup-Prüfung. Zu jeder Leistung zeigt er, welche Kunden sie haben und welche nicht.
 - **Räume beim Kunden.** Unter Kunde › Räume lassen sich je Standort Räume anlegen, mit Etage und Notiz. An Servern, Access Points, Computern und allen anderen Geräten, an Serverschränken und Patchfeldern gibt es dafür das Feld „Raum“. Es ist überall freiwillig.
 - **Der Raum zeigt, was in ihm steht.** Aufgeklappt listet er seine Geräte auf, jedes mit Link.
 - **Eingebaute Geräte stehen im Raum ihres Schranks.** Am Gerät muss dafür nichts eingetragen werden.

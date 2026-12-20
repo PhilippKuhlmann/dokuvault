@@ -107,6 +107,13 @@ class PermissionRoleSeeder extends Seeder
             $customerViewAny->assignPermission($permission);
         }
 
+        // Customers see what they have booked, but never decide it: ticking
+        // (bookedservice_manage) stays with admin and technicians - the same
+        // as the migration does for existing installations.
+        $viewServices = Permission::where('name', 'bookedservice_view')->first();
+        $customerViewAny->assignPermission($viewServices);
+        $customerDelete->assignPermission($viewServices);
+
         // standard kunde lesen schreiben
         $permissions = Permission::getviewAny()->get();
         foreach ($permissions as $permission) {

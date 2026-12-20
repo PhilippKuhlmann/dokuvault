@@ -328,6 +328,20 @@
         ]" />
     @endif
 
+    @if (($pdfOwner ?? null) && \Illuminate\Support\Facades\Gate::forUser($pdfOwner)->allows('bookedservice_view'))
+        @php
+            $services = $customer->bookedServices()->with('managedService')->get()->pluck('managedService.name')->sort(SORT_NATURAL | SORT_FLAG_CASE);
+        @endphp
+        @if ($services->isNotEmpty())
+            <div class="section">
+                <div class="heading" data-toc="{{ __('Gebuchte Leistungen') }}">{{ __('Gebuchte Leistungen') }}</div>
+                @foreach ($services as $service)
+                    <div class="card-title">{{ $service }}</div>
+                @endforeach
+            </div>
+        @endif
+    @endif
+
     <x-pdf.section :title="__('Ansprechpartner')" :items="$customer->contactpersons" :titleField="fn($c) => trim(($c->first_name ?? '').' '.($c->last_name ?? ''))" :groups="[
         'Kontakt' => ['Funktion' => 'role', 'Telefon' => 'phone', 'E-Mail' => 'mail'],
     ]" />

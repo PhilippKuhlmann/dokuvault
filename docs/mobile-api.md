@@ -167,6 +167,7 @@ Dashboard = {
     warranties:    [Frist],   // Hardware aller Arten, eigene Garantiefrist
     end_of_support: [Frist]    // Geräte (eol_date) und Betriebssysteme, EOL-Frist
   },
+  services:    [string] | null,   // Namen der gebuchten Leistungen, null ohne Recht bookedservice_view
   sites:       [ObjektKurz],
   contacts: [ObjektKurz + { role|null, phone|null, email|null }],
   agents:         [{ name, kind, text, severe: bool }] | null,
@@ -753,3 +754,4 @@ Regeln:
 | 2026-10-31 | Neu: Dashboard, Papierkorb, Netzplan, Checklisten, Auto-Dokumentation, PDF-Export, Profil/Sprache/Changelog, Erstaufnahme-Assistent | Backend |
 | 2026-11-01 | **Alle Schlüssel englisch**: Antworten, Anfragen und Enum-Werte von `/api/mobile` tragen jetzt englische `snake_case`-Namen (`typ→type`, `titel→title`, `darf_*→may_*`, `art→kind`, `wert→value`, …). Deutsch bleiben nur die Feldarten aus `config/forms.php` und die Schlüssel in der verschlüsselten `challenge`. **Bricht alte App-Versionen** | beide |
 | 2026-12-20 | Neu: Räume. Typ `room` (Liste, Formular, Detail wie jeder andere Typ); optionales Feld `room_id` (`kind: "auswahl"`) in den Geräteformularen; `room` an Rack und Patchfeld (additiv). Ein Raum muss zum Standort passen (sonst 422 `room_id`); wechselt nur der Standort, leert der Server den Raum | Backend |
+| 2026-12-20 | Neu: Dashboard liefert `services`, die gebuchten Leistungen (additiv). Anhaken geht nur im Browser | Backend |

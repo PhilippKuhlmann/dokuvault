@@ -2258,5 +2258,15 @@
     "kein Raum": "no room",
     "wie der Schrank: :raum": "same as the rack: :raum",
     "Steht in diesem Raum": "In this room",
-    "Noch nichts zugeordnet. Der Raum lässt sich am Gerät auswählen.": "Nothing assigned yet. The room can be chosen on the device."
+    "Noch nichts zugeordnet. Der Raum lässt sich am Gerät auswählen.": "Nothing assigned yet. The room can be chosen on the device.",
+    "Leistungen": "Managed services",
+    "Neue Leistung": "New service",
+    "Leistung bearbeiten": "Edit service",
+    "Leistungen Gesamt": "Services in total",
+    "Gebucht von": "Booked by",
+    "Nicht gebucht": "Not booked",
+    "Gebuchte Leistungen": "Booked services",
+    "Löschen geht erst, wenn die Leistung bei keinem Kunden mehr angehakt ist.": "It can be deleted once no customer has it ticked any more.",
+    "Diese Leistung ist noch bei Kunden angehakt.": "This service is still ticked for customers.",
+    "Es sind noch keine Leistungen angelegt. Das geht unter Admin › Auswahlmenüs › Leistungen.": "There are no services yet. Add them under Admin › Dropdowns › Managed services."
 }

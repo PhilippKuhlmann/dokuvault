@@ -3,6 +3,7 @@
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AgentTokenController;
 use App\Http\Controllers\BackupDownloadController;
+use App\Http\Controllers\BookedServiceController;
 use App\Http\Controllers\BrandingController;
 use App\Http\Controllers\ChangelogController;
 use App\Http\Controllers\ChecklistController;
@@ -19,6 +20,7 @@ use App\Http\Controllers\LicenseWindowsController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\MailboxProviderController;
 use App\Http\Controllers\MailSettingController;
+use App\Http\Controllers\ManagedServiceController;
 use App\Http\Controllers\NetworkController;
 use App\Http\Controllers\NetworkMapController;
 use App\Http\Controllers\NetworkScanFindingController;
@@ -285,6 +287,14 @@ Route::middleware(['auth', 'isAdmin'])->group(function () {
             Route::patch('/service/{service}', [ServiceController::class, 'update'])->name('admin.service.update');
             Route::delete('/service/{service}', [ServiceController::class, 'destroy'])->name('admin.service.destroy');
 
+            // Services the company offers, ticked per customer (ADR-0019)
+            Route::get('/managedservice', [ManagedServiceController::class, 'index'])->name('admin.managedservice.index');
+            Route::post('/managedservice/create', [ManagedServiceController::class, 'store'])->name('admin.managedservice.store');
+            Route::get('/managedservice/create', [ManagedServiceController::class, 'create'])->name('admin.managedservice.create');
+            Route::get('/managedservice/{managedService}/edit', [ManagedServiceController::class, 'edit'])->name('admin.managedservice.edit');
+            Route::patch('/managedservice/{managedService}', [ManagedServiceController::class, 'update'])->name('admin.managedservice.update');
+            Route::delete('/managedservice/{managedService}', [ManagedServiceController::class, 'destroy'])->name('admin.managedservice.destroy');
+
             // Mailbox Providor
             Route::get('/mailboxprovider', [MailboxProviderController::class, 'index'])->name('admin.mailboxprovider.index');
             Route::post('/mailboxprovider/create', [MailboxProviderController::class, 'store'])->name('admin.mailboxprovider.store');
@@ -402,6 +412,7 @@ Route::middleware(['auth', 'isCustomer'])->group(function () {
             foreach (ObjectListController::types() as $type) {
                 Route::get($type, ObjectListController::class)->name($type.'.index')->defaults('type', $type);
             }
+            Route::get('bookedservice', [BookedServiceController::class, 'index'])->name('bookedservice.index');
 
             Route::resource('network', NetworkController::class)->only(['index']);
             Route::resource('rack', RackController::class)->except(['show']);

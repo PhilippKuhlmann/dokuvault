@@ -96,6 +96,7 @@ final class TransferMap
         'checklist_templates' => ['key' => ['type'], 'create' => true],
         'checklist_template_items' => ['key' => ['checklist_template_id', 'section', 'title'], 'create' => false],
         'mailbox_providers' => ['key' => ['name'], 'create' => true],
+        'managed_services' => ['key' => ['name'], 'create' => true],
         'operating_systems' => ['key' => ['name'], 'create' => true],
         'rack_catalog_items' => ['key' => ['name'], 'create' => true],
         'users' => ['key' => ['username'], 'create' => false],

@@ -39,6 +39,8 @@ class DashboardController extends Controller
                 'warranties' => $this->deadlines($uebersicht->garantien()),
                 'end_of_support' => $this->deadlines($uebersicht->supportEnde()),
             ],
+            // Names of the booked services, null without the right.
+            'services' => $uebersicht->services(),
             'sites' => $uebersicht->sites()
                 ->map(fn ($standort) => $this->objekte->kurz($standort, 'site'))
                 ->values(),

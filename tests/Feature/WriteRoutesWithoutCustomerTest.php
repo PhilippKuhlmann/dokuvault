@@ -77,6 +77,7 @@ const REVIEWED_WRITE_ROUTES = [
     'POST admin/operatingsystem/create', 'PATCH admin/operatingsystem/{operatingSystem}',
     'POST admin/rackcatalogitem/create', 'PATCH admin/rackcatalogitem/{rackcatalogitem}', 'DELETE admin/rackcatalogitem/{rackcatalogitem}',
     'POST admin/service/create', 'PATCH admin/service/{service}', 'DELETE admin/service/{service}',
+    'POST admin/managedservice/create', 'PATCH admin/managedservice/{managedService}', 'DELETE admin/managedservice/{managedService}',
     // Old addresses, redirects for every method.
     'POST admin/papierkorb', 'PUT admin/papierkorb', 'PATCH admin/papierkorb', 'DELETE admin/papierkorb',
     'POST admin/protokoll-historie', 'PUT admin/protokoll-historie', 'PATCH admin/protokoll-historie', 'DELETE admin/protokoll-historie',

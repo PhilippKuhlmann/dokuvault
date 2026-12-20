@@ -295,6 +295,7 @@ return [
         'admin.rackcatalogitem' => 'Rack-Katalog',
         'admin.devicemodel' => 'Gerätemodelle',
         'admin.service' => 'Dienste',
+        'admin.managedservice' => 'Leistungen',
         'admin.eol' => 'Support-Ende (EOL)',
     ],
 
@@ -1397,6 +1398,10 @@ return [
         'checklist_manage' => 'Checklisten bearbeiten',
         'checklist_request' => 'Neue Mitarbeiter melden',
         'checklist_approve' => 'Berechtigungen freigeben',
+        // What a customer has booked (ADR-0019). The catalog itself is
+        // admin_catalog.
+        'bookedservice_view' => 'Gebuchte Leistungen sehen',
+        'bookedservice_manage' => 'Gebuchte Leistungen ändern',
     ],
 
     /*
