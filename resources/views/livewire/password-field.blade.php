@@ -21,13 +21,13 @@
         <span x-ref="pw" class="min-w-24 select-all break-all font-mono text-sm leading-5 text-gray-900 dark:text-gray-100">{{ $wert }}</span>
     @else
         <input type="text" disabled value="••••••••••" aria-label="{{ __('Verdecktes Kennwort') }}"
-            class="w-24 min-w-0 p-0 text-sm font-mono bg-transparent border-0 text-gray-400 dark:text-gray-500 select-none">
+            class="w-24 min-w-0 p-0 text-sm font-mono bg-transparent border-0 text-gray-500 dark:text-gray-400 select-none">
     @endif
 
     {{-- Level "read without passwords" (CustomerAccess): covered for good,
          a lock instead of eye and copy. --}}
     @if (! $mayReveal)
-        <span class="shrink-0 text-gray-400 dark:text-gray-500" title="{{ __('Kennwörter sind für dein Team bei diesem Kunden verborgen.') }}">
+        <span class="shrink-0 text-gray-500 dark:text-gray-400" title="{{ __('Kennwörter sind für dein Team bei diesem Kunden verborgen.') }}">
             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 13a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z" />
                 <path d="M8 11V7a4 4 0 1 1 8 0v4" />
@@ -37,7 +37,7 @@
     @else
     {{-- Auge: aufdecken bzw. verbergen. --}}
     <button type="button" tabindex="-1" wire:click="{{ $offen ? 'hide' : 'show' }}"
-        title="{{ $offen ? __('Passwort verbergen') : __('Passwort anzeigen') }}"
+        title="{{ $offen ? __('Kennwort verbergen') : __('Kennwort anzeigen') }}"
         class="shrink-0 text-gray-400 hover:text-cerulean-600 dark:text-gray-500 dark:hover:text-gray-300">
         @if ($offen)
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
@@ -53,7 +53,7 @@
 
     {{-- Kopieren: offen aus dem DOM, zugeklappt über den Server - ohne
          aufzudecken. --}}
-    <button type="button" tabindex="-1" title="{{ __('Passwort kopieren') }}"
+    <button type="button" tabindex="-1" title="{{ __('Kennwort kopieren') }}"
         @if ($offen)
             x-on:click="$kopieren($refs.pw.textContent)"
         @else

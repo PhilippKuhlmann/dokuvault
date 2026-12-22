@@ -33,5 +33,8 @@
     ":count Punkt|:count Punkte": ":count Punkt|:count Punkte",
     ":n Bereich erfasst|:n Bereiche erfasst": ":n Bereich erfasst|:n Bereiche erfasst",
     "{1} Ein Passkey eingerichtet.|[2,*] :count Passkeys eingerichtet.": "{1} Ein Passkey eingerichtet.|[2,*] :count Passkeys eingerichtet.",
-    "{1}vorheriges Kennwort anzeigen|[2,*]:anzahl vorherige anzeigen": "{1}vorheriges Kennwort anzeigen|[2,*]:anzahl vorherige anzeigen"
+    "{1}vorheriges Kennwort anzeigen|[2,*]:anzahl vorherige anzeigen": "{1}vorheriges Kennwort anzeigen|[2,*]:anzahl vorherige anzeigen",
+    "Nicht gelöscht: Daran hängt noch :count Eintrag, er würde mit verschwinden.|Nicht gelöscht: Daran hängen noch :count Einträge, sie würden mit verschwinden.": "Nicht gelöscht: Daran hängt noch :count Eintrag, er würde mit verschwinden.|Nicht gelöscht: Daran hängen noch :count Einträge, sie würden mit verschwinden.",
+    ":count Eintrag bleibt: Daran hängen noch andere, die mit verschwinden würden.|:count Einträge bleiben: Daran hängen noch andere, die mit verschwinden würden.": ":count Eintrag bleibt: Daran hängen noch andere, die mit verschwinden würden.|:count Einträge bleiben: Daran hängen noch andere, die mit verschwinden würden.",
+    ":count Mitglied|:count Mitglieder": ":count Mitglied|:count Mitglieder"
 }

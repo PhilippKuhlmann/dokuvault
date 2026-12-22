@@ -370,7 +370,7 @@ class MobileObjects
             'mehrzeilig' => ['multiline', (string) $roh],
             'optionen' => ['text', __((string) ($this->optionen($feld)[$roh] ?? $roh))],
             'standort' => ['text', $objekt->site?->name],
-            'auswahl' => ['text', $feld['quelle']::find($roh)?->{$feld['anzeige'] ?? 'name'}],
+            'auswahl' => ['text', ($entry = $feld['quelle']::find($roh)) ? ObjectForm::label($entry, $feld['anzeige'] ?? 'name') : null],
             default => [$this->typeFromText($roh), (string) $roh],
         };
 

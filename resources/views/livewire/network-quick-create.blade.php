@@ -28,12 +28,13 @@
             x-on:keydown.meta.enter.prevent="$wire.save()"
             x-on:keydown.ctrl.enter.prevent="$wire.save()">
 
-            <div class="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-xl border border-gray-200 bg-white px-5 pt-5 text-left shadow-lg dark:border-gray-700 dark:bg-gray-800">
+            <div role="dialog" aria-modal="true" aria-label="{{ $bearbeiteId ? __('VLAN bearbeiten') : __('Neu').': '.__('VLAN') }}"
+                class="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-xl border border-gray-200 bg-white px-5 pt-5 text-left shadow-lg dark:border-gray-700 dark:bg-gray-800">
                 {{-- Bei der Rueckfrage keine Ueberschrift: Der rote Kasten stellt
                      die Frage schon, zweimal dasselbe waere Fuellmaterial. --}}
                 @unless ($loeschenGefragt)
                     <div class="mb-4 text-lg font-CoconPro text-chathams-blue-800 dark:text-gray-100">
-                        {{ $bearbeiteId ? __('VLAN bearbeiten') : __('Neues VLAN') }}
+                        {{ $bearbeiteId ? __('VLAN bearbeiten') : __('Neu').': '.__('VLAN') }}
                     </div>
                 @endunless
 

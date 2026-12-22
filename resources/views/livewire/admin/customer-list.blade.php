@@ -167,15 +167,15 @@
                                                     <x-svg.info class="mt-0.5 h-4 w-4 shrink-0" />
                                                     <div>
                                                         <p class="font-DINPro-bold">{{ __('Alle Kennwörter stehen in der Datei im Klartext.') }}</p>
-                                                        <p class="mt-1">{{ __('Geschützt sind sie nur durch das Passwort, das du hier festlegst. Wer Datei und Passwort hat, hat alle Zugangsdaten dieses Kunden. Datei sicher ablegen, Passwort getrennt davon aufbewahren – ohne das Passwort lässt sie sich nicht wieder importieren.') }}</p>
+                                                        <p class="mt-1">{{ __('Geschützt sind sie nur durch das Kennwort, das du hier festlegst. Wer Datei und Kennwort hat, hat alle Zugangsdaten dieses Kunden. Datei sicher ablegen, Kennwort getrennt davon aufbewahren – ohne das Kennwort lässt sie sich nicht wieder importieren.') }}</p>
                                                         <p class="mt-1">{{ __('Zum Öffnen braucht man ein Programm wie 7-Zip (Windows) oder Keka (macOS) – die Bordmittel können verschlüsselte ZIP-Dateien nicht öffnen.') }}</p>
                                                     </div>
                                                 </div>
                                                 <div class="flex flex-col gap-2">
                                                     <x-input.field type="password" name="password" required minlength="{{ \App\Http\Controllers\CustomerTransferController::MIN_PASSWORD }}"
-                                                        autocomplete="new-password" :placeholder="__('Passwort (mind. :n Zeichen)', ['n' => \App\Http\Controllers\CustomerTransferController::MIN_PASSWORD])" :aria-label="__('Passwort')" />
+                                                        autocomplete="new-password" :placeholder="__('Kennwort (mind. :n Zeichen)', ['n' => \App\Http\Controllers\CustomerTransferController::MIN_PASSWORD])" :aria-label="__('Kennwort')" />
                                                     <x-input.field type="password" name="password_confirmation" required
-                                                        autocomplete="new-password" :placeholder="__('Passwort wiederholen')" :aria-label="__('Passwort wiederholen')" />
+                                                        autocomplete="new-password" :placeholder="__('Kennwort wiederholen')" :aria-label="__('Kennwort wiederholen')" />
                                                     <label class="mt-1 inline-flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
                                                         <input type="checkbox" name="with_pdf" value="1" checked
                                                             class="rounded border-gray-300 text-cerulean-600 focus:ring-cerulean-500 dark:border-gray-600 dark:bg-gray-700">

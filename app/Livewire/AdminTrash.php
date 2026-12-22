@@ -8,6 +8,7 @@ use App\Models\Concerns\HasIpAddresses;
 use App\Models\Concerns\TracksChanges;
 use App\Models\Customer;
 use App\Support\CustomerAccess;
+use App\Support\DependentEntries;
 use App\Support\StoragePath;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Storage;
@@ -148,36 +149,60 @@ class AdminTrash extends Component
         [$klasse] = $eintrag;
         $objekt = $klasse::onlyTrashed()->findOrFail($id);
 
+        if ($anzahl = DependentEntries::count($objekt)) {
+            $this->dispatch('notice', text: trans_choice(
+                'Nicht gelöscht: Daran hängt noch :count Eintrag, er würde mit verschwinden.|Nicht gelöscht: Daran hängen noch :count Einträge, sie würden mit verschwinden.',
+                $anzahl
+            ));
+
+            return;
+        }
+
         $this->endgueltig($objekt);
 
         $this->dispatch('notice', text: __('Eintrag endgültig gelöscht.'));
     }
 
     /**
-     * Delete everything the filter shows right now.
+     * Delete everything the filter shows right now - except what still has
+     * entries hanging on it (DependentEntries). Those get another turn as
+     * long as something goes: a site whose devices are in the same list is
+     * free once they are deleted.
      */
     public function deleteAll(): void
     {
         $anzahl = 0;
 
-        foreach ($this->sammeln() as $zeile) {
-            [$klasse] = config("custom.trashables.{$zeile['slug']}");
-            $objekt = $klasse::onlyTrashed()->find($zeile['id']);
+        // Entries of a customer the user only reads stay (CustomerAccess):
+        // "delete all" deletes what it may, instead of stopping halfway.
+        $offen = $this->sammeln()
+            ->map(fn (array $zeile) => config("custom.trashables.{$zeile['slug']}")[0]::onlyTrashed()->find($zeile['id']))
+            ->filter(fn ($objekt) => $objekt
+                && CustomerAccess::canWrite(auth()->user(), $objekt->customer_id ? (int) $objekt->customer_id : null));
 
-            // Entries of a customer the user only reads stay (CustomerAccess):
-            // "delete all" deletes what it may, instead of stopping halfway.
-            if ($objekt && CustomerAccess::canWrite(auth()->user(), $objekt->customer_id ? (int) $objekt->customer_id : null)) {
-                $this->endgueltig($objekt);
-                $anzahl++;
-            }
-        }
+        do {
+            [$gehalten, $frei] = $offen->partition(fn ($objekt) => DependentEntries::count($objekt) > 0);
+            $frei->each(fn ($objekt) => $this->endgueltig($objekt));
+            $anzahl += $frei->count();
+            $offen = $gehalten;
+        } while ($frei->isNotEmpty() && $offen->isNotEmpty());
 
         $this->loeschenGefragt = false;
         $this->resetPage();
 
-        $this->dispatch('notice', text: $anzahl === 1
+        // One notice, not two: the second would replace the first.
+        $text = $anzahl === 1
             ? __('Ein Eintrag endgültig gelöscht.')
-            : __(':anzahl Einträge endgültig gelöscht.', ['anzahl' => $anzahl]));
+            : __(':anzahl Einträge endgültig gelöscht.', ['anzahl' => $anzahl]);
+
+        if ($offen->isNotEmpty()) {
+            $text .= ' '.trans_choice(
+                ':count Eintrag bleibt: Daran hängen noch andere, die mit verschwinden würden.|:count Einträge bleiben: Daran hängen noch andere, die mit verschwinden würden.',
+                $offen->count()
+            );
+        }
+
+        $this->dispatch('notice', text: $text);
     }
 
     /**

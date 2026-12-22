@@ -38,7 +38,7 @@
             @if (count($verlauf) > 1)
                 <x-statistik.balken :werte="$verlauf" farbe="bg-emerald-500 dark:bg-emerald-600" />
             @else
-                <p class="text-sm text-gray-400 dark:text-gray-500">{{ __('Der Verlauf entsteht ab jetzt – jede Nacht kommt ein Wert dazu.') }}</p>
+                <p class="text-sm text-gray-500 dark:text-gray-400">{{ __('Der Verlauf entsteht ab jetzt – jede Nacht kommt ein Wert dazu.') }}</p>
             @endif
         </x-panel>
 
@@ -60,7 +60,7 @@
                             <td @class(['px-4 py-2 text-right', 'text-green-600 dark:text-green-400' => $diff > 0, 'text-red-600 dark:text-red-400' => $diff < 0])>{{ $diff > 0 ? '+' : '' }}{{ number_format($diff, 0, ',', '.') }}</td>
                         </tr>
                     @empty
-                        <tr><td colspan="3" class="px-4 py-6 text-center text-sm text-gray-400 dark:text-gray-500">{{ __('Kein Kunde hat davon etwas.') }}</td></tr>
+                        <tr><td colspan="3" class="px-4 py-6 text-center text-sm text-gray-500 dark:text-gray-400">{{ __('Kein Kunde hat davon etwas.') }}</td></tr>
                     @endforelse
                 </tbody>
             </table>

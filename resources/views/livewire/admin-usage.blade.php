@@ -27,22 +27,22 @@
             <table class="w-full text-left text-sm text-gray-500 dark:text-gray-400">
                 <thead class="border-b border-gray-200 bg-gray-50 text-xs uppercase tracking-wide text-gray-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300">
                     <tr>
-                        <th class="px-4 py-2.5 font-semibold">{{ __('Benutzer') }}</th>
-                        <th class="px-4 py-2.5 text-right font-semibold">{{ __('Anmeldungen') }}</th>
-                        <th class="px-4 py-2.5 text-right font-semibold">{{ __('Änderungen') }}</th>
-                        <th class="px-4 py-2.5 font-semibold">{{ __('Zuletzt') }}</th>
+                        <th class="px-3 py-2.5 font-semibold">{{ __('Benutzer') }}</th>
+                        <th class="px-3 py-2.5 text-right font-semibold">{{ __('Anmeldungen') }}</th>
+                        <th class="px-3 py-2.5 text-right font-semibold">{{ __('Änderungen') }}</th>
+                        <th class="px-3 py-2.5 font-semibold">{{ __('Zuletzt') }}</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse ($jeBenutzer as $b)
                         <tr class="border-b border-gray-100 last:border-0 dark:border-gray-700">
-                            <td class="px-4 py-2 text-gray-900 dark:text-gray-100">{{ $b['name'] }}</td>
-                            <td class="px-4 py-2 text-right">{{ $b['anmeldungen'] }}</td>
-                            <td class="px-4 py-2 text-right text-gray-900 dark:text-gray-100">{{ $b['aenderungen'] }}</td>
-                            <td class="whitespace-nowrap px-4 py-2">{{ LocalTime::display($b['zuletzt'], 'd.m.Y H:i') }}</td>
+                            <td class="px-3 py-2 text-gray-900 dark:text-gray-100">{{ $b['name'] }}</td>
+                            <td class="px-3 py-2 text-right">{{ $b['anmeldungen'] }}</td>
+                            <td class="px-3 py-2 text-right text-gray-900 dark:text-gray-100">{{ $b['aenderungen'] }}</td>
+                            <td class="whitespace-nowrap px-3 py-2">{{ LocalTime::display($b['zuletzt'], 'd.m. H:i') }}</td>
                         </tr>
                     @empty
-                        <tr><td colspan="4" class="px-4 py-6 text-center text-sm text-gray-400 dark:text-gray-500">{{ __('Keine Einträge im Zeitraum.') }}</td></tr>
+                        <tr><td colspan="4" class="px-4 py-6 text-center text-sm text-gray-500 dark:text-gray-400">{{ __('Keine Einträge im Zeitraum.') }}</td></tr>
                     @endforelse
                 </tbody>
             </table>
@@ -59,11 +59,11 @@
                 <tbody>
                     @forelse ($jeBereich as $b)
                         <tr class="border-b border-gray-100 last:border-0 dark:border-gray-700">
-                            <td class="px-4 py-2 text-gray-900 dark:text-gray-100">{{ __($b['name']) }}</td>
+                            <td class="px-4 py-2 text-gray-900 dark:text-gray-100">{{ $b['name'] }}</td>
                             <td class="px-4 py-2 text-right text-gray-900 dark:text-gray-100">{{ $b['anzahl'] }}</td>
                         </tr>
                     @empty
-                        <tr><td colspan="2" class="px-4 py-6 text-center text-sm text-gray-400 dark:text-gray-500">{{ __('Keine Änderungen im Zeitraum.') }}</td></tr>
+                        <tr><td colspan="2" class="px-4 py-6 text-center text-sm text-gray-500 dark:text-gray-400">{{ __('Keine Änderungen im Zeitraum.') }}</td></tr>
                     @endforelse
                 </tbody>
             </table>

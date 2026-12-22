@@ -9,7 +9,7 @@
     {{-- id: Anker fuer das Screenshot-Werkzeug. Ohne ihn zeigte das Bild
          hauptsaechlich das Formular darueber und vom Rack nur die Oberkante. --}}
     <div id="bestueckung" class="text-lg font-CoconPro text-chathams-blue-800 dark:text-gray-100 mb-1">{{ __('Bestückung') }}</div>
-    <p class="text-sm text-gray-400 dark:text-gray-500 mb-4">
+    <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">
         {{ __('Geräte aus der Palette auf eine freie Höheneinheit ziehen – die Vorschau zeigt, welche Einheiten belegt würden. Oder per Knopf auf den untersten freien Platz einbauen. Eingebautes lässt sich ebenfalls per Ziehen verschieben.') }}
     </p>
 
@@ -44,7 +44,7 @@
         <div class="space-y-4 md:absolute md:inset-0 md:overflow-y-auto md:pr-2">
             @forelse ($palette as $group)
                 <div wire:key="palette-{{ $group['key'] }}">
-                    <div class="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500 mb-1">{{ $group['label'] }}</div>
+                    <div class="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-1">{{ $group['label'] }}</div>
                     <ul class="space-y-1">
                         @foreach ($group['devices'] as $device)
                             <li wire:key="palette-{{ $group['key'] }}-{{ $device->id }}"
@@ -60,11 +60,11 @@
                     </ul>
                 </div>
             @empty
-                <div class="text-sm text-gray-400 dark:text-gray-500">{{ __('Alle dokumentierten Geräte sind bereits verbaut.') }}</div>
+                <div class="text-sm text-gray-500 dark:text-gray-400">{{ __('Alle dokumentierten Geräte sind bereits verbaut.') }}</div>
             @endforelse
 
             <div>
-                <div class="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500 mb-1">{{ __('Katalog') }}</div>
+                <div class="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-1">{{ __('Katalog') }}</div>
                 <ul class="space-y-1">
                     @forelse ($catalog as $entry)
                         <li wire:key="catalog-{{ $entry->id }}"
@@ -81,7 +81,7 @@
                             </span>
                         </li>
                     @empty
-                        <li class="text-sm text-gray-400 dark:text-gray-500">
+                        <li class="text-sm text-gray-500 dark:text-gray-400">
                             {{ __('Noch keine Katalogelemente – im Adminbereich unter „Auswahlmenüs → Rack-Katalog" anlegen.') }}
                         </li>
                     @endforelse
@@ -100,12 +100,12 @@
              "PF-EG-01" als "PF-E..." dastand und "SW-Edge-01" als "SW-Edg...".
              Gekuerzt wird jetzt erst, wo es wirklich eng wird. --}}
         <div class="grow basis-0 min-w-80">
-            <div class="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500 mb-1">{{ __('Schema') }} · {{ __(\App\Models\Rack::SEITEN[$side]) }}</div>
+            <div class="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-1">{{ __('Schema') }} · {{ __(\App\Models\Rack::SEITEN[$side]) }}</div>
             @include('rack._grid', ['rack' => $rack, 'interactive' => true, 'seite' => $side])
         </div>
 
         <div class="basis-108 min-w-0 hidden lg:block">
-            <div class="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500 mb-1">{{ $side === 'front' ? __('Frontansicht') : __('Rückansicht') }}</div>
+            <div class="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-1">{{ $side === 'front' ? __('Frontansicht') : __('Rückansicht') }}</div>
             @include('rack._rackview', ['rack' => $rack, 'seite' => $side])
         </div>
 

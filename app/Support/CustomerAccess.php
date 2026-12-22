@@ -308,6 +308,21 @@ class CustomerAccess
     }
 
     /**
+     * Leaves out the rows of archived and deleted customers. For the console:
+     * nobody is signed in there, so no global scope does it (ADR-0011).
+     *
+     * @template T
+     *
+     * @param  T  $query
+     * @return T
+     */
+    public static function exceptInactive($query, string $column = 'customer_id')
+    {
+        return $query->whereNotIn($column, DB::table('customers')->select('id')
+            ->where(fn ($q) => $q->whereNotNull('archived_at')->orWhereNotNull('deleted_at')));
+    }
+
+    /**
      * Archived customers but the current - for VisibleCustomerScope. Deleted
      * ones need no list there: SoftDeletes leaves them out already, and
      * withTrashed() has to find them (Admin › Kunden › Gelöscht, the trash).

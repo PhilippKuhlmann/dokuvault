@@ -294,7 +294,7 @@ class IpPlan
             // lays both on top of each other should see that in the plan.
             if ($dhcp && $ip >= $dhcp[0] && $ip <= $dhcp[1]) {
                 $kind = 'dhcp';
-                $label = null;
+                $bereich = null;
             } elseif (isset($reserviert[$ip])) {
                 $kind = 'reserved';
                 $bereich = $reserviert[$ip];

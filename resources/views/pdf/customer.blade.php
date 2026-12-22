@@ -354,14 +354,14 @@
     <x-pdf.section :title="__('Internet / WAN')" :items="$customer->internetconnections" :titleField="fn($i) => trim(($i->provider ?? '').' '.($i->product ? '– '.$i->product : ''))" :groups="[
         'Vertrag' => ['Anbieter' => 'provider', 'Produkt' => 'product', 'Vertragsnummer' => 'contract_number', 'Anschlussart' => 'connection_type'],
         'Technik' => ['Download' => fn($i) => $i->bandwidth($i->bandwidth_down), 'Upload' => fn($i) => $i->bandwidth($i->bandwidth_up), 'WAN-IP' => 'wan_ip', 'Hotline' => 'hotline'],
-        'Einwahl (PPPoE)' => ['Benutzer' => 'pppoe_user', 'Passwort' => 'pppoe_password'],
+        'Einwahl (PPPoE)' => ['Benutzer' => 'pppoe_user', 'Kennwort' => 'pppoe_password'],
         'Geroutetes Netz' => ['Netz' => 'subnet', 'Gateway' => 'subnet_gateway', 'Nutzbar' => fn($i) => $i->usableRange()],
     ]" />
 
     <x-pdf.section :title="__('Firewalls')" :items="$customer->firewalls" :titleField="$deviceTitle" :groups="[
         'Allgemein' => ['Hersteller' => 'manufacturer', 'Modell' => 'model', 'Seriennummer' => 'serialNumber', 'Firmware' => 'firmware', 'Kaufdatum' => fn($g) => $g->purchase_date?->format('d.m.Y'), 'Garantie bis' => fn($g) => $g->warranty_until?->format('d.m.Y'), 'Support-Ende' => fn($g) => $g->eol_date?->format('d.m.Y'), 'Lieferant' => 'supplier'],
         'Zugang' => ['Oberfläche' => 'management_url', 'Port' => 'port'],
-        'Securepoint' => ['USC-PIN' => 'usc_pin', 'Cloud Backup Passwort' => 'cloud_backup_password', 'Benutzer-URL' => 'url_user', 'Externe URL' => 'url_external'],
+        'Securepoint' => ['USC-PIN' => 'usc_pin', 'Cloud-Backup-Kennwort' => 'cloud_backup_password', 'Benutzer-URL' => 'url_user', 'Externe URL' => 'url_external'],
         'Subscription' => ['Läuft bis' => fn($f) => $date($f->subscription_until)],
         'Sonstiges' => ['Notizen' => 'notes'],
     ]" />
@@ -378,7 +378,7 @@
     ]" />
 
     <x-pdf.section :title="__('WLAN-Netze')" :items="$customer->wifis" titleField="ssid" :groups="[
-        'WLAN' => ['SSID' => 'ssid', 'Passwort' => 'password', 'Verschlüsselung' => 'encryption'],
+        'WLAN' => ['SSID' => 'ssid', 'Kennwort' => 'password', 'Verschlüsselung' => 'encryption'],
     ]" />
 
     <x-pdf.section :title="__('Switches')" :items="$customer->networkswitches" :titleField="$deviceTitle" :groups="[
@@ -469,14 +469,14 @@
 
     <x-pdf.section :title="__('Server')" :items="$customer->servers()->with('cluster', 'operatingSystem')->get()" :groups="[
         'Hardware' => ['Hersteller' => 'manufacturer', 'Modell' => 'model', 'Seriennummer' => 'serialNumber', 'Bauform' => fn($s) => __(config('custom.server_form_factors')[$s->form_factor] ?? ''), 'Einbautiefe' => fn($s) => $s->form_factor === 'rack' ? __(config('custom.server_depths')[(int) $s->full_depth] ?? '') : null, 'Höheneinheiten' => fn($s) => $s->form_factor === 'rack' ? $s->height_units.' HE' : null, 'Betriebssystem' => fn($s) => $s->operatingSystem?->name, 'Cluster' => fn($s) => $s->cluster?->name, 'Kaufdatum' => fn($g) => $g->purchase_date?->format('d.m.Y'), 'Garantie bis' => fn($g) => $g->warranty_until?->format('d.m.Y'), 'Support-Ende' => fn($g) => $g->eol_date?->format('d.m.Y'), 'Lieferant' => 'supplier'],
-        'Fernwartung' => [$remoteLabel => 'remoteID', 'Passwort' => 'remotePassword'],
-        'BMC' => ['IP' => 'bmcIp', 'Benutzer' => 'bmcUser', 'Passwort' => 'bmcPassword'],
+        'Fernwartung' => [$remoteLabel => 'remoteID', 'Kennwort' => 'remotePassword'],
+        'BMC' => ['IP' => 'bmcIp', 'Benutzer' => 'bmcUser', 'Kennwort' => 'bmcPassword'],
     ]" />
 
     <x-pdf.section :title="__('VMs')" :items="$customer->vms()->with('host', 'operatingSystem')->get()" :groups="[
         'Allgemein' => ['Host' => fn($v) => $v->host?->name],
         'Betriebssystem' => ['OS' => fn($v) => $v->operatingSystem?->name],
-        'Fernwartung' => [$remoteLabel => 'remoteID', 'Passwort' => 'remotePassword'],
+        'Fernwartung' => [$remoteLabel => 'remoteID', 'Kennwort' => 'remotePassword'],
     ]" />
 
     <x-pdf.section :title="__('NAS')" :items="$customer->nas" :groups="[
@@ -504,7 +504,7 @@
     <x-pdf.section :title="__('Computer')" :items="$customer->computers()->with('operatingSystem')->get()" :groups="[
         'Allgemein' => ['Hersteller' => 'manufacturer', 'Modell' => 'model', 'Seriennummer' => 'serialNumber', 'Kaufdatum' => fn($g) => $g->purchase_date?->format('d.m.Y'), 'Garantie bis' => fn($g) => $g->warranty_until?->format('d.m.Y'), 'Support-Ende' => fn($g) => $g->eol_date?->format('d.m.Y'), 'Lieferant' => 'supplier'],
         'Betriebssystem' => ['OS' => fn($c) => $c->operatingSystem?->name],
-        'Fernwartung' => [$remoteLabel => 'remoteID', 'Passwort' => 'remotePassword'],
+        'Fernwartung' => [$remoteLabel => 'remoteID', 'Kennwort' => 'remotePassword'],
     ]" />
 
     <x-pdf.section :title="__('Drucker')" :items="$customer->printers" :groups="[
@@ -544,14 +544,14 @@
 
     <x-pdf.section :title="__('AD-Domänen')" :items="$customer->addomains" titleField="domain" :groups="[
         'Domäne' => ['Domäne' => 'domain', 'NetBIOS' => 'netbios', 'UPN-Suffixe' => 'upn_suffixes', 'Funktionsebene' => fn($d) => $d->functionalLevelLabel()],
-        'Domänencontroller' => ['Domänencontroller' => fn($d) => $d->hostNames('dc'), 'FSMO-Rollen' => 'fsmo_holder', 'DSRM-Passwort' => 'dsrmpassword', 'DNS-Weiterleitungen' => 'dns_forwarders'],
+        'Domänencontroller' => ['Domänencontroller' => fn($d) => $d->hostNames('dc'), 'FSMO-Rollen' => 'fsmo_holder', 'DSRM-Kennwort' => 'dsrmpassword', 'DNS-Weiterleitungen' => 'dns_forwarders'],
         'Dienste' => ['DHCP-Server' => 'dhcp_server', 'Zertifizierungsstelle' => fn($d) => $d->hostNames('ca'), 'Entra Connect' => fn($d) => $d->entra_connect === null ? null : ($d->entra_connect ? 'Ja' : 'Nein'), 'Entra-Connect-Server' => fn($d) => $d->hostNames('entra_connect')],
         'Sonstiges' => ['Notizen' => 'notes'],
     ]" />
 
     <x-pdf.section :title="__('AD-Benutzer')" :items="$customer->adusers" :titleField="fn($u) => trim(($u->firstName ?? '').' '.($u->lastName ?? ''))" :groups="[
         'Allgemein' => ['E-Mail' => 'email', 'Status' => fn($u) => $u->enabled === null ? '—' : ($u->enabled ? 'Aktiv' : 'Deaktiviert')],
-        'Login' => ['Benutzer' => 'username', 'Passwort' => 'password'],
+        'Login' => ['Benutzer' => 'username', 'Kennwort' => 'password'],
     ]" />
 
     <x-pdf.section :title="__('AD-Gruppen')" :items="$customer->adgroups" :groups="[
@@ -595,8 +595,8 @@
         'URL' => ['Admin-URL' => 'urlAdmin', 'Benutzer-URL' => 'urlUser'],
     ]" />
 
-    <x-pdf.section :title="__('E-Mail Postfächer')" :items="$customer->mailboxes()->with('mailboxProvider')->get()" titleField="mailAdress" :groups="[
-        'Login' => ['E-Mail' => 'mailAdress', 'Benutzer' => 'username', 'Passwort' => 'password'],
+    <x-pdf.section :title="__('E-Mail-Postfächer')" :items="$customer->mailboxes()->with('mailboxProvider')->get()" titleField="mailAdress" :groups="[
+        'Login' => ['E-Mail' => 'mailAdress', 'Benutzer' => 'username', 'Kennwort' => 'password'],
         'Server' => ['POP3' => fn($m) => $m->mailboxProvider?->pop3server, 'IMAP' => fn($m) => $m->mailboxProvider?->imapserver, 'SMTP' => fn($m) => $m->mailboxProvider?->smtpserver],
     ]" />
 
@@ -622,7 +622,7 @@
     <x-pdf.chapter :title="__('Logins')" :first="$chapters[0] === 'logins'" :anker="'logins'" />
 
     <x-pdf.section :title="__('Logins – Allgemein')" :items="$customer->logingenerals" :groups="[
-        'Login' => ['Beschreibung' => 'description', 'Benutzer' => 'username', 'Passwort' => 'password'],
+        'Login' => ['Beschreibung' => 'description', 'Benutzer' => 'username', 'Kennwort' => 'password'],
         'Verwendung' => ['Verwendet bei' => fn ($l) => $l->verwendetBei() ?: '—'],
     ]" />
 
@@ -635,7 +635,7 @@
     ]" />
 
     <x-pdf.section :title="__('Logins – Webseiten')" :items="$customer->loginwebsites" :groups="[
-        'Login' => ['URL' => 'url', 'Benutzer' => 'username', 'Passwort' => 'password'],
+        'Login' => ['URL' => 'url', 'Benutzer' => 'username', 'Kennwort' => 'password'],
     ]" />
 
     @endif
@@ -648,7 +648,7 @@
     ]" />
 
     <x-pdf.section :title="__('Lizenzen – Software')" :items="$customer->licensesoftware" :groups="[
-        'Login' => ['Benutzer' => 'username', 'Passwort' => 'password'],
+        'Login' => ['Benutzer' => 'username', 'Kennwort' => 'password'],
         'Laufzeit' => ['Start' => fn($l) => $date($l->start_date), 'Ende' => fn($l) => $date($l->end_date), 'Abrechnung' => 'abo'],
         'Lizenzschlüssel' => ['Lizenzschlüssel' => 'key'],
     ]" />
@@ -669,7 +669,7 @@
     ]" />
 
     <x-pdf.section :title="__('DynDNS')" :items="$customer->dyndns" :groups="[
-        'Login' => ['Anbieter' => 'provider', 'Benutzer' => 'username', 'Passwort' => 'password'],
+        'Login' => ['Anbieter' => 'provider', 'Benutzer' => 'username', 'Kennwort' => 'password'],
     ]" />
 
     <x-pdf.section :title="__('Domains')" :items="$customer->domains" :groups="[
@@ -685,7 +685,7 @@
     <x-pdf.section :title="__('Backup')" :items="$customer->backups" :groups="[
         'Konfiguration' => ['Software' => 'software', 'Quelle' => 'source', 'Ziel' => 'destination'],
         'Zeitplan' => ['Zeitplan' => 'schedule', 'Aufbewahrung' => 'retention', 'Letzter Erfolg' => fn($b) => $date($b->last_success)],
-        'Login' => ['Passwort' => 'password'],
+        'Login' => ['Kennwort' => 'password'],
     ]" />
 
     @endif

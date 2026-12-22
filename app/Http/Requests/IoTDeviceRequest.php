@@ -48,7 +48,7 @@ class IoTDeviceRequest extends FormRequest
             'room_id' => 'Raum',
             'location' => 'Montageort',
             'name' => 'Name',
-            'manufavtuter' => 'Hersteller',
+            'manufacturer' => 'Hersteller',
             'model' => 'Modell',
             'serialNumber' => 'Seriennummer',
             'port' => 'Port',

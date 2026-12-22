@@ -412,3 +412,15 @@ test('Jetzt prüfen setzt der Kommandozeile kein Zeitlimit', function () {
     // The CLI runs without a limit; the call must not have set one.
     expect((int) ini_get('max_execution_time'))->toBe(0);
 });
+
+test('the nightly check leaves archived customers alone', function () {
+    foreach (['aktiv.com' => null, 'archiv.com' => now()] as $name => $archived) {
+        $customer = Customer::factory()->create(['archived_at' => $archived]);
+        Domain::factory()->create(['customer_id' => $customer->id, 'name' => $name, 'auto_check' => true]);
+        Certificate::factory()->create(['customer_id' => $customer->id, 'name' => 'Z-'.$name, 'check_host' => $name, 'auto_check' => true]);
+    }
+
+    $this->artisan('domains:check --dry-run --force')
+        ->expectsOutput('domain: aktiv.com')->expectsOutput('certificate: aktiv.com')
+        ->doesntExpectOutputToContain('archiv.com')->assertSuccessful();
+});

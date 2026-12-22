@@ -36,6 +36,8 @@ class DashboardController extends Controller
             'deadlines' => [
                 'licenses' => $this->deadlines($uebersicht->lizenzen()),
                 'certificates' => $this->deadlines($uebersicht->zertifikate()),
+                'domains' => $this->deadlines($uebersicht->domains()),
+                'subscriptions' => $this->deadlines($uebersicht->subscriptions()),
                 'warranties' => $this->deadlines($uebersicht->garantien()),
                 'end_of_support' => $this->deadlines($uebersicht->supportEnde()),
             ],

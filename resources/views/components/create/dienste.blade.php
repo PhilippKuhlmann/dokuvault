@@ -49,7 +49,7 @@
             </span>
         </template>
 
-        <span x-show="gewaehlt.length === 0" class="px-1 text-sm text-gray-400 dark:text-gray-500">
+        <span x-show="gewaehlt.length === 0" class="px-1 text-sm text-gray-500 dark:text-gray-400">
             {{ __('Noch keine Dienste ausgewählt.') }}
         </span>
     </div>
@@ -94,7 +94,7 @@
         <x-input.button type="button" size="feld" x-on:click="dazu(neu)" :label="__('Hinzufügen')" />
     </div>
 
-    <p class="mt-2 text-xs text-gray-400 dark:text-gray-500">
+    <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
         {{ __('Dienste ohne Katalogeintrag bleiben neutral. Farbe und Beschreibung lassen sich in der Administration ergänzen.') }}
     </p>
 </div>

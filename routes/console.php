@@ -58,7 +58,9 @@ $demo = (bool) config('app.demo');
 
 Schedule::command('queue:work --stop-when-empty --max-time=55 --tries=1 --memory=512')
     ->everyMinute()
-    ->withoutOverlapping(10);
+    // Longer than the longest job (900 s): otherwise the next worker starts
+    // beside it. Same for retry_after in config/queue.php.
+    ->withoutOverlapping(20);
 
 // Delete finished PDFs again: they hold every password of the customer and
 // have no reason to stay once collected. Hourly, not once a night: the

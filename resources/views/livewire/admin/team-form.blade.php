@@ -107,7 +107,7 @@
                             <div class="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
                                 <span class="h-2 w-2 rounded-full {{ $dots[$level] }}" aria-hidden="true"></span>
                                 {{ \App\Support\CustomerAccess::label($level) }}
-                                <span class="font-normal normal-case tracking-normal text-gray-400 dark:text-gray-500">· {{ $byLevel[$level]->count() }}</span>
+                                <span class="font-normal normal-case tracking-normal text-gray-500 dark:text-gray-400">· {{ $byLevel[$level]->count() }}</span>
                             </div>
                             <div class="flex flex-wrap gap-1.5">
                                 @foreach ($byLevel[$level] as $customer)

@@ -40,7 +40,7 @@ test('die Einrichtung zeigt QR-Code und Geheimnis zum Abtippen', function () {
     $nutzer = userWithPermissions([]);
 
     $this->actingAs($nutzer);
-    $this->post(route('two-factor.begin'));
+    $this->post(route('two-factor.begin'), ['password' => 'password']);
 
     $geheimnis = session(TwoFactorController::IN_ARBEIT);
     expect($geheimnis)->not->toBeNull();
@@ -59,7 +59,7 @@ test('die Einrichtung zeigt QR-Code und Geheimnis zum Abtippen', function () {
 test('erst ein stimmender Code schaltet sie ein', function () {
     $nutzer = userWithPermissions([]);
     $this->actingAs($nutzer);
-    $this->post(route('two-factor.begin'));
+    $this->post(route('two-factor.begin'), ['password' => 'password']);
     $geheimnis = session(TwoFactorController::IN_ARBEIT);
 
     $this->post(route('two-factor.confirm'), ['code' => gueltigerCode($geheimnis)])
@@ -72,7 +72,7 @@ test('erst ein stimmender Code schaltet sie ein', function () {
 test('ein falscher Code schaltet nichts ein', function () {
     $nutzer = userWithPermissions([]);
     $this->actingAs($nutzer);
-    $this->post(route('two-factor.begin'));
+    $this->post(route('two-factor.begin'), ['password' => 'password']);
 
     $this->post(route('two-factor.confirm'), ['code' => '000000'])
         ->assertSessionHasErrors('code', null, 'zweiteStufe');
@@ -83,7 +83,7 @@ test('ein falscher Code schaltet nichts ein', function () {
 test('beim Einschalten gibt es Wiederherstellungscodes - genau einmal', function () {
     $nutzer = userWithPermissions([]);
     $this->actingAs($nutzer);
-    $this->post(route('two-factor.begin'));
+    $this->post(route('two-factor.begin'), ['password' => 'password']);
 
     $this->post(route('two-factor.confirm'), ['code' => gueltigerCode(session(TwoFactorController::IN_ARBEIT))]);
 
@@ -277,7 +277,7 @@ test('nach der Einrichtung ist der Weg wieder frei', function () {
     $nutzer->forceFill(['two_factor_required' => true])->save();
 
     $this->actingAs($nutzer);
-    $this->post(route('two-factor.begin'));
+    $this->post(route('two-factor.begin'), ['password' => 'password']);
     $this->post(route('two-factor.confirm'), ['code' => gueltigerCode(session(TwoFactorController::IN_ARBEIT))]);
 
     expect($nutzer->fresh()->mustEnrollTwoFactor())->toBeFalse();
@@ -519,7 +519,7 @@ function einrichtungMitMail(User $nutzer): string
 {
     Notification::fake();
 
-    test()->actingAs($nutzer)->post(route('two-factor.begin'));
+    test()->actingAs($nutzer)->post(route('two-factor.begin'), ['password' => 'password']);
 
     $code = null;
     Notification::assertSentTo($nutzer, TwoFactorCode::class, function ($mail) use (&$code) {
@@ -568,7 +568,7 @@ test('ohne E-Mail-Adresse geht die Einrichtung ohne Mail', function () {
     $nutzer = userWithPermissions([]);
 
     $this->actingAs($nutzer);
-    $this->post(route('two-factor.begin'));
+    $this->post(route('two-factor.begin'), ['password' => 'password']);
     $this->post(route('two-factor.confirm'), ['code' => gueltigerCode(session(TwoFactorController::IN_ARBEIT))]);
 
     expect($nutzer->fresh()->hasTwoFactor())->toBeTrue();
@@ -581,8 +581,23 @@ test('lässt sich die Mail nicht senden, beginnt die Einrichtung nicht', functio
     Notification::shouldReceive('send')->andThrow(new RuntimeException('SMTP weg'));
 
     $this->actingAs($nutzer);
-    $this->post(route('two-factor.begin'))
+    $this->post(route('two-factor.begin'), ['password' => 'password'])
         ->assertSessionHasErrors('einrichtung', null, 'zweiteStufe');
 
     expect(session(TwoFactorController::IN_ARBEIT))->toBeNull();
+});
+
+// Without an address there is no code by mail: an open session alone could
+// set up a foreign app and lock the owner out.
+test('without an email address the setup asks for the password', function () {
+    $user = userWithPermissions([]);
+    $this->actingAs($user);
+
+    $this->get(route('profile.edit'))->assertSee('id="begin_password"', false);
+    $this->post(route('two-factor.begin'))->assertSessionHasErrors('password', null, 'zweiteStufe');
+    $this->post(route('two-factor.begin'), ['password' => 'falsch'])->assertSessionHasErrors('password', null, 'zweiteStufe');
+    expect(session(TwoFactorController::IN_ARBEIT))->toBeNull();
+
+    $user->forceFill(['email' => 'nutzer@example.test'])->save();
+    $this->get(route('profile.edit'))->assertDontSee('id="begin_password"', false);
 });

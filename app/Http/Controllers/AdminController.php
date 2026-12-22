@@ -117,7 +117,7 @@ class AdminController extends Controller
             ['label' => 'Drucker',     'icon' => 'svg.printer',  'count' => $zahlen['printers']],
             ['label' => 'Kameras',     'icon' => 'svg.cam',      'count' => $zahlen['cameras']],
             ['label' => 'Telefone',    'icon' => 'svg.phone',    'count' => $zahlen['phones']],
-            ['label' => 'AD-User',     'icon' => 'svg.user',     'count' => $zahlen['adusers']],
+            ['label' => 'AD-Benutzer',     'icon' => 'svg.user',     'count' => $zahlen['adusers']],
             ['label' => 'Lizenzen',    'icon' => 'svg.document', 'count' => $zahlen['lizenzen']],
             ['label' => 'Zertifikate', 'icon' => 'svg.document', 'count' => $zahlen['certificates']],
         ];

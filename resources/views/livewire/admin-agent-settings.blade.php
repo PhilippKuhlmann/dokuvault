@@ -18,7 +18,7 @@
                             <option value="{{ $minuten }}">{{ __($beschriftung) }}</option>
                         @endforeach
                     </x-input.select>
-                    <span wire:loading wire:target="intervall" class="text-xs text-gray-400 dark:text-gray-500">{{ __('speichert …') }}</span>
+                    <span wire:loading wire:target="intervall" class="text-xs text-gray-500 dark:text-gray-400">{{ __('speichert …') }}</span>
                 </div>
                 <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">{{ __('Gilt für alle Agenten ohne eigenes Intervall – auch für die schon installierten, ab ihrer nächsten Anfrage.') }}</p>
                 <x-input.fehler feld="intervall" />

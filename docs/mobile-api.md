@@ -164,6 +164,8 @@ Dashboard = {
   deadlines: {
     licenses:     [Frist],   // Software-Lizenzen, Frist aus Admin -> Fristen (Verträge)
     certificates:  [Frist],   // dieselbe Frist
+    domains:       [Frist],   // dieselbe Frist
+    subscriptions: [Frist],   // Firewall-Subscriptions, dieselbe Frist
     warranties:    [Frist],   // Hardware aller Arten, eigene Garantiefrist
     end_of_support: [Frist]    // Geräte (eol_date) und Betriebssysteme, EOL-Frist
   },
@@ -474,7 +476,9 @@ gar nichts mehr. Geschnitten wird an einer Überschrift, nicht mitten im Satz;
 Zwei Schritte, weil die Mobil-Schnittstelle keine Sitzung hat, in der das
 begonnene Geheimnis liegen könnte:
 
-`POST profile/two-factor/begin` erzeugt es und gibt zurück: `secret` (zum
+`POST profile/two-factor/begin` verlangt `password`, wenn der Zugang **keine**
+E-Mail-Adresse hat (sonst kommt der Code aus der Mail, siehe unten) – eine
+offene Sitzung allein darf nicht reichen. Es erzeugt das Geheimnis und gibt zurück: `secret` (zum
 Abtippen), `uri` (`otpauth://…`, daraus malt die App den QR-Code),
 `needs_mail_code` und `challenge` – das Geheimnis **verschlüsselt**, 15
 Minuten gültig, an diesen Nutzer gebunden. Dasselbe Verfahren wie bei der

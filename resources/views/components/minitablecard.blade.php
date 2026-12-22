@@ -14,13 +14,13 @@
     // is passed, SecretField fetches the value on click instead of putting
     // it into the DOM.
     //
-    // 'Passwort' is deliberately missing: devices no longer have a password
+    // 'Kennwort' is deliberately missing: devices no longer have a password
     // of their own (that runs through the linked credentials), and remote
     // access, which comes without a model, keeps the plain field.
     $geheimFelder = [
-        'BMC Passwort' => 'bmcPassword',
-        'DSRM Passwort' => 'dsrmpassword',
-        'Cloud Backup Passwort' => 'cloud_backup_password',
+        'BMC-Kennwort' => 'bmcPassword',
+        'DSRM-Kennwort' => 'dsrmpassword',
+        'Cloud-Backup-Kennwort' => 'cloud_backup_password',
         'Verschlüsselungscode' => 'encryptionkey',
         'USC-PIN' => 'usc_pin',
     ];
@@ -53,7 +53,7 @@
                             <livewire:secret-field :modell="get_class($modell)" :id="$modell->id" :feld="$geheimFelder[$key]"
                                 width="w-full" :key="'gf-'.class_basename($modell).'-'.$modell->id.'-'.$geheimFelder[$key]" />
                         </td>
-                    @elseif ($key == 'Passwort' || $key == 'BMC Passwort' || $key == 'DSRM Passwort' || $key == 'Cloud Backup Passwort' || $key == 'Verschlüsselungscode' || $key == 'USC-PIN')
+                    @elseif ($key == 'Kennwort' || $key == 'BMC-Kennwort' || $key == 'DSRM-Kennwort' || $key == 'Cloud-Backup-Kennwort' || $key == 'Verschlüsselungscode' || $key == 'USC-PIN')
                         <td scope="row">
                             <div class="" x-data="{ show: true, copied: false }">
 
@@ -63,7 +63,7 @@
                                         value="{{ $value }}" disabled>
                                     <div class="absolute inset-y-0 right-0 pr-3 flex items-center gap-2 text-sm leading-5">
 
-                                        <button type="button" tabindex="-1" title="{{ __('Passwort kopieren') }}"
+                                        <button type="button" tabindex="-1" title="{{ __('Kennwort kopieren') }}"
                                             @click="$kopieren($refs.pw.value)"
                                             class="text-gray-400 hover:text-cerulean-600 dark:text-gray-500 dark:hover:text-gray-300 focus:outline-hidden">
                                             <svg x-show="!copied" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">

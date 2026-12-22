@@ -23,17 +23,17 @@
         <div class="mt-5 border-t border-gray-100 pt-4 dark:border-gray-700">
             <dl class="grid grid-cols-2 gap-4 text-sm sm:grid-cols-3">
                 <div>
-                    <dt class="text-xs uppercase tracking-wide text-gray-400 dark:text-gray-500">{{ __('Einträge') }}</dt>
+                    <dt class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ __('Einträge') }}</dt>
                     <dd class="mt-0.5 text-lg font-DINPro-bold text-gray-900 dark:text-gray-100">{{ $gesamt }}</dd>
                 </div>
                 <div>
-                    <dt class="text-xs uppercase tracking-wide text-gray-400 dark:text-gray-500">{{ __('Ältester') }}</dt>
+                    <dt class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ __('Ältester') }}</dt>
                     <dd class="mt-0.5 text-lg font-DINPro-bold text-gray-900 dark:text-gray-100">
                         {{ $aeltester ? \Carbon\Carbon::parse($aeltester)->format('d.m.Y') : '—' }}
                     </dd>
                 </div>
                 <div>
-                    <dt class="text-xs uppercase tracking-wide text-gray-400 dark:text-gray-500">{{ __('Davon Kennwörter') }}</dt>
+                    <dt class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ __('Davon Kennwörter') }}</dt>
                     <dd class="mt-0.5 text-lg font-DINPro-bold text-gray-900 dark:text-gray-100">{{ $kennwoerter }}</dd>
                 </div>
             </dl>

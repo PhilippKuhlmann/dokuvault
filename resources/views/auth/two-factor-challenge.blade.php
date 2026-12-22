@@ -17,7 +17,7 @@
                     class="mt-1.5 block w-full font-mono tracking-widest" />
             </div>
 
-            <p class="mt-3 text-xs leading-relaxed text-gray-400 dark:text-gray-500">
+            <p class="mt-3 text-xs leading-relaxed text-gray-500 dark:text-gray-400">
                 {{ __('Telefon nicht zur Hand? Hier geht auch einer der Wiederherstellungscodes.') }}
             </p>
 

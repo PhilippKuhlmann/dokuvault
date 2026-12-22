@@ -56,7 +56,7 @@
                         {{-- Either the administrator sets a password or the user does, never both: a typed password that never counts. --}}
                         @unless (! $user && $invite)
                             <div>
-                                <x-input.label for="password" :value="__('Passwort')" />
+                                <x-input.label for="password" :value="__('Kennwort')" />
                                 <x-input.field id="password" type="password" wire:model="password" class="mt-1 w-full" autocomplete="new-password" />
                                 <x-input.fehler feld="password" />
                                 {{-- When editing, empty means unchanged - the rule applies only to one that is typed. --}}

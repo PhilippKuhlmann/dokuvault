@@ -32,7 +32,7 @@
                                     @else
                                         {{ $bereich['label'] }}
                                     @endif
-                                    <span class="text-gray-400 dark:text-gray-500">({{ count($bereich['namen']) }})</span>
+                                    <span class="text-gray-500 dark:text-gray-400">({{ count($bereich['namen']) }})</span>
                                 </div>
                                 <div class="flex flex-wrap gap-1.5">
                                     @foreach ($bereich['namen'] as $name)
@@ -83,7 +83,7 @@
                                     'mx-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[11px] font-DINPro-bold transition-colors',
                                     'bg-cerulean-600 text-white ring-4 ring-cerulean-100 dark:ring-cerulean-900/50' => $gAktiv,
                                     'bg-cerulean-100 text-cerulean-700 hover:bg-cerulean-200 dark:bg-cerulean-900/40 dark:text-cerulean-300' => $gErledigt && ! $gAktiv,
-                                    'bg-gray-100 text-gray-400 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-500' => ! $gAktiv && ! $gErledigt,
+                                    'bg-gray-100 text-gray-500 dark:text-gray-400 hover:bg-gray-200 dark:bg-gray-700' => ! $gAktiv && ! $gErledigt,
                                 ])>
                                 @if ($gErledigt && ! $gAktiv)
                                     <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
@@ -96,7 +96,7 @@
                         <span @class([
                             'mt-1.5 max-w-full truncate px-1 text-center text-[11px] leading-tight transition-colors',
                             'font-DINPro-bold text-gray-900 dark:text-gray-100' => $gAktiv,
-                            'text-gray-400 dark:text-gray-500' => ! $gAktiv,
+                            'text-gray-500 dark:text-gray-400' => ! $gAktiv,
                         ])>{{ __($gname) }}</span>
                     </li>
                 @endforeach
@@ -116,7 +116,7 @@
         </div>
 
         <x-panel class="sm:p-6 mx-auto max-w-2xl">
-            <div class="text-xs uppercase tracking-wide text-gray-400 dark:text-gray-500 mb-1">{{ __($step['group']) }}</div>
+            <div class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-1">{{ __($step['group']) }}</div>
             <div class="text-xl font-CoconPro text-gray-900 dark:text-gray-100 mb-1">{{ __($step['label']) }}</div>
             <p class="text-sm text-gray-500 dark:text-gray-400 mb-5">{{ __($step['question']) }}</p>
 
@@ -178,13 +178,13 @@
                         {{ __('Schon erfasst') }} ({{ $entries->count() }})
 
                         @if ($imModal || $netzModal)
-                            <span class="font-normal normal-case tracking-normal text-gray-400 dark:text-gray-500">
+                            <span class="font-normal normal-case tracking-normal text-gray-500 dark:text-gray-400">
                                 {{ __('zum Bearbeiten anklicken') }}
                             </span>
                         @elseif ($bearbeitbar)
                             {{-- Der Durchlauf soll nicht verloren gehen, wenn man
                                  etwas nachtraegt - deshalb ein neuer Tab. --}}
-                            <span class="font-normal normal-case tracking-normal text-gray-400 dark:text-gray-500">
+                            <span class="font-normal normal-case tracking-normal text-gray-500 dark:text-gray-400">
                                 {{ __('zum Nachtragen anklicken, öffnet die Liste in einem neuen Tab') }}
                             </span>
                         @endif
@@ -326,7 +326,7 @@
                     :bestaetigen="__('Als erledigt markieren')">
                     <x-slot:ausloeser>
                         <button type="button" x-on:click="offen = true"
-                            class="text-sm text-gray-400 hover:text-cerulean-600 dark:text-gray-500 dark:hover:text-cerulean-400">
+                            class="text-sm text-gray-500 dark:text-gray-400 hover:text-cerulean-600 dark:hover:text-cerulean-400">
                             {{ __('Als erledigt markieren') }}
                         </button>
                     </x-slot:ausloeser>

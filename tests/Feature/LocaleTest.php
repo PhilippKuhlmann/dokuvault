@@ -212,6 +212,9 @@ test('jede Zeichenkette in lang/en.json wird auch verwendet', function () {
                     preg_match_all("/'([^']{2,60})'\s*=>/", $block, $schluessel);
                     $verwendet = array_merge($verwendet, $schluessel[1]);
                 }
+                // 'liste::count Gruppe|:count Gruppen' in a table row (datarow).
+                preg_match_all("/'liste:([^']+)'\s*=>/", $inhalt, $counted);
+                $verwendet = array_merge($verwendet, $counted[1]);
             }
         }
     }
@@ -277,6 +280,7 @@ test('jede Zeichenkette in lang/en.json wird auch verwendet', function () {
         ->merge(array_values(config('custom.secret_field_labels', [])))
         ->merge(array_values(config('custom.server_depths', [])))
         ->merge(collect(config('custom.trashables', []))->map(fn ($t) => $t[1] ?? null))
+        ->merge(array_values(config('custom.activity_types', [])))
         ->merge(collect(config('custom.rack_device_types', []))->map(fn ($t) => $t[1] ?? null))
         // Agenten (config/custom.php): Reiterbeschriftung, Aufrufhinweise und
         // die Punkte unter "Was macht das Script?" stehen nicht mehr in der

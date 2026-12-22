@@ -58,7 +58,7 @@
                         @endcan
                     </div>
                 @empty
-                    <div class="text-sm text-gray-400 dark:text-gray-500">{{ __('Noch auf keinem Scanner.') }}</div>
+                    <div class="text-sm text-gray-500 dark:text-gray-400">{{ __('Noch auf keinem Scanner.') }}</div>
                 @endforelse
             </div>
 

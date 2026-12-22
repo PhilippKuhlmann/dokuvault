@@ -24,7 +24,7 @@
     @foreach ($angaben as $bezeichnung => $wert)
         @if (filled($wert))
             <div class="min-w-0">
-                <dt class="text-[11px] font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500">{{ $bezeichnung }}</dt>
+                <dt class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ $bezeichnung }}</dt>
                 <dd class="break-words text-gray-800 dark:text-gray-100">{{ $wert }}</dd>
             </div>
         @endif

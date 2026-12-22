@@ -10,7 +10,7 @@
 @endphp
 
 <x-page.title>
-        {{ __('Auto-Doku') }} <span class="text-gray-400 dark:text-gray-500">·</span> {{ $titel }}
+        {{ __('Auto-Doku') }} <span class="text-gray-500 dark:text-gray-400">·</span> {{ $titel }}
 </x-page.title>
 
 {{-- Agents refuse a plain-http address (except localhost): they run as

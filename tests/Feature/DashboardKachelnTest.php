@@ -1,6 +1,8 @@
 <?php
 
 use App\Models\Customer;
+use App\Models\Domain;
+use App\Models\Firewall;
 use App\Models\NetworkSwitch;
 use App\Models\OperatingSystem;
 use App\Models\Server;
@@ -155,4 +157,28 @@ test('a past support end reads EOL, not expired', function () {
     $this->get(route('customer.dashboard', $customer))
         ->assertSeeInOrder(['SRV-ALT', 'EOL'])
         ->assertDontSee('abgelaufen');
+});
+
+test('domains and firewall subscriptions are among the deadlines, for browser and app', function () {
+    [$customer, $site] = dashboardKunde();
+    Domain::factory()->create(['customer_id' => $customer->id, 'name' => 'bald.example', 'expiry_date' => now()->addDays(5)]);
+    Domain::factory()->create(['customer_id' => $customer->id, 'name' => 'spaeter.example', 'expiry_date' => now()->addYears(2)]);
+    Firewall::factory()->create(['customer_id' => $customer->id, 'site_id' => $site->id, 'name' => 'FW-HH', 'subscription_until' => now()->subDay()]);
+
+    $user = userWithPermissions(['domain_viewAny', 'firewall_viewAny']);
+    $this->actingAs($user)->get(route('customer.dashboard', $customer))->assertOk()
+        ->assertSeeInOrder(['Ablaufende Domains', 'bald.example', 'Ablaufende Subscriptions', 'FW-HH']);
+
+    $deadlines = $this->withToken($user->createToken('App', ['mobil'], now()->addDay())->plainTextToken)
+        ->getJson("/api/mobile/customers/{$customer->slug}/dashboard")->assertOk()->json('deadlines');
+    expect(array_column($deadlines['domains'], 'name'))->toBe(['bald.example'])
+        ->and(array_column($deadlines['subscriptions'], 'name'))->toBe(['FW-HH']);
+});
+
+test('deadlines of domains and firewalls need their right', function () {
+    [$customer] = dashboardKunde();
+    Domain::factory()->create(['customer_id' => $customer->id, 'expiry_date' => now()->addDays(5)]);
+
+    $this->actingAs(userWithPermissions([]))->get(route('customer.dashboard', $customer))
+        ->assertOk()->assertDontSee('Ablaufende Domains');
 });

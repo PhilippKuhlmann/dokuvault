@@ -6,13 +6,17 @@ use App\Livewire\AdminSystem;
 use App\Livewire\AdminUsage;
 use App\Models\AgentInstallation;
 use App\Models\AgentToken;
+use App\Models\Concerns\TracksChanges;
 use App\Models\Customer;
 use App\Models\Domain;
+use App\Models\IpAddress;
 use App\Models\OperatingSystem;
 use App\Models\Server;
 use App\Models\Site;
 use App\Support\AgentScript;
+use App\Support\ObjectTypeLabel;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 use Livewire\Livewire;
 
 /*
@@ -77,4 +81,16 @@ test('the usage page counts sign-ins and changes', function () {
         ->assertViewHas('summe', fn ($s) => $s['aenderungen'] >= 1)
         ->set('zeitraum', '7')
         ->assertViewHas('aenderungenProTag', fn ($t) => count($t) === 7);
+});
+
+test('statistics and log call every logged kind by a German name', function () {
+    // Whatever writes to the log needs a name - "IpAddress" is none.
+    $nameless = collect(File::files(app_path('Models')))
+        ->map(fn ($file) => 'App\\Models\\'.$file->getFilenameWithoutExtension())
+        ->filter(fn ($class) => in_array(TracksChanges::class, class_uses_recursive($class), true))
+        ->reject(fn ($class) => collect(config('custom.trashables'))->contains(fn ($e) => $e[0] === $class)
+            || isset(config('custom.activity_types')[$class]));
+
+    expect($nameless->values()->all())->toBe([])
+        ->and(ObjectTypeLabel::for(IpAddress::class))->toBe('IP-Adresse');
 });

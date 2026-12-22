@@ -20,6 +20,13 @@ trait HasRoom
         // A room belongs to one site. Whoever moves a device to another one -
         // an agent, the app, the form - leaves the room behind.
         static::saving(function (self $model) {
+            // A room in the trash shows as "no room" in every form. Saving
+            // such a form must not make that true: the room may come back.
+            if ($model->exists && blank($model->room_id) && $model->isDirty('room_id') && ! $model->isDirty('site_id')
+                && Room::onlyTrashed()->whereKey($model->getOriginal('room_id'))->exists()) {
+                $model->room_id = $model->getOriginal('room_id');
+            }
+
             if (filled($model->room_id)
                 && $model->isDirty(['site_id', 'room_id'])
                 && (int) Room::withTrashed()->whereKey($model->room_id)->value('site_id') !== (int) $model->site_id) {

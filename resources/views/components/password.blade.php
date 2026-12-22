@@ -1,13 +1,13 @@
 @props(['value', 'width' => 'w-full'])
 
-{{-- Maskiertes Passwortfeld mit Auge und Kopierknopf.
+{{-- Maskiertes Kennwortfeld mit Auge und Kopierknopf.
      Ausgelagert, weil es an mehreren Stellen gebraucht wird - in der Geräteliste
      und im Zugangsdaten-Block am Gerät. --}}
 <div class="flex items-center gap-2" x-data="{ show: false, copied: false }">
-    <input x-ref="pw" aria-label="{{ __('Passwort') }}" :type="show ? 'text' : 'password'" disabled value="{{ $value }}"
+    <input x-ref="pw" aria-label="{{ __('Kennwort') }}" :type="show ? 'text' : 'password'" disabled value="{{ $value }}"
         class="{{ $width }} p-0 text-sm font-mono bg-transparent border-0 text-gray-900 dark:text-gray-100">
 
-    <button type="button" tabindex="-1" x-on:click="show = !show" title="{{ __('Passwort anzeigen') }}"
+    <button type="button" tabindex="-1" x-on:click="show = !show" title="{{ __('Kennwort anzeigen') }}"
         class="shrink-0 text-gray-400 hover:text-cerulean-600 dark:text-gray-500 dark:hover:text-gray-300">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
             <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
@@ -15,7 +15,7 @@
         </svg>
     </button>
 
-    <button type="button" tabindex="-1" title="{{ __('Passwort kopieren') }}"
+    <button type="button" tabindex="-1" title="{{ __('Kennwort kopieren') }}"
         x-on:click="$kopieren($refs.pw.value)"
         class="shrink-0 text-gray-400 hover:text-cerulean-600 dark:text-gray-500 dark:hover:text-gray-300">
         <svg x-show="!copied" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">

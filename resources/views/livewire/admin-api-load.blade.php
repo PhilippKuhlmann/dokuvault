@@ -53,7 +53,7 @@
                 </div>
             @endforeach
         </div>
-        <div class="mt-1 flex gap-0.5 text-[10px] text-gray-400 dark:text-gray-500">
+        <div class="mt-1 flex gap-0.5 text-[10px] text-gray-500 dark:text-gray-400">
             @foreach ($verlauf as $i => $b)
                 {{-- Every label would overlap at 30 bars; every few is enough. --}}
                 <span class="min-w-0 flex-1 truncate text-center">{{ $i % (count($verlauf) > 12 ? 3 : 1) === 0 ? $b['beschriftung'] : '' }}</span>
@@ -76,7 +76,7 @@
                 </div>
             @endforeach
         </div>
-        <div class="mt-1 flex gap-0.5 text-[10px] text-gray-400 dark:text-gray-500">
+        <div class="mt-1 flex gap-0.5 text-[10px] text-gray-500 dark:text-gray-400">
             @foreach ($tagesprofil as $p)
                 <span class="min-w-0 flex-1 text-center">{{ $p['stunde'] % 3 === 0 ? $p['stunde'] : '' }}</span>
             @endforeach
@@ -108,7 +108,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6" class="px-4 py-6 text-center text-sm text-gray-400 dark:text-gray-500">{{ __('Im gewählten Zeitraum gab es keine Anfragen.') }}</td>
+                        <td colspan="6" class="px-4 py-6 text-center text-sm text-gray-500 dark:text-gray-400">{{ __('Im gewählten Zeitraum gab es keine Anfragen.') }}</td>
                     </tr>
                 @endforelse
             </tbody>

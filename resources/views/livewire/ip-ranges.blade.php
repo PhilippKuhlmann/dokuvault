@@ -1,6 +1,6 @@
 <div class="border-t border-gray-100 px-5 py-3 dark:border-gray-700">
     <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="text-xs uppercase tracking-wide text-gray-400 dark:text-gray-500">
+        <div class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
             {{ __('Reservierte Bereiche') }}
         </div>
 
@@ -15,7 +15,7 @@
     @if ($bereiche->isEmpty() && ! $offen)
         {{-- Nicht wortlos leer bleiben: Der Satz sagt, wofür das hier gut ist.
              Ohne ihn ist eine leere Zeile nur eine leere Zeile. --}}
-        <p class="mt-1.5 text-xs text-gray-400 dark:text-gray-500">
+        <p class="mt-1.5 text-xs text-gray-500 dark:text-gray-400">
             {{ __('Noch keiner. Ein Bereich belegt nichts — er hält fest, wofür ein Stück des Netzes gedacht ist.') }}
         </p>
     @endif

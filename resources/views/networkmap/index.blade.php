@@ -54,7 +54,7 @@
                                                         <div class="flex items-baseline justify-between gap-2">
                                                             <div class="truncate font-DINPro-bold text-gray-900 dark:text-gray-100" title="{{ $network->description }}">{{ $network->description ?: __('VLAN') }}</div>
                                                             @if ($network->vlanId)
-                                                                <span class="shrink-0 text-xs text-gray-400">VLAN {{ $network->vlanId }}</span>
+                                                                <span class="shrink-0 text-xs text-gray-500 dark:text-gray-400">VLAN {{ $network->vlanId }}</span>
                                                             @endif
                                                         </div>
                                                         <div class="flex justify-between gap-2 font-mono text-xs text-gray-500 dark:text-gray-400 tabular-nums">
@@ -65,7 +65,7 @@
                                                     <div class="space-y-2 px-3 py-2 text-sm">
                                                         @forelse ($item['groups'] as $group)
                                                             <div>
-                                                                <div class="text-[10px] font-DINPro-bold uppercase tracking-wide text-gray-400 dark:text-gray-500">{{ __($group['label']) }} · {{ count($group['devices']) }}</div>
+                                                                <div class="text-[10px] font-DINPro-bold uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ __($group['label']) }} · {{ count($group['devices']) }}</div>
                                                                 @foreach (array_slice($group['devices'], 0, $shown) as $device)
                                                                     <div class="flex items-baseline justify-between gap-2">
                                                                         @if ($device['url'])
@@ -73,7 +73,7 @@
                                                                         @else
                                                                             <span class="truncate text-gray-800 dark:text-gray-200" title="{{ $device['name'] }}">{{ $device['name'] }}</span>
                                                                         @endif
-                                                                        <span class="shrink-0 font-mono text-xs text-gray-400 tabular-nums">{{ $device['address'] }}</span>
+                                                                        <span class="shrink-0 font-mono text-xs text-gray-500 dark:text-gray-400 tabular-nums">{{ $device['address'] }}</span>
                                                                     </div>
                                                                 @endforeach
                                                                 @if (count($group['devices']) > $shown)
@@ -83,7 +83,7 @@
                                                                 @endif
                                                             </div>
                                                         @empty
-                                                            <div class="text-xs italic text-gray-400 dark:text-gray-500">{{ __('Keine Geräte mit Adresse in diesem Netz') }}</div>
+                                                            <div class="text-xs italic text-gray-500 dark:text-gray-400">{{ __('Keine Geräte mit Adresse in diesem Netz') }}</div>
                                                         @endforelse
                                                     </div>
                                                 </div>
@@ -100,13 +100,13 @@
                      connection or device would be in the docs but not on the map. --}}
                 @if ($entry['standalone'])
                     <div class="mt-5 border-t border-gray-100 pt-3 text-sm dark:border-gray-700">
-                        <div class="mb-1 text-xs font-DINPro-bold uppercase tracking-wide text-gray-400 dark:text-gray-500">{{ __('Weitere Firewalls und Router') }}</div>
+                        <div class="mb-1 text-xs font-DINPro-bold uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ __('Weitere Firewalls und Router') }}</div>
                         <div class="mb-1 text-xs text-gray-500 dark:text-gray-400">{{ __('Sie tragen weder ein VLAN-Gateway noch die WAN-IP eines Anschlusses.') }}</div>
                         <div class="flex flex-wrap gap-x-4 gap-y-1">
                             @foreach ($entry['standalone'] as $device)
                                 <span class="text-gray-800 dark:text-gray-200">
                                     @if ($device['url'])<a href="{{ $device['url'] }}" class="hover:text-cerulean-600 dark:hover:text-cerulean-400">{{ $device['name'] }}</a>@else{{ $device['name'] }}@endif
-                                    <span class="text-xs text-gray-400">{{ __($device['type']) }}</span>
+                                    <span class="text-xs text-gray-500 dark:text-gray-400">{{ __($device['type']) }}</span>
                                 </span>
                             @endforeach
                         </div>
@@ -115,7 +115,7 @@
 
                 @if ($entry['unlinkedUplinks'])
                     <div class="mt-5 border-t border-gray-100 pt-3 text-sm dark:border-gray-700">
-                        <div class="mb-1 text-xs font-DINPro-bold uppercase tracking-wide text-gray-400 dark:text-gray-500">{{ __('Internetanschlüsse ohne Zuordnung') }}</div>
+                        <div class="mb-1 text-xs font-DINPro-bold uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ __('Internetanschlüsse ohne Zuordnung') }}</div>
                         <div class="mb-1 text-xs text-gray-500 dark:text-gray-400">{{ __('Keine Firewall und kein Router trägt die WAN-IP, und am Standort steht nicht genau eines dieser Geräte.') }}</div>
                         @foreach ($entry['unlinkedUplinks'] as $uplink)
                             <div class="text-gray-800 dark:text-gray-200">
@@ -128,13 +128,13 @@
 
                 @if ($entry['unassigned'])
                     <div class="mt-5 border-t border-gray-100 pt-3 text-sm dark:border-gray-700">
-                        <div class="mb-1 text-xs font-DINPro-bold uppercase tracking-wide text-gray-400 dark:text-gray-500">{{ __('Geräte ohne passendes VLAN') }}</div>
+                        <div class="mb-1 text-xs font-DINPro-bold uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ __('Geräte ohne passendes VLAN') }}</div>
                         <div class="mb-1 text-xs text-gray-500 dark:text-gray-400">{{ __('Ihre Adresse liegt in keinem dokumentierten Netz.') }}</div>
                         <div class="flex flex-wrap gap-x-4 gap-y-1">
                             @foreach ($entry['unassigned'] as $device)
                                 <span class="text-gray-800 dark:text-gray-200">
                                     @if ($device['url'])<a href="{{ $device['url'] }}" class="hover:text-cerulean-600 dark:hover:text-cerulean-400">{{ $device['name'] }}</a>@else{{ $device['name'] }}@endif
-                                    <span class="font-mono text-xs text-gray-400">{{ $device['address'] }}</span>
+                                    <span class="font-mono text-xs text-gray-500 dark:text-gray-400">{{ $device['address'] }}</span>
                                 </span>
                             @endforeach
                         </div>

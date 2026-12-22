@@ -347,3 +347,30 @@ test('the PDF names the room, and has no rooms section where none exist', functi
     expect($html($customer->fresh()))->toContain('Räume')->toContain('Serverraum (EG)')
         ->and($html(Customer::factory()->create()))->not->toContain('Räume');
 });
+
+test('saving a device whose room lies in the trash does not take the room away', function () {
+    [$customer, $site, , $room] = roomFixture();
+    $this->actingAs(userWithPermissions(['machine_viewAny', 'machine_update']));
+    $machine = Machine::create(['customer_id' => $customer->id, 'site_id' => $site->id, 'room_id' => $room->id, 'name' => 'CNC']);
+    $room->delete();
+
+    Livewire::test(ObjectModal::class, ['typ' => 'machine', 'customer' => $customer])
+        ->call('bearbeiten', 'machine', $machine->id)->set('form.name', 'CNC-2')->call('save')->assertHasNoErrors();
+    $room->restore();
+    expect($machine->fresh()->name)->toBe('CNC-2')->and($machine->fresh()->roomName())->toBe('Serverraum (EG)');
+
+    // With the room in place, "no room" means no room.
+    $machine->fresh()->update(['room_id' => null]);
+    expect($machine->fresh()->room_id)->toBeNull();
+});
+
+test('moving a room takes along what lies in the trash', function () {
+    [$customer, $site, $other, $room] = roomFixture();
+    $machine = Machine::create(['customer_id' => $customer->id, 'site_id' => $site->id, 'room_id' => $room->id, 'name' => 'CNC']);
+    $machine->delete();
+
+    $room->update(['site_id' => $other->id]);
+    $machine->restore();
+
+    expect($machine->fresh()->site_id)->toBe($other->id)->and($machine->fresh()->room_id)->toBe($room->id);
+});

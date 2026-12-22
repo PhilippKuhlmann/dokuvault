@@ -62,7 +62,7 @@
                          Geheimnisse maskiert. --}}
                     <x-minitablecard :title="__('Securepoint')" :modell="$eintrag" :array="[
                         'USC-PIN' => $eintrag->usc_pin,
-                        'Cloud Backup Passwort' => $eintrag->cloud_backup_password,
+                        'Cloud-Backup-Kennwort' => $eintrag->cloud_backup_password,
                         'Benutzer-URL' => $eintrag->url_user,
                         'Externe URL' => $eintrag->url_external,
                     ]" />

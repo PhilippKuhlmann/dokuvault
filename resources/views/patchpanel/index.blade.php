@@ -42,7 +42,7 @@
                          die Tabelle braucht man zum Durchgehen und Drucken. --}}
                     <div class="w-full mb-5 break-inside-avoid" x-data="{ offen: false }">
                         <button type="button" x-on:click="offen = ! offen"
-                            class="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-gray-400 hover:text-cerulean-600 dark:text-gray-500 dark:hover:text-cerulean-400">
+                            class="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 hover:text-cerulean-600 dark:hover:text-cerulean-400">
                             <span x-bind:class="offen && 'rotate-90'" class="transition-transform">&rsaquo;</span>
                             {{ __('Dosen') }} <span class="font-mono normal-case tracking-normal">({{ $belegt->count() }})</span>
                         </button>
@@ -50,7 +50,7 @@
                              scrollt fuer sich, damit die Seite nicht seitlich wandert. --}}
                         <div class="overflow-x-auto" x-show="offen" x-cloak>
                         <table class="w-full min-w-120 text-sm">
-                            <thead class="text-xs uppercase tracking-wide text-gray-400 border-b border-gray-100 dark:border-gray-700">
+                            <thead class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400 border-b border-gray-100 dark:border-gray-700">
                                 <tr>
                                     <th class="py-2 pr-4 text-left font-semibold">{{ __('Port') }}</th>
                                     <th class="py-2 pr-4 text-left font-semibold">{{ __('Dose') }}</th>

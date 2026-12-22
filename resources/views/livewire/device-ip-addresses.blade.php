@@ -20,7 +20,7 @@
 
     @if ($entries->isNotEmpty())
         <table class="w-full text-sm mb-4">
-            <thead class="text-xs uppercase tracking-wide text-gray-400 border-b border-gray-100 dark:border-gray-700">
+            <thead class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400 border-b border-gray-100 dark:border-gray-700">
                 <tr>
                     <th class="py-2 pr-4 text-left font-semibold">{{ __('IP-Adresse') }}</th>
                     <th class="py-2 pr-4 text-left font-semibold">VLAN</th>
@@ -54,7 +54,7 @@
                                 :frage="__('IP-Adresse entfernen?')" :bestaetigen="__('Entfernen')">
                                 <x-slot:ausloeser>
                                     <button type="button" x-on:click="offen = true"
-                                        class="text-sm text-gray-400 hover:text-red-600 dark:text-gray-500 dark:hover:text-red-400">{{ __('Entfernen') }}</button>
+                                        class="text-sm text-gray-500 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-400">{{ __('Entfernen') }}</button>
                                 </x-slot:ausloeser>
                             </x-loeschdialog>
                         </td>
@@ -63,7 +63,7 @@
             </tbody>
         </table>
     @else
-        <div class="text-sm text-gray-400 dark:text-gray-500 mb-4">{{ __('Noch keine zusätzlichen IP-Adressen.') }}</div>
+        <div class="text-sm text-gray-500 dark:text-gray-400 mb-4">{{ __('Noch keine zusätzlichen IP-Adressen.') }}</div>
     @endif
 
     {{-- Der Eingabebereich abgesetzt vom Bestand: gestrichelt, weil hier etwas

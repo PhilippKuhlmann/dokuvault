@@ -29,7 +29,7 @@
                         'Ziel' => $eintrag->destination,
                     ]" />
                     <x-minitablecard :title="__('Login')" :array="[
-                        'Passwort' => [$eintrag, 'password'],
+                        'Kennwort' => [$eintrag, 'password'],
                     ]" />
                 </div>
                 <div>

@@ -39,6 +39,6 @@ class InternetConnectionRequest extends FormRequest
 
     public function attributes(): array
     {
-        return ['site_id' => 'Standort', 'provider' => 'Anbieter', 'product' => 'Produkt', 'contract_number' => 'Vertragsnummer', 'connection_type' => 'Anschlussart', 'bandwidth_down' => 'Download', 'bandwidth_up' => 'Upload', 'wan_ip' => 'WAN-IP', 'pppoe_user' => 'Einwahl-Benutzer', 'pppoe_password' => 'Einwahl-Passwort', 'subnet' => 'Netz', 'subnet_gateway' => 'Gateway des Netzes', 'hotline' => 'Hotline', 'notes' => 'Notizen'];
+        return ['site_id' => 'Standort', 'provider' => 'Anbieter', 'product' => 'Produkt', 'contract_number' => 'Vertragsnummer', 'connection_type' => 'Anschlussart', 'bandwidth_down' => 'Download', 'bandwidth_up' => 'Upload', 'wan_ip' => 'WAN-IP', 'pppoe_user' => 'Einwahl-Benutzer', 'pppoe_password' => 'Einwahl-Kennwort', 'subnet' => 'Netz', 'subnet_gateway' => 'Gateway des Netzes', 'hotline' => 'Hotline', 'notes' => 'Notizen'];
     }
 }

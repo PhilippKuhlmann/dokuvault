@@ -65,7 +65,7 @@
                     <img src="{{ $bild }}" alt=""
                         :style="'aspect-ratio: 1086 / ' + (100 * he)"
                         class="w-full rounded border border-gray-300 bg-gray-100 object-contain dark:border-gray-600 dark:bg-gray-900">
-                    <figcaption class="mt-1 text-[11px] text-gray-400 dark:text-gray-500">
+                    <figcaption class="mt-1 text-[11px] text-gray-500 dark:text-gray-400">
                         <span x-show="!weg">
                             {{ __('Hinterlegtes Bild') }} ·
                             <button type="button" x-on:click="weg = true"
@@ -87,14 +87,14 @@
                     <img :src="neuesBild" alt=""
                         :style="'aspect-ratio: 1086 / ' + (100 * he)"
                         class="w-full rounded border border-gray-300 bg-gray-100 object-contain dark:border-gray-600 dark:bg-gray-900">
-                    <figcaption class="mt-1 text-[11px] text-gray-400 dark:text-gray-500">
+                    <figcaption class="mt-1 text-[11px] text-gray-500 dark:text-gray-400">
                         {{ __('Ausgewählt – im Schrank nach dem Speichern') }}
                     </figcaption>
                 </figure>
             </template>
         </div>
 
-        <p class="mt-2 text-xs text-gray-400 dark:text-gray-500">
+        <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
             {{ __('PNG, JPEG oder WEBP, höchstens 2 MB. Ist ein Bild hinterlegt, tritt es an die Stelle der Zeichnung – in der Vorschau, im Rack und im PDF.') }}
         </p>
 
@@ -103,7 +103,7 @@
              genau aufgeht das nur bei 1086 x 100 je HE. Zwei krumme Zahlen fuer
              0,5 % Genauigkeit sind es nicht wert: 1200 x 110 je HE laesst sich
              merken und ist von blossem Auge nicht zu unterscheiden. --}}
-        <p class="mt-1 text-xs text-gray-400 dark:text-gray-500"
+        <p class="mt-1 text-xs text-gray-500 dark:text-gray-400"
             x-text="'{{ __('Empfohlene Auflösung für :he HE: :breite × :hoehe Pixel – das Seitenverhältnis einer 19-Zoll-Blende. Anders geschnittene Bilder werden gestaucht.') }}'
                 .replace(':he', he).replace(':breite', 1200).replace(':hoehe', he * 110)"></p>
     </div>
@@ -113,7 +113,7 @@
          bei einer und bei drei Hoeheneinheiten gleich aus. --}}
     <div class="mt-4">
         <x-input.label tag="div" :value="__('Vorschau im Schrank')" />
-        <p class="mb-1 mt-1 text-xs text-gray-400 dark:text-gray-500">
+        <p class="mb-1 mt-1 text-xs text-gray-500 dark:text-gray-400">
             {{ __('Ein Schrank mit :max HE – so viel darf ein Katalogelement höchstens hoch sein.', ['max' => $maxHe]) }}
         </p>
         <livewire:rack-catalog-preview :appearance="$gewaehlt" :he="$he" :bild="$bild" />

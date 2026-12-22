@@ -12,10 +12,10 @@
             <div class="text-lg font-CoconPro text-chathams-blue-800 dark:text-gray-100 mb-1">
                 {{ __('Neu gefunden') }}
                 @if ($neuGefunden->isNotEmpty())
-                    <span class="ml-1 text-sm font-DINPro text-gray-400 dark:text-gray-500">{{ $neuGefunden->count() }}</span>
+                    <span class="ml-1 text-sm font-DINPro text-gray-500 dark:text-gray-400">{{ $neuGefunden->count() }}</span>
                 @endif
             </div>
-            <p class="text-sm text-gray-400 dark:text-gray-500 mb-4">
+            <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">
                 {{ __('Drucker, USVs, Switches, Accesspoints, NAS und Kameras, die der Netzwerk-Scan gefunden hat. Ein Klick zeigt alles, was der Scan über das Gerät weiß. Übernommen oder verknüpft hält der Scan Hersteller, Modell, Seriennummer, Firmware und Adresse aktuell – Name, Standort und Notizen bleiben deine.') }}
             </p>
 
@@ -88,9 +88,9 @@
                 </details>
             @empty
                 @if ($scanAktiv)
-                    <div class="text-sm text-gray-400 dark:text-gray-500">{{ __('Nichts Neues – alles Gefundene ist dokumentiert.') }}</div>
+                    <div class="text-sm text-gray-500 dark:text-gray-400">{{ __('Nichts Neues – alles Gefundene ist dokumentiert.') }}</div>
                 @else
-                    <div class="text-sm text-gray-400 dark:text-gray-500">{!! __('Noch kein Netzwerk-Scan eingeschaltet. Das geht unter :agenten bei einem Windows-Agenten: Rolle „Netzwerk-Scan (SNMP)“ anhaken und unter „Netzwerk-Scan einstellen“ die Netze wählen.', ['agenten' => '<a href="'.e(route('agent.index', $customer)).'" class="text-cerulean-600 hover:underline dark:text-cerulean-400">'.e(__('Agenten')).'</a>']) !!}</div>
+                    <div class="text-sm text-gray-500 dark:text-gray-400">{!! __('Noch kein Netzwerk-Scan eingeschaltet. Das geht unter :agenten bei einem Windows-Agenten: Rolle „Netzwerk-Scan (SNMP)“ anhaken und unter „Netzwerk-Scan einstellen“ die Netze wählen.', ['agenten' => '<a href="'.e(route('agent.index', $customer)).'" class="text-cerulean-600 hover:underline dark:text-cerulean-400">'.e(__('Agenten')).'</a>']) !!}</div>
                 @endif
             @endforelse
             </div>
@@ -106,9 +106,9 @@
                                 <summary class="flex cursor-pointer list-none flex-wrap items-center gap-x-3 gap-y-1 rounded-lg px-2 py-1.5 hover:bg-gray-50 dark:hover:bg-gray-700/40 [&::-webkit-details-marker]:hidden">
                                     <span class="min-w-0 flex-1 truncate text-gray-700 dark:text-gray-200">
                                         {{ $fund->suggestedName() }}
-                                        <span class="text-xs text-gray-400 dark:text-gray-500">· {{ $fund->typeLabel() }}</span>
+                                        <span class="text-xs text-gray-500 dark:text-gray-400">· {{ $fund->typeLabel() }}</span>
                                     </span>
-                                    <span class="shrink-0 font-mono text-xs text-gray-400 dark:text-gray-500">{{ $fund->ip }}</span>
+                                    <span class="shrink-0 font-mono text-xs text-gray-500 dark:text-gray-400">{{ $fund->ip }}</span>
                                     <svg class="h-4 w-4 shrink-0 text-gray-400 transition-transform group-open/ignoriert:rotate-180" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
                                 </summary>
                                 <div class="mx-2 mb-2 mt-1 space-y-3 rounded-lg border border-gray-200 bg-gray-50 p-4 dark:border-gray-700 dark:bg-gray-900/40">

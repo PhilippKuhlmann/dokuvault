@@ -18,10 +18,10 @@
             <div class="text-lg font-CoconPro text-chathams-blue-800 dark:text-gray-100 mb-1">
                 {{ __('Installierte Agenten') }}
                 @if ($agentenGesamt > 0)
-                    <span class="ml-1 text-sm font-DINPro text-gray-400 dark:text-gray-500">{{ $agentenGesamt }}</span>
+                    <span class="ml-1 text-sm font-DINPro text-gray-500 dark:text-gray-400">{{ $agentenGesamt }}</span>
                 @endif
             </div>
-            <p class="text-sm text-gray-400 dark:text-gray-500 mb-4">
+            <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">
                 {{ __('Was jeder Agent meldet und wie oft, legst du über den Pfeil fest – gilt ab seinem nächsten Lauf. Agenten mit Problemen stehen oben.') }}
             </p>
 
@@ -81,7 +81,7 @@
                                         {{ \Illuminate\Support\Str::before(__($rollen[$rolle] ?? $rolle), ' (') }}@if ($ergebnis && ! $ergebnis['ok']) ✕@endif
                                     </span>
                                 @empty
-                                    <span class="text-xs text-gray-400 dark:text-gray-500">{{ __('keine Aufgabe') }}</span>
+                                    <span class="text-xs text-gray-500 dark:text-gray-400">{{ __('keine Aufgabe') }}</span>
                                 @endforelse
                                 @if ($gesperrt)
                                     <span class="rounded-full bg-gray-100 px-2 py-0.5 text-[11px] font-semibold text-gray-700 dark:bg-gray-700 dark:text-gray-200">{{ __('gesperrt') }}</span>
@@ -138,7 +138,7 @@
                             <form id="agent-{{ $installation->id }}" method="POST" action="{{ route('agent.installation.update', [$customer, $installation]) }}">
                                 @csrf
                                 @method('PUT')
-                                <div class="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500">{{ __('Aufgaben') }}</div>
+                                <div class="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ __('Aufgaben') }}</div>
                                 <div class="flex flex-wrap gap-x-5 gap-y-2">
                                     @foreach ($rollen as $rolle => $bezeichnung)
                                         @php
@@ -168,12 +168,12 @@
                                  choice of all of them only after "ändern". --}}
                             @if ($kannScannen)
                                 <div class="space-y-2">
-                                    <div class="text-[11px] font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500">{{ __('Netzwerk-Scan (SNMP)') }}</div>
+                                    <div class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ __('Netzwerk-Scan (SNMP)') }}</div>
                                     <div class="text-sm text-gray-700 dark:text-gray-200">
                                         @if ($gewaehlteNetze->isNotEmpty())
                                             {{ $gewaehlteNetze->map(fn ($n) => AgentInstallation::cidrOf($n))->join(' · ') }}
                                         @else
-                                            <span class="text-gray-400 dark:text-gray-500">{{ __('Noch kein Netz gewählt.') }}</span>
+                                            <span class="text-gray-500 dark:text-gray-400">{{ __('Noch kein Netz gewählt.') }}</span>
                                         @endif
                                         @if ($installation->runsScan())
                                             <span class="text-xs text-gray-500 dark:text-gray-400">· {{ __('Letzter Scan') }}: {{ LocalTime::display($installation->last_scan_at, 'd.m.Y H:i', __('noch nie')) }}</span>
@@ -193,10 +193,10 @@
                                                             @checked(in_array($netz->id, array_map('intval', $installation->scan_network_ids ?? []), true))
                                                             class="h-4 w-4 rounded border-gray-300 text-cerulean-600 focus:ring-cerulean-500 dark:border-gray-600 dark:bg-gray-700">
                                                         {{ AgentInstallation::cidrOf($netz) }}
-                                                        <span class="text-xs text-gray-400 dark:text-gray-500">{{ collect([$netz->label(true), $netz->site?->name])->filter()->join(' · ') }}</span>
+                                                        <span class="text-xs text-gray-500 dark:text-gray-400">{{ collect([$netz->label(true), $netz->site?->name])->filter()->join(' · ') }}</span>
                                                     </label>
                                                 @empty
-                                                    <div class="text-xs text-gray-400 dark:text-gray-500">{{ __('Keine passenden Netze dokumentiert – der Scan braucht ein IPv4-Netz mit Präfix (z. B. /24).') }}</div>
+                                                    <div class="text-xs text-gray-500 dark:text-gray-400">{{ __('Keine passenden Netze dokumentiert – der Scan braucht ein IPv4-Netz mit Präfix (z. B. /24).') }}</div>
                                                 @endforelse
                                             </div>
                                             <div>
@@ -205,7 +205,7 @@
                                                     :feld="$offen ? 'scan_communities' : false"
                                                     :value="implode(', ', $installation->scan_communities ?? [])" class="mt-1 w-full max-w-md h-9 text-sm"
                                                     :placeholder="AgentInstallation::SCAN_DEFAULT_COMMUNITY" autocomplete="off" />
-                                                <div class="mt-1 text-xs text-gray-400 dark:text-gray-500">{{ __('Mit Komma getrennt, höchstens :anzahl. Leer: public.', ['anzahl' => AgentInstallation::SCAN_MAX_COMMUNITIES]) }}</div>
+                                                <div class="mt-1 text-xs text-gray-500 dark:text-gray-400">{{ __('Mit Komma getrennt, höchstens :anzahl. Leer: public.', ['anzahl' => AgentInstallation::SCAN_MAX_COMMUNITIES]) }}</div>
                                                 @if ($offen)
                                                     <x-input.fehler feld="scan_communities" />
                                                 @endif
@@ -273,9 +273,9 @@
                 </div>
             @empty
                 @if ($suche !== '')
-                    <div class="text-sm text-gray-400 dark:text-gray-500">{{ __('Kein Agent passt zu „:suche“.', ['suche' => $suche]) }}</div>
+                    <div class="text-sm text-gray-500 dark:text-gray-400">{{ __('Kein Agent passt zu „:suche“.', ['suche' => $suche]) }}</div>
                 @else
-                    <div class="text-sm text-gray-400 dark:text-gray-500">{{ __('Noch kein Agent installiert. Agenten erscheinen hier nach ihrer ersten Meldung.') }}</div>
+                    <div class="text-sm text-gray-500 dark:text-gray-400">{{ __('Noch kein Agent installiert. Agenten erscheinen hier nach ihrer ersten Meldung.') }}</div>
                 @endif
             @endforelse
             </div>

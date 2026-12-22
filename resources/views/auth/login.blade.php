@@ -18,12 +18,12 @@
             </div>
 
             <div class="mt-5" x-data="{ show: false }">
-                <x-input.feldname for="password" :value="__('Passwort')" />
+                <x-input.feldname for="password" :value="__('Kennwort')" />
                 <div class="relative mt-1.5">
                     <x-input.text id="password" class="block w-full pr-10" type="password" name="password"
                         required autocomplete="current-password" x-bind:type="show ? 'text' : 'password'" />
                     <button type="button" @click="show = !show" tabindex="-1"
-                        x-bind:aria-label="show ? '{{ __('Passwort verbergen') }}' : '{{ __('Passwort anzeigen') }}'"
+                        x-bind:aria-label="show ? '{{ __('Kennwort verbergen') }}' : '{{ __('Kennwort anzeigen') }}'"
                         class="absolute inset-y-0 right-0 flex items-center px-3 text-gray-400 hover:text-cerulean-600
                                focus:outline-hidden dark:text-gray-500 dark:hover:text-gray-300">
                         <svg x-show="!show" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
@@ -59,7 +59,7 @@
             ];
         @endphp
         <div x-data="passkeyLogin(@alpineJson($passkeyUrls), @alpineJson($passkeyTexts))" x-show="supported" x-cloak>
-            <div class="my-5 flex items-center gap-3 text-xs uppercase tracking-[0.12em] text-gray-400 dark:text-gray-500">
+            <div class="my-5 flex items-center gap-3 text-xs uppercase tracking-[0.12em] text-gray-500 dark:text-gray-400">
                 <span class="h-px flex-1 bg-gray-200 dark:bg-gray-700"></span>
                 {{ __('oder') }}
                 <span class="h-px flex-1 bg-gray-200 dark:bg-gray-700"></span>

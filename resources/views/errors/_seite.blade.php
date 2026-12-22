@@ -64,7 +64,7 @@
              die Schaerfe, ohne den Fehler kleinzureden - deshalb klein, grau
              und unter der eigentlichen Erklaerung. --}}
         @if ($witz)
-            <p class="mt-6 max-w-md text-xs italic text-gray-400 dark:text-gray-500">{{ $witz }}</p>
+            <p class="mt-6 max-w-md text-xs italic text-gray-500 dark:text-gray-400">{{ $witz }}</p>
         @endif
 
         {{-- Zurueck statt eines festen Ziels: Der Weg hierher ist von aussen

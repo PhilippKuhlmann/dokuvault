@@ -29,7 +29,7 @@
             x-on:keydown.escape.window="helpOpen = false"
             x-on:click.self="helpOpen = false">
 
-            <div class="w-full max-w-md rounded-xl border border-gray-200 bg-white px-5 py-5 text-left shadow-lg dark:border-gray-700 dark:bg-gray-800">
+            <div role="dialog" aria-modal="true" aria-label="{{ __('Tastaturkürzel') }}" class="w-full max-w-md rounded-xl border border-gray-200 bg-white px-5 py-5 text-left shadow-lg dark:border-gray-700 dark:bg-gray-800">
                 <div class="mb-4 text-lg font-CoconPro text-chathams-blue-800 dark:text-gray-100">
                     {{ __('Tastaturkürzel') }}
                 </div>

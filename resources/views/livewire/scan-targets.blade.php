@@ -15,7 +15,7 @@
 
     @if ($eintraege->isNotEmpty())
         <table class="w-full text-sm mb-4">
-            <thead class="text-xs uppercase tracking-wide text-gray-400 border-b border-gray-100 dark:border-gray-700">
+            <thead class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400 border-b border-gray-100 dark:border-gray-700">
                 <tr>
                     <th class="py-2 pr-4 text-left font-semibold">{{ __('Bezeichnung') }}</th>
                     <th class="py-2 pr-4 text-left font-semibold">{{ __('Ziel') }}</th>
@@ -28,7 +28,7 @@
                     <tr class="border-b border-gray-50 last:border-0 dark:border-gray-700/50" wire:key="ziel-{{ $eintrag->id }}">
                         <td class="py-2 pr-4 align-top text-gray-900 dark:text-gray-100">
                             {{ $eintrag->name ?: '—' }}
-                            <div class="text-xs text-gray-400 dark:text-gray-500">{{ $eintrag->typeName() }}</div>
+                            <div class="text-xs text-gray-500 dark:text-gray-400">{{ $eintrag->typeName() }}</div>
                         </td>
                         <td class="py-2 pr-4 align-top font-mono text-xs break-all text-gray-900 dark:text-gray-100">{{ $eintrag->target }}</td>
                         <td class="py-2 pr-4 align-top text-gray-600 dark:text-gray-300">{{ $eintrag->login?->name ?: '—' }}</td>
@@ -36,14 +36,14 @@
                             {{-- Loesen, nicht loeschen: Das Ziel bleibt in der
                                  Liste und an anderen Scannern. --}}
                             <button type="button" wire:click="remove({{ $eintrag->id }})"
-                                class="text-sm text-gray-400 hover:text-red-600 dark:text-gray-500 dark:hover:text-red-400">{{ __('Lösen') }}</button>
+                                class="text-sm text-gray-500 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-400">{{ __('Lösen') }}</button>
                         </td>
                     </tr>
                 @endforeach
             </tbody>
         </table>
     @else
-        <div class="text-sm text-gray-400 dark:text-gray-500 mb-4">{{ __('Noch keine Scan-Ziele.') }}</div>
+        <div class="text-sm text-gray-500 dark:text-gray-400 mb-4">{{ __('Noch keine Scan-Ziele.') }}</div>
     @endif
 
     @if ($darfVerknuepfen || $darfAnlegen)

@@ -36,7 +36,7 @@ class LoginWebsiteRequest extends FormRequest
         return [
             'name' => 'Name',
             'username' => 'Benutzername',
-            'password' => 'Passwort',
+            'password' => 'Kennwort',
             'url' => 'URL',
         ];
     }

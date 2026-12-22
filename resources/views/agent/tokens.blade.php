@@ -250,7 +250,7 @@
              Anlegen des Tokens - also eine Entscheidung zu spaet. --}}
         <x-panel>
             <div class="text-lg font-CoconPro text-chathams-blue-800 dark:text-gray-100 mb-1">{{ __('Agenten und Scripte') }}</div>
-            <p class="text-sm text-gray-400 dark:text-gray-500 mb-4">
+            <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">
                 {{ __('Ein Token gehört zu genau einem Agenten oder Script – für jeden Rechner einen eigenen erzeugen, dann lässt sich jeder einzeln sperren. Nach dem Anlegen steht jeder Agent und jedes Script zum Herunterladen bereit. Benenne den Token nach dem Rechner, damit du ihn später wiedererkennst.') }}
             </p>
 
@@ -394,7 +394,7 @@
                     </div>
                 </div>
             @empty
-                <div class="text-sm text-gray-400 dark:text-gray-500">{{ __('Noch keine Token erzeugt.') }}</div>
+                <div class="text-sm text-gray-500 dark:text-gray-400">{{ __('Noch keine Token erzeugt.') }}</div>
             @endforelse
         </x-panel>
 

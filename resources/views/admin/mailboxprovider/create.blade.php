@@ -1,5 +1,5 @@
 <x-admin-layout>
-    <x-create.main :header="__('Neuer Mailanbieter')" action="{{ route('admin.mailboxprovider.store') }}">
+    <x-create.main :header="__('Neuer Mail-Anbieter')" action="{{ route('admin.mailboxprovider.store') }}">
 
         <x-create.singlerow :label="__('Name')" name="name" />
 

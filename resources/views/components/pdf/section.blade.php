@@ -98,13 +98,13 @@
     };
 
     // A field without a value is left out instead of printed as a bare label.
-    // In the device sections that was half the rows - "Notiz", "Passwort" and
+    // In the device sections that was half the rows - "Notiz", "Kennwort" and
     // "Port" stood there empty on every single card. 0 is a value and stays
     // ("Einbauten" counts items), only null and the empty string go.
     //
     // Ordered without passwords (ADR-0014): a field that reads a secret
     // column is left out like an empty one - the label goes with it, so no
-    // "Passwort" stands there blank. A closure is never a secret: the
+    // "Kennwort" stands there blank. A closure is never a secret: the
     // template reads secrets by column name only.
     $geheim = ($pdfSecrets ?? true) ? [] : \App\Support\CustomerPdf::secretColumns();
 

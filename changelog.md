@@ -1,5 +1,38 @@
 # Changelog
 
+## 1.0.1 (22.12.2026)
+
+### Added
+
+- **Das Kunden-Dashboard zeigt ablaufende Domains und Firewall-Subscriptions.** Bisher standen sie nur in der Ablauf-Mail. Die App-Schnittstelle liefert sie ebenfalls.
+- **Gebuchte Leistungen stehen unter „Zuletzt geändert“** und in den Rollen bei der Gruppe „Kunde“.
+
+### Changed
+
+- **Menü und Seiten benutzen dieselben Namen.** Zum Beispiel AD-Benutzer, WLAN-Netze und Mail-Anbieter; aus „Passwort“ ist überall „Kennwort“ geworden.
+- **Logins und Postfächer brauchen einen Namen.** Bei Computern ist das Betriebssystem jetzt freiwillig.
+- **Protokoll und Statistik nennen die Objektarten auf Deutsch.**
+- **Hinweistexte haben mehr Kontrast,** Dialoge und Symbole sind für Vorleseprogramme benannt.
+
+### Fixed
+
+- **Ein Standort lässt sich nicht mehr samt seiner Geräte endgültig löschen.** Hängt noch etwas daran, bleibt er im Papierkorb, und DokuVault sagt, wie viele Einträge es sind.
+- **Der IP-Plan öffnet sich auch, wenn der DHCP-Bereich direkt hinter dem Gateway beginnt.**
+- **Was länger als ein Jahr abgelaufen ist, wird nicht mehr jeden Tag gemeldet.**
+- **Archivierte Kunden bekommen keine Ablauf-Mails und keine nächtlichen Prüfungen mehr.**
+- **Ein Update, das an GitHub oder an der Sicherung scheitert, wird in der nächsten Nacht noch einmal versucht.**
+- **Lange Kundenexporte werden nicht mehr doppelt gestartet.**
+- **Räume im Papierkorb gehen nicht mehr verloren,** wenn ein Gerät bearbeitet oder der Raum verschoben wird.
+- **Die App zeigt verknüpfte Einträge wie Netz und AD-Gruppe mit Namen.**
+- **Kleinere Fehler in der Anzeige:** toter Knopf „Neu“ beim Support-Ende, gequetschter Hinweis auf dem Handy, abgeschnittene Datumsangaben in der Statistik, halb verdeckter Bearbeiten-Knopf in breiten Tabellen, „1 Gruppen“.
+
+### Security
+
+- **Namen aus Checklisten können im AD-Skript keine Befehle mehr auslösen.** Bitte vorher heruntergeladene Skripte nicht mehr verwenden, sondern neu herunterladen.
+- **phpseclib und commonmark aktualisiert.** Für beide waren Lücken gemeldet, eine davon kritisch.
+- **Die zweite Stufe verlangt beim Einrichten das Kennwort, wenn der Zugang keine Mailadresse hat.** Das gilt auch für die App.
+- **Der Kundenexport packt nur noch Dateien ein, die wirklich zum Kunden gehören.**
+
 ## 1.0.0 (20.12.2026)
 
 Versionen zählen ab jetzt als 1.0.0 statt als Datum: die letzte Stelle für behobene Fehler, die mittlere für Neues, die erste für große Umbauten.

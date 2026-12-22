@@ -4,7 +4,7 @@
                         :values="[
                             $eintrag->name,
                             $eintrag->description,
-                            'liste:Mitglieder' => $eintrag->users->map(fn ($u) => $u->username ?: trim($u->firstName.' '.$u->lastName))->all(),
+                            'liste::count Mitglied|:count Mitglieder' => $eintrag->users->map(fn ($u) => $u->username ?: trim($u->firstName.' '.$u->lastName))->all(),
                         ]"
 
                         editAction="$dispatch('object-edit', { typ: 'adgroup', id: {{ $eintrag->id }} })"

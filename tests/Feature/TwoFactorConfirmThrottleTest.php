@@ -8,7 +8,7 @@ use App\Http\Controllers\TwoFactorController;
 
 test('confirming the second factor is throttled', function () {
     $user = userWithPermissions([]);
-    $this->actingAs($user)->post(route('two-factor.begin'));
+    $this->actingAs($user)->post(route('two-factor.begin'), ['password' => 'password']);
     $secret = session(TwoFactorController::IN_ARBEIT);
 
     for ($i = 0; $i < 5; $i++) {

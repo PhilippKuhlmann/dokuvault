@@ -37,7 +37,7 @@
         <x-minitablecard :title="__('Domänencontroller')" :modell="$eintrag" :array="[
             'Domänencontroller' => $eintrag->hostNames('dc'),
             'FSMO-Rollen / PDC' => $eintrag->fsmo_holder,
-            'DSRM Passwort' => $eintrag->dsrmpassword,
+            'DSRM-Kennwort' => $eintrag->dsrmpassword,
             'DNS-Weiterleitungen' => $eintrag->dns_forwarders,
         ]" />
 

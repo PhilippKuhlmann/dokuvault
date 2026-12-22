@@ -10,7 +10,7 @@
     <td class="py-2.5 px-4 text-gray-600 dark:text-gray-300">
         @php ($zugaenge = $eintrag->zugangsdaten())
         @if ($zugaenge->isEmpty())
-            <span class="text-gray-400 dark:text-gray-500">{{ __('kein Zugang') }}</span>
+            <span class="text-gray-500 dark:text-gray-400">{{ __('kein Zugang') }}</span>
         @else
             <div class="flex flex-wrap gap-1">
                 @foreach ($zugaenge as $zugang)

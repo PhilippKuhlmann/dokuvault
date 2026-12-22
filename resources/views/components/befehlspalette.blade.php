@@ -33,21 +33,21 @@
     if ($customer) {
         $sammeln([
             [null, __('Dashboard'), 'customer.dashboard'],
-            ['site_viewAny', __('Standort'), 'site.index'],
+            ['site_viewAny', __('Standorte'), 'site.index'],
             ['room_viewAny', __('Räume'), 'room.index'],
             ['contactperson_viewAny', __('Ansprechpartner'), 'contactperson.index'],
             ['bookedservice_view', __('Leistungen'), 'bookedservice.index'],
             ['checklist_viewAny', __('Checklisten'), 'checklist.index'],
             ['checklist_manage', __('Checklisten').' · '.__('Einstellungen'), 'checklist.settings'],
             ['internetconnection_viewAny', __('Internet / WAN'), 'internetconnection.index'],
-            ['firewall_viewAny', __('Firewall'), 'firewall.index'],
+            ['firewall_viewAny', __('Firewalls'), 'firewall.index'],
             ['router_viewAny', __('Router'), 'router.index'],
-            ['network_viewAny', __('VLAN'), 'network.index'],
+            ['network_viewAny', __('VLANs'), 'network.index'],
             ['network_viewAny', __('IPAM'), 'ipplan.index'],
             ['network_viewAny', __('Netzplan'), 'networkmap.index'],
-            ['wifi_viewAny', __('WLAN Netze'), 'wifi.index'],
-            ['networkswitch_viewAny', __('Switch'), 'networkswitch.index'],
-            ['accesspoint_viewAny', __('Accesspoint'), 'accesspoint.index'],
+            ['wifi_viewAny', __('WLAN-Netze'), 'wifi.index'],
+            ['networkswitch_viewAny', __('Switches'), 'networkswitch.index'],
+            ['accesspoint_viewAny', __('Accesspoints'), 'accesspoint.index'],
             ['rack_viewAny', __('Serverschränke'), 'rack.index'],
             ['patchpanel_viewAny', __('Patchfelder'), 'patchpanel.index'],
             ['server_viewAny', __('Server'), 'server.index'],
@@ -61,23 +61,23 @@
             ['printer_viewAny', __('Drucker'), 'printer.index'],
             ['scanner_viewAny', __('Scanner'), 'scanner.index'],
             ['scantarget_viewAny', __('Scan-Ziele'), 'scantarget.index'],
-            ['iotdevice_viewAny', __('IoT-Gerät'), 'iotdevice.index'],
+            ['iotdevice_viewAny', __('IoT-Geräte'), 'iotdevice.index'],
             ['machine_viewAny', __('Maschinen'), 'machine.index'],
             ['otherclient_viewAny', __('Sonstige'), 'otherclient.index'],
-            ['addomain_viewAny', __('AD-Domäne'), 'addomain.index'],
-            ['aduser_viewAny', __('AD-User'), 'aduser.index'],
+            ['addomain_viewAny', __('AD-Domänen'), 'addomain.index'],
+            ['aduser_viewAny', __('AD-Benutzer'), 'aduser.index'],
             ['adgroup_viewAny', __('AD-Gruppen'), 'adgroup.index'],
-            ['phonesystem_viewAny', __('TK-Anlage'), 'phonesystem.index'],
-            ['sipaccount_viewAny', __('SIP-Anschluss'), 'sipaccount.index'],
-            ['phone_viewAny', __('Telefon'), 'phone.index'],
+            ['phonesystem_viewAny', __('TK-Anlagen'), 'phonesystem.index'],
+            ['sipaccount_viewAny', __('SIP-Anschlüsse'), 'sipaccount.index'],
+            ['phone_viewAny', __('Telefone'), 'phone.index'],
             ['dect_viewAny', __('DECT'), 'dect.index'],
             ['logingeneral_viewAny', __('Logins').' · '.__('Allgemein'), 'logingeneral.index'],
             ['loginwebsite_viewAny', __('Logins').' · '.__('Webseiten'), 'loginwebsite.index'],
             ['sshkey_viewAny', __('SSH-Schlüssel'), 'sshkey.index'],
             ['securepointuma_viewAny', __('E-Mail-Archivierung'), 'securepointuma.index'],
-            ['mailbox_viewAny', __('E-Mail Postfächer'), 'mailbox.index'],
+            ['mailbox_viewAny', __('E-Mail-Postfächer'), 'mailbox.index'],
             ['recorder_viewAny', __('Recorder'), 'recorder.index'],
-            ['camera_viewAny', __('Kamera'), 'camera.index'],
+            ['camera_viewAny', __('Kameras'), 'camera.index'],
             ['licensewindows_viewAny', __('Lizenzen').' · '.__('Windows'), 'licensewindows.index'],
             ['licenseaccess_viewAny', __('Lizenzen').' · '.__('CAL'), 'licenseaccess.index'],
             ['licensesoftware_viewAny', __('Lizenzen').' · '.__('Software'), 'licensesoftware.index'],
@@ -85,7 +85,7 @@
             ['dyndns_viewAny', __('DynDNS'), 'dyndns.index'],
             ['domain_viewAny', __('Domains'), 'domain.index'],
             ['certificate_viewAny', __('Zertifikate'), 'certificate.index'],
-            ['backup_viewAny', __('Backup'), 'backup.index'],
+            ['backup_viewAny', __('Backups'), 'backup.index'],
             ['file_viewAny', __('Dateien'), 'file.index'],
             ['agent_manage', __('Auto-Doku: Agenten'), 'agent.index'],
             ['agent_manage', __('Auto-Doku: Neu gefunden'), 'agent.findings'],
@@ -112,7 +112,7 @@
             ['admin_team', $adminPraefix.__('Teams'), 'admin.team.index'],
             ['admin_customer', $adminPraefix.__('Kunden'), 'admin.customer.index'],
             ['admin_catalog', $adminPraefix.__('Betriebssysteme'), 'admin.operatingsystem.index'],
-            ['admin_catalog', $adminPraefix.__('Mail Anbieter'), 'admin.mailboxprovider.index'],
+            ['admin_catalog', $adminPraefix.__('Mail-Anbieter'), 'admin.mailboxprovider.index'],
             ['admin_catalog', $adminPraefix.__('Dienste'), 'admin.service.index'],
             ['admin_catalog', $adminPraefix.__('Leistungen'), 'admin.managedservice.index'],
             ['admin_catalog', $adminPraefix.__('Rack-Katalog'), 'admin.rackcatalogitem.index'],
@@ -152,7 +152,7 @@
             {{-- Verdunkelung; Klick daneben schließt. --}}
             <div class="fixed inset-0 bg-black/40" x-on:click="schliessen()"></div>
 
-            <div class="relative w-full max-w-lg overflow-hidden rounded-xl bg-white shadow-2xl ring-1 ring-black/5 dark:bg-gray-800 dark:ring-white/10">
+            <div role="dialog" aria-modal="true" aria-label="{{ __('Seite suchen') }}" class="relative w-full max-w-lg overflow-hidden rounded-xl bg-white shadow-2xl ring-1 ring-black/5 dark:bg-gray-800 dark:ring-white/10">
                 {{-- type="search" und die ignore-Attribute halten Passwortmanager
                      (1Password, LastPass, Bitwarden) vom Suchfeld fern - sonst
                      hielten sie es fuer ein Login-Feld und blendeten ihr Menue ein. --}}
@@ -177,11 +177,11 @@
                         </li>
                     </template>
                     <template x-if="gefiltert().length === 0">
-                        <li class="px-4 py-3 text-sm text-gray-400 dark:text-gray-500">{{ __('Nichts gefunden') }}</li>
+                        <li class="px-4 py-3 text-sm text-gray-500 dark:text-gray-400">{{ __('Nichts gefunden') }}</li>
                     </template>
                 </ul>
 
-                <div class="border-t border-gray-100 px-4 py-2 text-[11px] text-gray-400 dark:border-gray-700 dark:text-gray-500">
+                <div class="border-t border-gray-100 px-4 py-2 text-[11px] text-gray-500 dark:text-gray-400 dark:border-gray-700">
                     {{ __('↑↓ wählen · ↵ öffnen · Esc schließen') }}
                 </div>
             </div>

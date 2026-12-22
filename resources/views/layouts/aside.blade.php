@@ -44,7 +44,7 @@
                 <x-aside.dropdown :label="__('Kunde')" svg="svg.office">
                     <x-slot:links>
                         @can('site_viewAny')
-                            <x-aside.dropdownlink :label="__('Standort')" href="{{ route('site.index', $customer) }}" />
+                            <x-aside.dropdownlink :label="__('Standorte')" href="{{ route('site.index', $customer) }}" />
                         @endcan
                         @can('room_viewAny')
                             <x-aside.dropdownlink :label="__('Räume')" href="{{ route('room.index', $customer) }}" />
@@ -69,24 +69,24 @@
                             <x-aside.dropdownlink :label="__('Internet / WAN')" href="{{ route('internetconnection.index', $customer) }}" />
                         @endcan
                         @can('firewall_viewAny')
-                            <x-aside.dropdownlink :label="__('Firewall')" href="{{ route('firewall.index', $customer) }}" />
+                            <x-aside.dropdownlink :label="__('Firewalls')" href="{{ route('firewall.index', $customer) }}" />
                         @endcan
                         @can('router_viewAny')
                             <x-aside.dropdownlink :label="__('Router')" href="{{ route('router.index', $customer) }}" />
                         @endcan
                         @can('network_viewAny')
-                            <x-aside.dropdownlink :label="__('VLAN')" href="{{ route('network.index', $customer) }}" />
+                            <x-aside.dropdownlink :label="__('VLANs')" href="{{ route('network.index', $customer) }}" />
                             <x-aside.dropdownlink :label="__('IPAM')" href="{{ route('ipplan.index', $customer) }}" />
                             <x-aside.dropdownlink :label="__('Netzplan')" href="{{ route('networkmap.index', $customer) }}" />
                         @endcan
                         @can('wifi_viewAny')
-                            <x-aside.dropdownlink :label="__('WLAN Netze')" href="{{ route('wifi.index', $customer) }}" />
+                            <x-aside.dropdownlink :label="__('WLAN-Netze')" href="{{ route('wifi.index', $customer) }}" />
                         @endcan
                         @can('networkswitch_viewAny')
-                            <x-aside.dropdownlink :label="__('Switch')" href="{{ route('networkswitch.index', $customer) }}" />
+                            <x-aside.dropdownlink :label="__('Switches')" href="{{ route('networkswitch.index', $customer) }}" />
                         @endcan
                         @can('accesspoint_viewAny')
-                            <x-aside.dropdownlink :label="__('Accesspoint')" href="{{ route('accesspoint.index', $customer) }}" />
+                            <x-aside.dropdownlink :label="__('Accesspoints')" href="{{ route('accesspoint.index', $customer) }}" />
                         @endcan
                         @can('rack_viewAny')
                             <x-aside.dropdownlink :label="__('Serverschränke')" href="{{ route('rack.index', $customer) }}" />
@@ -137,7 +137,7 @@
                             <x-aside.dropdownlink :label="__('Scanner')" href="{{ route('scanner.index', $customer) }}" />
                         @endcan
                         @can('iotdevice_viewAny')
-                            <x-aside.dropdownlink :label="__('IoT-Gerät')" href="{{ route('iotdevice.index', $customer) }}" />
+                            <x-aside.dropdownlink :label="__('IoT-Geräte')" href="{{ route('iotdevice.index', $customer) }}" />
                         @endcan
                         @can('machine_viewAny')
                             <x-aside.dropdownlink :label="__('Maschinen')" href="{{ route('machine.index', $customer) }}" />
@@ -153,10 +153,10 @@
                 <x-aside.dropdown :label="__('AD')" svg="svg.user">
                     <x-slot:links>
                         @can('addomain_viewAny')
-                            <x-aside.dropdownlink :label="__('AD-Domäne')" href="{{ route('addomain.index', $customer) }}" />
+                            <x-aside.dropdownlink :label="__('AD-Domänen')" href="{{ route('addomain.index', $customer) }}" />
                         @endcan
                         @can('aduser_viewAny')
-                            <x-aside.dropdownlink :label="__('AD-User')" href="{{ route('aduser.index', $customer) }}" />
+                            <x-aside.dropdownlink :label="__('AD-Benutzer')" href="{{ route('aduser.index', $customer) }}" />
                         @endcan
                         @can('adgroup_viewAny')
                             <x-aside.dropdownlink :label="__('AD-Gruppen')" href="{{ route('adgroup.index', $customer) }}" />
@@ -169,13 +169,13 @@
                 <x-aside.dropdown :label="__('Telefon')" svg="svg.phone">
                     <x-slot:links>
                         @can('phonesystem_viewAny')
-                            <x-aside.dropdownlink :label="__('TK-Anlage')" href="{{ route('phonesystem.index', $customer) }}" />
+                            <x-aside.dropdownlink :label="__('TK-Anlagen')" href="{{ route('phonesystem.index', $customer) }}" />
                         @endcan
                         @can('sipaccount_viewAny')
-                            <x-aside.dropdownlink :label="__('SIP-Anschluss')" href="{{ route('sipaccount.index', $customer) }}" />
+                            <x-aside.dropdownlink :label="__('SIP-Anschlüsse')" href="{{ route('sipaccount.index', $customer) }}" />
                         @endcan
                         @can('phone_viewAny')
-                            <x-aside.dropdownlink :label="__('Telefon')" href="{{ route('phone.index', $customer) }}" />
+                            <x-aside.dropdownlink :label="__('Telefone')" href="{{ route('phone.index', $customer) }}" />
                         @endcan
                         @can('dect_viewAny')
                             <x-aside.dropdownlink :label="__('DECT')" href="{{ route('dect.index', $customer) }}" />
@@ -207,7 +207,7 @@
                            <x-aside.dropdownlink :label="__('E-Mail-Archivierung')" href="{{ route('securepointuma.index', $customer) }}" />
                         @endcan
                         @can('mailbox_viewAny')
-                           <x-aside.dropdownlink :label="__('E-Mail Postfächer')" href="{{ route('mailbox.index', $customer) }}" />
+                           <x-aside.dropdownlink :label="__('E-Mail-Postfächer')" href="{{ route('mailbox.index', $customer) }}" />
                         @endcan
                     </x-slot:links>
                 </x-aside.dropdown>
@@ -220,7 +220,7 @@
                             <x-aside.dropdownlink :label="__('Recorder')" href="{{ route('recorder.index', $customer) }}" />
                         @endcan
                         @can('camera_viewAny')
-                            <x-aside.dropdownlink :label="__('Kamera')" href="{{ route('camera.index', $customer) }}" />
+                            <x-aside.dropdownlink :label="__('Kameras')" href="{{ route('camera.index', $customer) }}" />
                         @endcan
                     </x-slot:links>
                 </x-aside.dropdown>
@@ -258,7 +258,7 @@
                             <x-aside.dropdownlink :label="__('Zertifikate')" href="{{ route('certificate.index', $customer) }}" />
                         @endcan
                         @can('backup_viewAny')
-                            <x-aside.dropdownlink :label="__('Backup')" href="{{ route('backup.index', $customer) }}" />
+                            <x-aside.dropdownlink :label="__('Backups')" href="{{ route('backup.index', $customer) }}" />
                         @endcan
                     </x-slot:links>
                 </x-aside.dropdown>
@@ -298,7 +298,7 @@
 
 
         </ul>
-        <a href="{{ route('changelog') }}" target="_blank" class="mt-10 pt-3 text-center text-xs text-gray-400 border-t border-gray-200 hover:text-cerulean-600 dark:border-gray-700 dark:text-gray-500">
+        <a href="{{ route('changelog') }}" target="_blank" class="mt-10 pt-3 text-center text-xs text-gray-500 dark:text-gray-400 border-t border-gray-200 hover:text-cerulean-600 dark:border-gray-700">
             v{{ $version }}
         </a>
     </div>

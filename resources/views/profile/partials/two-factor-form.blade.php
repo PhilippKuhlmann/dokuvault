@@ -120,8 +120,14 @@
 
     @else
         {{-- Aus --}}
-        <form method="post" action="{{ route('two-factor.begin') }}" class="mt-6">
+        <form method="post" action="{{ route('two-factor.begin') }}" class="mt-6 space-y-3">
             @csrf
+            {{-- Without an address there is no code by mail: the password instead. --}}
+            @unless ($user->email)
+                <x-input.feldname for="begin_password" :value="__('Kennwort')" />
+                <x-input.text id="begin_password" feld="password" bag="zweiteStufe" name="password" type="password" class="mt-1.5 block w-full" autocomplete="current-password" />
+                <x-input.fehler feld="password" bag="zweiteStufe" />
+            @endunless
             <x-input.button :label="__('Einrichten')" />
         </form>
     @endif

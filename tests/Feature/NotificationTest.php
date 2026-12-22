@@ -257,3 +257,18 @@ test('the mail names the silent agent and since when', function () {
         ->toContain('meldet nicht seit')
         ->toContain('Agenten melden nicht');
 });
+
+test('what expired more than a year ago is not mailed again every day', function () {
+    expiryAdmin(['expiry_mail' => true]);
+    $certificate = certificateDue(Customer::factory()->create(), -400);
+
+    $this->artisan('expiry:notify')->assertSuccessful();
+    $this->artisan('expiry:notify')->assertSuccessful();
+    $this->artisan('expiry:notify')->assertSuccessful();
+    Notification::assertCount(1);
+
+    // Renewed: the old notice is of no use any more and goes.
+    $certificate->update(['expiry_date' => now()->addYear()]);
+    $this->artisan('expiry:notify')->assertSuccessful();
+    expect(DB::table('expiry_notices')->count())->toBe(0);
+});

@@ -46,7 +46,8 @@
                     default => 'max-w-md',
                 };
             @endphp
-            <div class="max-h-[90vh] w-full {{ $breite }} overflow-y-auto rounded-xl border border-gray-200 bg-white px-5 pt-5 text-left shadow-lg dark:border-gray-700 dark:bg-gray-800">
+            <div role="dialog" aria-modal="true" aria-label="{{ $bearbeiteId ? __($einzahl).' '.__('bearbeiten') : __('Neu').': '.__($einzahl) }}"
+                class="max-h-[90vh] w-full {{ $breite }} overflow-y-auto rounded-xl border border-gray-200 bg-white px-5 pt-5 text-left shadow-lg dark:border-gray-700 dark:bg-gray-800">
 
                 @unless ($loeschenGefragt)
                     <div class="mb-4 text-lg font-CoconPro text-chathams-blue-800 dark:text-gray-100">
@@ -78,7 +79,7 @@
                             @if (! empty($feld['gruppe']) && $feld['gruppe'] !== $vorherigeGruppe)
                                 <div @class(['sm:col-span-2' => $spalten > 1])>
                                     <div @class([
-                                        'text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500',
+                                        'text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400',
                                         'border-t border-gray-100 pt-3 dark:border-gray-700' => $vorherigeGruppe !== null,
                                     ])>
                                         {{ __($feld['gruppe']) }}
@@ -309,7 +310,7 @@
                                                     @foreach ($gezeigterVerlauf[$feld['name']] as $eintrag)
                                                         <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                                                             <x-password :value="$eintrag['wert']" width="w-40" />
-                                                            <span class="text-xs text-gray-400 dark:text-gray-500" title="{{ $eintrag['wann'] }}">
+                                                            <span class="text-xs text-gray-500 dark:text-gray-400" title="{{ $eintrag['wann'] }}">
                                                                 {{ $eintrag['seit'] }}@if ($eintrag['wer']) · {{ $eintrag['wer'] }}@endif
                                                             </span>
                                                         </div>
@@ -353,7 +354,7 @@
                                         <img src="{{ $modell->imageUrl() }}" alt=""
                                             style="aspect-ratio: 1086 / {{ 100 * max(1, (int) $modell->height_units) }};"
                                             class="w-full rounded border border-gray-300 bg-gray-100 object-contain dark:border-gray-600 dark:bg-gray-900">
-                                        <figcaption class="mt-1 text-[11px] text-gray-400 dark:text-gray-500">
+                                        <figcaption class="mt-1 text-[11px] text-gray-500 dark:text-gray-400">
                                             {{ __('Hinterlegt für') }} {{ $modell->bezeichnung() }} —
                                             {{ __('ein neues Bild ersetzt es') }}
                                         </figcaption>
@@ -365,12 +366,12 @@
                                      stiller Hinweis ist ehrlicher als eine
                                      Auskunft, die gerade veraltet. --}}
                                 <span wire:loading wire:target="form.manufacturer, form.model"
-                                    class="self-center text-xs text-gray-400 dark:text-gray-500">
+                                    class="self-center text-xs text-gray-500 dark:text-gray-400">
                                     {{ __('wird geprüft …') }}
                                 </span>
                             </div>
 
-                            <p class="mt-2 text-xs text-gray-400 dark:text-gray-500">
+                            <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
                                 {{ __('Das Bild gehört zum Modell, nicht zu diesem Gerät: Es erscheint überall dort, wo Hersteller und Modell übereinstimmen — auch bei anderen Kunden. Gepflegt wird es im Adminbereich unter „Auswahlmenüs → Gerätemodelle".') }}
                             </p>
 

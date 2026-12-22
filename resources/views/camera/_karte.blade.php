@@ -31,7 +31,7 @@
                     'Raum' => $eintrag->roomName(),
                     'Montageort' => $eintrag->location,
                     'Hersteller' => $eintrag->manufacturer,
-                    'Model' => $eintrag->model,
+                    'Modell' => $eintrag->model,
                     'Seriennummer' => $eintrag->serialNumber,
                 ]" />
 

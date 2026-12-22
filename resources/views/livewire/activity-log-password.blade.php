@@ -21,7 +21,7 @@
                      geloescht. Dass die Aenderung stattfand, bleibt trotzdem. --}}
                 <div class="text-xs">
                     <span class="text-gray-500">{{ collect($felder)->map(fn ($f) => __(config('custom.secret_field_labels')[$f] ?? $f))->join(', ') }}:</span>
-                    <span class="text-gray-400 dark:text-gray-500">{{ __('Nicht mehr aufbewahrt') }}</span>
+                    <span class="text-gray-500 dark:text-gray-400">{{ __('Nicht mehr aufbewahrt') }}</span>
                 </div>
             @endforelse
         </div>

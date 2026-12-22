@@ -110,7 +110,7 @@ class BackupHealth
         // Runs, but a restore would come back without APP_KEY or only from
         // this server.
         if (blank($werte['backup_geheim_archivpasswort'])) {
-            return $ergebnis('warnung', __('Läuft, aber ohne Archivpasswort – der APP_KEY fehlt in der Sicherung.'));
+            return $ergebnis('warnung', __('Läuft, aber ohne Archivkennwort – der APP_KEY fehlt in der Sicherung.'));
         }
         if (BackupSettings::zielDisk($werte) === null) {
             return $ergebnis('warnung', __('Läuft, liegt aber nur auf diesem Server.'));

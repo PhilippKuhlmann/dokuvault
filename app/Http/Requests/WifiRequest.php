@@ -38,7 +38,7 @@ class WifiRequest extends FormRequest
         return [
             'site_id' => 'Standort',
             'ssid' => 'SSID',
-            'password' => 'Passwort',
+            'password' => 'Kennwort',
             'network_id' => 'Netzwerk',
             'encryption' => 'Verschlüsselung',
         ];

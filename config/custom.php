@@ -23,20 +23,27 @@ use App\Models\ADDomain;
 use App\Models\ADGroup;
 use App\Models\ADUser;
 use App\Models\Backup;
+use App\Models\BookedService;
 use App\Models\Camera;
 use App\Models\Certificate;
 use App\Models\Checklist;
 use App\Models\Cluster;
 use App\Models\Computer;
 use App\Models\ContactPerson;
+use App\Models\CredentialLink;
+use App\Models\Customer;
 use App\Models\DECT;
+use App\Models\DeviceModel;
 use App\Models\Domain;
 use App\Models\DynDNS;
 use App\Models\File;
+use App\Models\FileFolder;
 use App\Models\Firewall;
 use App\Models\FTPServer;
 use App\Models\InternetConnection;
 use App\Models\IoTDevice;
+use App\Models\IpAddress;
+use App\Models\IpRange;
 use App\Models\LicenseAccess;
 use App\Models\LicenseSoftware;
 use App\Models\LicenseWindows;
@@ -44,27 +51,38 @@ use App\Models\LoginGeneral;
 use App\Models\LoginWebsite;
 use App\Models\Machine;
 use App\Models\Mailbox;
+use App\Models\MailboxProvider;
+use App\Models\ManagedService;
 use App\Models\NAS;
 use App\Models\Network;
 use App\Models\NetworkShare;
 use App\Models\NetworkSwitch;
+use App\Models\OperatingSystem;
 use App\Models\OtherClient;
 use App\Models\PatchPanel;
+use App\Models\PatchPort;
+use App\Models\Permission;
 use App\Models\Phone;
 use App\Models\PhoneSystem;
 use App\Models\Printer;
 use App\Models\Rack;
+use App\Models\RackCatalogItem;
+use App\Models\RackItem;
 use App\Models\Recorder;
+use App\Models\Role;
 use App\Models\Room;
 use App\Models\Router;
 use App\Models\Scanner;
 use App\Models\ScanTarget;
 use App\Models\SecurepointUMA;
 use App\Models\Server;
+use App\Models\Service;
 use App\Models\SipAccount;
 use App\Models\Site;
 use App\Models\SshKey;
+use App\Models\Team;
 use App\Models\Ups;
+use App\Models\User;
 use App\Models\VM;
 use App\Models\Wifi;
 
@@ -156,7 +174,7 @@ return [
      * last under "Weitere".
      */
     'rechte_menue' => [
-        'Kunde' => ['site', 'room', 'contactperson'],
+        'Kunde' => ['site', 'room', 'contactperson', 'bookedservice'],
         'Netzwerk' => ['internetconnection', 'firewall', 'router', 'network', 'wifi', 'networkswitch', 'accesspoint', 'rack', 'patchpanel'],
         'Server' => ['server', 'cluster', 'vm', 'nas', 'ups', 'networkshare'],
         'Clients' => ['computer', 'printer', 'scanner', 'scantarget', 'iotdevice', 'machine', 'otherclient'],
@@ -227,6 +245,31 @@ return [
     ],
 
     /**
+     * What the log and the statistics call the kinds without a trash of
+     * their own (App\Support\ObjectTypeLabel); the others are named above.
+     */
+    'activity_types' => [
+        BookedService::class => 'Gebuchte Leistung',
+        CredentialLink::class => 'Verknüpfte Zugangsdaten',
+        Customer::class => 'Kunde',
+        DeviceModel::class => 'Gerätemodell',
+        FileFolder::class => 'Ordner',
+        IpAddress::class => 'IP-Adresse',
+        IpRange::class => 'IP-Bereich',
+        MailboxProvider::class => 'Mail-Anbieter',
+        ManagedService::class => 'Leistung',
+        OperatingSystem::class => 'Betriebssystem',
+        PatchPort::class => 'Netzwerkdose',
+        Permission::class => 'Recht',
+        RackCatalogItem::class => 'Rack-Katalogeintrag',
+        RackItem::class => 'Einbau im Serverschrank',
+        Role::class => 'Rolle',
+        Service::class => 'Dienst',
+        Team::class => 'Team',
+        User::class => 'Benutzer',
+    ],
+
+    /**
      * Heading of the list pages. The trashables labels above name a single
      * object ("Zertifikat wiederhergestellt") and therefore do not fit as the
      * title of a list. Here stands the plural, in the spelling from the
@@ -290,7 +333,7 @@ return [
         'admin.role' => 'Rollen',
         'admin.team' => 'Teams',
         'admin.user' => 'Benutzer',
-        'admin.mailboxprovider' => 'Postfach-Anbieter',
+        'admin.mailboxprovider' => 'Mail-Anbieter',
         'admin.operatingsystem' => 'Betriebssysteme',
         'admin.rackcatalogitem' => 'Rack-Katalog',
         'admin.devicemodel' => 'Gerätemodelle',
@@ -364,7 +407,7 @@ return [
                 ['name' => 'subnet', 'label' => 'Netz (optional, z. B. 203.0.113.16/28)', 'type' => 'text'],
                 ['name' => 'subnet_gateway', 'label' => 'Gateway des Netzes', 'type' => 'text'],
                 ['name' => 'pppoe_user', 'label' => 'Einwahl-Benutzer (PPPoE)', 'type' => 'text'],
-                ['name' => 'pppoe_password', 'label' => 'Einwahl-Passwort', 'type' => 'text'],
+                ['name' => 'pppoe_password', 'label' => 'Einwahl-Kennwort', 'type' => 'text'],
             ],
         ],
         [
@@ -428,7 +471,7 @@ return [
             // them as 'required' (checked in the migration) - see DocumentationWizard::RULE_OVERRIDES.
             'fields' => [
                 ['name' => 'ssid', 'label' => 'SSID', 'type' => 'text'],
-                ['name' => 'password', 'label' => 'Passwort', 'type' => 'password'],
+                ['name' => 'password', 'label' => 'Kennwort', 'type' => 'password'],
                 ['name' => 'network_id', 'label' => 'VLAN', 'type' => 'select', 'options' => 'networks'],
                 ['name' => 'encryption', 'label' => 'Verschlüsselung', 'type' => 'select', 'options' => [
                     'WPA2' => 'WPA2', 'WPA3' => 'WPA3', 'offen' => 'offen',
@@ -483,7 +526,7 @@ return [
                 ['name' => 'ip_address', 'label' => 'IP-Adresse', 'type' => 'text'],
                 ['name' => 'bmcIp', 'label' => 'BMC IP', 'type' => 'text'],
                 ['name' => 'bmcUser', 'label' => 'BMC User', 'type' => 'text'],
-                ['name' => 'bmcPassword', 'label' => 'BMC Passwort', 'type' => 'text'],
+                ['name' => 'bmcPassword', 'label' => 'BMC-Kennwort', 'type' => 'text'],
                 ['name' => 'remoteID', 'label' => 'Fernwartungs-ID', 'type' => 'text'],
                 ['name' => 'remotePassword', 'label' => 'Fernwartungs-Kennwort', 'type' => 'text'],
             ],
@@ -561,7 +604,7 @@ return [
             'fields' => [
                 ['name' => 'domain', 'label' => 'Domäne', 'type' => 'text', 'placeholder' => 'firma.local'],
                 ['name' => 'netbios', 'label' => 'NetBIOS-Name', 'type' => 'text'],
-                ['name' => 'dsrmpassword', 'label' => 'DSRM-Passwort', 'type' => 'password'],
+                ['name' => 'dsrmpassword', 'label' => 'DSRM-Kennwort', 'type' => 'password'],
             ],
         ],
         [
@@ -590,7 +633,7 @@ return [
                 ['name' => 'software', 'label' => 'Software', 'type' => 'text'],
                 ['name' => 'destination', 'label' => 'Ziel', 'type' => 'text'],
                 ['name' => 'schedule', 'label' => 'Zeitplan', 'type' => 'text'],
-                ['name' => 'password', 'label' => 'Passwort', 'type' => 'text'],
+                ['name' => 'password', 'label' => 'Kennwort', 'type' => 'text'],
                 ['name' => 'notes', 'label' => 'Notizen', 'type' => 'text'],
                 ['name' => 'source', 'label' => 'Quelle', 'type' => 'text'],
                 ['name' => 'retention', 'label' => 'Aufbewahrung', 'type' => 'text'],
@@ -609,7 +652,7 @@ return [
             'fields' => [
                 ['name' => 'name', 'label' => 'Bezeichnung', 'type' => 'text'],
                 ['name' => 'username', 'label' => 'Benutzername', 'type' => 'text'],
-                ['name' => 'password', 'label' => 'Passwort', 'type' => 'text'],
+                ['name' => 'password', 'label' => 'Kennwort', 'type' => 'text'],
                 ['name' => 'description', 'label' => 'Beschreibung', 'type' => 'text'],
             ],
         ],
@@ -731,21 +774,21 @@ return [
             'url' => 'rustdesk://connection/new/{id}?password={password}',
             'icon' => 'svg.software.rustdesk',
             'id_label' => 'RustDesk ID',
-            'password_label' => 'RustDesk Passwort',
+            'password_label' => 'RustDesk-Kennwort',
         ],
         'teamviewer' => [
             'label' => 'TeamViewer',
             'url' => 'teamviewer10://control?device={id}',
             'icon' => 'svg.remote',
             'id_label' => 'TeamViewer ID',
-            'password_label' => 'TeamViewer Kennwort',
+            'password_label' => 'TeamViewer-Kennwort',
         ],
         'anydesk' => [
             'label' => 'AnyDesk',
             'url' => 'anydesk:{id}',
             'icon' => 'svg.remote',
             'id_label' => 'AnyDesk-Adresse',
-            'password_label' => 'AnyDesk Kennwort',
+            'password_label' => 'AnyDesk-Kennwort',
         ],
         'custom' => [
             'label' => 'Andere Lösung',
@@ -852,7 +895,7 @@ return [
         404 => [
             'Der Vorgänger wusste, wo das war.',
             'Umbenannt, verschoben, vergessen. In dieser Reihenfolge.',
-            'Nicht gefunden. Wie das Passwort für den alten Switch.',
+            'Nicht gefunden. Wie das Kennwort für den alten Switch.',
         ],
         419 => [
             'Deine Sitzung ist abgelaufen. Wie die Zertifikate, die du erneuern wolltest.',
@@ -1671,7 +1714,7 @@ return [
             'macht' => [
                 'Liest alle Active-Directory-Benutzer und -Gruppen über das ActiveDirectory-Modul – rein lesend, verändert nichts im Verzeichnis.',
                 'Gemeldet werden nur „echte" Benutzer (inkl. dem eingebauten Administrator, ohne Gast/krbtgt/DefaultAccount) und selbst angelegte Gruppen – Standard-/Built-in-Gruppen werden ausgelassen.',
-                'Legt sie als AD-Benutzer bzw. AD-Gruppen an oder aktualisiert Name, Anmeldename, E-Mail-Adresse und Aktiv-Status. Passwörter werden nie ausgelesen oder gesetzt – die bleiben ausschließlich manuell gepflegt.',
+                'Legt sie als AD-Benutzer bzw. AD-Gruppen an oder aktualisiert Name, Anmeldename, E-Mail-Adresse und Aktiv-Status. Kennwörter werden nie ausgelesen oder gesetzt – die bleiben ausschließlich manuell gepflegt.',
                 'Mehrfaches Ausführen aktualisiert dieselben Einträge, statt Duplikate anzulegen.',
             ],
             'varianten' => [
@@ -1720,7 +1763,7 @@ return [
             'macht' => [
                 'Liest die Backup-Jobs über die Veeam-PowerShell (Get-VBRJob) – rein lesend, startet und ändert keine Jobs.',
                 'Legt je Job einen Backup-Eintrag an oder aktualisiert ihn: gesicherte Objekte, Ziel-Repository, Zeitplan, Aufbewahrung, Ergebnis und Zeitpunkt des letzten Laufs, letzter Erfolg.',
-                'Ein von Hand angelegtes Backup mit gleichem Namen wird übernommen; Passwort und Notizen bleiben unangetastet.',
+                'Ein von Hand angelegtes Backup mit gleichem Namen wird übernommen; Kennwort und Notizen bleiben unangetastet.',
             ],
             'varianten' => [
                 [

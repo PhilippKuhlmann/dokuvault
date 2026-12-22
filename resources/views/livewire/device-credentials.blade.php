@@ -17,7 +17,7 @@
         <div class="text-lg font-CoconPro text-chathams-blue-800 dark:text-gray-100">{{ __('Zugangsdaten') }}</div>
         <span class="rounded bg-cerulean-50 px-2 py-0.5 text-xs text-cerulean-700 dark:bg-cerulean-950 dark:text-cerulean-300">{{ __('speichert sofort') }}</span>
     </div>
-    <div class="text-xs text-gray-400 dark:text-gray-500 mb-4">
+    <div class="text-xs text-gray-500 dark:text-gray-400 mb-4">
         {{ __('Kennwörter und SSH-Schlüssel – derselbe Eintrag kann an mehreren Systemen hängen.') }}
     </div>
 
@@ -37,11 +37,11 @@
              und die ganze Seite soll deswegen nicht seitlich wandern. --}}
         <div class="overflow-x-auto mb-4">
         <table class="w-full min-w-104 text-sm">
-            <thead class="text-xs uppercase tracking-wide text-gray-400 border-b border-gray-100 dark:border-gray-700">
+            <thead class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400 border-b border-gray-100 dark:border-gray-700">
                 <tr>
                     <th class="py-2 pr-4 text-left font-semibold">{{ __('Name') }}</th>
                     <th class="py-2 pr-4 text-left font-semibold">{{ __('Benutzername') }}</th>
-                    <th class="py-2 pr-4 text-left font-semibold">{{ __('Passwort') }}</th>
+                    <th class="py-2 pr-4 text-left font-semibold">{{ __('Kennwort') }}</th>
                     @if ($zeigeFingerprint)
                         <th class="py-2 pr-4 text-left font-semibold">{{ __('Fingerprint') }}</th>
                     @endif
@@ -69,7 +69,7 @@
                             @endif
 
                             {{-- Ohne das Merkmal sieht man der Zeile nicht an, dass
-                                 unter "Passwort" eine Passphrase steht. --}}
+                                 unter "Kennwort" eine Passphrase steht. --}}
                             @if ($istSchluessel)
                                 <span class="ml-1 rounded bg-gray-100 px-1.5 py-0.5 align-middle text-[10px] font-semibold uppercase tracking-wide text-gray-600 dark:bg-gray-700 dark:text-gray-300">{{ __('SSH') }}</span>
                             @endif
@@ -78,18 +78,18 @@
                         <td class="py-2 pr-4">
                             @if ($entry->login->password)
                                 <div class="flex items-center gap-2" x-data="{ show: false, copied: false }">
-                                    <input x-ref="pw{{ $entry->id }}" aria-label="{{ __('Passwort') }}" :type="show ? 'text' : 'password'" disabled
+                                    <input x-ref="pw{{ $entry->id }}" aria-label="{{ __('Kennwort') }}" :type="show ? 'text' : 'password'" disabled
                                         value="{{ $entry->login->password }}"
                                         class="w-28 p-0 text-sm font-mono bg-transparent border-0 text-gray-900 dark:text-gray-100">
                                     <button type="button" tabindex="-1" x-on:click="show = !show"
-                                        title="{{ $entry->login->istSchluessel() ? __('Passphrase anzeigen') : __('Passwort anzeigen') }}"
+                                        title="{{ $entry->login->istSchluessel() ? __('Passphrase anzeigen') : __('Kennwort anzeigen') }}"
                                         class="text-gray-400 hover:text-cerulean-600 dark:text-gray-500 dark:hover:text-gray-300">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                                         </svg>
                                     </button>
-                                    <button type="button" tabindex="-1" title="{{ __('Passwort kopieren') }}"
+                                    <button type="button" tabindex="-1" title="{{ __('Kennwort kopieren') }}"
                                         x-on:click="$kopieren($refs.pw{{ $entry->id }}.value)"
                                         class="text-gray-400 hover:text-cerulean-600 dark:text-gray-500 dark:hover:text-gray-300">
                                         <svg x-show="!copied" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
@@ -103,9 +103,9 @@
                             @elseif ($entry->login->istSchluessel())
                                 {{-- Ein Schluessel ohne Passphrase ist eine Aussage,
                                      kein fehlender Wert. --}}
-                                <span class="text-gray-400 dark:text-gray-500">{{ __('ohne Passphrase') }}</span>
+                                <span class="text-gray-500 dark:text-gray-400">{{ __('ohne Passphrase') }}</span>
                             @else
-                                <span class="text-gray-400 dark:text-gray-500">—</span>
+                                <span class="text-gray-500 dark:text-gray-400">—</span>
                             @endif
                         </td>
                         @if ($zeigeFingerprint)
@@ -113,7 +113,7 @@
                                 @if ($entry->login->istSchluessel())
                                     <x-fingerprint :value="$entry->login->fingerprint" />
                                 @else
-                                    <span class="text-gray-400 dark:text-gray-500">—</span>
+                                    <span class="text-gray-500 dark:text-gray-400">—</span>
                                 @endif
                             </td>
                         @endif
@@ -138,7 +138,7 @@
         </table>
         </div>
     @else
-        <div class="text-sm text-gray-400 dark:text-gray-500 mb-4">{{ __('Noch keine Zugangsdaten verknüpft.') }}</div>
+        <div class="text-sm text-gray-500 dark:text-gray-400 mb-4">{{ __('Noch keine Zugangsdaten verknüpft.') }}</div>
     @endif
 
     {{-- Eingabebereich wie bei "Weitere IP-Adressen" und "Scan-Ziele":
@@ -164,7 +164,7 @@
         {{-- wire:key auf beiden Rastern: sonst verwendet Livewire beim Umschalten
              dieselben Input-Elemente weiter und haengt sie an ein anderes wire:model. --}}
         @unless ($neu)
-            {{-- Vorhandenes Login anhaengen. Der haeufige Fall: das root-Passwort gibt es schon. --}}
+            {{-- Vorhandenes Login anhaengen. Der haeufige Fall: das root-Kennwort gibt es schon. --}}
             <div class="grid grid-cols-1 gap-3 sm:grid-cols-2" wire:key="anhaengen">
                 <div class="flex min-w-0 flex-col">
                     <x-input.label for="credential-login" :value="__('Vorhandenes Login')" />
@@ -210,7 +210,7 @@
                     <x-input.text id="credential-username" wire:model.live.blur="username" type="text" class="mt-1 w-full" placeholder="root" />
                 </div>
                 <div class="flex min-w-0 flex-col">
-                    <x-input.label for="credential-password" :value="__('Passwort')" />
+                    <x-input.label for="credential-password" :value="__('Kennwort')" />
                     <x-input.text id="credential-password" wire:model.live.blur="password" type="text" class="mt-1 w-full font-mono" />
                 </div>
                 <div class="flex justify-end sm:col-span-2">

@@ -29,7 +29,7 @@
 
         {{-- HE-Skala links, von unten gezaehlt wie im echten Schrank --}}
         @for ($u = $hoehe; $u >= 1; $u--)
-            <div class="flex items-center justify-end pr-1.5 text-[10px] font-mono text-gray-400 dark:text-gray-500"
+            <div class="flex items-center justify-end pr-1.5 text-[10px] font-mono text-gray-500 dark:text-gray-400"
                 style="grid-column: 1; grid-row: {{ $hoehe - $u + 1 }}; min-height: {{ $zeile }};">{{ $u }}</div>
         @endfor
 

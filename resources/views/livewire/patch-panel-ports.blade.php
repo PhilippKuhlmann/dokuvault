@@ -6,7 +6,7 @@
 
     <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
         <div class="text-lg font-CoconPro text-chathams-blue-800 dark:text-gray-100">{{ __('Ports') }}</div>
-        <div class="text-sm text-gray-400 dark:text-gray-500">
+        <div class="text-sm text-gray-500 dark:text-gray-400">
             {{ __(':dokumentiert von :gesamt dokumentiert', ['dokumentiert' => $ports->filter(fn ($p) => $p->isDocumented())->count(), 'gesamt' => $panel->port_count]) }}
         </div>
     </div>
@@ -16,7 +16,7 @@
          gespeicherten Stand und aktualisiert sich beim Speichern mit. --}}
     <x-patchpanel.face :panel="$panel" />
 
-    <p class="text-sm text-gray-400 dark:text-gray-500 mb-4">
+    <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">
         {{ __('Je Port die Dosennummer, den Raum und den Switch-Port eintragen. Die Portanzahl ändert man oben im Formular.') }}
     </p>
 
@@ -35,7 +35,7 @@
     {{-- overflow-x-auto: bei vier Spalten wird es auf dem Smartphone sonst zu schmal --}}
     <div class="overflow-x-auto">
         <table class="w-full min-w-176 text-sm">
-            <thead class="text-xs uppercase tracking-wide text-gray-400 border-b border-gray-100 dark:border-gray-700">
+            <thead class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400 border-b border-gray-100 dark:border-gray-700">
                 <tr>
                     <th class="py-2 pr-2 text-left font-semibold w-10">{{ __('Port') }}</th>
                     <th class="py-2 pr-2 text-left font-semibold w-28">{{ __('Dose') }}</th>
@@ -99,7 +99,7 @@
             <x-input.button type="button" color="gray" wire:click="clearPorts"
                 :label="__('Dosen leeren')" wire:loading.attr="disabled" />
 
-            <span class="text-xs text-gray-400 dark:text-gray-500">
+            <span class="text-xs text-gray-500 dark:text-gray-400">
                 {{ __('Zählt ab der ersten Dosennummer hoch und lässt Ausgefülltes stehen. Leeren wirkt erst mit „Ports speichern“.') }}
             </span>
         </div>

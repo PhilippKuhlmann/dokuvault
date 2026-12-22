@@ -62,17 +62,17 @@
                         <x-input.fehler feld="form.backup_ziel_benutzer" />
                     </div>
                     <div>
-                        <x-input.label for="passwort" :value="__('Passwort')" />
+                        <x-input.label for="passwort" :value="__('Kennwort')" />
                         <x-input.field id="passwort" type="password" wire:model="form.backup_ziel_geheim_passwort" class="mt-1 w-full" autocomplete="new-password"
                             :placeholder="filled($gespeichert['backup_ziel_geheim_passwort']) ? __('gespeichert – leer lassen zum Behalten') : ''" />
                         <x-input.fehler feld="form.backup_ziel_geheim_passwort" />
                         @if (filled($gespeichert['backup_ziel_geheim_passwort']))
-                            <button type="button" wire:click="deleteSecret('backup_ziel_geheim_passwort')" class="mt-1 text-xs text-red-600 hover:underline dark:text-red-400">{{ __('Gespeichertes Passwort löschen') }}</button>
+                            <button type="button" wire:click="deleteSecret('backup_ziel_geheim_passwort')" class="mt-1 text-xs text-red-600 hover:underline dark:text-red-400">{{ __('Gespeichertes Kennwort löschen') }}</button>
                         @endif
                     </div>
                     @if ($form['backup_ziel_art'] === 'sftp')
                         <div class="sm:col-span-2">
-                            <x-input.label for="schluessel" :value="__('Privater SSH-Schlüssel (statt Passwort)')" />
+                            <x-input.label for="schluessel" :value="__('Privater SSH-Schlüssel (statt Kennwort)')" />
                             <textarea id="schluessel" {{ \App\Support\FieldError::attributes($errors, 'form.backup_ziel_geheim_schluessel') }} wire:model="form.backup_ziel_geheim_schluessel" rows="3"
                                 class="aria-invalid:border-red-500 dark:aria-invalid:border-red-500 mt-1 w-full rounded-lg border-gray-300 bg-white font-mono text-xs text-gray-900 focus:border-cerulean-500 focus:ring-cerulean-500 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300"
                                 placeholder="{{ filled($gespeichert['backup_ziel_geheim_schluessel']) ? __('gespeichert – leer lassen zum Behalten') : '-----BEGIN OPENSSH PRIVATE KEY-----' }}"></textarea>
@@ -101,7 +101,7 @@
                     @endif
                 </div>
                 @if ($form['backup_ziel_art'] === 'ftp' && ! $form['backup_ziel_ftps'])
-                    <p class="mt-2 text-xs text-amber-600 dark:text-amber-400">{{ __('Ohne FTPS gehen Passwort und Sicherung unverschlüsselt durchs Netz. Mit Archivpasswort (unten) ist wenigstens die Sicherung selbst geschützt.') }}</p>
+                    <p class="mt-2 text-xs text-amber-600 dark:text-amber-400">{{ __('Ohne FTPS gehen Kennwort und Sicherung unverschlüsselt durchs Netz. Mit Archivkennwort (unten) ist wenigstens die Sicherung selbst geschützt.') }}</p>
                 @endif
             @endif
         </x-panel>
@@ -132,13 +132,13 @@
             <div class="mb-3 text-lg font-CoconPro text-gray-900 dark:text-gray-100">{{ __('Verschlüsselung und Benachrichtigung') }}</div>
             <div class="grid gap-4 sm:grid-cols-2">
                 <div>
-                    <x-input.label for="archivpasswort" :value="__('Archivpasswort')" />
+                    <x-input.label for="archivpasswort" :value="__('Archivkennwort')" />
                     <x-input.field id="archivpasswort" type="password" wire:model="form.backup_geheim_archivpasswort" class="mt-1 w-full" autocomplete="new-password"
                         :placeholder="filled($gespeichert['backup_geheim_archivpasswort']) ? __('gespeichert – leer lassen zum Behalten') : __('mindestens 8 Zeichen')" />
                     <x-input.fehler feld="form.backup_geheim_archivpasswort" />
-                    <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">{{ __('Verschlüsselt das ZIP der Sicherung und nimmt die .env mit dem Schlüssel (APP_KEY) mit hinein. Ohne dieses Passwort lässt sie sich nicht wiederherstellen – gut aufbewahren, außerhalb von DokuVault.') }}</p>
+                    <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">{{ __('Verschlüsselt das ZIP der Sicherung und nimmt die .env mit dem Schlüssel (APP_KEY) mit hinein. Ohne dieses Kennwort lässt sie sich nicht wiederherstellen – gut aufbewahren, außerhalb von DokuVault.') }}</p>
                     @if (filled($gespeichert['backup_geheim_archivpasswort']))
-                        <button type="button" wire:click="deleteSecret('backup_geheim_archivpasswort')" class="mt-1 text-xs text-red-600 hover:underline dark:text-red-400">{{ __('Archivpasswort entfernen') }}</button>
+                        <button type="button" wire:click="deleteSecret('backup_geheim_archivpasswort')" class="mt-1 text-xs text-red-600 hover:underline dark:text-red-400">{{ __('Archivkennwort entfernen') }}</button>
                     @endif
                 </div>
                 <div>
@@ -152,7 +152,7 @@
                 {{-- Without an archive password the .env stays out of the ZIP, and with it APP_KEY. --}}
                 <div class="mt-4 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-800 dark:border-amber-700 dark:bg-amber-900/30 dark:text-amber-200">
                     <span class="font-semibold">{{ __('Schlüssel fehlt in der Sicherung.') }}</span>
-                    {{ __('Ohne Archivpasswort kommt die .env nicht ins ZIP. Alle gespeicherten Passwörter (Server, WLAN, Firewall, …) sind mit dem APP_KEY verschlüsselt und nach einer Wiederherstellung ohne ihn nicht mehr lesbar. Archivpasswort setzen oder den APP_KEY aus der .env getrennt aufbewahren, z. B. im Passwortmanager.') }}
+                    {{ __('Ohne Archivkennwort kommt die .env nicht ins ZIP. Alle gespeicherten Kennwörter (Server, WLAN, Firewall, …) sind mit dem APP_KEY verschlüsselt und nach einer Wiederherstellung ohne ihn nicht mehr lesbar. Archivkennwort setzen oder den APP_KEY aus der .env getrennt aufbewahren, z. B. im Passwortmanager.') }}
                 </div>
             @endif
         </x-panel>
@@ -201,7 +201,7 @@
                         @endif
                     </tr>
                 @empty
-                    <tr><td colspan="5" class="px-4 py-6 text-center text-sm text-gray-400 dark:text-gray-500">{{ __('Noch keine Sicherung vorhanden.') }}</td></tr>
+                    <tr><td colspan="5" class="px-4 py-6 text-center text-sm text-gray-500 dark:text-gray-400">{{ __('Noch keine Sicherung vorhanden.') }}</td></tr>
                 @endforelse
             </tbody>
         </table>
@@ -211,10 +211,10 @@
     <x-panel>
         <details>
             <summary class="cursor-pointer text-lg font-CoconPro text-gray-900 dark:text-gray-100">{{ __('Wiederherstellen') }}</summary>
-            <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">{{ __('Die ZIP enthält den Datenbank-Dump, alle hochgeladenen Dateien (storage/app) und den Programmstand; mit Archivpasswort auch die .env. Auf einem neuen Server mit PHP, MySQL/MariaDB und Webserver:') }}</p>
+            <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">{{ __('Die ZIP enthält den Datenbank-Dump, alle hochgeladenen Dateien (storage/app) und den Programmstand; mit Archivkennwort auch die .env. Auf einem neuen Server mit PHP, MySQL/MariaDB und Webserver:') }}</p>
             <ol class="mt-3 list-decimal space-y-2 pl-5 text-sm text-gray-700 dark:text-gray-300">
                 <li>{{ __('Repository klonen, z. B. nach /var/www/dokuvault, und die Sicherung herunterladen.') }}</li>
-                <li>{{ __('Entpacken (fragt nach dem Archivpasswort):') }}
+                <li>{{ __('Entpacken (fragt nach dem Archivkennwort):') }}
                     <code class="mt-1 block rounded bg-gray-100 px-2 py-1 font-mono text-xs dark:bg-gray-800">7z x DokuVault-Sicherung.zip -o/tmp/restore</code></li>
                 <li>{{ __('.env zurücklegen – aus der Sicherung oder eine neue mit dem aufbewahrten APP_KEY; Datenbank-Zugang an den neuen Server anpassen.') }}
                     <code class="mt-1 block rounded bg-gray-100 px-2 py-1 font-mono text-xs dark:bg-gray-800">cp /tmp/restore/var/www/dokuvault/.env /var/www/dokuvault/.env</code></li>
@@ -224,7 +224,7 @@
                     <code class="mt-1 block rounded bg-gray-100 px-2 py-1 font-mono text-xs dark:bg-gray-800">mysql dokuvault &lt; /tmp/restore/db-dumps/mysql-*.sql</code></li>
                 <li>{{ __('Abhängigkeiten, Migrationen und Caches:') }}
                     <code class="mt-1 block rounded bg-gray-100 px-2 py-1 font-mono text-xs dark:bg-gray-800">cd /var/www/dokuvault &amp;&amp; ./deploy.sh</code></li>
-                <li>{{ __('Anmelden und ein gespeichertes Passwort öffnen – ist es lesbar, passt der APP_KEY.') }}</li>
+                <li>{{ __('Anmelden und ein gespeichertes Kennwort öffnen – ist es lesbar, passt der APP_KEY.') }}</li>
             </ol>
             <p class="mt-3 text-xs text-gray-500 dark:text-gray-400">{{ __('Die Pfade in der ZIP folgen dem Installationsordner des alten Servers. Einmal auf einer Test-VM durchspielen, bevor man es braucht.') }}</p>
         </details>

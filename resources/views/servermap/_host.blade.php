@@ -6,7 +6,7 @@
 <{{ $tag }} @if ($tag === 'a') href="{{ $host['url'] }}" @endif
     class="mx-auto block w-72 rounded-lg border border-chathams-blue-200 bg-[#f3f6fb] px-3 py-2 text-left dark:border-gray-600 dark:bg-gray-700/40 {{ $tag === 'a' ? 'transition-colors hover:border-cerulean-400 dark:hover:border-cerulean-500' : '' }}">
     <div class="flex items-baseline justify-between gap-2">
-        <span class="text-[10px] font-DINPro-bold uppercase tracking-wide text-gray-400 dark:text-gray-500">{{ $host['type'] }}</span>
+        <span class="text-[10px] font-DINPro-bold uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ $host['type'] }}</span>
         @if ($host['address'])
             <span class="truncate font-mono text-xs text-gray-500 dark:text-gray-400 tabular-nums">{{ $host['address'] }}</span>
         @endif
@@ -45,6 +45,6 @@
         </div>
     @endif
     @if ($host['hidden'])
-        <div class="mt-1 text-[11px] text-gray-400 dark:text-gray-500">{{ trans_choice(':count ausgeschalteter Gast ausgeblendet|:count ausgeschaltete Gäste ausgeblendet', $host['hidden']) }}</div>
+        <div class="mt-1 text-[11px] text-gray-500 dark:text-gray-400">{{ trans_choice(':count ausgeschalteter Gast ausgeblendet|:count ausgeschaltete Gäste ausgeblendet', $host['hidden']) }}</div>
     @endif
 </{{ $tag }}>

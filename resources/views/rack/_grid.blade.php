@@ -56,7 +56,7 @@
         {{-- HE-Skala links --}}
         @for ($u = $he; $u >= 1; $u--)
             <div wire:key="rack-scale-{{ $u }}"
-                class="flex items-center justify-end pr-2 text-[11px] font-mono text-gray-400 dark:text-gray-500"
+                class="flex items-center justify-end pr-2 text-[11px] font-mono text-gray-500 dark:text-gray-400"
                 style="grid-column: 1; grid-row: {{ $he - $u + 1 }}; min-height: {{ $rowHeight }};">{{ $u }}</div>
         @endfor
 

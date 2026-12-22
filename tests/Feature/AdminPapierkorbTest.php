@@ -123,3 +123,39 @@ test('die Seite sagt es, wenn sie nicht alles zeigt', function () {
 
     Livewire::test(AdminTrash::class)->assertDontSee('(gekürzt)');
 });
+
+// The database cascades from a site to every device in it - deleting the site
+// for good silently took live servers along.
+test('a site something still hangs on is not deleted for good', function () {
+    $customer = Customer::factory()->create();
+    $site = Site::factory()->create(['customer_id' => $customer->id]);
+    $server = Server::factory()->create(['customer_id' => $customer->id, 'site_id' => $site->id,
+        'operating_system_id' => OperatingSystem::factory()->create(['name' => 'Debian 13'])->id]);
+    imPapierkorbSeit($site, 400);
+    $this->actingAs(userWithPermissions(['admin_trash']));
+
+    Livewire::test(AdminTrash::class)
+        ->call('delete', 'site', $site->id)
+        ->assertDispatched('notice', text: 'Nicht gelöscht: Daran hängt noch 1 Eintrag, er würde mit verschwinden.')
+        ->call('deleteAll')
+        ->assertDispatched('notice', text: '0 Einträge endgültig gelöscht. 1 Eintrag bleibt: Daran hängen noch andere, die mit verschwinden würden.');
+
+    expect(Site::withTrashed()->find($site->id))->not->toBeNull()
+        ->and(Server::find($server->id))->not->toBeNull();
+});
+
+test('deleting everything takes the devices first and then their site', function () {
+    $customer = Customer::factory()->create();
+    $site = Site::factory()->create(['customer_id' => $customer->id]);
+    $server = Server::factory()->create(['customer_id' => $customer->id, 'site_id' => $site->id,
+        'operating_system_id' => OperatingSystem::factory()->create(['name' => 'Debian 13'])->id]);
+    imPapierkorbSeit($server, 400);
+    imPapierkorbSeit($site, 400);
+    $this->actingAs(userWithPermissions(['admin_trash']));
+
+    Livewire::test(AdminTrash::class)->call('deleteAll')
+        ->assertDispatched('notice', text: '2 Einträge endgültig gelöscht.');
+
+    expect(Site::withTrashed()->find($site->id))->toBeNull()
+        ->and(Server::withTrashed()->find($server->id))->toBeNull();
+});

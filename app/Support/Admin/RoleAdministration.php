@@ -105,12 +105,17 @@ class RoleAdministration
         $displayNames = collect(config('custom.trashables'))
             ->mapWithKeys(fn ($entry, $slug) => [$slug => $entry[1]])
             ->put('file', 'Datei')
+            ->put('bookedservice', __('Gebuchte Leistungen'))
             ->all();
 
         foreach (Permission::orderBy('description')->get() as $p) {
             $pos = strrpos($p->name, '_');
             $resource = $pos !== false ? substr($p->name, 0, $pos) : $p->name;
             $action = $pos !== false ? substr($p->name, $pos + 1) : '';
+            // Ticks only: seen or changed, there is nothing to create or delete.
+            if ($resource === 'bookedservice') {
+                $action = ['view' => 'viewAny', 'manage' => 'update'][$action] ?? $action;
+            }
 
             if (in_array($p->name, $adminNames, true)) {
                 $adminRights[] = $p;

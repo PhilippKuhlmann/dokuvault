@@ -11,7 +11,7 @@
     </div>
 
     {{-- Nur Uebersicht: Der Neu-Knopf haette hier nichts anzulegen. --}}
-    <x-sitetopmenu can="nichts-anzulegen" />
+    <x-sitetopmenu :neu="false" />
 
     @forelse ($nachKunde as $kunde => $geraete)
         @php ($abgelaufen = $geraete->filter(fn ($g) => $g['os']->istEol())->count())
@@ -37,7 +37,7 @@
                      Bildschirmen nicht nebeneinander. --}}
                 <div class="w-full overflow-x-auto">
                     <table class="w-full min-w-136 text-sm">
-                        <thead class="text-xs uppercase tracking-wide text-gray-400 border-b border-gray-100 dark:border-gray-700">
+                        <thead class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400 border-b border-gray-100 dark:border-gray-700">
                             <tr>
                                 <th class="py-2 pr-4 text-left font-semibold">{{ __('Gerät') }}</th>
                                 <th class="py-2 pr-4 text-left font-semibold">{{ __('Typ') }}</th>

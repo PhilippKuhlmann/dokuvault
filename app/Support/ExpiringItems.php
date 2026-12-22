@@ -122,10 +122,12 @@ class ExpiringItems
     /**
      * The mail goes out from the console, where no global scope knows the
      * recipient: their customer, and for staff no customer hidden from
-     * them by teams (CustomerAccess).
+     * them by teams (CustomerAccess). Archived customers are left alone.
      */
     private static function scoped($query, User $user)
     {
+        $query = CustomerAccess::exceptInactive($query, $query->getModel()->qualifyColumn('customer_id'));
+
         return $user->customer_id
             ? $query->where('customer_id', $user->customer_id)
             : CustomerAccess::exceptHidden($query, $query->getModel()->qualifyColumn('customer_id'), $user);

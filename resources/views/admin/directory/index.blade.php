@@ -137,7 +137,7 @@
                 <div class="mb-4 divide-y divide-gray-100 rounded-lg border border-gray-200 dark:divide-gray-700 dark:border-gray-700">
                     @foreach ($zuordnungen as $zuordnung)
                         <div class="flex flex-wrap items-center gap-3 px-3 py-2 text-sm">
-                            <span class="w-6 shrink-0 text-right font-mono text-xs text-gray-400">{{ $loop->iteration }}.</span>
+                            <span class="w-6 shrink-0 text-right font-mono text-xs text-gray-500 dark:text-gray-400">{{ $loop->iteration }}.</span>
                             {{-- A stored DN reads by its name; the DN stays in the tooltip. --}}
                             @php
                                 $anzeige = $gruppenNamen[mb_strtolower($zuordnung->group)]

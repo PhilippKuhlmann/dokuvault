@@ -120,7 +120,7 @@ test('Checklisten behalten ihre Laufwerke und Optionen', function () {
         ->and(DB::table('checklist_options')->where('id', $request['options'][0])->value('customer_id'))->toBe($neu->id);
 });
 
-test('das Archiv ist ohne Passwort nicht lesbar und verraet keine Dateinamen', function () {
+test('das Archiv ist ohne Kennwort nicht lesbar und verraet keine Dateinamen', function () {
     $datei = exportDatei();
     (new CustomerExport)->run(exportKunde(), 'geheim-genug-123', $datei);
 
@@ -134,13 +134,13 @@ test('das Archiv ist ohne Passwort nicht lesbar und verraet keine Dateinamen', f
         ->and($namen->filter(fn ($n) => str_contains($n, 'Mustermann')))->toBeEmpty();
 });
 
-test('ein falsches Passwort legt nichts an', function () {
+test('ein falsches Kennwort legt nichts an', function () {
     $datei = exportDatei();
     (new CustomerExport)->run(exportKunde(), 'geheim-genug-123', $datei);
     $anzahl = Customer::withoutGlobalScopes()->count();
 
     expect(fn () => (new CustomerImport)->run($datei, 'falsch-falsch', 'Kopie'))
-        ->toThrow(TransferFailed::class, 'Das Passwort stimmt nicht.');
+        ->toThrow(TransferFailed::class, 'Das Kennwort stimmt nicht.');
     expect(Customer::withoutGlobalScopes()->count())->toBe($anzahl);
 });
 
@@ -226,7 +226,7 @@ test('Admins laden den Export herunter und importieren ihn ueber die Seite', fun
     expect(Customer::where('name', 'Mustermann aus Datei')->exists())->toBeTrue();
 });
 
-test('ein kurzes oder ungleiches Passwort exportiert nichts', function () {
+test('ein kurzes oder ungleiches Kennwort exportiert nichts', function () {
     $alt = exportKunde();
 
     $this->actingAs(adminUser())->post(route('admin.customer.export', $alt->id), [
@@ -241,14 +241,14 @@ test('ein kurzes oder ungleiches Passwort exportiert nichts', function () {
     expect(PdfExport::withoutGlobalScopes()->count())->toBe(0);
 });
 
-test('ein falsches Passwort beim Import steht als Fehler auf der Seite', function () {
+test('ein falsches Kennwort beim Import steht als Fehler auf der Seite', function () {
     $datei = exportDatei();
     (new CustomerExport)->run(exportKunde(), 'geheim-genug-123', $datei);
 
     $this->actingAs(adminUser())->from(route('admin.customer.import'))->post(route('admin.customer.import.store'), [
         'archive' => new UploadedFile($datei, 'export.zip', 'application/zip', null, true),
         'password' => 'daneben',
-    ])->assertRedirect(route('admin.customer.import'))->assertSessionHasErrors(['archive' => 'Das Passwort stimmt nicht.']);
+    ])->assertRedirect(route('admin.customer.import'))->assertSessionHasErrors(['archive' => 'Das Kennwort stimmt nicht.']);
 });
 
 test('nur Admins exportieren und importieren', function () {
@@ -262,4 +262,27 @@ test('nur Admins exportieren und importieren', function () {
         ->and($export->headers->get('content-disposition'))->toBeNull();
 
     expect($this->actingAs($techniker)->get(route('admin.customer.import'))->status())->toBeIn([302, 403]);
+});
+
+// Any text may look like a path. Only the columns that hold a stored file
+// may bring one along, and only one of this customer.
+test('a text field that reads like a path brings no file into the archive', function () {
+    $customer = exportKunde();
+    $other = Customer::factory()->create();
+    Storage::disk('local')->put($customer->slug.'/pdf/geheim.pdf', 'x');
+    Storage::disk('local')->put($other->slug.'/files/fremd.pdf', 'x');
+    LoginGeneral::withoutGlobalScopes()->where('customer_id', $customer->id)->first()
+        ->update(['description' => $customer->slug.'/pdf/geheim.pdf']);
+    File::withoutGlobalScopes()->where('customer_id', $customer->id)->first()
+        ->update(['file_path' => $customer->slug.'/../'.$other->slug.'/files/fremd.pdf']);
+
+    $archive = exportDatei();
+    (new CustomerExport)->run($customer, 'geheim-genug-123', $archive);
+    $copy = (new CustomerImport)->run($archive, 'geheim-genug-123', 'Pfadkopie');
+
+    $files = collect(Storage::disk('local')->allFiles($copy->slug))->map(fn ($f) => basename($f));
+    expect($files)->not->toContain('geheim.pdf')->not->toContain('fremd.pdf')
+        // The text itself arrives as it was.
+        ->and(LoginGeneral::withoutGlobalScopes()->where('customer_id', $copy->id)->pluck('description'))
+        ->toContain($customer->slug.'/pdf/geheim.pdf');
 });

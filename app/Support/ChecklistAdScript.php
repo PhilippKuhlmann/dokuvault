@@ -27,6 +27,10 @@ use RuntimeException;
  * the documentation ends up as PowerShell code. The one exception is the
  * name in the comment block at the top - see commentText() and
  * assertStructure(), which keep it from ever leaving that comment.
+ *
+ * All placeholders are filled in one pass (strtr): a value that itself reads
+ * "__DATA__" stays text. A second pass once put the JSON - and with it a
+ * customer-entered name - into the comment block.
  */
 class ChecklistAdScript
 {
@@ -101,13 +105,14 @@ CMD;
             ];
 
         $template = file_get_contents(resource_path('agents/checklist-'.$checklist->type.'.ps1'));
-        $script = strtr($template, [
+        $values = [
             '__API_URL__' => rtrim(config('app.url'), '/').'/api/checklist-report',
             '__TOKEN__' => $token,
             '__TITLE__' => self::commentText($checklist->fullName()),
             '__EXPIRES__' => $checklist->script_token_expires_at?->format('d.m.Y H:i') ?? '',
-        ]);
-        self::assertStructure($template, $script);
+        ];
+        // Checked without the data: inside the here-string a delimiter is text.
+        self::assertStructure($template, strtr($template, $values));
 
         $json = json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
         // The JSON sits in a @' ... '@ here-string, which only a line starting
@@ -116,7 +121,7 @@ CMD;
         if (preg_match("/^'@/m", $json)) {
             throw new RuntimeException('Checklist data would end the here-string of the AD script.');
         }
-        $script = str_replace('__DATA__', $json, $script);
+        $script = strtr($template, $values + ['__DATA__' => $json]);
 
         // #Requires is for script files; in a script block Import-Module does it.
         $script = preg_replace('/^#Requires[^\n]*\n/', '', $script);
@@ -135,6 +140,8 @@ CMD;
      */
     public static function commentText(?string $text): string
     {
+        // No name looks like a placeholder of the template.
+        $text = preg_replace('/_{2,}/', '_', (string) $text);
         $text = preg_replace('/[^\p{L}\p{M}\p{N} ._\'-]/u', '', (string) $text) ?? '';
 
         return mb_substr(trim(preg_replace('/ {2,}/', ' ', $text)), 0, 200);

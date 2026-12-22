@@ -219,7 +219,7 @@ test('ein falscher Code aus der App wird abgewiesen', function () {
     $token = profilToken($nutzer->fresh());
 
     $vorgang = test()->withToken($token)
-        ->postJson('/api/mobile/profile/two-factor/begin')
+        ->postJson('/api/mobile/profile/two-factor/begin', ['password' => PROFIL_KENNWORT])
         ->assertOk()->json('challenge');
 
     test()->withToken($token)
@@ -237,7 +237,7 @@ test('mit dem richtigen Code steht die zweite Stufe und die Codes kommen einmal'
     $nutzer->forceFill(['email' => null])->save();
     $token = profilToken($nutzer->fresh());
 
-    $begonnen = test()->withToken($token)->postJson('/api/mobile/profile/two-factor/begin')->assertOk();
+    $begonnen = test()->withToken($token)->postJson('/api/mobile/profile/two-factor/begin', ['password' => PROFIL_KENNWORT])->assertOk();
     $code = (new Google2FA)->getCurrentOtp($begonnen->json('secret'));
 
     $antwort = test()->withToken($token)
@@ -338,4 +338,15 @@ test('mit dem Kennwort ist das Konto weg und die App abgemeldet', function () {
 
     expect($antwort->json('sign_in_again'))->toBeTrue();
     expect(User::find($id))->toBeNull();
+});
+
+test('without an email address the app has to send the password to begin', function () {
+    $user = profilNutzer();
+    $user->forceFill(['email' => null])->save();
+    $token = profilToken($user->fresh());
+
+    test()->withToken($token)->postJson('/api/mobile/profile/two-factor/begin')
+        ->assertStatus(422)->assertJsonValidationErrors('password');
+    test()->withToken($token)->postJson('/api/mobile/profile/two-factor/begin', ['password' => 'falsch'])
+        ->assertStatus(422);
 });

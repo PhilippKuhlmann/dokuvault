@@ -85,7 +85,7 @@
                             </div>
                         </a>
                     @empty
-                        <div class="py-3 text-sm text-gray-400 dark:text-gray-500">{{ __('Nichts läuft in den nächsten :tage Tagen ab 🎉', ['tage' => $horizon]) }}</div>
+                        <div class="py-3 text-sm text-gray-500 dark:text-gray-400">{{ __('Nichts läuft in den nächsten :tage Tagen ab 🎉', ['tage' => $horizon]) }}</div>
                     @endforelse
                 </div>
             </x-panel>
@@ -103,13 +103,13 @@
                         <div class="flex items-center justify-between gap-3 py-2.5">
                             <div class="min-w-0">
                                 <span class="text-sm font-medium {{ $eventColors[$a->description] ?? 'text-gray-700 dark:text-gray-300' }}">{{ __($eventLabels[$a->description] ?? $a->description) }}</span>
-                                <span class="text-sm text-gray-700 dark:text-gray-300">{{ $a->subject_type ? class_basename($a->subject_type) : '' }}</span>
+                                <span class="text-sm text-gray-700 dark:text-gray-300">{{ $a->subject_type ? \App\Support\ObjectTypeLabel::for($a->subject_type) : '' }}</span>
                                 <div class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{{ \App\Support\ActivityCauser::verursacher($a->causer) }}</div>
                             </div>
-                            <div class="shrink-0 text-xs text-gray-400 dark:text-gray-500">{{ $a->created_at->diffForHumans() }}</div>
+                            <div class="shrink-0 text-xs text-gray-500 dark:text-gray-400">{{ $a->created_at->diffForHumans() }}</div>
                         </div>
                     @empty
-                        <div class="py-3 text-sm text-gray-400 dark:text-gray-500">{{ __('Noch keine Aktivitäten.') }}</div>
+                        <div class="py-3 text-sm text-gray-500 dark:text-gray-400">{{ __('Noch keine Aktivitäten.') }}</div>
                     @endforelse
                 </div>
             </x-panel>
@@ -132,7 +132,7 @@
                             </div>
                         </div>
                     @empty
-                        <div class="py-3 text-sm text-gray-400 dark:text-gray-500">{{ __('Keine Daten.') }}</div>
+                        <div class="py-3 text-sm text-gray-500 dark:text-gray-400">{{ __('Keine Daten.') }}</div>
                     @endforelse
                 </div>
             </x-panel>
@@ -148,7 +148,7 @@
                         </div>
                     @endforeach
                 </div>
-                <div class="flex justify-between mt-2 text-xs text-gray-400 dark:text-gray-500">
+                <div class="flex justify-between mt-2 text-xs text-gray-500 dark:text-gray-400">
                     <span>{{ $chart[0]['label'] ?? '' }}</span>
                     <span>heute</span>
                 </div>

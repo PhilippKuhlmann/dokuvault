@@ -45,7 +45,7 @@ class OtherClientRequest extends FormRequest
             'site_id' => 'Standort',
             'room_id' => 'Raum',
             'name' => 'Name',
-            'manufavtuter' => 'Hersteller',
+            'manufacturer' => 'Hersteller',
             'model' => 'Modell',
             'serialNumber' => 'Seriennummer',
             'port' => 'Port',

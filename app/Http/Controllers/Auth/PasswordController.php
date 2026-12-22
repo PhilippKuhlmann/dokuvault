@@ -19,7 +19,7 @@ class PasswordController extends Controller
         // Passwortaenderung alle uebrigen Besucher aussperren.
         if ($request->user()->isDemoProtected()) {
             return back()->withErrors(
-                ['current_password' => 'Das Passwort eines Demo-Zugangs lässt sich nicht ändern.'],
+                ['current_password' => 'Das Kennwort eines Demo-Zugangs lässt sich nicht ändern.'],
                 'updatePassword'
             );
         }

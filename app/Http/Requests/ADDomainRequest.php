@@ -45,7 +45,7 @@ class ADDomainRequest extends FormRequest
         return [
             'domain' => 'Domäne',
             'netbios' => 'NETBIOS',
-            'dsrmpassword' => 'DSRM Passwort',
+            'dsrmpassword' => 'DSRM-Kennwort',
             'functional_level' => 'Funktionsebene',
             'upn_suffixes' => 'UPN-Suffixe',
             'fsmo_holder' => 'FSMO-Rollen',

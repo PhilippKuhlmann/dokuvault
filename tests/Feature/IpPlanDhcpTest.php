@@ -288,3 +288,12 @@ test('eine von Hand gesetzte Bezeichnung ueberlebt den Agentenlauf', function ()
     expect($adresse->fresh()->label)->toBe('Uplink Dachboden');
     expect($adresse->fresh()->istDhcp())->toBeFalse();
 });
+
+// Nothing free in front of the DHCP range: the page ended in a 500.
+test('the plan opens when the DHCP range starts right behind the gateway', function (string $start) {
+    $this->actingAs(userWithPermissions(['network_viewAny']));
+    [$customer, , $network] = dhcpNetz();
+    $network->update(['gateway' => '10.0.0.1', 'dhcpStart' => $start]);
+
+    $this->get("/{$customer->slug}/ip-plan")->assertOk()->assertSee('DHCP-Bereich');
+})->with(['10.0.0.1', '10.0.0.2']);

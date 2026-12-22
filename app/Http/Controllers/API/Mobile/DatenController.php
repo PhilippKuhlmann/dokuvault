@@ -135,7 +135,7 @@ class DatenController extends Controller
             : response()->json(['value' => $wert]);
     }
 
-    /** Ein Geheimnis direkt am Objekt (BMC-Passwort, PIN ...). */
+    /** Ein Geheimnis direkt am Objekt (BMC-Kennwort, PIN ...). */
     public function geheimnis(Request $request, string $typ, int $id, string $feld, PasswordReveal $abruf): JsonResponse
     {
         $objekt = $this->objekte->finden($typ, $id, $request->user());

@@ -5,7 +5,7 @@
 @props(['values', 'editUrl' => null, 'can', 'canDel' => '', 'delUrl' => '', 'editAction' => null, 'inaktiv' => false])
 
 <tr @class([
-    'bg-white border-b border-gray-100 last:border-0 hover:bg-gray-50 transition-colors dark:bg-gray-800 dark:border-gray-700 dark:hover:bg-gray-700/50',
+    'bg-white border-b border-gray-100 last:border-0 hover:bg-gray-50 transition-colors dark:bg-gray-800 dark:border-gray-700 dark:hover:bg-gray-700',
     'opacity-60' => $inaktiv,
 ])>
     @foreach ($values as $key => $value)
@@ -40,24 +40,25 @@
                         <x-eol :os="$value" />
                     </div>
                 @else
-                    <span class="text-gray-400 dark:text-gray-500">—</span>
+                    <span class="text-gray-500 dark:text-gray-400">—</span>
                 @endif
             </td>
         @elseif (str_starts_with((string) $key, 'liste'))
             {{-- A list of names (e.g. the groups of an AD user). Folded to a
                  count, so a user in twenty groups does not stretch every row;
-                 a click unfolds the whole list in place. Key 'liste:Gruppen'
-                 - the part after the colon names what is counted.
+                 a click unfolds the whole list in place. Key
+                 'liste::count Gruppe|:count Gruppen' - after the first colon stands
+                 the text for trans_choice.
                  Centred like the other cells: on top it stood above the
                  line of the row, which the pencil makes taller. --}}
             <td scope="row" class="py-2.5 px-4">
                 @if (count($value) === 0)
-                    <span class="text-gray-400 dark:text-gray-500">—</span>
+                    <span class="text-gray-500 dark:text-gray-400">—</span>
                 @else
                     <div x-data="{ offen: false }">
                         <button type="button" @click="offen = !offen"
-                            class="inline-flex items-center gap-1 rounded bg-gray-100 px-2 py-0.5 text-xs text-gray-700 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600">
-                            {{ count($value) }} {{ __(\Illuminate\Support\Str::after((string) $key, ':')) }}
+                            class="inline-flex items-center gap-1 whitespace-nowrap rounded bg-gray-100 px-2 py-0.5 text-xs text-gray-700 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600">
+                            {{ trans_choice(\Illuminate\Support\Str::after((string) $key, ':'), count($value)) }}
                             <svg class="h-3 w-3 transition-transform" :class="offen && 'rotate-180'" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
                         </button>
                         <ul x-show="offen" x-cloak class="mt-1.5 max-h-60 space-y-0.5 overflow-y-auto text-xs text-gray-700 dark:text-gray-200">
@@ -86,7 +87,7 @@
                     <livewire:secret-field :modell="get_class($value[0])" :id="$value[0]->id" :feld="$value[1]"
                         width="w-40" :key="'gf-'.class_basename($value[0]).'-'.$value[0]->id.'-'.$value[1]" />
                 @else
-                    <span class="text-gray-400 dark:text-gray-500">—</span>
+                    <span class="text-gray-500 dark:text-gray-400">—</span>
                 @endif
             </td>
 
@@ -146,8 +147,12 @@
     {{-- Bearbeiten und Löschen nebeneinander, beide als quadratischer
          Symbolknopf - so wie im Papierkorb und in den Geraetelisten. Vorher
          stand unter dem Stift ein roter Textknopf "Löschen!", der die Zeile
-         hoeher machte und aus der Reihe fiel. --}}
-    <td class="py-2.5 px-4">
+         hoeher machte und aus der Reihe fiel.
+
+         The cell sticks to the right edge: a table wider than its panel
+         scrolls underneath, and the pencil is never cut in half. It takes
+         the background of its row, so nothing shows through. --}}
+    <td class="sticky right-0 bg-inherit py-2.5 px-4">
         <div class="flex items-center justify-end gap-2">
             @if ($editUrl || $editAction)
                 @can($can)

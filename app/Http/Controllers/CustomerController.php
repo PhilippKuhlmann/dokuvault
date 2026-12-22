@@ -78,11 +78,13 @@ class CustomerController extends Controller
             ['label' => 'Computer',       'icon' => 'svg.computer', 'count' => $customer->computers_count,           'route' => route('computer.index', $customer),           'can' => 'computer_viewAny'],
             ['label' => 'Drucker',        'icon' => 'svg.printer',  'count' => $customer->printers_count,            'route' => route('printer.index', $customer),            'can' => 'printer_viewAny'],
             ['label' => 'Telefone',       'icon' => 'svg.phone',    'count' => $customer->phones_count,              'route' => route('phone.index', $customer),              'can' => 'phone_viewAny'],
-            ['label' => 'AD-User',        'icon' => 'svg.user',     'count' => $customer->adusers_count,             'route' => route('aduser.index', $customer),             'can' => 'aduser_viewAny'],
+            ['label' => 'AD-Benutzer',        'icon' => 'svg.user',     'count' => $customer->adusers_count,             'route' => route('aduser.index', $customer),             'can' => 'aduser_viewAny'],
         ];
 
         $expiringLicenses = $uebersicht->lizenzen();
         $expiringCertificates = $uebersicht->zertifikate();
+        $expiringDomains = $uebersicht->domains();
+        $expiringSubscriptions = $uebersicht->subscriptions();
         $services = $uebersicht->services();
         $expiringWarranties = $uebersicht->garantien();
         $endOfSupport = $uebersicht->supportEnde();
@@ -108,7 +110,7 @@ class CustomerController extends Controller
             + $customer->adusers_count;
 
         return view('customer.dashboard', compact(
-            'customer', 'sites', 'contactpersons', 'tiles', 'expiringLicenses', 'expiringCertificates', 'services',
+            'customer', 'sites', 'contactpersons', 'tiles', 'expiringLicenses', 'expiringCertificates', 'expiringDomains', 'expiringSubscriptions', 'services',
             'expiringWarranties', 'endOfSupport', 'recentChanges', 'agentWarnings',
             'openWizardRun', 'wizardCompleted', 'inventoryCount'
         ));

@@ -20,7 +20,7 @@
 
 <div {{ $attributes->merge(['class' => 'flex flex-wrap items-center gap-1']) }}>
     @if ($backup->firstRun === null)
-        <span class="text-xs text-gray-400 dark:text-gray-500">{{ __('noch keine Läufe gemeldet') }}</span>
+        <span class="text-xs text-gray-500 dark:text-gray-400">{{ __('noch keine Läufe gemeldet') }}</span>
     @else
         @foreach ($cells as $cell)
             {{-- tabindex so a tap on a touch screen shows the tooltip too. --}}

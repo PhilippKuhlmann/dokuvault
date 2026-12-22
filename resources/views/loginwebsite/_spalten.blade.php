@@ -1,2 +1,2 @@
 {{-- Spaltenueberschriften dieser Tabelle. --}}
-<x-table.head :labels="['Name', 'Benutzername', 'Passwort', 'URL', '', ]" />
+<x-table.head :labels="['Name', 'Benutzername', 'Kennwort', 'URL', '', ]" />

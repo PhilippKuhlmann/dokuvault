@@ -115,7 +115,7 @@ final class CustomerImport
 
         $content = $zip->getFromName($name);
         if ($content === false) {
-            throw new TransferFailed(__('Das Passwort stimmt nicht.'));
+            throw new TransferFailed(__('Das Kennwort stimmt nicht.'));
         }
 
         try {
@@ -181,6 +181,7 @@ final class CustomerImport
         return match ($table) {
             'checklist_templates' => __('Checklisten-Vorlage'),
             'mailbox_providers' => __('Mail-Anbieter'),
+            'managed_services' => __('Leistung'),
             'operating_systems' => __('Betriebssystem'),
             'rack_catalog_items' => __('Rack-Katalogeintrag'),
             default => $table,
@@ -334,7 +335,7 @@ final class CustomerImport
         if (! $this->inner) {
             $stream = $zip->getStream($name);
             if ($stream === false) {
-                throw new TransferFailed(__('Das Passwort stimmt nicht.'));
+                throw new TransferFailed(__('Das Kennwort stimmt nicht.'));
             }
             $this->innerPath = tempnam(sys_get_temp_dir(), 'dokuvault-import-');
             $out = fopen($this->innerPath, 'wb');
@@ -345,7 +346,7 @@ final class CustomerImport
             $this->inner = new ZipArchive;
             if ($this->inner->open($this->innerPath, ZipArchive::RDONLY) !== true) {
                 $this->inner = null;
-                throw new TransferFailed(__('Das Passwort stimmt nicht.'));
+                throw new TransferFailed(__('Das Kennwort stimmt nicht.'));
             }
         }
 
@@ -372,7 +373,7 @@ final class CustomerImport
 
         $content = $zip->getFromName($entry);
         if ($content === false) {
-            throw new TransferFailed(__('Das Passwort stimmt nicht.'));
+            throw new TransferFailed(__('Das Kennwort stimmt nicht.'));
         }
         $disk->put($target, $content);
         $this->written[] = $target;

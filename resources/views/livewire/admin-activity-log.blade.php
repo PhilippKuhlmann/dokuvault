@@ -140,7 +140,7 @@
                                      war: Sonst steht dort nur ein Name, und wer
                                      das war, muesste man anderswo nachschlagen. --}}
                                 @if ($activity->causer?->customer)
-                                    <span class="block text-xs text-gray-400 dark:text-gray-500">{{ $activity->causer->customer->name }}</span>
+                                    <span class="block text-xs text-gray-500 dark:text-gray-400">{{ $activity->causer->customer->name }}</span>
                                 @endif
                             </td>
                             <td class="px-4 py-2.5">
@@ -150,8 +150,8 @@
                                  under the name, this is the customer of the change. --}}
                             <td class="px-4 py-2.5">{{ $kundeVon[$activity->id] ?? '—' }}</td>
                             <td class="px-4 py-2.5 text-gray-900 dark:text-gray-100">
-                                {{ class_basename($activity->subject_type) }}
-                                <span class="text-gray-400">{{ is_scalar($objectName) ? $objectName : '' }}</span>
+                                {{ \App\Support\ObjectTypeLabel::for($activity->subject_type) }}
+                                <span class="text-gray-500 dark:text-gray-400">{{ is_scalar($objectName) ? $objectName : '' }}</span>
                             </td>
                             <td class="px-4 py-2.5">
                                 @if (count($verlaufIds))

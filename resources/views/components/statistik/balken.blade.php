@@ -25,9 +25,12 @@
             </div>
         @endforeach
     </div>
-    <div class="mt-1 flex gap-0.5 text-[10px] text-gray-400 dark:text-gray-500">
+    <div class="mt-1 flex gap-0.5 text-[10px] text-gray-500 dark:text-gray-400">
         @foreach ($werte as $i => $b)
-            <span class="min-w-0 flex-1 truncate text-center">{{ $i % $jede === 0 ? $b['beschriftung'] : '' }}</span>
+            {{-- With labels left out, one may run on over the empty ones beside
+                 it - cut to its own bar only the first digit was left. None in
+                 the last few bars, it would run out of the panel. --}}
+            <span @class(['min-w-0 flex-1', 'truncate text-center' => $jede === 1, 'whitespace-nowrap' => $jede > 1])>{{ $i % $jede === 0 && ($jede === 1 || $i + $jede / 2 < count($werte)) ? $b['beschriftung'] : '' }}</span>
         @endforeach
     </div>
 </div>

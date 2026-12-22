@@ -39,7 +39,7 @@
             @if ($eintrag->servers->isEmpty())
                 {{-- Zugeordnet wird am Server, nicht hier - sonst gaebe es zwei
                      Wege fuer dieselbe Angabe. --}}
-                <div class="text-sm text-gray-400 dark:text-gray-500">
+                <div class="text-sm text-gray-500 dark:text-gray-400">
                     {{ __('Noch kein Server zugeordnet. Der Cluster lässt sich am Server auswählen.') }}
                 </div>
             @else

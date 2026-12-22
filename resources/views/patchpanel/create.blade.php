@@ -14,7 +14,7 @@
 
         <x-create.singlerow :label="__('Notiz')" name="note" />
 
-        <p class="mt-4 text-sm text-gray-400 dark:text-gray-500">
+        <p class="mt-4 text-sm text-gray-500 dark:text-gray-400">
             {{ __('Die Ports werden beim Speichern angelegt und lassen sich anschließend einzeln beschriften.') }}
         </p>
 

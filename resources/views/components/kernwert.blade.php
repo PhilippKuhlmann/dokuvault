@@ -28,7 +28,7 @@
         @if (trim(preg_replace('/<!--.*?-->/s', '', (string) $slot)) !== '')
             <span @class(['text-gray-900 dark:text-gray-100', 'min-w-0 truncate' => $width]) @if ($title) title="{{ $title }}" @endif>{{ $slot }}</span>
         @else
-            <span class="text-gray-400 dark:text-gray-500">—</span>
+            <span class="text-gray-500 dark:text-gray-400">—</span>
         @endif
 
         @if ($zaehler > 0)

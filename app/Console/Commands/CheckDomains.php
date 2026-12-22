@@ -6,6 +6,7 @@ use App\Models\Certificate;
 use App\Models\Domain;
 use App\Models\Setting;
 use App\Support\AutoCheck;
+use App\Support\CustomerAccess;
 use Illuminate\Console\Command;
 
 /**
@@ -13,7 +14,7 @@ use Illuminate\Console\Command;
  * of the domain, the certificate the host actually serves.
  *
  * Runs before expiry:notify, so the morning mail already has the new dates.
- * One entry failing (timeout, host gone) never stops the others - the reason
+ * Archived customers are left alone (ADR-0011). One entry failing (timeout, host gone) never stops the others - the reason
  * is stored on the entry and shown on its card.
  */
 class CheckDomains extends Command
@@ -34,7 +35,7 @@ class CheckDomains extends Command
 
         $failed = 0;
 
-        Domain::where('auto_check', true)->orderBy('id')->each(function (Domain $domain) use ($check, &$failed) {
+        CustomerAccess::exceptInactive(Domain::where('auto_check', true))->orderBy('id')->each(function (Domain $domain) use ($check, &$failed) {
             if ($this->option('dry-run')) {
                 $this->line('domain: '.$domain->name);
 
@@ -46,7 +47,7 @@ class CheckDomains extends Command
             $this->line('domain: '.$domain->name.($domain->check_error ? ' - '.$domain->check_error : ''));
         });
 
-        Certificate::where('auto_check', true)->orderBy('id')->each(function (Certificate $certificate) use ($check, &$failed) {
+        CustomerAccess::exceptInactive(Certificate::where('auto_check', true))->orderBy('id')->each(function (Certificate $certificate) use ($check, &$failed) {
             if ($this->option('dry-run')) {
                 $this->line('certificate: '.($certificate->check_host ?: $certificate->common_name ?: $certificate->name));
 

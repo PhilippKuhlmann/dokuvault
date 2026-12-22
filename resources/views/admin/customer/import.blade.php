@@ -21,7 +21,7 @@
             <span class="mt-1 text-xs text-gray-500 dark:text-gray-400">{{ __('Höchstens :groesse. Größere Exporte über die Konsole: php artisan customer:import', ['groesse' => $grenze]) }}</span>
         </div>
 
-        <x-create.singlerow :label="__('Passwort des Exports')" name="password" type="password" class="mt-4" />
+        <x-create.singlerow :label="__('Kennwort des Exports')" name="password" type="password" class="mt-4" />
 
         <x-create.singlerow :label="__('Name (leer: wie im Export)')" name="name" class="mt-4" />
 

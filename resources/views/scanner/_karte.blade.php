@@ -52,7 +52,7 @@
                                 <td class="py-1 align-top font-mono text-xs break-all">
                                     {{ $ziel->target }}
                                     @if ($ziel->name)
-                                        <span class="ml-1 font-sans text-[10px] text-gray-400 dark:text-gray-500">{{ $ziel->typeName() }}</span>
+                                        <span class="ml-1 font-sans text-[10px] text-gray-500 dark:text-gray-400">{{ $ziel->typeName() }}</span>
                                     @endif
                                 </td>
                             </tr>

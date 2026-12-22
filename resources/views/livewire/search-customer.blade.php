@@ -59,7 +59,7 @@
             </div>
 
             {{-- Tastaturhinweis: dieselbe Steuerung wie in der globalen Suche. --}}
-            <p class="mt-2 font-mono text-[11px] uppercase tracking-[0.12em] text-gray-400 dark:text-gray-500">
+            <p class="mt-2 font-mono text-[11px] uppercase tracking-[0.12em] text-gray-500 dark:text-gray-400">
                 {{ __('↑↓ wählen · ↵ öffnen · Esc schließen') }}
             </p>
         </div>
@@ -69,11 +69,11 @@
             @if (! $search)
                 {{-- Vor der ersten Eingabe steht hier kein "keine Treffer":
                      Es wurde ja noch nichts gesucht. --}}
-                <p class="px-6 py-10 text-center text-sm text-gray-400 dark:text-gray-500">
+                <p class="px-6 py-10 text-center text-sm text-gray-500 dark:text-gray-400">
                     {{ __('Namen eintippen — die Liste folgt beim Schreiben.') }}
                 </p>
             @elseif (! $customers)
-                <p class="px-6 py-10 text-center text-sm text-gray-400 dark:text-gray-500">
+                <p class="px-6 py-10 text-center text-sm text-gray-500 dark:text-gray-400">
                     {{ __('Kein Kunde mit diesem Namen.') }}
                 </p>
             @else
@@ -96,7 +96,7 @@
                                         {{ $customer->name }}
                                     </span>
                                     @if ($customer->location)
-                                        <span class="block truncate font-mono text-xs text-gray-400 dark:text-gray-500">
+                                        <span class="block truncate font-mono text-xs text-gray-500 dark:text-gray-400">
                                             {{ $customer->location }}
                                         </span>
                                     @endif
@@ -116,7 +116,7 @@
                      jemand sucht den Kunden, der knapp nicht mehr dabei ist. --}}
                 @if ($weitere > 0)
                     <p class="border-t border-chathams-blue-100 px-6 py-3 font-mono text-[11px] uppercase
-                              tracking-[0.12em] text-gray-400 dark:border-gray-700 dark:text-gray-500">
+                              tracking-[0.12em] text-gray-500 dark:text-gray-400 dark:border-gray-700">
                         {{ __('Weitere Treffer vorhanden — Suchbegriff verfeinern.') }}
                     </p>
                 @endif

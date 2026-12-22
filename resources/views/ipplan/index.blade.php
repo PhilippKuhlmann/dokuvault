@@ -23,7 +23,7 @@
                         <div class="text-lg font-CoconPro text-chathams-blue-800 dark:text-gray-100">
                             {{ $network->description ?: 'VLAN' }}
                             @if ($network->vlanId)
-                                <span class="text-sm text-gray-400 font-DINPro">VLAN {{ $network->vlanId }}</span>
+                                <span class="text-sm text-gray-500 dark:text-gray-400 font-DINPro">VLAN {{ $network->vlanId }}</span>
                             @endif
                         </div>
                         <div class="text-sm text-gray-500 dark:text-gray-400 font-mono tabular-nums">
@@ -54,7 +54,7 @@
                 @else
                     <div class="overflow-x-auto">
                     <table class="w-full min-w-max text-sm text-left sm:min-w-0">
-                        <thead class="text-xs uppercase tracking-wide text-gray-400 dark:text-gray-500 border-b border-gray-100 dark:border-gray-700">
+                        <thead class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400 border-b border-gray-100 dark:border-gray-700">
                             <tr>
                                 <th class="py-2 px-5 font-semibold w-1/3">{{ __('IP-Adresse') }}</th>
                                 <th class="py-2 px-5 font-semibold">{{ __('Zuordnung') }}</th>
@@ -63,7 +63,7 @@
                         <tbody>
                             @foreach ($plan['rows'] as $row)
                                 <tr class="border-b border-gray-50 last:border-0 dark:border-gray-700/50
-                                    @if ($row['kind'] === 'free' || $row['kind'] === 'reserved') text-gray-400 dark:text-gray-500
+                                    @if ($row['kind'] === 'free' || $row['kind'] === 'reserved') text-gray-500 dark:text-gray-400
                                     @elseif ($row['kind'] === 'dhcp') bg-slate-50/60 dark:bg-slate-700/20
                                     @endif">
                                     <td class="py-1.5 px-5 font-mono tabular-nums whitespace-nowrap {{ $row['kind'] === 'device' ? 'text-gray-900 dark:text-gray-100' : '' }} {{ $row['kind'] === 'dhcp' ? 'border-l-2 border-slate-400 dark:border-slate-500' : '' }} {{ $row['kind'] === 'reserved' ? 'border-l-2 '.($row['farbe']['rand'] ?? '') : '' }}
@@ -104,7 +104,7 @@
                                                 <span class="ml-1.5 align-middle text-gray-500 dark:text-gray-400">@include('ipplan._geraete', ['geraete' => $row['geraete'], 'trenner' => ', '])</span>
                                             @endif
                                         @else
-                                            <span class="text-gray-400 dark:text-gray-500 italic">{{ __('frei') }}</span>
+                                            <span class="text-gray-500 dark:text-gray-400 italic">{{ __('frei') }}</span>
                                         @endif
                                     </td>
                                 </tr>
@@ -126,14 +126,14 @@
                     <livewire:ip-ranges :customer="$customer" :network="$network" :key="'bereiche-'.$network->id" />
 
                     @if ($plan['truncated'] ?? false)
-                        <div class="px-5 py-3 text-xs text-gray-400 border-t border-gray-100 dark:border-gray-700">
+                        <div class="px-5 py-3 text-xs text-gray-500 dark:text-gray-400 border-t border-gray-100 dark:border-gray-700">
                             {{ __('Subnetz zu groß — nur die ersten 8.192 Adressen aufgelistet.') }}
                         </div>
                     @endif
                 @endif
             </x-panel>
         @empty
-            <div class="text-sm text-gray-400">{{ __('Keine VLANs angelegt.') }}</div>
+            <div class="text-sm text-gray-500 dark:text-gray-400">{{ __('Keine VLANs angelegt.') }}</div>
         @endforelse
     </div>
 </x-app-layout>

@@ -56,7 +56,7 @@
         <span class="flex items-center gap-1.5"><span class="inline-block h-3 w-3 rounded-sm bg-red-600"></span>{{ __('Fehlgeschlagen') }}</span>
         <span class="flex items-center gap-1.5"><span class="inline-block h-3 w-3 rounded-sm bg-gray-200 dark:bg-gray-600"></span>{{ __('kein Lauf') }}</span>
         <span class="flex items-center gap-1.5"><span class="inline-block h-3 w-3 rounded-sm border border-dashed border-gray-300 dark:border-gray-600"></span>{{ __('noch nicht erfasst') }}</span>
-        <span class="text-gray-400 dark:text-gray-500">{{ __('Je Tag zählt der schlechteste Lauf, rechts ist heute.') }}</span>
+        <span class="text-gray-500 dark:text-gray-400">{{ __('Je Tag zählt der schlechteste Lauf, rechts ist heute.') }}</span>
     </div>
 
     <x-panel polster="keins" class="overflow-x-auto">
@@ -86,7 +86,7 @@
                         </td>
                         <td class="px-4 py-2.5">
                             <div class="text-gray-900 dark:text-gray-100">{{ $backup->name }}</div>
-                            <div class="text-xs text-gray-400 dark:text-gray-500">
+                            <div class="text-xs text-gray-500 dark:text-gray-400">
                                 {{ $backup->software }}@if ($backup->destination) · {{ __('nach') }} {{ $backup->destination }}@endif
                             </div>
                         </td>
@@ -111,7 +111,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5" class="px-4 py-6 text-center text-sm text-gray-400 dark:text-gray-500">
+                        <td colspan="5" class="px-4 py-6 text-center text-sm text-gray-500 dark:text-gray-400">
                             {{ __('Keine gemeldeten Backups. Backups erscheinen hier, sobald ein Agent sie meldet (Veeam, Windows Server-Sicherung, Proxmox).') }}
                         </td>
                     </tr>

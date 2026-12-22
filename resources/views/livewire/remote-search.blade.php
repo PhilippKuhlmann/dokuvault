@@ -49,7 +49,7 @@
                     class="block w-full pl-10" placeholder="{{ __('Kunde oder Gerät suchen …') }}" autofocus />
             </div>
 
-            <p class="mt-2 font-mono text-[11px] uppercase tracking-[0.12em] text-gray-400 dark:text-gray-500">
+            <p class="mt-2 font-mono text-[11px] uppercase tracking-[0.12em] text-gray-500 dark:text-gray-400">
                 {{ __('Kunde oder Gerät — gelistet wird, was eine Rustdesk-Kennung hat') }}
             </p>
         </div>
@@ -57,11 +57,11 @@
         <div class="border-t border-chathams-blue-100 dark:border-gray-700">
 
             @if (! $search)
-                <p class="px-6 py-10 text-center text-sm text-gray-400 dark:text-gray-500">
+                <p class="px-6 py-10 text-center text-sm text-gray-500 dark:text-gray-400">
                     {{ __('Namen eintippen — die Liste folgt beim Schreiben.') }}
                 </p>
             @elseif (! count($remotes))
-                <p class="px-6 py-10 text-center text-sm text-gray-400 dark:text-gray-500">
+                <p class="px-6 py-10 text-center text-sm text-gray-500 dark:text-gray-400">
                     {{ __('Kein Treffer.') }}
                 </p>
             @else
@@ -72,7 +72,7 @@
                                 <span class="block truncate uppercase tracking-[0.06em] text-gray-900 dark:text-gray-100">
                                     {{ $remote['name'] }}
                                 </span>
-                                <span class="block truncate font-mono text-xs text-gray-400 dark:text-gray-500">
+                                <span class="block truncate font-mono text-xs text-gray-500 dark:text-gray-400">
                                     {{ $remote['customerName'] }}
                                 </span>
                             </span>

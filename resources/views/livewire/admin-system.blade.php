@@ -37,7 +37,7 @@
             @if (count($verlauf[$kennzahl] ?? []) > 1)
                 <x-statistik.balken :werte="$verlauf[$kennzahl]" :farbe="$farbe" hoehe="h-28" einheit="MB" />
             @else
-                <p class="text-sm text-gray-400 dark:text-gray-500">{{ __('Der Verlauf entsteht ab jetzt – jede Nacht kommt ein Wert dazu.') }}</p>
+                <p class="text-sm text-gray-500 dark:text-gray-400">{{ __('Der Verlauf entsteht ab jetzt – jede Nacht kommt ein Wert dazu.') }}</p>
             @endif
         </x-panel>
     @endforeach

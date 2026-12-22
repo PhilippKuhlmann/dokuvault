@@ -12,7 +12,7 @@
 <div class="mx-auto w-72 overflow-hidden rounded-lg border border-gray-200 bg-white text-left dark:border-gray-700 dark:bg-gray-800">
     <div class="border-b border-gray-100 bg-gray-50 px-3 py-1.5 dark:border-gray-700 dark:bg-gray-700/40">
         <span class="font-DINPro-bold text-gray-900 dark:text-gray-100">{{ $title ?? __('Gäste') }}</span>
-        <span class="text-xs text-gray-400">· {{ $list['count'] }}</span>
+        <span class="text-xs text-gray-500 dark:text-gray-400">· {{ $list['count'] }}</span>
         {{-- Left out of every vzdump job of the cluster or host - said up
              here as well, the card may be folded. --}}
         @if ($list['unprotected'])
@@ -24,7 +24,7 @@
         @foreach ($list['groups'] as $group)
             <div>
                 @unless ($single)
-                    <div class="text-[10px] font-DINPro-bold uppercase tracking-wide text-gray-400 dark:text-gray-500">{{ $group['label'] }} · {{ $group['count'] }}</div>
+                    <div class="text-[10px] font-DINPro-bold uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ $group['label'] }} · {{ $group['count'] }}</div>
                 @endunless
                 @if ($list['visible'])
                     <div class="divide-y divide-gray-100 dark:divide-gray-700/60">

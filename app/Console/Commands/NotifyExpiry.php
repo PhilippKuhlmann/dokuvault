@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Notifications\ExpiryNotice;
 use App\Support\ExpiringItems;
 use Illuminate\Console\Command;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Throwable;
 
@@ -30,6 +31,7 @@ class NotifyExpiry extends Command
     {
         $kinds = Setting::expiryMailKinds();
         $failed = 0;
+        $current = [];
 
         $users = User::where('expiry_mail', true)
             ->whereNull('deactivated_at')
@@ -40,7 +42,12 @@ class NotifyExpiry extends Command
             ->get();
 
         foreach ($users as $user) {
-            $new = $this->newItems($user, $kinds);
+            $items = ExpiringItems::forUser($user, $kinds);
+            $new = $this->newItems($user, $items);
+
+            foreach ($items as $item) {
+                $current[$user->id.'|'.self::itemKey($item)] = true;
+            }
 
             if ($new->isEmpty()) {
                 continue;
@@ -67,19 +74,35 @@ class NotifyExpiry extends Command
             $this->info($user->username.': '.$new->count());
         }
 
-        // A year after its date nothing will match a notice again - the item
-        // was renewed (new date) or deleted.
         if (! $this->option('dry-run')) {
-            DB::table('expiry_notices')->where('due_date', '<', now()->subYear()->toDateString())->delete();
+            $this->prune($current);
         }
 
         return $failed ? self::FAILURE : self::SUCCESS;
     }
 
-    private function newItems(User $user, array $kinds)
+    /**
+     * Forgets notices a year after their date, except those of entries that
+     * are still expired: forgetting them would mail the entry again.
+     *
+     * @param  array<string, true>  $current  "user|item" as itemKey() names it
+     */
+    private function prune(array $current): void
     {
-        $items = ExpiringItems::forUser($user, $kinds);
+        DB::table('expiry_notices')->where('due_date', '<', now()->subYear()->toDateString())
+            ->orderBy('id')
+            ->chunkById(500, function ($notices) use ($current) {
+                $gone = $notices->reject(fn ($n) => isset($current[
+                    $n->user_id.'|'.self::key($n->subject_type, $n->subject_id, $n->stage, substr($n->due_date, 0, 10))
+                ]));
 
+                DB::table('expiry_notices')->whereIn('id', $gone->pluck('id'))->delete();
+            });
+    }
+
+    /** The entries of $items this user has not been told about yet. */
+    private function newItems(User $user, Collection $items): Collection
+    {
         if ($items->isEmpty()) {
             return $items;
         }
@@ -89,9 +112,7 @@ class NotifyExpiry extends Command
             ->map(fn ($n) => self::key($n->subject_type, $n->subject_id, $n->stage, substr($n->due_date, 0, 10)))
             ->flip();
 
-        return $items->reject(fn ($i) => $sent->has(
-            self::key($i['subject_type'], $i['subject_id'], $i['stage'], $i['date']->toDateString())
-        ))->values();
+        return $items->reject(fn ($i) => $sent->has(self::itemKey($i)))->values();
     }
 
     private function remember(User $user, $items): void
@@ -104,6 +125,12 @@ class NotifyExpiry extends Command
             'due_date' => $i['date']->toDateString(),
             'created_at' => now(),
         ])->all());
+    }
+
+    /** @param  array<string, mixed>  $item  a row of ExpiringItems */
+    private static function itemKey(array $item): string
+    {
+        return self::key($item['subject_type'], $item['subject_id'], $item['stage'], $item['date']->toDateString());
     }
 
     private static function key(string $type, int $id, string $stage, string $date): string

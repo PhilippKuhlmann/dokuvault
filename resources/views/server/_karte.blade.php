@@ -71,13 +71,13 @@
 
                     <x-minitablecard :title="__('Fernwartung')" :array="[
                     \App\Models\Setting::remoteAccess()['id_label'] => $eintrag->remoteID,
-                    'Passwort' => [$eintrag, 'remotePassword'],
+                    'Kennwort' => [$eintrag, 'remotePassword'],
                 ]" />
 
                     <x-minitablecard :title="__('BMC')" :modell="$eintrag" :array="[
                     'BMC IP-Adresse' => $eintrag->bmcIp,
                     'BMC Benutzer' => $eintrag->bmcUser,
-                    'BMC Passwort' => $eintrag->bmcPassword,
+                    'BMC-Kennwort' => $eintrag->bmcPassword,
                 ]" />
                 </x-card-column>
 

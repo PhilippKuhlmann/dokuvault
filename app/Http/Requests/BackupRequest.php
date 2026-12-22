@@ -28,6 +28,6 @@ class BackupRequest extends FormRequest
 
     public function attributes(): array
     {
-        return ['name' => 'Name', 'software' => 'Software', 'source' => 'Quelle', 'destination' => 'Ziel', 'schedule' => 'Zeitplan', 'retention' => 'Aufbewahrung', 'last_success' => 'Letzter Erfolg', 'password' => 'Passwort', 'notes' => 'Notizen'];
+        return ['name' => 'Name', 'software' => 'Software', 'source' => 'Quelle', 'destination' => 'Ziel', 'schedule' => 'Zeitplan', 'retention' => 'Aufbewahrung', 'last_success' => 'Letzter Erfolg', 'password' => 'Kennwort', 'notes' => 'Notizen'];
     }
 }

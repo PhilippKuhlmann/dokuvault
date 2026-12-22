@@ -22,7 +22,7 @@ class ActiveDirectoryController extends AgentEndpoint
      * -Gruppen entgegen (Upsert über agent_identifier = AD ObjectGUID). Das
      * Script filtert bereits am DC: nur "echte" Benutzer (inkl. eingebautem
      * Administrator, ohne Gast/krbtgt/DefaultAccount) und nur selbst
-     * angelegte Gruppen (keine Built-in-Gruppen). Passwörter werden nie
+     * angelegte Gruppen (keine Built-in-Gruppen). Kennwörter werden nie
      * gesetzt – die verschlüsselte Spalte bleibt allein manuell gepflegt.
      */
     public function windowsAd(Request $request)

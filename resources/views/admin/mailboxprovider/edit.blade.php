@@ -1,5 +1,5 @@
 <x-admin-layout>
-    <x-create.main :header="__('Mail Anbieter bearbeiten')" :labelsubmit="__('Speichern')" action="{{ route('admin.mailboxprovider.update', $mailboxprovider) }}">
+    <x-create.main :header="__('Mail-Anbieter bearbeiten')" :labelsubmit="__('Speichern')" action="{{ route('admin.mailboxprovider.update', $mailboxprovider) }}">
         @method('PATCH')
 
         <x-create.singlerow :label="__('Name')" name="name" :default="$mailboxprovider->name" />

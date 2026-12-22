@@ -71,7 +71,7 @@ class UserForm extends Component
         $data = $this->validate(
             UserAdministration::rules(creating: ! $this->userId, invite: ! $this->userId && $this->invite),
             [],
-            ['name' => __('Name'), 'username' => __('Benutzername'), 'password' => __('Passwort'), 'email' => __('E-Mail'), 'role_id' => __('Rolle'), 'customer_id' => __('Kunde')],
+            ['name' => __('Name'), 'username' => __('Benutzername'), 'password' => __('Kennwort'), 'email' => __('E-Mail'), 'role_id' => __('Rolle'), 'customer_id' => __('Kunde')],
         );
         $data['customer_id'] = $data['customer_id'] ?: null;
         $data['email'] = $data['email'] ?: null;

@@ -23,7 +23,7 @@
     <span class="min-w-0">
         <span class="block truncate text-gray-800 dark:text-gray-100">{{ $frist['name'] }}</span>
         @if ($untertitel)
-            <span class="block truncate text-xs text-gray-400 dark:text-gray-500">{{ __($frist['art']) }}</span>
+            <span class="block truncate text-xs text-gray-500 dark:text-gray-400">{{ __($frist['art']) }}</span>
         @endif
     </span>
     @if ($frist['tage'] < 0)

@@ -11,6 +11,8 @@ use App\Models\Computer;
 use App\Models\Concerns\HasProcurement;
 use App\Models\ContactPerson;
 use App\Models\Customer;
+use App\Models\Domain;
+use App\Models\Firewall;
 use App\Models\LicenseSoftware;
 use App\Models\NetworkScanFinding;
 use App\Models\Server;
@@ -60,22 +62,39 @@ class CustomerDashboard
     /** Software licences expiring soon or expired already. */
     public function lizenzen(): Collection
     {
-        if (! $this->darf('licensesoftware')) {
+        return $this->contracts(LicenseSoftware::class, 'licensesoftware', 'end_date', __('Software-Lizenz'));
+    }
+
+    /** Domains whose registration ends soon or has ended. */
+    public function domains(): Collection
+    {
+        return $this->contracts(Domain::class, 'domain', 'expiry_date', __('Domain'));
+    }
+
+    /** Firewalls whose subscription ends soon or has ended. */
+    public function subscriptions(): Collection
+    {
+        return $this->contracts(Firewall::class, 'firewall', 'subscription_until', __('Firewall-Subscription'));
+    }
+
+    /**
+     * Everything with an end date of its own, by the contract deadline - the
+     * same kinds the expiry mail reports (ExpiringItems).
+     *
+     * @param  class-string<Model>  $class
+     */
+    private function contracts(string $class, string $slug, string $column, string $label): Collection
+    {
+        if (! $this->darf($slug)) {
             return collect();
         }
 
-        return LicenseSoftware::where('customer_id', $this->kunde->id)
-            ->whereNotNull('end_date')
-            ->whereDate('end_date', '<=', now()->addDays(Setting::contractDeadline()))
-            ->orderBy('end_date')
+        return $class::where('customer_id', $this->kunde->id)
+            ->whereNotNull($column)
+            ->whereDate($column, '<=', now()->addDays(Setting::contractDeadline()))
+            ->orderBy($column)
             ->get()
-            ->map(fn ($lizenz) => $this->zeile(
-                $lizenz->name,
-                __('Software-Lizenz'),
-                $lizenz->end_date,
-                'licensesoftware',
-                $lizenz->id,
-            ))
+            ->map(fn ($entry) => $this->zeile($entry->getAttribute('name'), $label, $entry->getAttribute($column), $slug, $entry->getKey()))
             ->values();
     }
 
@@ -97,23 +116,7 @@ class CustomerDashboard
     /** SSL/TLS certificates expiring soon or expired already. */
     public function zertifikate(): Collection
     {
-        if (! $this->darf('certificate')) {
-            return collect();
-        }
-
-        return Certificate::where('customer_id', $this->kunde->id)
-            ->whereNotNull('expiry_date')
-            ->whereDate('expiry_date', '<=', now()->addDays(Setting::contractDeadline()))
-            ->orderBy('expiry_date')
-            ->get()
-            ->map(fn ($zertifikat) => $this->zeile(
-                $zertifikat->name,
-                __('Zertifikat'),
-                $zertifikat->expiry_date,
-                'certificate',
-                $zertifikat->id,
-            ))
-            ->values();
+        return $this->contracts(Certificate::class, 'certificate', 'expiry_date', __('Zertifikat'));
     }
 
     /**
@@ -228,7 +231,10 @@ class CustomerDashboard
     {
         // Every kind in the trash carries customer_id (the trash builds on that).
         $typen = collect(config('custom.trashables'))
-            ->filter(fn ($eintrag, $slug) => $this->darf($slug));
+            ->filter(fn ($eintrag, $slug) => $this->darf($slug))
+            // No trash: the row is a tick, unticked it is gone.
+            ->when(Gate::forUser($this->nutzer)->allows('bookedservice_view'),
+                fn ($kinds) => $kinds->put('bookedservice', [BookedService::class, 'Gebuchte Leistung']));
 
         if ($typen->isEmpty()) {
             return collect();
@@ -255,7 +261,7 @@ class CustomerDashboard
                 // highlight there and nothing to open in the app.
                 'id' => $eintrag->event === 'deleted' ? null : $eintrag->subject_id,
                 'url' => isset($slugs[$eintrag->subject_type]) && Route::has($slugs[$eintrag->subject_type][0].'.index')
-                    ? route($slugs[$eintrag->subject_type][0].'.index', $eintrag->event === 'deleted'
+                    ? route($slugs[$eintrag->subject_type][0].'.index', $eintrag->event === 'deleted' || $eintrag->subject_type === BookedService::class
                         ? [$this->kunde]
                         : [$this->kunde, 'highlight' => $eintrag->subject_id])
                     : null,

@@ -23,7 +23,7 @@ class LoginGeneralRequest extends FormRequest
     public function rules()
     {
         return [
-            'name' => 'max:255',
+            'name' => 'required|max:255',
             'username' => 'max:255',
             'password' => 'nullable|max:255',
             'description' => 'max:255',
@@ -35,7 +35,7 @@ class LoginGeneralRequest extends FormRequest
         return [
             'name' => 'Name',
             'username' => 'Benutzername',
-            'password' => 'Passwort',
+            'password' => 'Kennwort',
             'description' => 'Beschreibung',
         ];
     }

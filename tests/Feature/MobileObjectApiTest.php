@@ -6,6 +6,7 @@ use App\Models\ADUser;
 use App\Models\Computer;
 use App\Models\Customer;
 use App\Models\LicenseAccess;
+use App\Models\NetworkShare;
 use App\Models\OperatingSystem;
 use App\Models\Server;
 use App\Models\Site;
@@ -378,4 +379,15 @@ test('jedes Model mit site_id kennt seinen Standort', function () {
         expect(method_exists($modell, 'site') && $modell->site() instanceof BelongsTo)
             ->toBeTrue("$klasse has site_id but no site() relation");
     }
+});
+
+// The display of such a field is a pattern ('{name}'), not a column.
+test('the app shows the name of a linked entry', function () {
+    $customer = Customer::factory()->create();
+    $group = ADGroup::factory()->create(['customer_id' => $customer->id, 'name' => 'GG-Buchhaltung']);
+    $share = NetworkShare::factory()->create(['customer_id' => $customer->id, 'ad_group_read_id' => $group->id]);
+
+    $this->withToken(objektAppToken(['networkshare_viewAny', 'networkshare_view']))
+        ->getJson('/api/mobile/objects/networkshare/'.$share->id)
+        ->assertOk()->assertSee('GG-Buchhaltung');
 });

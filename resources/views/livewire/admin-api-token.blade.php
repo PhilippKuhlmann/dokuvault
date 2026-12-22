@@ -93,7 +93,7 @@
                                 @else
                                     {{-- Ein Token, der nie benutzt wurde, ist ein
                                          Kandidat zum Widerrufen. --}}
-                                    <span class="text-gray-400 dark:text-gray-500">{{ __('nie') }}</span>
+                                    <span class="text-gray-500 dark:text-gray-400">{{ __('nie') }}</span>
                                 @endif
                             </td>
                             <td class="whitespace-nowrap px-4 py-2.5">

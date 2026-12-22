@@ -5,6 +5,7 @@ use App\Models\BookedService;
 use App\Models\Customer;
 use App\Models\ManagedService;
 use App\Models\Permission;
+use App\Support\Admin\RoleAdministration;
 use App\Support\CustomerTransfer\CustomerExport;
 use App\Support\CustomerTransfer\CustomerImport;
 use Database\Seeders\PermissionRoleSeeder;
@@ -182,4 +183,29 @@ test('the PDF lists the services for those who may see them', function () {
 
     expect($html(['bookedservice_view']))->toContain('Virenschutz')
         ->and($html(['site_viewAny']))->not->toContain('Virenschutz');
+});
+
+test('the role form lists the services with the customer data, not under "others"', function () {
+    $this->seed(PermissionRoleSeeder::class);
+    [$matrix, $others] = RoleAdministration::matrix();
+    $row = collect($matrix)->first(fn ($r) => $r['label'] === 'Gebuchte Leistungen');
+
+    expect($row['gruppe'])->toBe('Kunde')
+        ->and($row['perms']['viewAny']->name)->toBe('bookedservice_view')
+        ->and($row['perms']['update']->name)->toBe('bookedservice_manage')
+        ->and(collect($others)->pluck('name')->filter(fn ($n) => str_starts_with($n, 'bookedservice')))->toBeEmpty();
+});
+
+test('the customer dashboard names a booked service among the changes - with the right', function () {
+    $customer = Customer::factory()->create();
+    $service = ManagedService::factory()->create();
+    $this->actingAs(userWithPermissions(['bookedservice_view']));
+    book($customer, $service);
+
+    $this->get(route('customer.dashboard', $customer))->assertOk()
+        ->assertSee('Gebuchte Leistung')->assertSee(route('bookedservice.index', $customer));
+
+    $this->flushSession();
+    $this->actingAs(userWithPermissions([]));
+    $this->get(route('customer.dashboard', $customer))->assertOk()->assertDontSee('Gebuchte Leistung');
 });

@@ -9,7 +9,7 @@
         <x-input.field id="{{ $feld }}" type="number" min="{{ $min }}" max="{{ $max }}"
             wire:model.live.debounce.600ms="{{ $feld }}" class="w-32" />
         <span class="text-sm text-gray-500 dark:text-gray-400">{{ $einheit }}</span>
-        <span wire:loading wire:target="{{ $feld }}" class="text-xs text-gray-400 dark:text-gray-500">{{ __('speichert …') }}</span>
+        <span wire:loading wire:target="{{ $feld }}" class="text-xs text-gray-500 dark:text-gray-400">{{ __('speichert …') }}</span>
     </div>
 
     @if ($hinweis)

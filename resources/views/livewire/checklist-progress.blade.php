@@ -140,7 +140,7 @@
             <div class="border-b border-gray-100 px-5 pb-2 pt-4 last:border-b-0 dark:border-gray-700">
                 <div class="mb-1 flex items-baseline justify-between">
                     <div class="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ $section }}</div>
-                    <div class="text-xs text-gray-400">{{ $items->whereNotNull('done_at')->count() }}/{{ $items->count() }}</div>
+                    <div class="text-xs text-gray-500 dark:text-gray-400">{{ $items->whereNotNull('done_at')->count() }}/{{ $items->count() }}</div>
                 </div>
 
                 @foreach ($items as $item)
@@ -152,7 +152,7 @@
                             wire:click="toggle({{ $item->id }})">
                         <label for="item-{{ $item->id }}" @class([
                             'min-w-0',
-                            'text-gray-400 line-through dark:text-gray-500' => $item->isDone(),
+                            'text-gray-500 dark:text-gray-400 line-through' => $item->isDone(),
                             'text-gray-900 dark:text-gray-100' => ! $item->isDone(),
                         ])>{{ $item->title }}</label>
                         <div class="flex flex-wrap items-center justify-end gap-1.5">

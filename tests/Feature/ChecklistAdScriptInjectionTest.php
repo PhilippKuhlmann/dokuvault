@@ -106,3 +106,14 @@ test('only known-safe placeholders stand in a comment block of the templates', f
             ->toBe([], basename($template).' has an unchecked placeholder in a comment');
     }
 });
+
+// Second way in: the first name "__DATA__" pulled the JSON - with the last
+// name in it - into the comment block, and the delimiter there was live.
+test('a name that reads like a placeholder of the template stays text', function (string $firstName) {
+    foreach ([onboardingScript($firstName, '#>AUDITMARKER;<#'), offboardingScript($firstName, '#>AUDITMARKER;<#')] as $script) {
+        expect(adScriptCode($script))->not->toContain('AUDITMARKER');
+        // The data block is still there, once, with the name as entered.
+        expect(preg_match_all("/@'\\r?\\n(.*?)\\r?\\n'@/s", $script, $blocks))->toBe(1)
+            ->and(json_decode($blocks[1][0]))->not->toBeNull();
+    }
+})->with(['__DATA__', '__TITLE__', '____DATA____', '__TOKEN__']);

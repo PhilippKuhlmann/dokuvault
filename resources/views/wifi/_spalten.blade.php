@@ -1,2 +1,2 @@
 {{-- Spaltenueberschriften dieser Tabelle. --}}
-<x-table.head :labels="['SSID', 'Netzwerk', 'Verschlüsselung', 'Passwort', '', ]" />
+<x-table.head :labels="['SSID', 'Netzwerk', 'Verschlüsselung', 'Kennwort', '', ]" />

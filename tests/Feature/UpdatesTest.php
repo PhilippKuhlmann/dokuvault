@@ -217,3 +217,21 @@ test('the demo shows the page and changes nothing', function () {
 
     Livewire::test(AdminUpdates::class)->assertSee('<fieldset disabled', false)->call('check')->assertForbidden();
 });
+
+test('a failed download or backup is tried again the next night, not all night', function (string $result) {
+    Notification::fake();
+    Setting::write(Updates::MODE, 'auto');
+    Setting::write(Setting::APP_TIMEZONE, 'UTC');
+    Setting::write(Updates::TIME, '03:00');
+    releaseOnGitHub('v999.0.0');
+
+    $this->travelTo('2026-12-20 03:00:00');
+    $this->artisan('update:runner start 999.0.0');
+    $this->artisan("update:runner finish 999.0.0 --result={$result}")->assertSuccessful();
+
+    $this->travelTo('2026-12-20 03:30:00');
+    expect(Updates::due())->toBeNull();
+
+    $this->travelTo('2026-12-21 03:00:00');
+    expect(Updates::due())->toBe('999.0.0');
+})->with(['fetch', 'backup']);

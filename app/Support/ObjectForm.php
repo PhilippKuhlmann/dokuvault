@@ -331,7 +331,7 @@ class ObjectForm
         $sortierung = preg_match('/\{(\w+)\}/', $feld['anzeige'], $t) ? $t[1] : $feld['anzeige'];
 
         return $abfrage->orderBy($sortierung)->get()
-            ->mapWithKeys(fn ($eintrag) => [$eintrag->id => $this->label($eintrag, $feld['anzeige'])])
+            ->mapWithKeys(fn ($eintrag) => [$eintrag->id => self::label($eintrag, $feld['anzeige'])])
             ->all();
     }
 
@@ -344,7 +344,7 @@ class ObjectForm
      * not. Empty placeholders drop out together with their separator, so
      * a VLAN without a label leaves no lonely separator behind.
      */
-    public function label($eintrag, string $muster): string
+    public static function label($eintrag, string $muster): string
     {
         if (! str_contains($muster, '{')) {
             return (string) $eintrag->{$muster};

@@ -40,7 +40,7 @@
         <div class="mt-4 flex items-center gap-3">
             <x-input.button type="button" color="gray" :label="__('Vorschau an mich senden')"
                 wire:click="sendPreview" wire:loading.attr="disabled" wire:target="sendPreview" />
-            <span wire:loading wire:target="sendPreview" class="text-xs text-gray-400 dark:text-gray-500">{{ __('sendet …') }}</span>
+            <span wire:loading wire:target="sendPreview" class="text-xs text-gray-500 dark:text-gray-400">{{ __('sendet …') }}</span>
         </div>
         <x-input.fehler feld="preview" />
     </x-panel>

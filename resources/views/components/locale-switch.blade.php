@@ -52,7 +52,7 @@
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                                         </svg>
                                     @endif
-                                    <span class="w-6 text-right text-xs uppercase {{ $code === $aktuell ? 'text-cerulean-500' : 'text-gray-400 dark:text-gray-400' }}">{{ $code }}</span>
+                                    <span class="w-6 text-right text-xs uppercase {{ $code === $aktuell ? 'text-cerulean-500' : 'text-gray-500 dark:text-gray-400' }}">{{ $code }}</span>
                                 </span>
                             </button>
                         </form>

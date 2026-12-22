@@ -46,12 +46,17 @@ class TwoFactorController extends Controller
             return $fehler;
         }
 
-        $request->session()->forget(self::MAILCODE);
+        $request->session()->forget([self::IN_ARBEIT, self::MAILCODE]);
 
         // With an email address the setup also needs a code from the mail:
         // the password alone would let anyone who knows it set up their own
         // app and lock the owner out. Without an address there is no second
-        // way to reach the owner - the info mail after setup is skipped too.
+        // way to reach the owner - there at least the password: an open
+        // session alone must not be enough to set up a second factor.
+        if (! $request->user()->email) {
+            $request->validateWithBag('zweiteStufe', ['password' => ['required', 'current_password']]);
+        }
+
         if ($request->user()->email) {
             $code = str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
 

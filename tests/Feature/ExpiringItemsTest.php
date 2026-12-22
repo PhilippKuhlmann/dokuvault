@@ -137,3 +137,15 @@ test('rows are sorted by customer, then by date', function () {
     expect(expiringNames(userWithPermissions(['certificate_viewAny']), ['certificate']))
         ->toBe(['alpha-frueh.example', 'alpha-spaet.example', 'beta-frueh.example']);
 });
+
+test('archived and deleted customers are left alone', function () {
+    $active = Customer::factory()->create();
+    $archived = Customer::factory()->create(['archived_at' => now()]);
+    $deleted = Customer::factory()->create();
+    foreach (['aktiv.example' => $active, 'archiv.example' => $archived, 'geloescht.example' => $deleted] as $name => $customer) {
+        expiringCertificate($customer, $name, 5);
+    }
+    $deleted->delete();
+
+    expect(expiringNames(userWithPermissions(['certificate_viewAny']), ['certificate']))->toBe(['aktiv.example']);
+});

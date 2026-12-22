@@ -29,7 +29,7 @@
                     ] as $bezeichnung => $wert)
                         @if (filled($wert))
                             <div>
-                                <dt class="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500">{{ __($bezeichnung) }}</dt>
+                                <dt class="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ __($bezeichnung) }}</dt>
                                 <dd class="dark:text-gray-100">{{ $wert }}</dd>
                             </div>
                         @endif
@@ -59,7 +59,7 @@
                     @foreach (\App\Models\Rack::SEITEN as $wert => $bezeichnung)
                         <div x-show="seite === '{{ $wert }}'" x-cloak class="flex flex-wrap gap-x-8 gap-y-5">
                             <div class="w-full sm:w-80">
-                                <div class="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500 mb-2">{{ __('Belegung') }}</div>
+                                <div class="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2">{{ __('Belegung') }}</div>
                                 @include('rack._grid', ['rack' => $rack, 'interactive' => false, 'seite' => $wert])
                             </div>
 
@@ -67,7 +67,7 @@
                                  das 10,857-fache ihrer Zeilenhoehe, sonst stauchen
                                  sich die Blenden (siehe rack/_rackview). --}}
                             <div class="w-full sm:w-108">
-                                <div class="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500 mb-2">
+                                <div class="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2">
                                     {{ $wert === 'front' ? __('Frontansicht') : __('Rückansicht') }}
                                 </div>
                                 @include('rack._rackview', ['rack' => $rack, 'seite' => $wert])

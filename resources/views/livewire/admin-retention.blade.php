@@ -24,7 +24,7 @@
                         <x-input.field id="{{ $feld }}" type="number" min="1" max="1825"
                             wire:model.live.debounce.600ms="{{ $feld }}" class="w-32" />
                         <span class="text-sm text-gray-500 dark:text-gray-400">{{ __('Tage') }}</span>
-                        <span wire:loading wire:target="{{ $feld }}" class="text-xs text-gray-400 dark:text-gray-500">{{ __('speichert …') }}</span>
+                        <span wire:loading wire:target="{{ $feld }}" class="text-xs text-gray-500 dark:text-gray-400">{{ __('speichert …') }}</span>
                     </div>
 
                     <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">{{ $wirkung }}</p>
@@ -50,7 +50,7 @@
             <x-input.field id="pdfStunden" type="number" min="1" max="8760"
                 wire:model.live.debounce.600ms="pdfStunden" class="w-32" />
             <span class="text-sm text-gray-500 dark:text-gray-400">{{ __('Stunden') }}</span>
-            <span wire:loading wire:target="pdfStunden" class="text-xs text-gray-400 dark:text-gray-500">{{ __('speichert …') }}</span>
+            <span wire:loading wire:target="pdfStunden" class="text-xs text-gray-500 dark:text-gray-400">{{ __('speichert …') }}</span>
         </div>
 
         <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">

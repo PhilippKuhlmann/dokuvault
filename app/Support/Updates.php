@@ -49,6 +49,12 @@ class Updates
     /** "Jetzt aktualisieren" was pressed. */
     private const REQUESTED = 'update_requested';
 
+    /**
+     * Results that say nothing about the version: GitHub or the backup
+     * failed. Tried again the next night - not in the same one.
+     */
+    private const TEMPORARY = ['fetch', 'backup'];
+
     /** The version that failed: not tried again every night. */
     private const FAILED = 'update_failed';
 
@@ -187,9 +193,19 @@ class Updates
             return $version;
         }
 
-        return self::mode() === 'auto' && self::inWindow() && Setting::read(self::FAILED) !== $version
+        return self::mode() === 'auto' && self::inWindow()
+            && Setting::read(self::FAILED) !== $version && ! self::triedTonight($version)
             ? $version
             : null;
+    }
+
+    /** The window is an hour and the cron job runs every minute: one attempt is enough. */
+    private static function triedTonight(string $version): bool
+    {
+        $last = self::last();
+
+        return $last !== null && $last['version'] === $version
+            && $last['at']->gt(now()->subMinutes(self::WINDOW * 2));
     }
 
     private static function inWindow(): bool
@@ -228,7 +244,7 @@ class Updates
     {
         $last = self::json(self::LAST);
 
-        Setting::write(self::FAILED, $result === 'ok' ? '' : $version);
+        Setting::write(self::FAILED, $result === 'ok' || in_array($result, self::TEMPORARY, true) ? '' : $version);
         Setting::write(self::LAST, json_encode([
             'version' => $version,
             'from' => $last['from'] ?? null,

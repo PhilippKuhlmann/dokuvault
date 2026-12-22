@@ -110,7 +110,7 @@
                          (anderer Rechner, kein Client), braucht man die ID zum Abtippen. --}}
                     <x-minitablecard :title="__('Fernwartung')" :array="[
                         \App\Models\Setting::remoteAccess()['id_label'] => $eintrag->remoteID,
-                        'Passwort' => [$eintrag, 'remotePassword'],
+                        'Kennwort' => [$eintrag, 'remotePassword'],
                     ]" />
                 </x-card-column>
 

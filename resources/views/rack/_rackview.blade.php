@@ -60,7 +60,7 @@
 
         {{-- HE-Skala links (identisch zum Schema) --}}
         @for ($u = $he; $u >= 1; $u--)
-            <div class="flex items-center justify-end pr-2 text-[11px] font-mono text-gray-400 dark:text-gray-500"
+            <div class="flex items-center justify-end pr-2 text-[11px] font-mono text-gray-500 dark:text-gray-400"
                 style="grid-column: 1; grid-row: {{ $he - $u + 1 }}; min-height: {{ $rowHeight }};">{{ $u }}</div>
         @endfor
 

@@ -22,7 +22,7 @@
                 <option value="{{ $key }}" @selected($gewaehlt === $key)>{{ __($label) }}</option>
             @endforeach
         </x-input.select>
-        <p class="mt-1 text-xs text-gray-400 dark:text-gray-500">
+        <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
             {{ __('Nur Geräte dieses Typs greifen auf den Eintrag zu – sonst träfe ein Switch „RS-1000" auf einen Recorder gleichen Namens.') }}
         </p>
     </div>
@@ -31,7 +31,7 @@
         :label1="__('Hersteller')" name1="manufacturer" :default1="$item->manufacturer ?? ''"
         :label2="__('Modell')" name2="model" :default2="$item->model ?? ''" />
 
-    <p class="mt-1 text-xs text-gray-400 dark:text-gray-500">
+    <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
         {{ __('Genau so geschrieben wie im Geräteformular – darüber wird der Eintrag gefunden. Groß- und Kleinschreibung sowie zusätzliche Leerzeichen spielen keine Rolle.') }}
     </p>
 
@@ -53,7 +53,7 @@
         </div>
     </div>
 
-    <p class="mt-1 text-xs text-gray-400 dark:text-gray-500">
+    <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
         {{ __('Gilt beim Einbau für Geräte, die keine eigene Höhe führen – Switch, NAS, Router, USV und Recorder.') }}
     </p>
 
@@ -67,7 +67,7 @@
                 <option value="{{ $schluessel }}" @selected(old('drawing', $item->drawing ?? '') === $schluessel)>{{ $beschriftung }}</option>
             @endforeach
         </x-input.select>
-        <p class="mt-1 text-xs text-gray-400 dark:text-gray-500">
+        <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
             {{ __('Gezeichnete Frontblenden einzelner Modelle – im Projekt hinterlegt, nicht hochgeladen. Ein eigenes Bild würde auch sie ersetzen.') }}
         </p>
     </div>
@@ -87,7 +87,7 @@
                     <img src="{{ $bild }}" alt=""
                         :style="'aspect-ratio: 1086 / ' + (100 * he)"
                         class="w-full rounded border border-gray-300 bg-gray-100 object-contain dark:border-gray-600 dark:bg-gray-900">
-                    <figcaption class="mt-1 text-[11px] text-gray-400 dark:text-gray-500">
+                    <figcaption class="mt-1 text-[11px] text-gray-500 dark:text-gray-400">
                         <span x-show="!weg">
                             {{ __('Hinterlegtes Bild') }} ·
                             <button type="button" x-on:click="weg = true"
@@ -107,25 +107,25 @@
                     <img :src="neuesBild" alt=""
                         :style="'aspect-ratio: 1086 / ' + (100 * he)"
                         class="w-full rounded border border-gray-300 bg-gray-100 object-contain dark:border-gray-600 dark:bg-gray-900">
-                    <figcaption class="mt-1 text-[11px] text-gray-400 dark:text-gray-500">
+                    <figcaption class="mt-1 text-[11px] text-gray-500 dark:text-gray-400">
                         {{ __('Ausgewählt – im Schrank nach dem Speichern') }}
                     </figcaption>
                 </figure>
             </template>
         </div>
 
-        <p class="mt-2 text-xs text-gray-400 dark:text-gray-500">
+        <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
             {{ __('Das Bild gilt für alle Kunden: Wo ein solches Gerät steht, erscheint es – auch in Racks, die längst dokumentiert sind.') }}
         </p>
 
-        <p class="mt-1 text-xs text-gray-400 dark:text-gray-500"
+        <p class="mt-1 text-xs text-gray-500 dark:text-gray-400"
             x-text="'{{ __('Empfohlene Auflösung für :he HE: :breite × :hoehe Pixel – das Seitenverhältnis einer 19-Zoll-Blende. Anders geschnittene Bilder werden gestaucht.') }}'
                 .replace(':he', he).replace(':breite', 1200).replace(':hoehe', he * 110)"></p>
     </div>
 
     <div class="mt-4">
         <x-input.label tag="div" :value="__('Vorschau im Schrank')" />
-        <p class="mb-1 mt-1 text-xs text-gray-400 dark:text-gray-500">
+        <p class="mb-1 mt-1 text-xs text-gray-500 dark:text-gray-400">
             {{ __('Ohne Bild zeichnet die Frontansicht die Blende des Gerätetyps.') }}
         </p>
         <livewire:rack-catalog-preview :appearance="$zeichnungen[$gewaehlt] ?? 'server'" :he="$he"

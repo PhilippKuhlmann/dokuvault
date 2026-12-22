@@ -34,7 +34,7 @@
                             :values="[
                                 $team->name,
                                 $team->description,
-                                'liste:Mitglieder' => $team->members->pluck('name')->all(),
+                                'liste::count Mitglied|:count Mitglieder' => $team->members->pluck('name')->all(),
                                 $team->customers_count,
                             ]"
                             :editUrl="in_array($team->id, $mine, true) ? route('admin.team.edit', $team) : null"

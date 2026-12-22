@@ -42,7 +42,7 @@
                         <td class="py-1 wrap-break-word align-top text-gray-900 dark:text-gray-100">
                             <x-ip-anzeige :adresse="$zeile['adresse']" />
                             @if ($zeile['zusatz'])
-                                <div class="text-xs text-gray-400 dark:text-gray-500">{{ $zeile['zusatz'] }}</div>
+                                <div class="text-xs text-gray-500 dark:text-gray-400">{{ $zeile['zusatz'] }}</div>
                             @endif
                         </td>
                     </tr>

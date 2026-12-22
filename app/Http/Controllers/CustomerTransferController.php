@@ -37,7 +37,7 @@ class CustomerTransferController extends Controller
     {
         $validator = validator($request->all(), [
             'password' => ['required', 'string', 'min:'.self::MIN_PASSWORD, 'confirmed'],
-        ], [], ['password' => __('Passwort')]);
+        ], [], ['password' => __('Kennwort')]);
 
         if ($validator->fails()) {
             session()->put('warnung', $validator->errors()->first());
@@ -120,7 +120,7 @@ class CustomerTransferController extends Controller
             'name' => ['nullable', 'string', 'max:255'],
         ], [], [
             'archive' => __('Exportdatei'),
-            'password' => __('Passwort'),
+            'password' => __('Kennwort'),
             'name' => __('Name'),
         ]);
 

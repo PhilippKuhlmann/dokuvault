@@ -5,6 +5,7 @@ namespace App\Livewire;
 use App\Livewire\Concerns\AdminArea;
 use App\Models\User;
 use App\Support\CustomerAccess;
+use App\Support\ObjectTypeLabel;
 use Illuminate\Support\Carbon;
 use Livewire\Attributes\Url;
 use Livewire\Component;
@@ -88,14 +89,13 @@ class AdminUsage extends Component
                 'zuletzt' => Carbon::parse($z->zuletzt),
             ])->sortByDesc('aenderungen')->values()->all();
 
-        $bereiche = collect(config('custom.trashables'))->mapWithKeys(fn ($e) => [$e[0] => $e[1]]);
         $jeBereich = $basis()
             ->whereIn('event', self::AENDERUNGEN)
             ->selectRaw('subject_type, COUNT(*) as anzahl')
             ->groupBy('subject_type')
             ->orderByDesc('anzahl')->limit(12)
             ->toBase()->get()
-            ->map(fn ($z) => ['name' => $bereiche[$z->subject_type] ?? class_basename((string) $z->subject_type), 'anzahl' => (int) $z->anzahl])
+            ->map(fn ($z) => ['name' => ObjectTypeLabel::for($z->subject_type), 'anzahl' => (int) $z->anzahl])
             ->all();
 
         return view('livewire.admin-usage', [

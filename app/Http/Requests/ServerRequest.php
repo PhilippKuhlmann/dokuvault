@@ -76,7 +76,7 @@ class ServerRequest extends FormRequest
             'serialNumber' => 'Seriennummer',
             'bmcIp' => 'BMC IP',
             'bmcUser' => 'BMC Benutzer',
-            'bmcPassword' => 'BMC Passwort',
+            'bmcPassword' => 'BMC-Kennwort',
             'services' => 'Dienste',
             'operating_system_id' => 'Betriebssystem',
             'cpu' => 'CPU',

@@ -72,7 +72,7 @@
                      guests is still a server, a guest without host a gap. --}}
                 @if ($entry['standalone'])
                     <div @class(['text-sm', 'mt-5 border-t border-gray-100 pt-3 dark:border-gray-700' => $entry['columns']])>
-                        <div class="mb-2 text-xs font-DINPro-bold uppercase tracking-wide text-gray-400 dark:text-gray-500">{{ __('Server ohne Gäste') }}</div>
+                        <div class="mb-2 text-xs font-DINPro-bold uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ __('Server ohne Gäste') }}</div>
                         <div class="flex flex-wrap items-start gap-4">
                             @foreach ($entry['standalone'] as $host)
                                 <div>@include('servermap._host')</div>
@@ -83,7 +83,7 @@
 
                 @if ($entry['unhosted'])
                     <div @class(['text-sm', 'mt-5 border-t border-gray-100 pt-3 dark:border-gray-700' => $entry['columns'] || $entry['standalone']])>
-                        <div class="mb-1 text-xs font-DINPro-bold uppercase tracking-wide text-gray-400 dark:text-gray-500">{{ __('VMs ohne Host') }}</div>
+                        <div class="mb-1 text-xs font-DINPro-bold uppercase tracking-wide text-gray-500 dark:text-gray-400">{{ __('VMs ohne Host') }}</div>
                         <div class="mb-2 text-xs text-gray-500 dark:text-gray-400">{{ __('Weder Host noch Cluster eingetragen.') }}</div>
                         @include('servermap._guests', ['list' => $entry['unhosted']])
                     </div>

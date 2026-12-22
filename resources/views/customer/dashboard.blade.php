@@ -34,7 +34,8 @@
                 {{-- Kein umschließender Link mehr: das Formular für "Als erledigt
                      markieren" darf nicht in einem <a> stecken. --}}
                 <div class="flex flex-wrap items-center justify-between gap-3 p-4 mb-5 rounded-xl border border-cerulean-200 bg-cerulean-50 shadow-xs transition hover:border-cerulean-400 dark:bg-cerulean-900/10 dark:border-cerulean-800 dark:hover:border-cerulean-600">
-                    <a href="{{ route('wizard.index', $customer) }}" class="min-w-0 flex-1">
+                    {{-- basis-64: on a phone the buttons move below the text. --}}
+                    <a href="{{ route('wizard.index', $customer) }}" class="min-w-0 flex-1 basis-64">
                         <div class="font-DINPro-bold text-cerulean-900 dark:text-cerulean-200">
                             {{ $openWizardRun ? __('Erstaufnahme fortsetzen') : __('Erstaufnahme starten') }}
                         </div>
@@ -42,7 +43,7 @@
                             {{ $openWizardRun ? __('Ein Durchlauf ist noch offen — weiter geht es dort, wo du aufgehört hast.') : __('Der Assistent fragt Standort, Netzwerk, Server und mehr Schritt für Schritt ab.') }}
                         </div>
                     </a>
-                    <div class="flex shrink-0 items-center gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
                         <form method="POST" action="{{ route('wizard.complete', $customer) }}">
                             @csrf
                             <button type="submit"
@@ -92,7 +93,7 @@
              content. --}}
         <div class="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
 
-            {{-- The four deadline tiles. Every row is the same
+            {{-- The deadline tiles. Every row is the same
                  (x-dashboard-frist); the days and the permissions live in
                  CustomerDashboard, which serves the iOS app as well. Without
                  the permission the tile comes back empty and is left out. --}}
@@ -111,6 +112,26 @@
                 <x-dashboard-tile :title="__('Ablaufende Zertifikate')">
                     <div class="divide-y divide-gray-100 dark:divide-gray-700">
                         @foreach ($expiringCertificates as $frist)
+                            <x-dashboard-frist :$frist />
+                        @endforeach
+                    </div>
+                </x-dashboard-tile>
+            @endif
+
+            @if ($expiringDomains->isNotEmpty())
+                <x-dashboard-tile :title="__('Ablaufende Domains')">
+                    <div class="divide-y divide-gray-100 dark:divide-gray-700">
+                        @foreach ($expiringDomains as $frist)
+                            <x-dashboard-frist :$frist />
+                        @endforeach
+                    </div>
+                </x-dashboard-tile>
+            @endif
+
+            @if ($expiringSubscriptions->isNotEmpty())
+                <x-dashboard-tile :title="__('Ablaufende Subscriptions')">
+                    <div class="divide-y divide-gray-100 dark:divide-gray-700">
+                        @foreach ($expiringSubscriptions as $frist)
                             <x-dashboard-frist :$frist />
                         @endforeach
                     </div>
@@ -154,7 +175,7 @@
                             <div class="text-sm text-gray-500 dark:text-gray-400">{{ $site->zip }} {{ $site->city }}</div>
                         </div>
                     @empty
-                        <div class="text-sm text-gray-400 dark:text-gray-500">{{ __('Keine Standorte') }}</div>
+                        <div class="text-sm text-gray-500 dark:text-gray-400">{{ __('Keine Standorte') }}</div>
                     @endforelse
                 </div>
             </x-dashboard-tile>
@@ -169,7 +190,7 @@
                             <div class="text-sm text-gray-500 dark:text-gray-400">{{ $contactperson->mail }}</div>
                         </div>
                     @empty
-                        <div class="text-sm text-gray-400 dark:text-gray-500">{{ __('Keine Ansprechpartner') }}</div>
+                        <div class="text-sm text-gray-500 dark:text-gray-400">{{ __('Keine Ansprechpartner') }}</div>
                     @endforelse
                 </div>
             </x-dashboard-tile>
@@ -184,7 +205,7 @@
                                 class="flex items-center justify-between gap-3 py-2.5 -mx-2 px-2 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
                                 <span class="min-w-0">
                                     <span class="block truncate text-gray-800 dark:text-gray-100">{{ $warnung['name'] }}</span>
-                                    <span class="block truncate text-xs text-gray-400 dark:text-gray-500">{{ $warnung['art'] }}</span>
+                                    <span class="block truncate text-xs text-gray-500 dark:text-gray-400">{{ $warnung['art'] }}</span>
                                 </span>
                                 <span @class([
                                     'shrink-0 text-sm font-medium',
@@ -193,7 +214,7 @@
                                 ])>{{ $warnung['text'] }}</span>
                             </a>
                         @empty
-                            <div class="py-3 text-sm text-gray-400 dark:text-gray-500">{{ __('Alle Agenten melden 🎉') }}</div>
+                            <div class="py-3 text-sm text-gray-500 dark:text-gray-400">{{ __('Alle Agenten melden 🎉') }}</div>
                         @endforelse
                     </div>
                 </x-dashboard-tile>
@@ -211,7 +232,7 @@
                             class="flex items-center justify-between gap-3 py-2.5 -mx-2 px-2 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
                             <span class="min-w-0">
                                 <span class="block truncate text-gray-800 dark:text-gray-100">{{ $aenderung['name'] }}</span>
-                                <span class="block truncate text-xs text-gray-400 dark:text-gray-500">
+                                <span class="block truncate text-xs text-gray-500 dark:text-gray-400">
                                     {{ $aenderung['art'] }} ·
                                     {{ match ($aenderung['ereignis']) {
                                         'created' => __('angelegt'),
@@ -229,7 +250,7 @@
                             </span>
                         </a>
                     @empty
-                        <div class="py-3 text-sm text-gray-400 dark:text-gray-500">{{ __('Noch keine Änderungen protokolliert.') }}</div>
+                        <div class="py-3 text-sm text-gray-500 dark:text-gray-400">{{ __('Noch keine Änderungen protokolliert.') }}</div>
                     @endforelse
                 </div>
             </x-dashboard-tile>

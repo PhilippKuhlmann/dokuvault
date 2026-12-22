@@ -33,7 +33,7 @@
                 <x-minitablecard :title="__('Allgemein')" :array="[
                     'Raum' => $eintrag->roomName(),
                     'Hersteller' => $eintrag->manufacturer,
-                    'Model' => $eintrag->model,
+                    'Modell' => $eintrag->model,
                     'Seriennummer' => $eintrag->serialNumber,
                 ]" />
 

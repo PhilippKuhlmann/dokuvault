@@ -62,7 +62,7 @@
                         <div class="mb-1 text-lg font-CoconPro text-chathams-blue-800 dark:text-gray-100">{{ __('Mit vorhandener VM zusammenführen') }}</div>
                         <p class="mb-4 text-sm text-gray-500 dark:text-gray-400">{{ __('Für den Fall, dass die Maschine schon als VM dokumentiert ist – etwa vom Proxmox-Agenten unter ihrem Namen dort. Name und Werte der VM bleiben.') }}</p>
                         @if ($vms->isEmpty())
-                            <div class="text-sm text-gray-400 dark:text-gray-500">{{ __('Bei diesem Kunden ist noch keine VM dokumentiert.') }}</div>
+                            <div class="text-sm text-gray-500 dark:text-gray-400">{{ __('Bei diesem Kunden ist noch keine VM dokumentiert.') }}</div>
                         @else
                             <form method="POST" action="{{ route('server.to-vm.store', [$customer, $server]) }}" class="space-y-3">
                                 @csrf

@@ -40,7 +40,7 @@ class LicenseSoftwareRequest extends FormRequest
             'name' => 'Name',
             'key' => 'Lizenzschlüssel',
             'username' => 'Benutzername',
-            'password' => 'Passwort',
+            'password' => 'Kennwort',
             'start_data' => 'Start Datum',
             'end_date' => 'End Datum',
             'abo' => 'Abomemount',

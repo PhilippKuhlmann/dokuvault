@@ -7,6 +7,7 @@ use App\Models\AgentToken;
 use App\Models\Customer;
 use App\Models\User;
 use App\Support\CustomerAccess;
+use App\Support\ObjectTypeLabel;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
 use Livewire\Attributes\Url;
@@ -171,7 +172,7 @@ class AdminActivityLog extends Component
             ->distinct()
             ->orderBy('subject_type')
             ->pluck('subject_type')
-            ->mapWithKeys(fn ($typ) => [$typ => class_basename($typ)])
+            ->mapWithKeys(fn ($typ) => [$typ => ObjectTypeLabel::for($typ)])
             ->all();
     }
 

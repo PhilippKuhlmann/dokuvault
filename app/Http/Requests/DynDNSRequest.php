@@ -38,7 +38,7 @@ class DynDNSRequest extends FormRequest
             'providor' => 'Anbieter',
             'domain' => 'Domain',
             'username' => 'Benutzername',
-            'password' => 'Passwort',
+            'password' => 'Kennwort',
         ];
     }
 }

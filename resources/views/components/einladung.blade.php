@@ -58,5 +58,5 @@
         <span>{{ LocalTime::display($user->invitation_accepted_at, 'd.m.Y') }}</span>
     </span>
 @else
-    <span class="text-gray-400 dark:text-gray-500" title="{{ __('nie eingeladen') }}">—</span>
+    <span class="text-gray-500 dark:text-gray-400" title="{{ __('nie eingeladen') }}">—</span>
 @endif

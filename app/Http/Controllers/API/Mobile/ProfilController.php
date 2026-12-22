@@ -94,7 +94,7 @@ class ProfilController extends Controller
 
         if ($nutzer->isDemoProtected()) {
             return response()->json(
-                ['message' => __('Das Passwort eines Demo-Zugangs lässt sich nicht ändern.')],
+                ['message' => __('Das Kennwort eines Demo-Zugangs lässt sich nicht ändern.')],
                 422,
             );
         }
@@ -125,7 +125,8 @@ class ProfilController extends Controller
      *
      * Mit E-Mail-Adresse braucht die Einrichtung zusaetzlich einen Code aus
      * der Mail: Das Kennwort allein liesse jeden, der es kennt, seine eigene
-     * App einrichten und den Inhaber aussperren.
+     * App einrichten und den Inhaber aussperren. Without an address the
+     * password is asked for instead - an open session must not be enough.
      */
     public function beginTwoFactor(Request $request, TwoFactor $zweiteStufe): JsonResponse
     {
@@ -133,6 +134,10 @@ class ProfilController extends Controller
 
         if ($nutzer->isDemoProtected()) {
             return response()->json(['message' => __('Dieser Demo-Zugang ist gesperrt und lässt sich nicht ändern.')], 422);
+        }
+
+        if (! $nutzer->email) {
+            $request->validate(['password' => ['required', 'current_password']]);
         }
 
         $geheimnis = $zweiteStufe->generateSecret();

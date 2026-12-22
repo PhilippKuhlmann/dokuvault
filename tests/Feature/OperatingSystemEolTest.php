@@ -229,3 +229,9 @@ test('the admin dashboard calls a past support end EOL, not expired', function (
         ->assertSeeInOrder(['Windows Server 2012 R2 (1 System)', 'EOL'])
         ->assertDontSee('abgelaufen');
 });
+
+test('the support end page offers no "new" button - there is no such page', function () {
+    $this->actingAs(adminUser());
+
+    $this->get(route('admin.eol.index'))->assertOk()->assertDontSee('/admin/eol/create');
+});

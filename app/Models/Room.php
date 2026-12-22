@@ -63,14 +63,15 @@ class Room extends Model
         }
 
         // The site of a room was corrected: what stands in it stands at that
-        // site too. Through the models, so each change is in the log.
+        // site too - also what lies in the trash, or it would come back without
+        // its room. Through the models, so each change is in the log.
         static::updated(function (self $room) {
             if (! $room->wasChanged('site_id')) {
                 return;
             }
 
             foreach (self::CONTENTS as $class) {
-                $class::where('room_id', $room->id)->get()->each->update(['site_id' => $room->site_id]);
+                $class::withTrashed()->where('room_id', $room->id)->get()->each->update(['site_id' => $room->site_id]);
             }
         });
     }

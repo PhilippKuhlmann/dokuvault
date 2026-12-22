@@ -9,7 +9,7 @@
      Zwischenablage; die Suche arbeitet ohnehin auf dem vollstaendigen Wert. --}}
 
 @if (blank($value))
-    <span class="text-gray-400 dark:text-gray-500">—</span>
+    <span class="text-gray-500 dark:text-gray-400">—</span>
 @else
     @php ($kern = str_starts_with($value, 'SHA256:') ? substr($value, 7) : $value)
 

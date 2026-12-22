@@ -29,5 +29,5 @@
         <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
     </svg>
 @else
-    <span class="text-gray-400 dark:text-gray-500" title="{{ __('nicht eingerichtet') }}">—</span>
+    <span class="text-gray-500 dark:text-gray-400" title="{{ __('nicht eingerichtet') }}">—</span>
 @endif

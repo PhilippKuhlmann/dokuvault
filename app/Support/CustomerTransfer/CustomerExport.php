@@ -3,6 +3,7 @@
 namespace App\Support\CustomerTransfer;
 
 use App\Models\Customer;
+use App\Support\StoragePath;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Crypt;
@@ -30,6 +31,17 @@ final class CustomerExport
 {
     /** The base64 start of {"iv": - what every Crypt::encryptString value begins with. */
     private const ENCRYPTED_PREFIX = 'eyJpdiI6';
+
+    /**
+     * The columns that hold a stored file. Only these: any other text may
+     * look like a path and must not pull a file into the archive.
+     */
+    private const FILE_COLUMNS = [
+        'files' => 'file_path',
+        'license_accesses' => 'file_path',
+        'license_software' => 'file_path',
+        'license_windows' => 'file_path',
+    ];
 
     public const FILES_ZIP = 'Dateien.zip';
 
@@ -74,16 +86,16 @@ final class CustomerExport
         try {
             foreach ($this->map->tables() as $table) {
                 $rows = $this->rowsOf($table, $customer->id, $ids)
-                    ->map(fn ($row) => $this->prepare($table, (array) $row, $customer->slug))
+                    ->map(fn ($row) => $this->prepare($table, (array) $row, $customer))
                     ->all();
 
                 $ids[$table] = array_column($rows, 'id');
                 $counts[$table] = count($rows);
 
-                foreach ($this->map->references($table) as $column => $target) {
+                foreach ($this->map->references($table) as $column => $referenced) {
                     foreach ($rows as $row) {
                         if (is_int($row[$column] ?? null)) {
-                            $pointedTo[$target][] = $row[$column];
+                            $pointedTo[$referenced][] = $row[$column];
                         }
                     }
                 }
@@ -134,8 +146,8 @@ final class CustomerExport
             'DokuVault - Kundenexport',
             '========================',
             '',
-            'Diese ZIP-Datei ist mit einem Passwort verschluesselt (AES-256).',
-            'Das Passwort erhalten Sie getrennt von dieser Datei.',
+            'Diese ZIP-Datei ist mit einem Kennwort verschluesselt (AES-256).',
+            'Das Kennwort erhalten Sie getrennt von dieser Datei.',
             '',
             'Oeffnen: Windows und macOS oeffnen AES-verschluesselte ZIP-Dateien nicht',
             'mit Bordmitteln. Geeignet sind z. B. 7-Zip (Windows), Keka oder',
@@ -149,7 +161,7 @@ final class CustomerExport
             '                      DokuVault (Admin > Kunden > Importieren)',
             '',
             'Achtung: Die Datei enthaelt alle Zugangsdaten im Klartext.',
-            'Bitte sicher aufbewahren und das Passwort getrennt davon.',
+            'Bitte sicher aufbewahren und das Kennwort getrennt davon.',
             '',
         ]);
     }
@@ -169,7 +181,7 @@ final class CustomerExport
     }
 
     /** Secrets in plain text, files into Dateien.zip. */
-    private function prepare(string $table, array $row, string $slug): array
+    private function prepare(string $table, array $row, Customer $customer): array
     {
         foreach ($row as $column => $value) {
             if (! is_string($value) || $value === '') {
@@ -186,11 +198,12 @@ final class CustomerExport
                 }
             }
 
-            if (str_starts_with($value, $slug.'/') && Storage::disk('local')->exists($value)) {
+            if ($column === (self::FILE_COLUMNS[$table] ?? null)
+                && StoragePath::belongsTo($value, $customer) && Storage::disk('local')->exists($value)) {
                 $entry = $this->readableName($table, $row, $value);
                 $this->filesZip()->addFile(Storage::disk('local')->path($value), $entry);
                 $this->fileCount++;
-                $row[$column] = ['$file' => $entry, 'zip' => self::FILES_ZIP, 'path' => substr($value, strlen($slug) + 1)];
+                $row[$column] = ['$file' => $entry, 'zip' => self::FILES_ZIP, 'path' => substr($value, strlen($customer->slug) + 1)];
             }
         }
 

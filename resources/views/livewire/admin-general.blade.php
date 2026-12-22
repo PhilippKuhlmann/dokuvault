@@ -21,7 +21,7 @@
                 </p>
                 {{-- Nur waehrend der Anfrage: ein ruhiges Zeichen, dass der
                      Wert unterwegs ist - statt eines Speichern-Knopfes. --}}
-                <span wire:loading wire:target="name" class="text-xs text-gray-400 dark:text-gray-500">{{ __('speichert …') }}</span>
+                <span wire:loading wire:target="name" class="text-xs text-gray-500 dark:text-gray-400">{{ __('speichert …') }}</span>
             </div>
 
             <x-input.fehler feld="name" />
@@ -66,7 +66,7 @@
                             accept="image/png,image/jpeg,image/webp" class="hidden" />
                     </label>
 
-                    <span wire:loading wire:target="logo_{{ $s['stelle'] }}" class="text-xs text-gray-400 dark:text-gray-500">
+                    <span wire:loading wire:target="logo_{{ $s['stelle'] }}" class="text-xs text-gray-500 dark:text-gray-400">
                         {{ __('lädt …') }}
                     </span>
                 </div>
@@ -98,7 +98,7 @@
                 <p class="text-xs text-gray-500 dark:text-gray-400">
                     {{ __('Greift, wenn der Benutzer im Profil nichts gewählt hat und der Browser keine der angebotenen Sprachen verlangt.') }}
                 </p>
-                <span wire:loading wire:target="sprache" class="text-xs text-gray-400 dark:text-gray-500">{{ __('speichert …') }}</span>
+                <span wire:loading wire:target="sprache" class="text-xs text-gray-500 dark:text-gray-400">{{ __('speichert …') }}</span>
             </div>
 
             <x-input.fehler feld="sprache" />
@@ -120,7 +120,7 @@
                     {{ __('Gerade ist es:') }}
                     <span class="font-mono">{{ $jetzt }}</span>
                 </p>
-                <span wire:loading wire:target="zeitzone" class="text-xs text-gray-400 dark:text-gray-500">{{ __('speichert …') }}</span>
+                <span wire:loading wire:target="zeitzone" class="text-xs text-gray-500 dark:text-gray-400">{{ __('speichert …') }}</span>
             </div>
 
             <x-input.fehler feld="zeitzone" />
@@ -145,7 +145,7 @@
                     <span class="font-mono">(upload_max_filesize {{ $phpWerte['upload_max_filesize'] }}, post_max_size {{ $phpWerte['post_max_size'] }})</span>.
                     {{ __('Sitzt ein Webserver davor, kann dessen eigene Grenze noch niedriger sein.') }}
                 </p>
-                <span wire:loading wire:target="uploadMb" class="text-xs text-gray-400 dark:text-gray-500">{{ __('speichert …') }}</span>
+                <span wire:loading wire:target="uploadMb" class="text-xs text-gray-500 dark:text-gray-400">{{ __('speichert …') }}</span>
             </div>
 
             <x-input.fehler feld="uploadMb" />
@@ -173,7 +173,7 @@
                 <p class="text-xs text-gray-500 dark:text-gray-400">
                     {{ __('SVG steht bewusst nicht zur Wahl: Eine SVG-Datei darf Skripte enthalten.') }}
                 </p>
-                <span wire:loading wire:target="endungen" class="text-xs text-gray-400 dark:text-gray-500">{{ __('speichert …') }}</span>
+                <span wire:loading wire:target="endungen" class="text-xs text-gray-500 dark:text-gray-400">{{ __('speichert …') }}</span>
             </div>
 
             <x-input.fehler feld="endungen" />
@@ -196,7 +196,7 @@
                 <p class="text-xs text-gray-500 dark:text-gray-400">
                     {{ __('Höchstens 200 Zeichen, reiner Text. Leer lassen heißt: kein Hinweis.') }}
                 </p>
-                <span wire:loading wire:target="anmeldeHinweis" class="text-xs text-gray-400 dark:text-gray-500">{{ __('speichert …') }}</span>
+                <span wire:loading wire:target="anmeldeHinweis" class="text-xs text-gray-500 dark:text-gray-400">{{ __('speichert …') }}</span>
             </div>
 
             <x-input.fehler feld="anmeldeHinweis" />
@@ -221,7 +221,7 @@
                         <x-input.field id="{{ $feld }}" type="number" min="5" max="200"
                             wire:model.live.debounce.600ms="{{ $feld }}" class="w-32" />
                         <span class="text-sm text-gray-500 dark:text-gray-400">{{ __('Zeilen') }}</span>
-                        <span wire:loading wire:target="{{ $feld }}" class="text-xs text-gray-400 dark:text-gray-500">{{ __('speichert …') }}</span>
+                        <span wire:loading wire:target="{{ $feld }}" class="text-xs text-gray-500 dark:text-gray-400">{{ __('speichert …') }}</span>
                     </div>
 
                     <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">{{ $wirkung }}</p>

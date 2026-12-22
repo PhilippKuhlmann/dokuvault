@@ -17,7 +17,7 @@
                 <p class="text-xs text-gray-500 dark:text-gray-400">
                     {{ __('Acht Zeichen sind die Vorgabe des Gerüsts — sie galt hier bisher, ohne dass es irgendwo stand.') }}
                 </p>
-                <span wire:loading wire:target="pwMin" class="text-xs text-gray-400 dark:text-gray-500">{{ __('speichert …') }}</span>
+                <span wire:loading wire:target="pwMin" class="text-xs text-gray-500 dark:text-gray-400">{{ __('speichert …') }}</span>
             </div>
 
             <x-input.fehler feld="pwMin" />
@@ -78,7 +78,7 @@
                         <x-input.field id="{{ $feld }}" type="number" min="{{ $min }}" max="{{ $max }}"
                             wire:model.live.debounce.600ms="{{ $feld }}" class="w-32" />
                         <span class="text-sm text-gray-500 dark:text-gray-400">{{ $einheit }}</span>
-                        <span wire:loading wire:target="{{ $feld }}" class="text-xs text-gray-400 dark:text-gray-500">{{ __('speichert …') }}</span>
+                        <span wire:loading wire:target="{{ $feld }}" class="text-xs text-gray-500 dark:text-gray-400">{{ __('speichert …') }}</span>
                     </div>
 
                     <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">{{ $fussnote }}</p>
@@ -124,7 +124,7 @@
                         <x-input.field id="{{ $feld }}" type="number" min="{{ $min }}" max="{{ $max }}"
                             wire:model.live.debounce.600ms="{{ $feld }}" class="w-32" />
                         <span class="text-sm text-gray-500 dark:text-gray-400">{{ $einheit }}</span>
-                        <span wire:loading wire:target="{{ $feld }}" class="text-xs text-gray-400 dark:text-gray-500">{{ __('speichert …') }}</span>
+                        <span wire:loading wire:target="{{ $feld }}" class="text-xs text-gray-500 dark:text-gray-400">{{ __('speichert …') }}</span>
                     </div>
 
                     <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">{{ $fussnote }}</p>

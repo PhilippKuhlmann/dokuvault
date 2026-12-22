@@ -63,12 +63,12 @@
                     x-on:input="active = 0" />
             </div>
 
-            <p class="mt-2 font-mono text-[11px] uppercase tracking-[0.12em] text-gray-400 dark:text-gray-500">
+            <p class="mt-2 font-mono text-[11px] uppercase tracking-[0.12em] text-gray-500 dark:text-gray-400">
                 {{ __('Name, IP, Seriennummer oder MAC über alle Geräte') }}
             </p>
 
             {{-- Tastaturhinweis: dieselbe Steuerung wie in der Befehlspalette. --}}
-            <p class="mt-1 font-mono text-[11px] uppercase tracking-[0.12em] text-gray-400 dark:text-gray-500">
+            <p class="mt-1 font-mono text-[11px] uppercase tracking-[0.12em] text-gray-500 dark:text-gray-400">
                 {{ __('↑↓ wählen · ↵ öffnen · Esc schließen') }}
             </p>
         </div>
@@ -79,7 +79,7 @@
                 {{-- Unter zwei Zeichen wird nicht gesucht. Das gehoert
                      hingeschrieben: Sonst sieht ein einzelner Buchstabe ohne
                      Liste aus wie "nichts gefunden". --}}
-                <p class="px-6 py-10 text-center text-sm text-gray-400 dark:text-gray-500">
+                <p class="px-6 py-10 text-center text-sm text-gray-500 dark:text-gray-400">
                     {{ __('Mindestens zwei Zeichen eintippen.') }}
                 </p>
             @else
@@ -119,7 +119,7 @@
                                                 {{ $treffer->activityName() ?? '#'.$treffer->id }}
                                             </span>
                                             @if ($adresse = $treffer->ip ?? $treffer->ip1 ?? null)
-                                                <span class="block truncate font-mono text-xs text-gray-400 dark:text-gray-500">
+                                                <span class="block truncate font-mono text-xs text-gray-500 dark:text-gray-400">
                                                     {{ $adresse }}
                                                 </span>
                                             @endif
@@ -129,7 +129,7 @@
                                              jedem Netz einmal, und ohne ihn weiss man nicht, wessen
                                              Geraet man gerade anklickt. --}}
                                         <span class="shrink-0 truncate font-mono text-xs uppercase tracking-[0.08em]
-                                                     text-gray-400 dark:text-gray-500">
+                                                     text-gray-500 dark:text-gray-400">
                                             {{ $treffer->customer?->name }}
                                         </span>
                                     </a>
@@ -138,14 +138,14 @@
                         </ul>
                     </div>
                 @empty
-                    <p class="px-6 py-10 text-center text-sm text-gray-400 dark:text-gray-500">
+                    <p class="px-6 py-10 text-center text-sm text-gray-500 dark:text-gray-400">
                         {{ __('Kein Treffer.') }}
                     </p>
                 @endforelse
 
                 @if ($gekuerzt)
                     <p class="border-t border-chathams-blue-100 px-6 py-3 font-mono text-[11px] uppercase
-                              tracking-[0.12em] text-gray-400 dark:border-gray-700 dark:text-gray-500">
+                              tracking-[0.12em] text-gray-500 dark:text-gray-400 dark:border-gray-700">
                         {{ __('Je Objektart höchstens zwanzig gezeigt — Suchbegriff verfeinern.') }}
                     </p>
                 @endif

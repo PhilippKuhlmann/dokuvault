@@ -27,7 +27,7 @@ class ADUserRequest extends FormRequest
             'firstName' => 'max:255',
             'lastName' => 'max:255',
             'username' => 'required|max:255',
-            // Nullable: per Agent importierte AD-Benutzer haben kein Passwort hinterlegt.
+            // Nullable: per Agent importierte AD-Benutzer haben kein Kennwort hinterlegt.
             'password' => 'nullable|max:255',
             'email' => 'nullable|email|max:255',
             'enabled' => 'nullable|boolean',
@@ -41,7 +41,7 @@ class ADUserRequest extends FormRequest
             'firstName' => 'Vorname',
             'lastName' => 'Nachname',
             'username' => 'Benutzername',
-            'password' => 'Passwort',
+            'password' => 'Kennwort',
             'email' => 'E-Mail',
             'enabled' => 'Status',
         ];

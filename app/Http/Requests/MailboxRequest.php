@@ -24,8 +24,8 @@ class MailboxRequest extends FormRequest
     public function rules()
     {
         return [
-            'name' => 'max:255',
-            'mailAdress' => 'email|max:255',
+            'name' => 'required|max:255',
+            'mailAdress' => 'nullable|email|max:255',
             'username' => 'max:255',
             'password' => 'nullable|max:255',
             'mailbox_provider_id' => '',
@@ -38,7 +38,7 @@ class MailboxRequest extends FormRequest
             'name' => 'Name',
             'mailAdress' => 'E-Mail Adresse',
             'username' => 'Benutzername',
-            'password' => 'Passwort',
+            'password' => 'Kennwort',
             'mailbox_provider_id' => 'Anbieter',
         ];
     }
